@@ -163,7 +163,7 @@ class AuditKeamananDataTest extends TestCase
     public function test_hapus_karya_melakukan_soft_delete_bukan_force_delete(): void
     {
         $pemilik = Pengguna::factory()->create(['status' => 'aktif']);
-        $kategori = Kategori::first() ?? Kategori::create(['nama' => 'Lukisan']);
+        $kategori = Kategori::first() ?? Kategori::create(['kategori' => 'Lukisan']);
 
         $karya = Karya::create([
             'id_pengguna' => $pemilik->id_pengguna,
