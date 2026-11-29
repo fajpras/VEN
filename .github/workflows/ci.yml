@@ -97,7 +97,7 @@ jobs:
 
       - name: Composer Security Audit (CVE Check)
         working-directory: backend-api/backend
-        run: composer audit --no-interaction
+        run: composer audit --locked --no-interaction
 
       - name: Setup Node.js 20 untuk npm CVE Audit
         uses: actions/setup-node@v4
