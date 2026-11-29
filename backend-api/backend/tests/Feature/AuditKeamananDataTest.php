@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Http\Middleware\PilihKoneksi;
 use App\Models\Pengguna;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Tests\TestCase;
@@ -16,6 +17,12 @@ use Tests\TestCase;
 class AuditKeamananDataTest extends TestCase
 {
     use DatabaseTransactions;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->withoutMiddleware(PilihKoneksi::class);
+    }
 
     public function test_detail_profil_publik_tidak_membocorkan_data_sensitif(): void
     {
