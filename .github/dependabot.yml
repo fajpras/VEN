@@ -1,0 +1,61 @@
+version: 2
+updates:
+  # 1. Backend Laravel (Composer)
+  - package-ecosystem: "composer"
+    directory: "/backend-api/backend"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "08:00"
+      timezone: "Asia/Jakarta"
+    open-pull-requests-limit: 5
+    groups:
+      laravel-and-symfony:
+        patterns:
+          - "laravel/*"
+          - "symfony/*"
+        update-types:
+          - "minor"
+          - "patch"
+    labels:
+      - "dependencies"
+      - "backend"
+
+  # 2. Backend Admin Frontend (Vite / Tailwind)
+  - package-ecosystem: "npm"
+    directory: "/backend-api/backend"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "08:00"
+      timezone: "Asia/Jakarta"
+    open-pull-requests-limit: 3
+    labels:
+      - "dependencies"
+      - "frontend"
+
+  # 3. Android Mobile (Gradle)
+  - package-ecosystem: "gradle"
+    directory: "/ven-mobile"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "08:00"
+      timezone: "Asia/Jakarta"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "android"
+
+  # 4. GitHub Actions Workflows
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "08:00"
+      timezone: "Asia/Jakarta"
+    open-pull-requests-limit: 3
+    labels:
+      - "dependencies"
+      - "ci"
