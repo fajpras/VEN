@@ -100,7 +100,7 @@ jobs:
         run: composer audit --locked --no-interaction
 
       - name: Setup Node.js 20 untuk npm CVE Audit
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '20'
 
@@ -163,7 +163,7 @@ jobs:
           echo "OK: Seluruh file PHP bebas error sintaks."
 
       - name: Setup Node.js 20 & build Vite assets (Admin UI)
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '20'
           cache: 'npm'
