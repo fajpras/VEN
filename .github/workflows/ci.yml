@@ -116,10 +116,25 @@ jobs:
           echo "OK: Seluruh file PHP bebas error sintaks."
 
       - name: Siapkan .env testing & jalankan migrasi MySQL
+        env:
+          DB_CONNECTION: mysql
+          DB_HOST: 127.0.0.1
+          DB_PORT: 3306
+          DB_DATABASE: ven_testing
+          DB_USERNAME: root
+          DB_PASSWORD: ''
+          DB_APP_USERNAME: root
+          DB_APP_PASSWORD: ''
+          DB_USER_USERNAME: root
+          DB_USER_PASSWORD: ''
+          DB_ADMIN_USERNAME: root
+          DB_ADMIN_PASSWORD: ''
+          DB_DBA_USERNAME: root
+          DB_DBA_PASSWORD: ''
         run: |
           cp .env.example .env
           php artisan key:generate
-          DB_CONNECTION=mysql DB_HOST=127.0.0.1 DB_PORT=3306 DB_DATABASE=ven_testing DB_USERNAME=root DB_PASSWORD= php artisan migrate --force
+          php artisan migrate --force
 
       - name: Jalankan PHPUnit Test Suite
         run: vendor/bin/phpunit --testdox
