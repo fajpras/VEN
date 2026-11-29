@@ -35,10 +35,10 @@ jobs:
               - '.github/workflows/ci.yml'
 
   # =========================================================================
-  # 2. Repo Guardrail: cek sisa conflict marker & file sensitif
+  # 2. Security & Data Audit (SELALU jalan di setiap push & PR)
   # =========================================================================
-  guardrail:
-    name: Repo Guardrail
+  security-audit:
+    name: Security & Data Audit
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -51,7 +51,7 @@ jobs:
           fi
           echo "OK: Tidak ada sisa conflict marker."
 
-      - name: Cek file sensitif (.env / private key) tidak ikut ter-commit
+      - name: Cek file sensitif (.env / private key / keystore) tidak ter-commit
         run: |
           LEAKED=$(git ls-files | grep -E '(^|/)\.env$|\.pem$|\.key$|\.keystore$|\.jks$' || true)
           if [ -n "$LEAKED" ]; then
@@ -60,6 +60,53 @@ jobs:
             exit 1
           fi
           echo "OK: Tidak ada file sensitif yang ter-commit."
+
+      - name: Scan hardcoded secrets & API keys di kode sumber
+        run: |
+          if git grep -nE '(AIza[0-9A-Za-z\-_]{35}|sk-[0-9A-Za-z]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----)' -- 'backend-api/backend/app' 'ven-mobile/app/src'; then
+            echo "::error::Potensi hardcoded API key / private key terdeteksi!"
+            exit 1
+          fi
+          echo "OK: Tidak ada hardcoded secret."
+
+      - name: Static security check (XSS Blade, SQL raw interpolation, Android cleartext release)
+        run: |
+          if git grep -nE '\{!!' -- 'backend-api/backend/resources/views'; then
+            echo "::error::Ditemukan unescaped Blade ({!! !!}) yang berisiko XSS!"
+            exit 1
+          fi
+          if git grep -nE '(DB::raw|whereRaw|selectRaw|orderByRaw)\s*\(\s*"[^"]*\$' -- 'backend-api/backend/app'; then
+            echo "::error::Ditemukan interpolasi variabel langsung di raw SQL!"
+            exit 1
+          fi
+          if grep -q 'cleartextTrafficPermitted="true"' ven-mobile/app/src/main/res/xml/network_security_config.xml; then
+            echo "::error::Build release Android tidak boleh mengizinkan cleartext HTTP!"
+            exit 1
+          fi
+          if ! grep -q 'ven_auth_pref.xml' ven-mobile/app/src/main/res/xml/backup_rules.xml || ! grep -q 'ven_auth_pref.xml' ven-mobile/app/src/main/res/xml/data_extraction_rules.xml; then
+            echo "::error::ven_auth_pref.xml wajib dikecualikan dari backup Android!"
+            exit 1
+          fi
+          echo "OK: Static security check lulus."
+
+      - name: Setup PHP 8.3 untuk Composer CVE Audit
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+
+      - name: Composer Security Audit (CVE Check)
+        working-directory: backend-api/backend
+        run: composer audit --no-interaction
+
+      - name: Setup Node.js 20 untuk npm CVE Audit
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: npm Security Audit (Production Dependencies)
+        working-directory: backend-api/backend
+        run: npm audit --omit=dev --audit-level=high
 
   # =========================================================================
   # 3. Backend Laravel CI (PHP 8.3 + MySQL 8 + Composer Audit + PHPUnit)
@@ -148,7 +195,19 @@ jobs:
           php artisan key:generate
           php artisan migrate --force
 
-      - name: Jalankan PHPUnit Test Suite
+      - name: Jalankan Security & Data Audit Test Suite
+        run: |
+          vendor/bin/phpunit --testdox \
+            tests/Feature/AuditKeamananDataTest.php \
+            tests/Feature/AuditKeamananDanViewTest.php \
+            tests/Feature/AuditBackupDanRestoreTest.php \
+            tests/Feature/SingleSessionLoginTest.php \
+            tests/Feature/PenggunaSanksiLockTest.php \
+            tests/Feature/EnkripsiGoogleIdTest.php \
+            tests/Unit/DekripsiGoogleIdTest.php \
+            tests/Unit/LayananEnkripsiTest.php
+
+      - name: Jalankan Full PHPUnit Test Suite
         run: vendor/bin/phpunit --testdox
 
   # =========================================================================

@@ -9,6 +9,7 @@ use App\Console\Commands\SetupDatabase;
 use App\Exceptions\PenanganKesalahanApi;
 use App\Http\Middleware\GunakanKoneksiAdmin;
 use App\Http\Middleware\HanyaAdmin;
+use App\Http\Middleware\HeaderKeamanan;
 use App\Http\Middleware\PilihKoneksi;
 use App\Http\Middleware\SinkronBahasaApi;
 use Illuminate\Foundation\Application;
@@ -36,6 +37,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // Percayai header X-Forwarded-Proto/Host dari reverse proxy (Cloudflare Tunnel / Nginx)
         // agar signed URL (berkas karya & tautan undangan) selalu konsisten memakai HTTPS.
         $middleware->trustProxies(at: '*');
+        $middleware->append(HeaderKeamanan::class);
 
         // Request API tidak boleh dialihkan ke halaman login web. Bila tidak ada
         // tujuan redirect (null), middleware auth akan melempar 401 yang kemudian

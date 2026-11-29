@@ -323,9 +323,14 @@ class ProfilController extends Controller
 
     /**
      * Mengambil detail profil publik pengguna lain beserta karya dan pamerannya.
+     * Data sensitif (email, nomor_hp, google_id, role) tidak pernah diekspos.
      */
     public function detailPengguna(Pengguna $pengguna): JsonResponse
     {
+        if ($pengguna->status !== 'aktif') {
+            return $this->notFound('Pengguna tidak ditemukan.');
+        }
+
         $karya = Karya::where('id_pengguna', $pengguna->id_pengguna)
             ->with(['kategori'])
             ->latest('created_at')
@@ -343,7 +348,6 @@ class ProfilController extends Controller
                 'nama_panggilan' => $pengguna->nama_panggilan,
                 'foto_profil' => $pengguna->foto_profil,
                 'deskripsi' => $pengguna->deskripsi,
-                'email' => $pengguna->email,
                 'post_count' => $karya->count(),
                 'exhibit_count' => $pameran->count(),
                 'kategori' => $pengguna->kategori()->get(['kategori.id_kategori', 'kategori.kategori']),
