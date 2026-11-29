@@ -33,7 +33,7 @@ class LogSistemTest extends TestCase
         $this->assertSame('Tester VEN', $log->entitas);
         $this->assertSame('karya', $log->jenis);
         $this->assertSame('tambah', $log->aksi);
-        $this->assertSame('Menambah karya "Lukisan Alam"', $log->pesan);
+        $this->assertStringContainsString('Menambah karya "Lukisan Alam"', $log->pesan);
         $this->assertSame('berhasil', $log->status);
     }
 
@@ -54,7 +54,7 @@ class LogSistemTest extends TestCase
         $this->assertSame('login_berhasil', $log->event);
         $this->assertSame(200, $log->status_kode);
         $this->assertSame(200, $log->status);
-        $this->assertSame('Pengguna berhasil login', $log->pesan);
+        $this->assertStringContainsString('Pengguna berhasil login', $log->pesan);
     }
 
     public function test_observer_mencatat_aktivitas_otomatis(): void

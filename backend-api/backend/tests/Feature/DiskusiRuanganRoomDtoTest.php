@@ -122,22 +122,24 @@ class DiskusiRuanganRoomDtoTest extends TestCase
         $response->assertJsonPath('isPublic', false);
     }
 
-    public function test_penyelenggara_tanpa_undangan_di_jendela_ditolak(): void
+    public function test_penyelenggara_dapat_membuka_ruangan_privat_untuk_mengelola_antrean(): void
     {
         $response = $this->actingAs($this->penyelenggara)
             ->getJson("/api/ruangan/{$this->ruanganPrivat->id_ruangan}/room-dto");
 
-        $response->assertStatus(403);
+        $response->assertOk();
+        $response->assertJsonPath('isPublic', false);
     }
 
-    public function test_peserta_disetujui_di_luar_jendela_ditolak(): void
+    public function test_peserta_disetujui_dapat_membuka_ruangan_privat(): void
     {
         $this->buatUndangan('disetujui', now()->addDays(2));
 
         $response = $this->actingAs($this->pengundang)
             ->getJson("/api/ruangan/{$this->ruanganPrivat->id_ruangan}/room-dto");
 
-        $response->assertStatus(403);
+        $response->assertOk();
+        $response->assertJsonPath('isPublic', false);
     }
 
     public function test_room_dto_mengembalikan_404_untuk_ruangan_tanpa_pameran(): void

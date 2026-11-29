@@ -1,0 +1,164 @@
+name: VEN CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # =========================================================================
+  # 1. Deteksi file berubah (agar hemat kuota menit GitHub Actions)
+  # =========================================================================
+  changes:
+    name: Detect Changes
+    runs-on: ubuntu-latest
+    outputs:
+      backend: ${{ steps.filter.outputs.backend }}
+      android: ${{ steps.filter.outputs.android }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            backend:
+              - 'backend-api/**'
+              - '.github/workflows/ci.yml'
+            android:
+              - 'ven-mobile/**'
+              - '.github/workflows/ci.yml'
+
+  # =========================================================================
+  # 2. Repo Guardrail: cek sisa conflict marker & file sensitif
+  # =========================================================================
+  guardrail:
+    name: Repo Guardrail
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cek sisa Git merge conflict markers
+        run: |
+          if git grep -nE '^(<<<<<<< |=======$|>>>>>>> )' -- ':!*.lock' ':!ven-mobile/unityLibrary/**'; then
+            echo "::error::Ditemukan sisa merge conflict marker di repositori!"
+            exit 1
+          fi
+          echo "OK: Tidak ada sisa conflict marker."
+
+      - name: Cek file sensitif (.env / private key) tidak ikut ter-commit
+        run: |
+          LEAKED=$(git ls-files | grep -E '(^|/)\.env$|\.pem$|\.key$|\.keystore$|\.jks$' || true)
+          if [ -n "$LEAKED" ]; then
+            echo "::error::File sensitif terdeteksi ikut ter-commit:"
+            echo "$LEAKED"
+            exit 1
+          fi
+          echo "OK: Tidak ada file sensitif yang ter-commit."
+
+  # =========================================================================
+  # 3. Backend Laravel CI (PHP 8.3 + MySQL 8 + Composer Audit + PHPUnit)
+  # =========================================================================
+  backend-ci:
+    name: Backend CI (Laravel)
+    needs: changes
+    if: github.event_name == 'workflow_dispatch' || needs.changes.outputs.backend == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend-api/backend
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: yes
+          MYSQL_DATABASE: ven_testing
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, xml, ctype, json, bcmath, pdo_mysql, gd, zip, curl, fileinfo
+          coverage: none
+
+      - name: Cache Composer packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.composer/cache/files
+          key: composer-${{ runner.os }}-${{ hashFiles('backend-api/backend/composer.lock') }}
+          restore-keys: composer-${{ runner.os }}-
+
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Security Audit (CVE Check)
+        run: composer audit --no-interaction
+
+      - name: Cek sintaks PHP (php -l)
+        run: |
+          find app routes config database -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+          echo "OK: Seluruh file PHP bebas error sintaks."
+
+      - name: Siapkan .env testing & jalankan migrasi MySQL
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+          DB_CONNECTION=mysql DB_HOST=127.0.0.1 DB_PORT=3306 DB_DATABASE=ven_testing DB_USERNAME=root DB_PASSWORD= php artisan migrate --force
+
+      - name: Jalankan PHPUnit Test Suite
+        run: vendor/bin/phpunit --testdox
+
+  # =========================================================================
+  # 4. Android Mobile CI (JDK 17 + Kotlin Compile + Unit Tests)
+  # =========================================================================
+  android-ci:
+    name: Android CI (Kotlin & Unit Tests)
+    needs: changes
+    if: github.event_name == 'workflow_dispatch' || needs.changes.outputs.android == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ven-mobile
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle & Cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Siapkan .env dummy untuk BuildConfig CI
+        run: |
+          if [ ! -f .env ]; then
+            cat << 'EOF' > .env
+          BASE_URL=http://10.0.2.2:8000/api/
+          GOOGLE_SERVER_CLIENT_ID=ci-placeholder-client-id
+          EOF
+          fi
+
+      - name: Beri izin eksekusi gradlew
+        run: chmod +x gradlew
+
+      - name: Kompilasi Kotlin & Jalankan Unit Tests
+        run: ./gradlew :app:compileDebugKotlin :app:testDebugUnitTest --no-daemon --stacktrace

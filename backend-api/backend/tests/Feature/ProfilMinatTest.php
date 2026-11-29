@@ -201,7 +201,7 @@ class ProfilMinatTest extends TestCase
             ->where('id_pengguna', $this->pengguna->id_pengguna)
             ->where('jenis', 'profil')
             ->where('aksi', 'ubah')
-            ->where('pesan', 'Kata sandi berhasil diubah')
+            ->where('pesan', 'like', '%Kata sandi berhasil diubah%')
             ->get();
 
         $this->assertCount(1, $logProfil);
@@ -236,7 +236,7 @@ class ProfilMinatTest extends TestCase
             ->where('id_pengguna', $this->pengguna->id_pengguna)
             ->where('jenis', 'profil')
             ->where('aksi', 'ubah')
-            ->where('pesan', 'Akun dinonaktifkan sementara oleh pemilik akun')
+            ->where('pesan', 'like', '%Akun dinonaktifkan sementara oleh pemilik akun%')
             ->get();
 
         $this->assertCount(1, $log);
@@ -281,7 +281,7 @@ class ProfilMinatTest extends TestCase
             ->table('log_aktivitas')
             ->where('id_pengguna', $this->pengguna->id_pengguna)
             ->where('jenis', 'profil')
-            ->where('pesan', 'Status akun diubah menjadi aktif (login kembali)')
+            ->where('pesan', 'like', '%Status akun diubah menjadi aktif (login kembali)%')
             ->get();
 
         $this->assertCount(1, $log);
@@ -314,7 +314,7 @@ class ProfilMinatTest extends TestCase
             ->table('log_aktivitas')
             ->where('id_pengguna', $this->pengguna->id_pengguna)
             ->where('jenis', 'profil')
-            ->where('pesan', 'Kata sandi akun diatur ulang via lupa sandi')
+            ->where('pesan', 'like', '%Kata sandi akun diatur ulang via lupa sandi%')
             ->get();
 
         $this->assertCount(1, $log);

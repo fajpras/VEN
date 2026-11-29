@@ -166,11 +166,11 @@ class ExhibitionPublishFlowTest extends TestCase
                 'message' => 'pameran berhasil dipublikasi',
             ]);
 
-        // Pastikan tercatat di log keamanan
-        $this->assertDatabaseHas('log_keamanan', [
-            'event' => 'pameran_dipublikasi',
+        // Pastikan tercatat di log aktivitas
+        $this->assertDatabaseHas('log_aktivitas', [
+            'jenis' => 'pameran',
             'id_pengguna' => $this->user->id_pengguna,
-            'status_kode' => 200,
+            'status' => 'berhasil',
         ]);
 
         $idPameran = $response->json('data.id_pameran');

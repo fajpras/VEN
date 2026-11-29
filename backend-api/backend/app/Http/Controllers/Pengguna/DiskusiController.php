@@ -360,7 +360,7 @@ class DiskusiController extends Controller
             return $this->error('Layanan voice chat belum dikonfigurasi.', 503);
         }
 
-        $sesi = $voice->sesiDiskusi($ruangan, $request->user());
+        $sesi = $voice->sesiDiskusi($ruangan, $request->user(), $request->integer('undangan') ?: null);
         if (! $sesi) {
             return $this->error('Anda tidak memiliki sesi diskusi aktif di ruangan ini.', 403);
         }
