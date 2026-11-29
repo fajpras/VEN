@@ -115,6 +115,18 @@ jobs:
           find app routes config database -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
           echo "OK: Seluruh file PHP bebas error sintaks."
 
+      - name: Setup Node.js 20 & build Vite assets (Admin UI)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: backend-api/backend/package-lock.json
+
+      - name: Build frontend assets (npm ci && npm run build)
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+
       - name: Siapkan .env testing & jalankan migrasi MySQL
         env:
           DB_CONNECTION: mysql
