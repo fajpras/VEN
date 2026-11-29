@@ -71,7 +71,7 @@ class AIChatController extends Controller
 
         try {
             if (! $customUrl || str_contains($customUrl, 'generativelanguage.googleapis.com')) {
-                $endpoint = $customUrl ?: "https://generativelanguage.googleapis.com/v1beta/models/{$model}:generateContent?key={$apiKey}";
+                $endpoint = $customUrl ?: "https://generativelanguage.googleapis.com/v1beta/models/{$model}:generateContent";
 
                 $response = Http::withHeaders([
                     'Content-Type' => 'application/json',

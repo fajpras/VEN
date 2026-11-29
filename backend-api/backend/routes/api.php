@@ -23,7 +23,7 @@ Route::middleware(CatatKeamanan::class)->group(function () {
     });
 
     Route::get('karya/{karya}/berkas', [Pengguna\KaryaController::class, 'berkas'])
-        ->whereUuid('karya')->middleware(['signed', 'throttle:120,1'])->name('karya.berkas');
+        ->whereUuid('karya')->middleware(['signed', 'user.db', 'throttle:120,1'])->name('karya.berkas');
 
     Route::middleware(['auth:sanctum', AkunAktif::class, PilihKoneksi::class, 'throttle:120,1'])->group(function () {
         Route::controller(Pengguna\ProfilController::class)->prefix('profil')->group(function () {

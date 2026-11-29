@@ -15,8 +15,13 @@ class GunakanKoneksiAdmin
 {
     public function handle(Request $request, Closure $next): Response
     {
-        DB::setDefaultConnection('mysql_admin');
+        DB::setDefaultConnection(config('database.koneksi_admin', 'mysql_admin'));
 
         return $next($request);
+    }
+
+    public function terminate(Request $request, Response $response): void
+    {
+        DB::setDefaultConnection(config('database.default'));
     }
 }

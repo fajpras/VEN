@@ -247,14 +247,9 @@ class KaryaController extends Controller
     {
         $this->pastikanPemilik($request, $karya->id_pengguna);
 
-        $filePath = $karya->file;
-        $karya->forceDelete();
-
-        if ($filePath && ! str_contains($filePath, 'default_artwork')) {
-            $cleanPath = ltrim(preg_replace('#^/?storage/#', '', $filePath), '/');
-            Storage::disk('public')->delete($cleanPath);
-            Storage::disk('local')->delete($filePath);
-        }
+        // Soft delete: ven_user hanya berhak UPDATE (deleted_at), bukan DELETE. Berkas fisik
+        // sengaja dipertahankan agar admin tetap dapat memulihkan karya dari arsip.
+        $karya->delete();
 
         return $this->ok(null, 'Karya dihapus.');
     }

@@ -95,6 +95,7 @@ class AdminSettingsController extends Controller
         }
 
         $admin->forceFill(['kata_sandi' => $validated['kata_sandi']])->saveQuietly();
+        $admin->tokens()->delete();
 
         LogSistem::aktivitas(
             entitas: $admin->nama,

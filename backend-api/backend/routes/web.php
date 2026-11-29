@@ -22,7 +22,7 @@ Route::get('/', function () {
 Route::get('/undangan/{undangan}/tanggapi/{aksi}', [UndanganTautanWebController::class, 'tanggapi'])
     ->whereNumber('undangan')
     ->whereIn('aksi', ['setujui', 'tolak'])
-    ->middleware('signed')
+    ->middleware(['signed', 'user.db'])
     ->name('undangan.web.tanggapi');
 
 // Admin Authentication Routes

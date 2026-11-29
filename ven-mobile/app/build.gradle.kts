@@ -12,7 +12,9 @@ if (envFile.exists()) {
 }
 
 val envBaseUrl: String =
-    envProperties.getProperty("BASE_URL") ?: "http://10.0.2.2:8000/api/"
+    (project.findProperty("BASE_URL") as? String)?.takeIf { it.isNotBlank() }
+        ?: envProperties.getProperty("BASE_URL")
+        ?: "http://10.0.2.2:8000/api/"
 
 val envGoogleClientId: String =
     envProperties.getProperty("GOOGLE_SERVER_CLIENT_ID") ?: ""

@@ -3,8 +3,12 @@
 namespace Tests\Feature;
 
 use App\Http\Middleware\PilihKoneksi;
+use App\Models\Karya;
+use App\Models\Kategori;
+use App\Models\LogKeamanan;
 use App\Models\Pengguna;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
 /**
@@ -87,5 +91,93 @@ class AuditKeamananDataTest extends TestCase
         $webResp->assertHeader('X-Content-Type-Options', 'nosniff');
         $webResp->assertHeader('X-Frame-Options', 'DENY');
         $webResp->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    }
+
+    public function test_admin_tidak_dapat_menangguhkan_sesama_admin_atau_diri_sendiri(): void
+    {
+        $adminA = Pengguna::factory()->create(['role' => 'admin', 'status' => 'aktif']);
+        $adminB = Pengguna::factory()->create(['role' => 'admin', 'status' => 'aktif']);
+
+        $this->actingAs($adminA, 'web')
+            ->post(route('admin.accounts.suspend', $adminB->id_pengguna), [
+                'jenis_sanksi' => 'ditangguhkan',
+                'alasan' => 'Percobaan self/peer admin suspend',
+                'duration' => '7d',
+            ])
+            ->assertRedirect(route('admin.accounts'))
+            ->assertSessionHas('error');
+
+        $this->assertSame('aktif', $adminB->fresh()->status);
+
+        $this->actingAs($adminA, 'web')
+            ->post(route('admin.accounts.suspend', $adminA->id_pengguna), [
+                'jenis_sanksi' => 'diblokir',
+                'alasan' => 'Self ban',
+                'duration' => 'permanent',
+            ])
+            ->assertRedirect(route('admin.accounts'))
+            ->assertSessionHas('error');
+
+        $this->assertSame('aktif', $adminA->fresh()->status);
+    }
+
+    public function test_login_admin_nonaktif_dan_non_admin_ditolak_serta_tercatat(): void
+    {
+        $nonAdmin = Pengguna::factory()->create([
+            'role' => 'pengguna',
+            'status' => 'aktif',
+            'kata_sandi' => Hash::make('Rahasia#123'),
+        ]);
+
+        $this->post('/admin/login', [
+            'email' => $nonAdmin->email,
+            'password' => 'Rahasia#123',
+        ])->assertSessionHasErrors([
+            'email' => 'Invalid email or password provided.',
+        ]);
+
+        $this->assertDatabaseHas('log_keamanan', [
+            'id_pengguna' => $nonAdmin->id_pengguna,
+            'event' => 'login_ditolak',
+        ]);
+
+        $adminNonaktif = Pengguna::factory()->create([
+            'role' => 'admin',
+            'status' => 'ditangguhkan',
+            'kata_sandi' => Hash::make('Rahasia#123'),
+        ]);
+
+        $this->post('/admin/login', [
+            'email' => $adminNonaktif->email,
+            'password' => 'Rahasia#123',
+        ])->assertSessionHasErrors('email');
+
+        $this->assertGuest('web');
+        $this->assertTrue(
+            LogKeamanan::where('id_pengguna', $adminNonaktif->id_pengguna)
+                ->where('event', 'login_ditolak')
+                ->exists()
+        );
+    }
+
+    public function test_hapus_karya_melakukan_soft_delete_bukan_force_delete(): void
+    {
+        $pemilik = Pengguna::factory()->create(['status' => 'aktif']);
+        $kategori = Kategori::first() ?? Kategori::create(['nama' => 'Lukisan']);
+
+        $karya = Karya::create([
+            'id_pengguna' => $pemilik->id_pengguna,
+            'id_kategori' => $kategori->id_kategori,
+            'judul' => 'Karya Uji Soft Delete',
+            'jenis' => 'poster',
+            'deskripsi' => 'Uji hapus lunak',
+            'file' => 'karya/uji-soft-delete.png',
+        ]);
+
+        $this->actingAs($pemilik, 'sanctum')
+            ->deleteJson('/api/karya/'.$karya->id_karya)
+            ->assertOk();
+
+        $this->assertSoftDeleted('karya', ['id_karya' => $karya->id_karya]);
     }
 }

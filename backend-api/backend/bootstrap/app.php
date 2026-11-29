@@ -8,6 +8,7 @@ use App\Console\Commands\RestoreDatabase;
 use App\Console\Commands\SetupDatabase;
 use App\Exceptions\PenanganKesalahanApi;
 use App\Http\Middleware\GunakanKoneksiAdmin;
+use App\Http\Middleware\GunakanKoneksiUser;
 use App\Http\Middleware\HanyaAdmin;
 use App\Http\Middleware\HeaderKeamanan;
 use App\Http\Middleware\PilihKoneksi;
@@ -53,11 +54,13 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'admin' => HanyaAdmin::class,
             'admin.db' => GunakanKoneksiAdmin::class,
+            'user.db' => GunakanKoneksiUser::class,
         ]);
 
 
         $middleware->prependToPriorityList(SubstituteBindings::class, PilihKoneksi::class);
         $middleware->prependToPriorityList(SubstituteBindings::class, GunakanKoneksiAdmin::class);
+        $middleware->prependToPriorityList(SubstituteBindings::class, GunakanKoneksiUser::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

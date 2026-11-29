@@ -86,9 +86,13 @@ class SetupDatabase extends Command
             }
         }
 
-        foreach (['`user_role`', '`admin_role`', $accountString('APP')] as $grantee) {
+        // `REVOKE ... ON db.*` hanya mencabut hak level-database; hak level-tabel/kolom lama akan
+        // tetap menempel. Bentuk global di bawah mencabut SEMUA (global, db, tabel, kolom) sehingga
+        // setiap menjalankan setup hak akses selalu persis sama dengan grantApp/grantUser/grantAdmin
+        // (least privilege tidak bisa "bocor" dari konfigurasi lama).
+        foreach (['`user_role`', '`admin_role`', $accountString('APP'), $accountString('USER'), $accountString('ADMIN')] as $grantee) {
             try {
-                $pdo->exec("REVOKE ALL PRIVILEGES ON `{$db}`.* FROM {$grantee}");
+                $pdo->exec("REVOKE ALL PRIVILEGES, GRANT OPTION FROM {$grantee}");
             } catch (Throwable) {
             }
         }
@@ -147,66 +151,67 @@ class SetupDatabase extends Command
         }
     }
 
-    private function grantApp(): array
+    /**
+     * Akun `ven` (APP): HANYA untuk autentikasi (login/registrasi/OTP/token/cek sanksi)
+     * dan pencatatan log. Tidak boleh menyentuh tabel bisnis apa pun.
+     */
+    public static function grantApp(): array
     {
-        $read = ['SELECT'];
         return [
             'pengguna'               => ['SELECT', 'INSERT', 'UPDATE (kata_sandi, google_id, google_id_bidx, foto_profil, status, updated_at)'],
             'reset_kata_sandi'       => ['SELECT', 'INSERT', 'UPDATE (percobaan, used_at)'],
             'personal_access_tokens' => ['SELECT', 'INSERT', 'UPDATE (last_used_at, updated_at)', 'DELETE'],
-            'sanksi_akun'            => $read,
-            'kategori'               => $read,
-            'model'                  => $read,
-            'objek'                  => $read,
-            'posisi_objek'           => $read,
-            'pameran'                => $read,
-            'ruangan'                => $read,
-            'karya'                  => $read,
-            'undangan'               => $read,
-            'pengguna_kategori'      => $read,
+            'sanksi_akun'            => ['SELECT'],
             'log_aktivitas'          => ['INSERT'],
             'log_keamanan'           => ['INSERT'],
         ];
     }
 
-    private function grantUser(): array
+    /**
+     * Akun `ven_user` (USER): seluruh aktivitas bisnis pengguna terautentikasi.
+     */
+    public static function grantUser(): array
     {
         $read = ['SELECT'];
         return [
-            'pengguna'               => ['SELECT', 'UPDATE (nama, nama_panggilan, nomor_hp, deskripsi, foto_profil, email, kata_sandi, status, onboarding_selesai, updated_at)'],
-            'pengguna_kategori'      => ['SELECT', 'INSERT', 'UPDATE', 'DELETE'],
-            'pameran'                => ['SELECT', 'INSERT', 'UPDATE (id_model, judul, banner, warna, tipe, updated_at, deleted_at)'],
-            'ruangan'                => ['SELECT', 'INSERT'],
-            'karya'                  => ['SELECT', 'INSERT', 'UPDATE (id_kategori, id_pameran, id_objek, judul, jenis, deskripsi, file, updated_at, deleted_at)'],
-            'objek'                  => ['SELECT', 'INSERT', 'UPDATE (id_model, jenis, id_posisi)'],
-            'posisi_objek'           => ['SELECT', 'INSERT', 'DELETE'],
-            'undangan'               => ['SELECT', 'INSERT', 'UPDATE (status, catatan, tautan)'],
-            'reset_kata_sandi'       => ['SELECT', 'INSERT', 'UPDATE (percobaan, used_at)'],
-            'personal_access_tokens' => ['SELECT', 'DELETE'],
-            'kategori'               => $read,
-            'model'                  => $read,
-            'sanksi_akun'            => $read,
+            'pengguna'                  => ['SELECT', 'UPDATE (nama, nama_panggilan, nomor_hp, deskripsi, foto_profil, email, kata_sandi, status, onboarding_selesai, updated_at)'],
+            'pengguna_kategori'         => ['SELECT', 'INSERT', 'UPDATE', 'DELETE'],
+            'pameran'                   => ['SELECT', 'INSERT', 'UPDATE (id_model, judul, banner, warna, tipe, updated_at, deleted_at)'],
+            'ruangan'                   => ['SELECT', 'INSERT'],
+            'karya'                     => ['SELECT', 'INSERT', 'UPDATE (id_kategori, id_pameran, id_objek, judul, jenis, deskripsi, file, updated_at, deleted_at)'],
+            'objek'                     => ['SELECT', 'INSERT', 'UPDATE (id_pameran, id_model, jenis, id_posisi)', 'DELETE'],
+            'posisi_objek'              => ['SELECT', 'INSERT', 'DELETE'],
+            'model'                     => ['SELECT', 'INSERT'],
+            'undangan'                  => ['SELECT', 'INSERT', 'UPDATE (status, catatan, alasan, tautan, durasi_menit, kadaluarsa_pada, pengingat_dikirim_pada)'],
+            'permintaan_gabung_ruangan' => ['SELECT', 'INSERT', 'UPDATE (status, updated_at)'],
+            'reset_kata_sandi'          => ['SELECT', 'INSERT', 'UPDATE (percobaan, used_at)'],
+            'personal_access_tokens'    => ['SELECT', 'DELETE'],
+            'kategori'                  => $read,
+            'sanksi_akun'               => $read,
         ];
     }
 
-    private function grantAdmin(): array
+    /**
+     * Akun `ven_admin` (ADMIN): moderasi, sanksi, pengaturan akun admin, dan baca log.
+     */
+    public static function grantAdmin(): array
     {
         $read = ['SELECT'];
         return [
-            'pengguna'      => ['SELECT', 'UPDATE (status, updated_at, deleted_at)'],
-            'sanksi_akun'   => ['SELECT', 'INSERT', 'UPDATE'],
-            'karya'         => ['SELECT', 'UPDATE (deleted_at, updated_at)'],
-            'pameran'       => ['SELECT', 'UPDATE (deleted_at, updated_at)'],
+            'pengguna'               => ['SELECT', 'UPDATE (status, email, kata_sandi, updated_at, deleted_at)'],
+            'sanksi_akun'            => ['SELECT', 'INSERT', 'UPDATE'],
+            'karya'                  => ['SELECT', 'UPDATE (deleted_at, updated_at)'],
+            'pameran'                => ['SELECT', 'UPDATE (deleted_at, updated_at)'],
             'personal_access_tokens' => ['SELECT', 'DELETE'],
-            'log_aktivitas' => ['SELECT'],
-            'log_keamanan'  => ['SELECT'],
-            'kategori'      => $read,
-            'model'         => $read,
-            'objek'         => $read,
-            'posisi_objek'  => $read,
-            'ruangan'       => $read,
-            'pengguna_kategori' => $read,
-            'undangan'      => $read,
+            'log_aktivitas'          => ['SELECT'],
+            'log_keamanan'           => ['SELECT'],
+            'kategori'               => $read,
+            'model'                  => $read,
+            'objek'                  => $read,
+            'posisi_objek'           => $read,
+            'ruangan'                => $read,
+            'pengguna_kategori'      => $read,
+            'undangan'               => $read,
         ];
     }
 }

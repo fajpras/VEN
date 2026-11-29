@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Mail\UndanganPengingatMail;
 use App\Models\Undangan;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 
@@ -18,6 +19,23 @@ class KirimPengingatUndanganCommand extends Command
     protected $description = 'Kirim pengingat H-1 melalui email untuk jadwal diskusi privat besok.';
 
     public function handle(): int
+    {
+        // Scheduler berjalan sebagai ven_user (bukan `ven`, yang hanya untuk login + log).
+        $koneksiAwal = DB::getDefaultConnection();
+        DB::setDefaultConnection(config('database.koneksi_pengguna', 'mysql_user'));
+
+        try {
+            $terkirim = $this->kirimSemua();
+        } finally {
+            DB::setDefaultConnection($koneksiAwal);
+        }
+
+        $this->info("Pengingat H-1 dikirim untuk {$terkirim} undangan.");
+
+        return self::SUCCESS;
+    }
+
+    private function kirimSemua(): int
     {
         $awalBesok = now()->addDay()->startOfDay();
         $akhirBesok = now()->addDay()->endOfDay();
@@ -49,8 +67,6 @@ class KirimPengingatUndanganCommand extends Command
             $terkirim++;
         }
 
-        $this->info("Pengingat H-1 dikirim untuk {$terkirim} undangan.");
-
-        return self::SUCCESS;
+        return $terkirim;
     }
 }

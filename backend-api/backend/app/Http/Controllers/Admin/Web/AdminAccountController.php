@@ -64,6 +64,12 @@ class AdminAccountController extends Controller
                     ->with('error', 'User account could not be found. No sanction was applied.');
             }
 
+            if ($user->isAdmin() || $user->id_pengguna === $request->user('web')?->id_pengguna) {
+                return redirect()
+                    ->route('admin.accounts')
+                    ->with('error', 'Administrator accounts cannot be suspended or banned.');
+            }
+
             $days = match ($validated['duration']) {
                 '24h' => 1,
                 '7d' => 7,

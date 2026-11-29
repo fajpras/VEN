@@ -138,6 +138,11 @@ return [
 
     'log_connection' => env('DB_LOG_CONNECTION', 'mysql'),
 
+    // Koneksi untuk route/command non-sesi (signed URL, scheduler) -> akun ven_user, BUKAN ven.
+    'koneksi_pengguna' => env('VEN_KONEKSI_PENGGUNA', 'mysql_user'),
+
+    'koneksi_admin' => env('VEN_KONEKSI_ADMIN', 'mysql_admin'),
+
     'ven_client_host' => env('VEN_DB_CLIENT_HOST', 'localhost'),
 
     /*

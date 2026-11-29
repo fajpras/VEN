@@ -205,7 +205,8 @@ jobs:
             tests/Feature/PenggunaSanksiLockTest.php \
             tests/Feature/EnkripsiGoogleIdTest.php \
             tests/Unit/DekripsiGoogleIdTest.php \
-            tests/Unit/LayananEnkripsiTest.php
+            tests/Unit/LayananEnkripsiTest.php \
+            tests/Unit/SetupDatabaseGrantsTest.php
 
       - name: Jalankan Full PHPUnit Test Suite
         run: vendor/bin/phpunit --testdox

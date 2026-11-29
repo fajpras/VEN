@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin\Web;
 
 use App\Http\Controllers\Controller;
 use App\Models\Pengguna;
+use App\Services\LogSistem;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -29,22 +30,57 @@ class AdminAuthController extends Controller
             'password' => ['required', 'string'],
         ]);
 
-        $user = Pengguna::where('email', Str::lower($request->input('email')))->first();
+        $email = Str::lower(trim((string) $request->input('email')));
+        $user = Pengguna::where('email', $email)->first();
 
         if (! $user || ! $user->kata_sandi || ! Hash::check($request->input('password'), $user->kata_sandi)) {
-            return back()->withInput()->withErrors([
+            LogSistem::keamanan(
+                event: 'login_gagal',
+                pesan: "Percobaan login panel admin gagal untuk {$email}",
+                statusKode: 401,
+                idPengguna: $user?->id_pengguna,
+            );
+
+            return back()->withInput($request->only('email'))->withErrors([
                 'email' => 'Invalid email or password provided.',
             ]);
         }
 
         if (! $user->isAdmin()) {
-            return back()->withInput()->withErrors([
-                'email' => 'Access denied. Only administrators can access this portal.',
+            LogSistem::keamanan(
+                event: 'login_ditolak',
+                pesan: "Akun non-admin mencoba masuk ke panel admin ({$email})",
+                statusKode: 403,
+                idPengguna: $user->id_pengguna,
+            );
+
+            return back()->withInput($request->only('email'))->withErrors([
+                'email' => 'Invalid email or password provided.',
+            ]);
+        }
+
+        if ($user->status !== 'aktif' || $user->sanksiAktif() !== null) {
+            LogSistem::keamanan(
+                event: 'login_ditolak',
+                pesan: "Login panel admin ditolak karena akun tidak aktif atau sedang disanksi ({$email})",
+                statusKode: 403,
+                idPengguna: $user->id_pengguna,
+            );
+
+            return back()->withInput($request->only('email'))->withErrors([
+                'email' => 'Account is inactive or suspended. Contact another administrator.',
             ]);
         }
 
         Auth::guard('web')->login($user);
         $request->session()->regenerate();
+
+        LogSistem::keamanan(
+            event: 'login_berhasil',
+            pesan: 'Login panel admin web berhasil',
+            statusKode: 200,
+            idPengguna: $user->id_pengguna,
+        );
 
         return redirect()->intended(route('admin.accounts'));
     }

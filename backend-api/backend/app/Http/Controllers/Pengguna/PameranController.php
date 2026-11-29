@@ -144,22 +144,13 @@ class PameranController extends Controller
         $this->pastikanPemilik($request, $pameran->id_pengguna);
 
         return DB::transaction(function () use ($pameran) {
-            $bannerUrl = $pameran->banner;
-
-
+            // Soft delete: ven_user hanya berhak UPDATE (deleted_at), bukan DELETE. Objek 3D, ruangan,
+            // undangan, dan banner dipertahankan agar admin dapat memulihkan pameran dari arsip.
             Karya::withTrashed()
                 ->where('id_pameran', $pameran->id_pameran)
                 ->update(['id_pameran' => null, 'id_objek' => null]);
 
-            Objek::where('id_pameran', $pameran->id_pameran)->delete();
-            Ruangan::where('id_pameran', $pameran->id_pameran)->delete();
-
-            $pameran->forceDelete();
-
-            if ($bannerUrl) {
-                $oldPath = str_replace('/storage/', '', parse_url($bannerUrl, PHP_URL_PATH));
-                Storage::disk('public')->delete($oldPath);
-            }
+            $pameran->delete();
 
             return $this->ok(null, 'Pameran dihapus.');
         });
