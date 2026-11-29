@@ -74,6 +74,23 @@ Aplikasi dibuild (`:app:assembleDebug -PBASE_URL=http://10.0.2.2:8000/api/`), di
 | **Request Meeting (Diskusi Privat)** | **PASS** | Modal pemilihan tanggal jadwal meeting (`Chose Date`) untuk pameran terbuka normal. |
 | **Logcat Android (`AndroidRuntime:E`, `FATAL:E`)** | **PASS** | **0 crash / 0 fatal exception** sepanjang pengujian. |
 | **Backend `laravel.log` (`local.ERROR` / `SQLSTATE 1142`)** | **PASS** | **0 error runtime / 0 penolakan hak akses SQL** sepanjang pengujian. |
+| **Photo Picker & Form New Post + Menu Settings** | **PASS** | Pemilihan gambar dari galeri emulator, pratinjau media, form detail (`Title`, `Category`, `Description`, `Select Exhibition`), dan seluruh menu `Account / Settings` terbuka tanpa error. |
+
+---
+
+## 4B. Hasil Pengujian Live Full-CRUD pada Akun MySQL Terbatas (`ven` / `ven_user` / `ven_admin`)
+
+Pengujian *end-to-end* dijalankan langsung terhadap server Laravel lokal (`http://127.0.0.1:8000`) menggunakan **akun MySQL terbatas asli** hasil `php artisan ven:setup-db` (**tanpa** bypass `root`), dengan hasil **35/35 PASS (0 gagal)**:
+
+| Modul / Kategori Uji | Akun DB Aktual | Operasi yang Diuji | Hasil |
+| :--- | :---: | :--- | :---: |
+| **Isolasi Negatif `ven` (6 tabel bisnis)** | `ven` | `SELECT 1` ke `karya`, `pameran`, `undangan`, `permintaan_gabung_ruangan`, `ruangan`, `objek` | **6/6 PASS (ditolak `1142`)** |
+| **Autentikasi API** | `ven` | `POST /api/auth/masuk` (`alex.cyber@ven.test`, `kreator@ven.test`) + pencatatan log keamanan | **2/2 PASS (`200`)** |
+| **Profil & Minat (CRUD)** | `ven_user` | `GET /api/profil`, `PUT /api/profil` (ubah & pulihkan bio), `GET /api/profil/kategori`, `PUT /api/profil/minat` | **4/4 PASS (`200`)** |
+| **Karya (Full CRUD + Signed URL)** | `ven_user` | `POST /api/karya` (upload PNG multipart), `GET /api/karya/{id}`, `GET /api/karya/{id}/berkas` (`user.db`), `PUT /api/karya/{id}`, `DELETE /api/karya/{id}` (soft delete) | **5/5 PASS (`201`/`200`)** |
+| **Pameran & Ruangan (Full CRUD)** | `ven_user` | `POST /api/pameran` (upload banner), `GET /api/pameran/{id}`, `PUT /api/pameran/{id}`, `POST /api/pameran/{id}/ruangan`, `DELETE /api/pameran/{id}` (soft delete) | **5/5 PASS (`201`/`200`)** |
+| **Diskusi Privat, Waiting Room & Cron** | `ven_user` | `POST /api/undangan`, `PATCH /api/undangan/{id}` (ACC + generate tautan), `GET /api/undangan/tautan/{token}` (`permintaan_gabung_ruangan`), `php artisan ven:kedaluwarsakan-undangan`, `php artisan undangan:kirim-pengingat` | **5/5 PASS (`201`/`200`/exit 0)** |
+| **Website Admin (Auth, Read, Restore & H-01)** | `ven` → `ven_admin` | `GET`/`POST /admin/login`, `GET /admin/{accounts,posts,exhibitions,activity-log,archive,settings}`, `POST /admin/archive/pameran/{id}/restore`, blokir self-suspend admin (`H-01`) | **10/10 PASS (`200`/`302`)** |
 
 ---
 
