@@ -181,8 +181,8 @@ object VexTopBar {
                 ) {
                     IconButton(onClick = onMenuClick) {
                         VexIcon(
-                            id = VexIcons.SettingsProfile,
-                            contentDescription = stringResource(R.string.profile_menu),
+                            id = VexIcons.Settings,
+                            contentDescription = stringResource(R.string.settings_title),
                             size = VexSize.icon,
                             tint = colors.text,
                         )
@@ -190,7 +190,7 @@ object VexTopBar {
                     IconButton(onClick = onCreateClick) {
                         VexIcon(
                             id = VexIcons.Add,
-                            contentDescription = stringResource(R.string.home_create_post),
+                            contentDescription = stringResource(R.string.profile_add),
                             size = VexSize.icon,
                             tint = colors.text,
                         )

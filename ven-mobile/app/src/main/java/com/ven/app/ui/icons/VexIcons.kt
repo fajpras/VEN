@@ -35,6 +35,7 @@ object VexIcons {
     // Action icons
     @DrawableRes val Add = R.drawable.ic_action_add
     @DrawableRes val Menu = R.drawable.ic_action_menu
+    @DrawableRes val Settings = R.drawable.ic_action_settings
     @DrawableRes val Back = R.drawable.ic_action_back
     @DrawableRes val Edit = R.drawable.ic_action_edit
     @DrawableRes val Check = R.drawable.ic_action_check
