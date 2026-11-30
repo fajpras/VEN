@@ -32,6 +32,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -60,8 +61,10 @@ import com.ven.app.ui.screens.voice.VoiceSesi
 import com.ven.app.ui.theme.ThemeMode
 import com.ven.app.ui.theme.VexSpace
 import com.ven.app.ui.theme.VexTheme
+import com.ven.app.util.PrivateRoomEntryCoordinator
 import com.ven.app.util.UnityLauncher
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -74,6 +77,7 @@ fun ScheduleScreen(
     onJoinRoom: ((exhibitId: String?, roomId: Int?) -> Unit)? = null,
 ) {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val voiceState by voiceViewModel.uiState.collectAsStateWithLifecycle()
 
@@ -147,24 +151,17 @@ fun ScheduleScreen(
             },
             voiceStatus = voiceState.sesi,
             onJoinRoom = { event ->
-                val roomId = event.roomId?.takeIf { event.isApproved && !event.isExpired }
-
-                if (roomId != null) {
-                    val sudahDiizinkan = ContextCompat.checkSelfPermission(
-                        context,
-                        Manifest.permission.RECORD_AUDIO,
-                    ) == PackageManager.PERMISSION_GRANTED
-
-                    if (sudahDiizinkan) {
-                        voiceViewModel.mulaiSesi(roomId, event.exhibitId)
-                    } else {
-                        ruanganMenungguIzin = roomId to event.exhibitId
-                        izinMicLauncher.launch(
-                            arrayOf(
-                                Manifest.permission.RECORD_AUDIO,
-                                Manifest.permission.POST_NOTIFICATIONS,
-                            ),
-                        )
+                val idUndangan = event.id.toIntOrNull()
+                if (idUndangan != null && event.isApproved && !event.isExpired) {
+                    scope.launch {
+                        val res = PrivateRoomEntryCoordinator.enterPrivateRoom(context, idUndangan)
+                        res.onFailure { err ->
+                            Toast.makeText(
+                                context,
+                                err.message ?: "Gagal masuk ke ruang privat.",
+                                Toast.LENGTH_LONG,
+                            ).show()
+                        }
                     }
                 } else if (onJoinRoom != null) {
                     onJoinRoom(event.exhibitId, null)
@@ -174,6 +171,7 @@ fun ScheduleScreen(
                 }
                 viewModel.dismissDetail()
             },
+            onCancelSession = viewModel::cancelInvitation,
             onApproveRequest = viewModel::approveRequest,
             onRejectRequest = viewModel::rejectRequest,
             modifier = Modifier.padding(bottom = innerPadding.calculateBottomPadding()),
@@ -191,6 +189,7 @@ fun ScheduleContent(
     onRequestClick: (ScheduleRequestItem) -> Unit,
     onDismissDetail: () -> Unit,
     onJoinRoom: (ScheduleEventItem) -> Unit,
+    onCancelSession: (ScheduleEventItem) -> Unit = {},
     onApproveRequest: (ScheduleRequestItem) -> Unit,
     onRejectRequest: (ScheduleRequestItem) -> Unit,
     modifier: Modifier = Modifier,
@@ -356,6 +355,7 @@ fun ScheduleContent(
             event = event,
             onDismissRequest = onDismissDetail,
             onJoinRoom = { onJoinRoom(event) },
+            onCancelSession = { onCancelSession(event) },
             onCopyLink = onCopyLink,
             voiceStatus = voiceStatus,
         )

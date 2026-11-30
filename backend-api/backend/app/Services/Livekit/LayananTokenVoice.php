@@ -70,15 +70,9 @@ final class LayananTokenVoice
         }
 
         // Penyelenggara boleh bergabung pada sesi mana pun di ruangannya;
-        // pengundang asli atau tamu waiting room yang sudah di-ACC hanya pada sesi terkait.
+        // pengundang yang sudah disetujui hanya pada sesi terkait.
         if (! $penyelenggara) {
-            $kueri->where(function ($sub) use ($pengguna) {
-                $sub->where('id_pengguna', $pengguna->id_pengguna)
-                    ->orWhereHas('permintaanGabung', function ($q) use ($pengguna) {
-                        $q->where('id_pengguna', $pengguna->id_pengguna)
-                            ->where('status', 'disetujui');
-                    });
-            });
+            $kueri->where('id_pengguna', $pengguna->id_pengguna);
         }
 
         $undangan = $kueri->first();

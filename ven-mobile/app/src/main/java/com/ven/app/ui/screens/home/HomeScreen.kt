@@ -16,17 +16,22 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import android.widget.Toast
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ven.app.R
+import com.ven.app.util.PrivateRoomEntryCoordinator
+import kotlinx.coroutines.launch
 import com.ven.app.ui.components.feature.CarouselExhibitions
 import com.ven.app.ui.components.feature.EventBanner
 import com.ven.app.ui.components.feature.PostCard
@@ -105,16 +110,43 @@ fun HomeScreen(
                 .fillMaxSize()
                 .padding(innerPadding),
         ) {
+            val context = LocalContext.current
+            val scope = rememberCoroutineScope()
             LazyColumn(
                 state = listState,
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(bottom = VexSpace.s6),
             ) {
-            if (uiState.comingSoonEvents.isNotEmpty()) {
+            if (uiState.comingSoonEvents.isNotEmpty() || uiState.activePrivateSessions.isNotEmpty()) {
                 item {
                     CarouselExhibitions(
                         title = stringResource(R.string.home_coming_soon),
                     ) {
+                        // Jalur PINTASAN Ruang Privat: hanya muncul jika pengguna punya sesi privat aktif/segera mulai
+                        items(
+                            items = uiState.activePrivateSessions,
+                            key = { "private_session_${it.idUndangan}" },
+                        ) { session ->
+                            val statusPrefix = if (session.bisaMasuk) "Ruang Privat • Masuk Sekarang" else "Ruang Privat • ${session.waktuWib ?: "Terjadwal"}"
+                            EventBanner(
+                                title = session.judulPameran,
+                                dateText = statusPrefix,
+                                imageUrl = session.bannerPameran,
+                                onClick = {
+                                    scope.launch {
+                                        val res = PrivateRoomEntryCoordinator.enterPrivateRoom(context, session.idUndangan)
+                                        res.onFailure { err ->
+                                            Toast.makeText(
+                                                context,
+                                                err.message ?: "Sesi ruang privat belum dapat dimasuki.",
+                                                Toast.LENGTH_LONG,
+                                            ).show()
+                                        }
+                                    }
+                                },
+                            )
+                        }
+
                         items(
                             items = uiState.comingSoonEvents,
                             key = { it.id },

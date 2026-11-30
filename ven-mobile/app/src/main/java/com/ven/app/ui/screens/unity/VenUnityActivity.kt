@@ -23,6 +23,13 @@ import android.widget.TextView
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -32,10 +39,14 @@ import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.lifecycle.setViewTreeViewModelStoreOwner
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import com.unity3d.player.UnityPlayer
 import com.unity3d.player.UnityPlayerGameActivity
 import com.ven.app.core.config.AppConfig
+import com.ven.app.ui.screens.requestmeeting.RequestMeetingEvent
+import com.ven.app.ui.screens.requestmeeting.RequestMeetingScreen
+import com.ven.app.ui.screens.requestmeeting.RequestMeetingViewModel
 import com.ven.app.ui.theme.ThemeMode
 import com.ven.app.ui.theme.VexTheme
 import java.io.DataOutputStream
@@ -71,8 +82,11 @@ class VenUnityActivity : UnityPlayerGameActivity() {
     private var isArtworkDetailVisible by mutableStateOf(false)
     private var artworkDetailState by mutableStateOf(UnityArtworkDetailState())
 
-    private var isScheduleSheetVisible by mutableStateOf(false)
-    private var scheduleSheetState by mutableStateOf(UnityScheduleSheetState())
+    private var isPrivateMeetingSheetVisible by mutableStateOf(false)
+    private var privateMeetingExhibitionId by mutableStateOf("")
+
+    private var isCatalogSheetVisible by mutableStateOf(false)
+    private var catalogState by mutableStateOf(ExhibitionCatalogState())
 
     private lateinit var mediaPickerLauncher: ActivityResultLauncher<PickVisualMediaRequest>
 
@@ -81,7 +95,7 @@ class VenUnityActivity : UnityPlayerGameActivity() {
     }
 
     private val hideComposeOverlayRunnable = Runnable {
-        if (!isArtworkFormVisible && !isArtworkDetailVisible && !isScheduleSheetVisible) {
+        if (!isArtworkFormVisible && !isArtworkDetailVisible && !isPrivateMeetingSheetVisible && !isCatalogSheetVisible) {
             composeOverlayView?.visibility = View.GONE
         }
     }
@@ -115,8 +129,12 @@ class VenUnityActivity : UnityPlayerGameActivity() {
                 dismissArtworkDetail()
                 return true
             }
-            if (isScheduleSheetVisible) {
-                dismissScheduleSheet()
+            if (isPrivateMeetingSheetVisible) {
+                dismissPrivateMeetingSheet()
+                return true
+            }
+            if (isCatalogSheetVisible) {
+                dismissCatalogSheet()
                 return true
             }
         }
@@ -148,6 +166,7 @@ class VenUnityActivity : UnityPlayerGameActivity() {
         if (activeInstance?.get() === this) {
             activeInstance = null
         }
+        com.yourapp.exhibition.UnityBridge.resetSessionState()
         super.onDestroy()
     }
 
@@ -158,7 +177,7 @@ class VenUnityActivity : UnityPlayerGameActivity() {
 
     private fun scheduleHideComposeOverlayIfIdle() {
         mainHandler.removeCallbacks(hideComposeOverlayRunnable)
-        if (!isArtworkFormVisible && !isArtworkDetailVisible && !isScheduleSheetVisible) {
+        if (!isArtworkFormVisible && !isArtworkDetailVisible && !isPrivateMeetingSheetVisible && !isCatalogSheetVisible) {
             mainHandler.postDelayed(hideComposeOverlayRunnable, 280L)
         }
     }
@@ -221,23 +240,71 @@ class VenUnityActivity : UnityPlayerGameActivity() {
                         onDismiss = { dismissArtworkDetail() },
                     )
 
-                    UnityScheduleSheet(
-                        visible = isScheduleSheetVisible,
-                        state = scheduleSheetState,
-                        isIndonesian = isIndonesian,
-                        onCopyLink = { link -> copyLinkToClipboard(link) },
-                        onApproveGuest = { permintaanId ->
-                            respondToWaitingGuest(scheduleSheetState.roomId, permintaanId, "disetujui")
-                        },
-                        onRejectGuest = { permintaanId ->
-                            respondToWaitingGuest(scheduleSheetState.roomId, permintaanId, "ditolak")
-                        },
-                        onRefresh = {
-                            if (scheduleSheetState.roomId > 0) {
-                                loadScheduleAntrean(scheduleSheetState.roomId)
+                    AnimatedVisibility(
+                        visible = isPrivateMeetingSheetVisible,
+                        enter = fadeIn() + slideInVertically(initialOffsetY = { it / 6 }),
+                        exit = fadeOut() + slideOutVertically(targetOffsetY = { it / 6 }),
+                    ) {
+                        val requestViewModel: RequestMeetingViewModel = viewModel()
+                        val requestState by requestViewModel.uiState.collectAsState()
+
+                        LaunchedEffect(privateMeetingExhibitionId, isPrivateMeetingSheetVisible) {
+                            if (isPrivateMeetingSheetVisible && privateMeetingExhibitionId.isNotBlank()) {
+                                requestViewModel.setTargetId(privateMeetingExhibitionId)
                             }
+                        }
+
+                        LaunchedEffect(requestViewModel) {
+                            requestViewModel.events.collect { event ->
+                                when (event) {
+                                    RequestMeetingEvent.RequestSuccess -> {
+                                        android.widget.Toast.makeText(
+                                            this@VenUnityActivity,
+                                            if (isIndonesian) {
+                                                "Permintaan private meeting berhasil dikirim!"
+                                            } else {
+                                                "Private meeting request sent!"
+                                            },
+                                            android.widget.Toast.LENGTH_SHORT,
+                                        ).show()
+                                        dismissPrivateMeetingSheet()
+                                    }
+                                }
+                            }
+                        }
+
+                        RequestMeetingScreen(
+                            state = requestState,
+                            onBackClick = { dismissPrivateMeetingSheet() },
+                            onDaySelected = requestViewModel::onDaySelected,
+                            onPrevMonth = requestViewModel::onPrevMonth,
+                            onNextMonth = requestViewModel::onNextMonth,
+                            onHourChange = requestViewModel::onHourChange,
+                            onMinuteChange = requestViewModel::onMinuteChange,
+                            onPeriodChange = requestViewModel::onPeriodChange,
+                            onDurationSelected = requestViewModel::onDurationSelected,
+                            onMessageChange = requestViewModel::onMessageChange,
+                            onSendRequestClick = requestViewModel::sendRequest,
+                            compactInUnity = true,
+                        )
+                    }
+
+                    ExhibitionCatalogSheet(
+                        visible = isCatalogSheetVisible,
+                        state = catalogState,
+                        isIndonesian = isIndonesian,
+                        onTeleportToArtwork = { item -> teleportToArtwork(item) },
+                        onInspectArtwork = { item ->
+                            dismissCatalogSheet()
+                            showArtworkDetailInternal(
+                                title = item.title,
+                                description = item.description,
+                                contentType = if (item.jenis.equals("video", ignoreCase = true)) "video" else "image",
+                                contentUrl = item.fileUrl.orEmpty(),
+                            )
                         },
-                        onDismiss = { dismissScheduleSheet() },
+                        onRetry = { loadExhibitionCatalog(catalogState.exhibitionId, catalogState.exhibitionTitle) },
+                        onDismiss = { dismissCatalogSheet() },
                     )
                 }
             }
@@ -599,50 +666,74 @@ class VenUnityActivity : UnityPlayerGameActivity() {
         scheduleHideComposeOverlayIfIdle()
     }
 
-    // ---------- PlayScene Private Room Schedule Bottom Sheet ----------
+    // ---------- PlayScene Public Room Private Meeting Request (Reuses RequestMeetingScreen) ----------
 
-    private fun openScheduleSheetInternal(roomIdStr: String) {
-        val parsedRoomId = roomIdStr.removePrefix("ruangan-").trim().toIntOrNull()
-            ?: intent?.getStringExtra("roomId")?.toIntOrNull()
-            ?: 0
-
-        scheduleSheetState = UnityScheduleSheetState(
-            roomId = parsedRoomId,
-            isLoading = parsedRoomId > 0,
-            errorMessage = if (parsedRoomId <= 0) {
-                if (isIndonesian) "Ruang privat tidak ditemukan." else "Private room not found."
-            } else null,
-        )
-        showComposeOverlay()
-        isScheduleSheetVisible = true
-        if (parsedRoomId > 0) {
-            loadScheduleAntrean(parsedRoomId)
+    private fun openPrivateMeetingRequestSheetInternal(exhibitionId: String, @Suppress("UNUSED_PARAMETER") exhibitionTitle: String) {
+        val resolvedId = exhibitionId.trim().ifBlank {
+            intent?.getStringExtra("roomId")?.trim().orEmpty()
         }
+        privateMeetingExhibitionId = resolvedId
+        showComposeOverlay()
+        isPrivateMeetingSheetVisible = true
     }
 
-    private fun dismissScheduleSheet() {
-        isScheduleSheetVisible = false
+    private fun dismissPrivateMeetingSheet() {
+        isPrivateMeetingSheetVisible = false
         scheduleHideComposeOverlayIfIdle()
     }
 
-    private fun copyLinkToClipboard(link: String) {
-        val clipboard = getSystemService(CLIPBOARD_SERVICE) as? android.content.ClipboardManager
-        clipboard?.setPrimaryClip(android.content.ClipData.newPlainText("VEN Private Room", link))
-        android.widget.Toast.makeText(
-            this,
-            if (isIndonesian) "Link ruang privat disalin" else "Private room link copied",
-            android.widget.Toast.LENGTH_SHORT,
-        ).show()
+    // ---------- PlayScene Exhibition Artwork Catalog + 3D Teleport ----------
+
+    private fun openCatalogSheetInternal(exhibitionId: String, exhibitionTitle: String) {
+        val resolvedId = exhibitionId.trim().ifBlank {
+            intent?.getStringExtra("exhibitionId")?.trim().orEmpty()
+        }.ifBlank {
+            intent?.getStringExtra("roomId")?.trim().orEmpty()
+        }
+        val resolvedTitle = exhibitionTitle.trim().ifBlank {
+            intent?.getStringExtra("title")?.trim().orEmpty()
+        }
+        catalogState = ExhibitionCatalogState(
+            exhibitionId = resolvedId,
+            exhibitionTitle = resolvedTitle,
+            isLoading = true,
+        )
+        showComposeOverlay()
+        isCatalogSheetVisible = true
+        loadExhibitionCatalog(resolvedId, resolvedTitle)
     }
 
-    private fun loadScheduleAntrean(roomId: Int) {
-        scheduleSheetState = scheduleSheetState.copy(isLoading = true, errorMessage = null)
+    private fun dismissCatalogSheet() {
+        isCatalogSheetVisible = false
+        scheduleHideComposeOverlayIfIdle()
+    }
+
+    private fun teleportToArtwork(item: CatalogArtworkItem) {
+        dismissCatalogSheet()
+        val payload = JSONObject().apply {
+            put("karya_id", item.idKarya)
+            put("title", item.title)
+        }.toString()
+        runCatching {
+            UnityPlayer.UnitySendMessage("PlayBridge", "OnTeleportToArtwork", payload)
+        }
+    }
+
+    private fun loadExhibitionCatalog(exhibitionId: String, fallbackTitle: String) {
+        if (exhibitionId.isBlank()) {
+            catalogState = catalogState.copy(
+                isLoading = false,
+                errorMessage = if (isIndonesian) "Pameran tidak ditemukan." else "Exhibition not found.",
+            )
+            return
+        }
+        catalogState = catalogState.copy(isLoading = true, errorMessage = null)
         Thread {
             try {
                 val baseUrl = intent?.getStringExtra("apiBaseUrl")?.takeIf { it.isNotBlank() }
                     ?: AppConfig.baseUrl
                 val token = intent?.getStringExtra("authToken").orEmpty()
-                val endpoint = baseUrl.trimEnd('/') + "/ruangan/$roomId/antrean"
+                val endpoint = baseUrl.trimEnd('/') + "/pameran/$exhibitionId/karya?per_page=50"
 
                 val conn = (URL(endpoint).openConnection() as HttpURLConnection).apply {
                     requestMethod = "GET"
@@ -660,119 +751,54 @@ class VenUnityActivity : UnityPlayerGameActivity() {
 
                 if (code in 200..299) {
                     val data = JSONObject(body).optJSONObject("data") ?: JSONObject()
-                    val title = data.optString("judul_pameran", "")
-                    val deepLink = data.optString("deep_link", "").takeIf { it.isNotBlank() }
-
-                    val waiting = mutableListOf<UnityWaitingGuestItem>()
-                    val waitingArr = data.optJSONArray("menunggu")
-                    if (waitingArr != null) {
-                        for (i in 0 until waitingArr.length()) {
-                            val item = waitingArr.optJSONObject(i) ?: continue
-                            val user = item.optJSONObject("pengguna")
-                            val name = user?.optString("nama_panggilan")?.takeIf { it.isNotBlank() }
-                                ?: user?.optString("nama")?.takeIf { it.isNotBlank() }
-                                ?: "Tamu"
-                            waiting.add(
-                                UnityWaitingGuestItem(
-                                    idPermintaan = item.optInt("id_permintaan"),
-                                    name = name,
-                                    status = item.optString("status", "menunggu"),
+                    val title = data.optJSONObject("pameran")?.optString("judul")?.takeIf { it.isNotBlank() }
+                        ?: fallbackTitle
+                    val arr = data.optJSONArray("data")
+                    val list = mutableListOf<CatalogArtworkItem>()
+                    if (arr != null) {
+                        for (i in 0 until arr.length()) {
+                            val o = arr.optJSONObject(i) ?: continue
+                            val kat = o.optJSONObject("kategori")?.optString("nama")?.takeIf { it.isNotBlank() }
+                            val creatorObj = o.optJSONObject("kreator")
+                            val creator = creatorObj?.optString("nama_panggilan")?.takeIf { it.isNotBlank() }
+                                ?: creatorObj?.optString("nama")?.takeIf { it.isNotBlank() }
+                            list.add(
+                                CatalogArtworkItem(
+                                    idKarya = o.optString("id_karya"),
+                                    title = o.optString("judul", "Karya"),
+                                    jenis = o.optString("jenis", "poster"),
+                                    description = o.optString("deskripsi", ""),
+                                    fileUrl = o.optString("file_url").takeIf { it.isNotBlank() && it != "null" },
+                                    categoryName = kat,
+                                    creatorName = creator,
                                 )
                             )
                         }
                     }
-
-                    val approved = mutableListOf<UnityWaitingGuestItem>()
-                    val approvedArr = data.optJSONArray("disetujui")
-                    if (approvedArr != null) {
-                        for (i in 0 until approvedArr.length()) {
-                            val item = approvedArr.optJSONObject(i) ?: continue
-                            val user = item.optJSONObject("pengguna")
-                            val name = user?.optString("nama_panggilan")?.takeIf { it.isNotBlank() }
-                                ?: user?.optString("nama")?.takeIf { it.isNotBlank() }
-                                ?: "Peserta"
-                            approved.add(
-                                UnityWaitingGuestItem(
-                                    idPermintaan = item.optInt("id_permintaan"),
-                                    name = name,
-                                    status = item.optString("status", "disetujui"),
-                                )
-                            )
-                        }
-                    }
-
                     runOnUiThread {
-                        scheduleSheetState = scheduleSheetState.copy(
-                            roomId = roomId,
+                        catalogState = catalogState.copy(
                             exhibitionTitle = title,
-                            deepLink = deepLink,
                             isLoading = false,
                             errorMessage = null,
-                            waitingGuests = waiting,
-                            approvedGuests = approved,
+                            items = list,
                         )
                     }
                 } else {
                     val msg = runCatching { JSONObject(body).optString("message") }.getOrNull()
                         ?.takeIf { it.isNotBlank() }
-                        ?: if (isIndonesian) "Hanya pemilik pameran yang dapat mengelola akses ruang privat."
-                        else "Only the exhibition host can manage room access."
+                        ?: if (isIndonesian) "Gagal memuat katalog karya ($code)." else "Failed to load catalog ($code)."
                     runOnUiThread {
-                        scheduleSheetState = scheduleSheetState.copy(
-                            isLoading = false,
-                            errorMessage = msg,
-                        )
+                        catalogState = catalogState.copy(isLoading = false, errorMessage = msg)
                     }
                 }
             } catch (e: Exception) {
-                Log.w(TAG, "loadScheduleAntrean failed: ${e.message}")
+                Log.w(TAG, "loadExhibitionCatalog failed: ${e.message}")
                 runOnUiThread {
-                    scheduleSheetState = scheduleSheetState.copy(
+                    catalogState = catalogState.copy(
                         isLoading = false,
-                        errorMessage = if (isIndonesian) "Gagal memuat data ruang privat." else "Failed to load private room access.",
+                        errorMessage = if (isIndonesian) "Koneksi gagal saat memuat katalog." else "Network error loading catalog.",
                     )
                 }
-            }
-        }.start()
-    }
-
-    private fun respondToWaitingGuest(roomId: Int, permintaanId: Int, status: String) {
-        if (roomId <= 0 || permintaanId <= 0) return
-        Thread {
-            try {
-                val baseUrl = intent?.getStringExtra("apiBaseUrl")?.takeIf { it.isNotBlank() }
-                    ?: AppConfig.baseUrl
-                val token = intent?.getStringExtra("authToken").orEmpty()
-                val endpoint = baseUrl.trimEnd('/') + "/ruangan/$roomId/antrean/$permintaanId"
-
-                val conn = (URL(endpoint).openConnection() as HttpURLConnection).apply {
-                    requestMethod = "POST"
-                    setRequestProperty("X-HTTP-Method-Override", "PATCH")
-                    doOutput = true
-                    connectTimeout = 8000
-                    readTimeout = 8000
-                    setRequestProperty("Accept", "application/json")
-                    setRequestProperty("Content-Type", "application/json")
-                    if (token.isNotBlank()) setRequestProperty("Authorization", "Bearer $token")
-                }
-
-                val payload = JSONObject().apply { put("status", status) }.toString()
-                conn.outputStream.use { it.write(payload.toByteArray(Charsets.UTF_8)) }
-
-                val code = conn.responseCode
-                runOnUiThread {
-                    if (code in 200..299) {
-                        loadScheduleAntrean(roomId)
-                    } else {
-                        android.widget.Toast.makeText(
-                            this,
-                            if (isIndonesian) "Gagal memproses permintaan." else "Failed to process request.",
-                            android.widget.Toast.LENGTH_SHORT,
-                        ).show()
-                    }
-                }
-            } catch (e: Exception) {
-                Log.w(TAG, "respondToWaitingGuest failed: ${e.message}")
             }
         }.start()
     }
@@ -820,10 +846,18 @@ class VenUnityActivity : UnityPlayerGameActivity() {
         }
 
         @JvmStatic
-        fun openScheduleSheet(roomId: String) {
+        fun openPrivateMeetingRequestSheet(exhibitionId: String, exhibitionTitle: String) {
             val activity = activeInstance?.get() ?: return
             activity.runOnUiThread {
-                activity.openScheduleSheetInternal(roomId)
+                activity.openPrivateMeetingRequestSheetInternal(exhibitionId, exhibitionTitle)
+            }
+        }
+
+        @JvmStatic
+        fun openCatalogSheet(exhibitionId: String, exhibitionTitle: String) {
+            val activity = activeInstance?.get() ?: return
+            activity.runOnUiThread {
+                activity.openCatalogSheetInternal(exhibitionId, exhibitionTitle)
             }
         }
     }

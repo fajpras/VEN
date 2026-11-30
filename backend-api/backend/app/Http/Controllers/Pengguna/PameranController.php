@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Pengguna;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\KaryaKatalogResource;
 use App\Models\Kategori;
 use App\Models\Karya;
 use App\Models\Model3D;
@@ -154,6 +155,46 @@ class PameranController extends Controller
 
             return $this->ok(null, 'Pameran dihapus.');
         });
+    }
+
+    public function katalogKarya(Request $request, Pameran $pameran)
+    {
+        $request->validate([
+            'jenis'       => ['nullable', Rule::in(['poster', 'video'])],
+            'id_kategori' => ['nullable', 'integer', 'exists:kategori,id_kategori'],
+            'q'           => ['nullable', 'string', 'max:100'],
+            'per_page'    => ['nullable', 'integer', 'min:1', 'max:50'],
+        ]);
+
+        $perPage = (int) $request->input('per_page', 24);
+        $q = trim((string) $request->query('q', ''));
+
+        $paginator = Karya::query()
+            ->with(['kategori', self::PENGGUNA_PUBLIK, 'objek.posisi'])
+            ->where('id_pameran', $pameran->id_pameran)
+            ->when($request->filled('jenis'), fn ($query) => $query->where('jenis', $request->query('jenis')))
+            ->when($request->filled('id_kategori'), fn ($query) => $query->where('id_kategori', $request->integer('id_kategori')))
+            ->when($q !== '', function ($query) use ($q) {
+                $pattern = '%'.addcslashes($q, '%_').'%';
+                $query->where(function ($sub) use ($pattern) {
+                    $sub->where('judul', 'like', $pattern)
+                        ->orWhere('deskripsi', 'like', $pattern);
+                });
+            })
+            ->latest('created_at')
+            ->paginate($perPage);
+
+        return $this->ok([
+            'pameran'      => [
+                'id_pameran' => (string) $pameran->id_pameran,
+                'judul'      => (string) $pameran->judul,
+            ],
+            'data'         => KaryaKatalogResource::collection($paginator->getCollection())->resolve($request),
+            'current_page' => $paginator->currentPage(),
+            'last_page'    => $paginator->lastPage(),
+            'per_page'     => $paginator->perPage(),
+            'total'        => $paginator->total(),
+        ]);
     }
 
     public function storeRuangan(Request $request, Pameran $pameran)

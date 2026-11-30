@@ -55,12 +55,13 @@ class SetupDatabaseGrantsTest extends TestCase
     {
         $grants = SetupDatabase::grantUser();
 
-        $this->assertArrayHasKey('permintaan_gabung_ruangan', $grants);
-        $this->assertContains('SELECT', $grants['permintaan_gabung_ruangan']);
-        $this->assertContains('INSERT', $grants['permintaan_gabung_ruangan']);
+        $this->assertArrayNotHasKey('permintaan_gabung_ruangan', $grants);
+        $this->assertArrayHasKey('sesi_ruangan_tokens', $grants);
+        $this->assertContains('SELECT', $grants['sesi_ruangan_tokens']);
+        $this->assertContains('INSERT', $grants['sesi_ruangan_tokens']);
 
         $undanganUpdate = implode(' ', $grants['undangan']);
-        foreach (['status', 'catatan', 'alasan', 'tautan', 'durasi_menit', 'kadaluarsa_pada', 'pengingat_dikirim_pada'] as $col) {
+        foreach (['status', 'catatan', 'alasan', 'dibatalkan_pada', 'dibatalkan_oleh', 'tautan', 'durasi_menit', 'kadaluarsa_pada', 'pengingat_dikirim_pada'] as $col) {
             $this->assertStringContainsString($col, $undanganUpdate, "Kolom undangan.{$col} wajib ada di GRANT ven_user.");
         }
 

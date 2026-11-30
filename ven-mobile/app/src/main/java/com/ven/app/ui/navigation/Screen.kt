@@ -64,9 +64,6 @@ sealed class Screen(val route: String) {
     data object RequestMeeting : Screen("request_meeting/{postId}") {
         fun createRoute(postId: String) = "request_meeting/$postId"
     }
-    data object PrivateRoomWaiting : Screen("private_room_waiting/{token}") {
-        fun createRoute(token: String) = "private_room_waiting/$token"
-    }
 
     data object Settings : Screen("settings")
     data object SettingsProfile : Screen("settings/profile")

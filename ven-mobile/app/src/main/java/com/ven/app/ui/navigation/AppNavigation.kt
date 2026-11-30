@@ -139,7 +139,7 @@ fun AppNavHost(
     LaunchedEffect(deepLinkToken, isLoggedIn) {
         val token = deepLinkToken?.takeIf { it.isNotBlank() } ?: return@LaunchedEffect
         if (isLoggedIn) {
-            navController.navigate(Screen.PrivateRoomWaiting.createRoute(token)) {
+            navController.navigate(Screen.Schedule.route) {
                 launchSingleTop = true
             }
             onDeepLinkConsumed()
@@ -694,33 +694,6 @@ fun AppNavHost(
                 onDurationSelected = requestViewModel::onDurationSelected,
                 onMessageChange = requestViewModel::onMessageChange,
                 onSendRequestClick = requestViewModel::sendRequest,
-            )
-        }
-
-        composable(
-            route = Screen.PrivateRoomWaiting.route,
-            arguments = listOf(
-                navArgument("token") {
-                    type = NavType.StringType
-                    defaultValue = ""
-                },
-            ),
-        ) { backStackEntry ->
-            val token = backStackEntry.arguments?.getString("token").orEmpty()
-            com.ven.app.ui.screens.schedule.PrivateRoomWaitingScreen(
-                token = token,
-                onBackClick = {
-                    if (!navController.popBackStack()) {
-                        navController.navigate(Screen.Home.route) {
-                            popUpTo(0) { inclusive = true }
-                        }
-                    }
-                },
-                onEnterPrivateRoom = { exhibitId, roomId ->
-                    navController.navigate(Screen.ViewExhibit.createRoute(exhibitId, roomId)) {
-                        popUpTo(Screen.PrivateRoomWaiting.route) { inclusive = true }
-                    }
-                },
             )
         }
 

@@ -26,6 +26,7 @@ data class ScheduleEventItem(
     val note: String? = null,
     val durationMinutes: Int = 30,
     val deepLink: String? = null,
+    val bisaMasuk: Boolean = false,
     val isExpired: Boolean = false,
     val isReminderDue: Boolean = false,
 )

@@ -2,17 +2,22 @@
 
 namespace App\Http\Controllers\Pengguna;
 
+use App\Enums\StatusUndangan;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\BatalUndanganRequest;
+use App\Http\Requests\TanggapiUndanganRequest;
 use App\Mail\UndanganDitanggapiMail;
 use App\Mail\UndanganMasukMail;
 use App\Models\Karya;
 use App\Models\Pameran;
-use App\Models\PermintaanGabungRuangan;
 use App\Models\Ruangan;
+use App\Models\SesiRuanganToken;
 use App\Models\Undangan;
 use App\Services\Livekit\LayananTokenVoice;
 use App\Services\Pameran\PenyusunRoomDto;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\URL;
@@ -24,7 +29,7 @@ class DiskusiController extends Controller
     public function index(Request $request)
     {
         $request->validate([
-            'status' => ['nullable', Rule::in(['diproses', 'disetujui', 'ditolak'])],
+            'status'  => ['nullable', Rule::in(['diproses', 'disetujui', 'ditolak', 'dibatalkan'])],
             'sebagai' => ['nullable', Rule::in(['pengundang', 'penyelenggara'])],
         ]);
 
@@ -44,7 +49,71 @@ class DiskusiController extends Controller
             ->latest('id_undangan')
             ->paginate(24);
 
+        $undangan->getCollection()->transform(function (Undangan $item) {
+            $item->setAttribute('jendela_mulai', $item->jendelaMasukMulai()?->toIso8601String());
+            $item->setAttribute('jendela_berakhir', $item->jendelaMasukBerakhir()?->toIso8601String());
+            $item->setAttribute('bisa_masuk', $item->bisaDimasukiSekarang());
+
+            return $item;
+        });
+
         return $this->ok($undangan);
+    }
+
+    /**
+     * Daftar sesi privat disetujui yang sedang berlangsung atau akan segera dimulai
+     * (untuk kartu pintasan "Ruang Privat" di slider Pameran & tab Jadwal).
+     */
+    public function sesiAktif(Request $request)
+    {
+        $user = $request->user();
+        $id = (string) $user->id_pengguna;
+
+        $sesi = Undangan::with([
+            'ruangan.pameran:id_pameran,judul,id_pengguna,banner,warna',
+            'ruangan.pameran.pengguna:id_pengguna,nama,nama_panggilan,foto_profil',
+            'pengguna:id_pengguna,nama,nama_panggilan,foto_profil',
+        ])
+            ->where('status', StatusUndangan::Disetujui->value)
+            ->where(function ($q) use ($id) {
+                $q->where('id_pengguna', $id)
+                    ->orWhereHas('ruangan.pameran', fn ($p) => $p->where('id_pengguna', $id));
+            })
+            ->where(function ($q) {
+                $q->whereNull('kadaluarsa_pada')
+                    ->orWhere('kadaluarsa_pada', '>', now());
+            })
+            ->orderBy('waktu')
+            ->get()
+            ->filter(function (Undangan $u) {
+                $akhir = $u->jendelaMasukBerakhir();
+
+                return $u->ruangan && $u->ruangan->pameran && $akhir && $akhir->greaterThanOrEqualTo(now());
+            })
+            ->values()
+            ->map(function (Undangan $u) use ($id) {
+                $pameran = $u->ruangan->pameran;
+                $isCreator = hash_equals((string) $pameran->id_pengguna, $id);
+
+                return [
+                    'id_undangan'      => $u->id_undangan,
+                    'id_ruangan'       => $u->id_ruangan,
+                    'id_pameran'       => $pameran->id_pameran,
+                    'judul_pameran'    => $pameran->judul,
+                    'banner_pameran'   => $pameran->banner,
+                    'waktu'            => $u->waktu?->toIso8601String(),
+                    'waktu_wib'        => $u->waktu?->copy()->timezone('Asia/Jakarta')->format('d M Y, H:i').' WIB',
+                    'durasi_menit'     => $u->durasi_menit ?? 30,
+                    'jendela_mulai'    => $u->jendelaMasukMulai()?->toIso8601String(),
+                    'jendela_berakhir' => $u->jendelaMasukBerakhir()?->toIso8601String(),
+                    'bisa_masuk'       => $u->bisaDimasukiSekarang(),
+                    'peran'            => $isCreator ? 'creator' : 'visitor',
+                    'status'           => $u->status,
+                    'catatan'          => $u->catatan,
+                ];
+            });
+
+        return $this->ok($sesi);
     }
 
     public function store(Request $request)
@@ -79,7 +148,6 @@ class DiskusiController extends Controller
                 return $this->error('Anda tidak perlu mengundang diri sendiri pada karya Anda.', 422);
             }
 
-            // Jika karya ikut pameran yang kebetulan dimiliki pengaju sendiri, arahkan ke pameran milik pemilik karya.
             $pameranKarya = $karya->pameran;
             if ($pameranKarya && hash_equals((string) $pameranKarya->id_pengguna, (string) $user->id_pengguna)) {
                 $pameranKarya = null;
@@ -106,10 +174,9 @@ class DiskusiController extends Controller
             return $this->error('Anda tidak perlu mengundang diri sendiri ke pameran Anda.', 422);
         }
 
-        // Hanya blokir jika masih ada undangan aktif yang belum kadaluarsa
         $sudahAda = Undangan::where('id_pengguna', $user->id_pengguna)
             ->where('id_ruangan', $ruangan->id_ruangan)
-            ->whereIn('status', ['diproses', 'disetujui'])
+            ->whereIn('status', [StatusUndangan::Diproses->value, StatusUndangan::Disetujui->value])
             ->where(function ($q) {
                 $q->whereNull('kadaluarsa_pada')
                     ->orWhere('kadaluarsa_pada', '>', now());
@@ -126,7 +193,7 @@ class DiskusiController extends Controller
             'waktu'        => $validated['waktu'],
             'durasi_menit' => (int) ($validated['durasi_menit'] ?? 30),
             'catatan'      => trim($validated['catatan']),
-            'status'       => 'diproses',
+            'status'       => StatusUndangan::Diproses->value,
         ]);
 
         $undangan->load([
@@ -142,88 +209,239 @@ class DiskusiController extends Controller
 
     public function show(Request $request, Undangan $undangan)
     {
-        $this->pastikanPeserta($request, $undangan);
+        $undangan->loadMissing('ruangan.pameran');
+        abort_unless(Gate::forUser($request->user())->allows('view', $undangan), 403, 'Anda tidak berhak melihat undangan ini.');
 
         return $this->ok($undangan->load(['ruangan.pameran:id_pameran,judul,id_pengguna', 'pengguna:id_pengguna,nama,nama_panggilan,foto_profil']));
     }
 
     public function status(Request $request, Undangan $undangan)
     {
-        $this->pastikanPeserta($request, $undangan);
+        $undangan->loadMissing('ruangan.pameran');
+        abort_unless(Gate::forUser($request->user())->allows('view', $undangan), 403, 'Anda tidak berhak melihat undangan ini.');
 
         return $this->ok([
             'id_undangan'      => $undangan->id_undangan,
             'status'           => $undangan->status,
             'waktu'            => $undangan->waktu,
             'durasi_menit'     => $undangan->durasi_menit ?? 30,
-            'tautan'           => $undangan->status === 'disetujui' ? $undangan->tautan : null,
-            'deep_link'        => $undangan->status === 'disetujui' && $undangan->tautan ? 'ven://diskusi/'.$undangan->tautan : null,
+            'tautan'           => $undangan->status === StatusUndangan::Disetujui->value ? $undangan->tautan : null,
+            'deep_link'        => $undangan->status === StatusUndangan::Disetujui->value && $undangan->tautan ? 'ven://diskusi/'.$undangan->tautan : null,
+            'jendela_mulai'    => $undangan->jendelaMasukMulai()?->toIso8601String(),
+            'jendela_berakhir' => $undangan->jendelaMasukBerakhir()?->toIso8601String(),
+            'bisa_masuk'       => $undangan->bisaDimasukiSekarang(),
             'kadaluarsa_pada'  => $undangan->batasKadaluarsa(),
             'sudah_kadaluarsa' => $undangan->sudahKadaluarsa(),
         ]);
     }
 
-    public function tanggapi(Request $request, Undangan $undangan)
+    public function tanggapi(TanggapiUndanganRequest $request, Undangan $undangan)
     {
-        $this->pastikanPenyelenggara($request, $undangan);
+        $undangan->loadMissing('ruangan.pameran');
+        abort_unless(Gate::forUser($request->user())->allows('respond', $undangan), 403, 'Hanya pemilik pameran yang dapat menanggapi undangan ini.');
 
-        $validated = $request->validate([
-            'status' => ['required', Rule::in(['disetujui', 'ditolak'])],
-            'alasan' => ['nullable', 'string', 'max:255'],
-            'catatan' => ['nullable', 'string', 'max:255'],
-        ]);
+        $validated = $request->validated();
+        $targetStatus = StatusUndangan::from($validated['status']);
 
-        if ($undangan->status !== 'diproses') {
-            return $this->error('Undangan ini sudah ditanggapi.', 409);
-        }
+        $hasil = DB::transaction(function () use ($undangan, $validated, $targetStatus) {
+            $locked = Undangan::with(['ruangan.pameran', 'pengguna'])
+                ->whereKey($undangan->id_undangan)
+                ->lockForUpdate()
+                ->firstOrFail();
 
-        if ($undangan->waktu && $undangan->waktu->lte(now())) {
-            return $this->error('Jadwal undangan sudah lewat.', 409);
-        }
+            if (! $locked->statusEnum()->bisaTransisiKe($targetStatus)) {
+                return ['error' => 'Undangan ini sudah ditanggapi atau tidak dapat diubah statusnya.', 'code' => 409];
+            }
 
-        if ($validated['status'] === 'disetujui') {
-            $undangan->forceFill([
-                'status'          => 'disetujui',
-                'tautan'          => Str::random(32),
-                'kadaluarsa_pada' => $undangan->waktu?->copy()->endOfDay() ?? now()->endOfDay(),
+            if ($locked->waktu && $locked->waktu->lte(now())) {
+                return ['error' => 'Jadwal undangan sudah lewat.', 'code' => 409];
+            }
+
+            if ($targetStatus === StatusUndangan::Disetujui) {
+                $locked->forceFill([
+                    'status'          => StatusUndangan::Disetujui->value,
+                    'tautan'          => Str::random(32),
+                    'kadaluarsa_pada' => $locked->waktu?->copy()->endOfDay() ?? now()->endOfDay(),
+                ])->save();
+
+                return ['undangan' => $locked->fresh(['ruangan.pameran', 'pengguna']), 'message' => 'Undangan disetujui.'];
+            }
+
+            $locked->forceFill([
+                'status' => StatusUndangan::Ditolak->value,
+                'alasan' => $validated['alasan'] ?? $validated['catatan'] ?? null,
             ])->save();
 
-            $undangan->load(['ruangan.pameran', 'pengguna']);
-            $this->kirimEmailHasilTanggapan($undangan);
+            return ['undangan' => $locked->fresh(['ruangan.pameran', 'pengguna']), 'message' => 'Undangan ditolak.'];
+        });
 
-            return $this->ok($undangan->fresh(), 'Undangan disetujui.');
+        if (isset($hasil['error'])) {
+            return $this->error($hasil['error'], $hasil['code']);
         }
 
-        $undangan->forceFill([
-            'status' => 'ditolak',
-            'alasan' => $validated['alasan'] ?? $validated['catatan'] ?? null,
-        ])->save();
+        $this->kirimEmailHasilTanggapan($hasil['undangan']);
 
-        $undangan->load(['ruangan.pameran', 'pengguna']);
-        $this->kirimEmailHasilTanggapan($undangan);
-
-        return $this->ok($undangan->fresh(), 'Undangan ditolak.');
+        return $this->ok($hasil['undangan'], $hasil['message']);
     }
 
     /**
-     * Akses ruang privat menggunakan token tautan khusus (`ven://diskusi/{token}`).
-     * - Host & pengaju asli yang di-ACC: langsung masuk (`status_akses = "langsung"`).
-     * - Pengguna lain yang memiliki tautan: masuk ruang tunggu / knocking (`status_akses = "menunggu"`).
-     * - Lewat pukul 00:00 akhir hari jadwal: 410 Gone.
+     * Membatalkan pengajuan/sesi ruang privat (pengaju atau pemilik pameran)
+     * serta langsung mencabut seluruh token sesi aktif agar tidak bisa dipakai lagi.
+     */
+    public function batal(BatalUndanganRequest $request, Undangan $undangan)
+    {
+        $undangan->loadMissing('ruangan.pameran');
+        abort_unless(Gate::forUser($request->user())->allows('cancel', $undangan), 403, 'Anda tidak berhak membatalkan undangan ini.');
+
+        $validated = $request->validated();
+        $user = $request->user();
+
+        $hasil = DB::transaction(function () use ($undangan, $validated, $user) {
+            $locked = Undangan::with(['ruangan.pameran', 'pengguna'])
+                ->whereKey($undangan->id_undangan)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if (! $locked->statusEnum()->bisaTransisiKe(StatusUndangan::Dibatalkan)) {
+                return ['error' => 'Undangan dengan status saat ini tidak dapat dibatalkan.', 'code' => 409];
+            }
+
+            $locked->forceFill([
+                'status'          => StatusUndangan::Dibatalkan->value,
+                'alasan'          => $validated['alasan'] ?? $locked->alasan,
+                'dibatalkan_pada' => now(),
+                'dibatalkan_oleh' => $user->id_pengguna,
+            ])->save();
+
+            SesiRuanganToken::cabutUntukUndangan($locked->id_undangan);
+
+            return ['undangan' => $locked->fresh(['ruangan.pameran', 'pengguna'])];
+        });
+
+        if (isset($hasil['error'])) {
+            return $this->error($hasil['error'], $hasil['code']);
+        }
+
+        return $this->ok($hasil['undangan'], 'Undangan ruang privat dibatalkan.');
+    }
+
+    /**
+     * Masuk langsung ke ruang privat tanpa lobby/waiting-approval:
+     * Server memvalidasi status disetujui + dalam jendela waktu (H-15 menit s/d jadwal+durasi)
+     * + pengguna terdaftar di sesi (host atau pengaju), lalu menerbitkan token sesi jangka pendek.
+     */
+    public function masuk(Request $request, Undangan $undangan, PenyusunRoomDto $penyusun)
+    {
+        $undangan->loadMissing('ruangan.pameran');
+        abort_unless(Gate::forUser($request->user())->allows('enter', $undangan), 403, 'Anda tidak terdaftar pada sesi ruang privat ini.');
+
+        $user = $request->user();
+
+        $hasil = DB::transaction(function () use ($undangan, $user) {
+            $locked = Undangan::with(['ruangan.pameran', 'pengguna'])
+                ->whereKey($undangan->id_undangan)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if (! $locked->ruangan || ! $locked->ruangan->pameran) {
+                return ['error' => 'Ruangan pameran tidak ditemukan.', 'code' => 404];
+            }
+
+            if ($locked->status === StatusUndangan::Dibatalkan->value) {
+                return ['error' => 'Sesi ruang privat telah dibatalkan.', 'code' => 410];
+            }
+
+            if ($locked->status === StatusUndangan::Ditolak->value) {
+                return ['error' => 'Pengajuan ruang privat ini ditolak.', 'code' => 403];
+            }
+
+            if ($locked->status !== StatusUndangan::Disetujui->value) {
+                return ['error' => 'Pengajuan belum disetujui oleh pemilik pameran.', 'code' => 403];
+            }
+
+            if ($locked->sudahKadaluarsa()) {
+                return ['error' => 'Sesi ruang privat telah berakhir.', 'code' => 410];
+            }
+
+            $mulai = $locked->jendelaMasukMulai();
+            $berakhir = $locked->jendelaMasukBerakhir();
+            $sekarang = now();
+
+            if ($mulai && $sekarang->lt($mulai)) {
+                $bukaWib = $mulai->copy()->timezone('Asia/Jakarta')->format('d M Y, H:i').' WIB';
+
+                return ['error' => "Sesi belum dimulai. Pintu masuk dibuka mulai {$bukaWib}.", 'code' => 403];
+            }
+
+            if ($berakhir && $sekarang->gt($berakhir)) {
+                return ['error' => 'Waktu sesi ruang privat telah berakhir.', 'code' => 410];
+            }
+
+            $issued = SesiRuanganToken::terbitkan($locked, $user);
+
+            return [
+                'undangan' => $locked,
+                'token'    => $issued['token'],
+                'record'   => $issued['record'],
+            ];
+        });
+
+        if (isset($hasil['error'])) {
+            return $this->error($hasil['error'], $hasil['code']);
+        }
+
+        /** @var Undangan $locked */
+        $locked = $hasil['undangan'];
+        $pameran = $locked->ruangan->pameran;
+        $isCreator = hash_equals((string) $pameran->id_pengguna, (string) $user->id_pengguna);
+
+        $dto = $penyusun->susun(
+            $pameran,
+            $user,
+            isPublic: false,
+            roomId: 'ruangan-'.$locked->id_ruangan,
+        );
+
+        return $this->ok([
+            'session_token'    => $hasil['token'],
+            'expires_at'       => $hasil['record']->berlaku_hingga->toIso8601String(),
+            'id_undangan'      => $locked->id_undangan,
+            'room_id'          => (string) $locked->id_ruangan,
+            'exhibition_id'    => (string) $pameran->id_pameran,
+            'exhibition_title' => $pameran->judul,
+            'user_id'          => (string) $user->id_pengguna,
+            'display_name'     => $user->nama_panggilan ?: $user->nama,
+            'role'             => $isCreator ? 'creator' : 'visitor',
+            'mode'             => 'private',
+            'can_voice'        => true,
+            'room_dto'         => $dto,
+        ], 'Akses ruang privat terverifikasi.');
+    }
+
+    /**
+     * Akses ruang privat via tautan (`ven://diskusi/{token}`) TANPA sistem lobby/waiting-approval.
+     * Hanya pemilik pameran, pengaju yang sudah disetujui, atau admin yang diizinkan.
      */
     public function aksesTautan(Request $request, string $token)
     {
         $undangan = Undangan::with(['ruangan.pameran', 'pengguna'])
             ->where('tautan', $token)
-            ->where('status', 'disetujui')
             ->first();
 
         if (! $undangan || ! $undangan->ruangan || ! $undangan->ruangan->pameran) {
             return $this->notFound('Tautan diskusi privat tidak ditemukan.');
         }
 
+        if ($undangan->status === StatusUndangan::Dibatalkan->value) {
+            return $this->error('Sesi ruang privat telah dibatalkan.', 410);
+        }
+
+        if ($undangan->status !== StatusUndangan::Disetujui->value) {
+            return $this->error('Pengajuan ruang privat belum disetujui.', 403);
+        }
+
         if ($undangan->sudahKadaluarsa()) {
-            return $this->error('Tautan sesi diskusi telah berakhir pada pukul 00:00.', 410);
+            return $this->error('Tautan sesi diskusi telah berakhir.', 410);
         }
 
         $user = $request->user();
@@ -231,115 +449,30 @@ class DiskusiController extends Controller
         $isHost = hash_equals((string) $pameran->id_pengguna, (string) $user->id_pengguna);
         $isPengajuAsli = hash_equals((string) $undangan->id_pengguna, (string) $user->id_pengguna);
 
-        $payloadDasar = [
-            'id_undangan'     => $undangan->id_undangan,
-            'id_ruangan'      => $undangan->id_ruangan,
-            'id_pameran'      => $pameran->id_pameran,
-            'judul_pameran'   => $pameran->judul,
-            'waktu'           => $undangan->waktu,
-            'durasi_menit'    => $undangan->durasi_menit ?? 30,
-            'tautan'          => $undangan->tautan,
-            'deep_link'       => 'ven://diskusi/'.$undangan->tautan,
-            'kadaluarsa_pada' => $undangan->batasKadaluarsa(),
-            'is_host'         => $isHost,
-        ];
-
-        if ($isHost || $isPengajuAsli || $user->isAdmin()) {
-            return $this->ok(array_merge($payloadDasar, ['status_akses' => 'langsung']));
+        if (! $isHost && ! $isPengajuAsli && ! $user->isAdmin()) {
+            return $this->error('Anda tidak terdaftar pada sesi ruang privat ini. Ajukan undangan terlebih dahulu.', 403);
         }
-
-        $permintaan = PermintaanGabungRuangan::firstOrCreate(
-            [
-                'id_undangan' => $undangan->id_undangan,
-                'id_pengguna' => $user->id_pengguna,
-            ],
-            [
-                'id_ruangan' => $undangan->id_ruangan,
-                'status'     => 'menunggu',
-            ],
-        );
-
-        if ($permintaan->status === 'disetujui') {
-            return $this->ok(array_merge($payloadDasar, [
-                'status_akses'  => 'langsung',
-                'id_permintaan' => $permintaan->id_permintaan,
-            ]));
-        }
-
-        if ($permintaan->status === 'ditolak') {
-            return $this->error('Pemilik pameran menolak permintaan bergabung Anda.', 403);
-        }
-
-        return response()->json([
-            'message' => 'Menunggu izin pemilik pameran untuk bergabung.',
-            'data'    => array_merge($payloadDasar, [
-                'status_akses'  => 'menunggu',
-                'id_permintaan' => $permintaan->id_permintaan,
-            ]),
-        ], 202);
-    }
-
-    /**
-     * Daftar antrean Waiting Room (knocking) & peserta sesi privat untuk Host
-     * (dipanggil oleh Bottom Sheet Jadwal di dalam Unity PlayScene & Tab Jadwal).
-     */
-    public function antrean(Request $request, Ruangan $ruangan)
-    {
-        $ruangan->loadMissing('pameran');
-        abort_unless($ruangan->pameran && $ruangan->jenis === 'privat', 404);
-
-        $user = $request->user();
-        $isHost = hash_equals((string) $ruangan->pameran->id_pengguna, (string) $user->id_pengguna);
-        abort_unless($isHost || $user->isAdmin(), 403, 'Hanya pemilik pameran yang dapat mengelola antrean ruang privat.');
-
-        $undanganAktif = $this->undanganAktifUntukRuangan($ruangan);
-
-        $antrean = PermintaanGabungRuangan::with('pengguna:id_pengguna,nama,nama_panggilan,foto_profil')
-            ->where('id_ruangan', $ruangan->id_ruangan)
-            ->when($undanganAktif, fn ($q) => $q->where('id_undangan', $undanganAktif->id_undangan))
-            ->latest('id_permintaan')
-            ->get();
 
         return $this->ok([
-            'id_ruangan'      => $ruangan->id_ruangan,
-            'id_pameran'      => $ruangan->pameran->id_pameran,
-            'judul_pameran'   => $ruangan->pameran->judul,
-            'tautan'          => $undanganAktif?->tautan,
-            'deep_link'       => $undanganAktif?->tautan ? 'ven://diskusi/'.$undanganAktif->tautan : null,
-            'kadaluarsa_pada' => $undanganAktif?->batasKadaluarsa(),
-            'pengaju_utama'   => $undanganAktif?->pengguna,
-            'menunggu'        => $antrean->where('status', 'menunggu')->values(),
-            'disetujui'       => $antrean->where('status', 'disetujui')->values(),
+            'id_undangan'      => $undangan->id_undangan,
+            'id_ruangan'       => $undangan->id_ruangan,
+            'id_pameran'       => $pameran->id_pameran,
+            'judul_pameran'    => $pameran->judul,
+            'waktu'            => $undangan->waktu,
+            'durasi_menit'     => $undangan->durasi_menit ?? 30,
+            'tautan'           => $undangan->tautan,
+            'deep_link'        => 'ven://diskusi/'.$undangan->tautan,
+            'jendela_mulai'    => $undangan->jendelaMasukMulai()?->toIso8601String(),
+            'jendela_berakhir' => $undangan->jendelaMasukBerakhir()?->toIso8601String(),
+            'bisa_masuk'       => $undangan->bisaDimasukiSekarang(),
+            'kadaluarsa_pada'  => $undangan->batasKadaluarsa(),
+            'is_host'          => $isHost,
+            'status_akses'     => 'langsung',
         ]);
     }
 
     /**
-     * Host menyetujui / menolak tamu dari Waiting Room (mirip Google Meet).
-     */
-    public function tanggapiAntrean(Request $request, Ruangan $ruangan, PermintaanGabungRuangan $permintaan)
-    {
-        $ruangan->loadMissing('pameran');
-        abort_unless($ruangan->pameran && $ruangan->jenis === 'privat', 404);
-        abort_unless((int) $permintaan->id_ruangan === (int) $ruangan->id_ruangan, 404);
-
-        $user = $request->user();
-        $isHost = hash_equals((string) $ruangan->pameran->id_pengguna, (string) $user->id_pengguna);
-        abort_unless($isHost || $user->isAdmin(), 403, 'Hanya pemilik pameran yang dapat menanggapi permintaan bergabung.');
-
-        $validated = $request->validate([
-            'status' => ['required', Rule::in(['disetujui', 'ditolak'])],
-        ]);
-
-        $permintaan->forceFill(['status' => $validated['status']])->save();
-
-        return $this->ok(
-            $permintaan->fresh('pengguna:id_pengguna,nama,nama_panggilan,foto_profil'),
-            $validated['status'] === 'disetujui' ? 'Peserta diizinkan masuk ruang privat.' : 'Permintaan bergabung ditolak.'
-        );
-    }
-
-    /**
-     * Token Voice Chat — EKSKLUSIF hanya untuk ruang privat aktif & peserta yang diizinkan.
+     * Token Voice Chat — EKSKLUSIF hanya untuk ruang privat aktif & peserta terdaftar.
      */
     public function voiceToken(Request $request, Ruangan $ruangan, LayananTokenVoice $voice)
     {
@@ -374,9 +507,17 @@ class DiskusiController extends Controller
 
         abort_unless($ruangan->pameran, 404);
 
-        $cek = $this->verifikasiAksesRuanganPrivat($request, $ruangan, 'Anda tidak berhak mengakses ruangan ini.');
-        if ($cek !== true) {
-            return $cek;
+        $sessionToken = (string) ($request->header('X-Session-Token') ?? $request->query('session_token', ''));
+        if ($sessionToken !== '') {
+            $valid = SesiRuanganToken::validasi($sessionToken, (int) $ruangan->id_ruangan, (string) $request->user()->id_pengguna);
+            if (! $valid) {
+                return $this->error('Token sesi masuk tidak valid, kedaluwarsa, atau telah dicabut.', 401);
+            }
+        } else {
+            $cek = $this->verifikasiAksesRuanganPrivat($request, $ruangan, 'Anda tidak berhak mengakses ruangan ini.');
+            if ($cek !== true) {
+                return $cek;
+            }
         }
 
         $dto = $penyusun->susun(
@@ -389,22 +530,9 @@ class DiskusiController extends Controller
         return response()->json($dto);
     }
 
-    private function undanganAktifUntukRuangan(Ruangan $ruangan): ?Undangan
-    {
-        return Undangan::with('pengguna:id_pengguna,nama,nama_panggilan,foto_profil')
-            ->where('id_ruangan', $ruangan->id_ruangan)
-            ->where('status', 'disetujui')
-            ->where(function ($q) {
-                $q->whereNull('kadaluarsa_pada')
-                    ->orWhere('kadaluarsa_pada', '>', now());
-            })
-            ->latest('id_undangan')
-            ->first();
-    }
-
     /**
      * Memastikan user berhak mengakses ruang privat (baik RoomDto maupun Voice Chat)
-     * dan sesi belum melewati batas kadaluarsa 00:00.
+     * dan sesi masih aktif (disetujui & belum kadaluarsa).
      *
      * @return true|\Illuminate\Http\JsonResponse
      */
@@ -418,14 +546,14 @@ class DiskusiController extends Controller
 
         $undanganDisetujui = Undangan::query()
             ->where('id_ruangan', $ruangan->id_ruangan)
-            ->where('status', 'disetujui')
+            ->where('status', StatusUndangan::Disetujui->value)
             ->latest('id_undangan')
             ->get();
 
         $adaYangAktif = $undanganDisetujui->contains(fn (Undangan $u) => ! $u->sudahKadaluarsa());
 
         if ($undanganDisetujui->isNotEmpty() && ! $adaYangAktif && ! $user->isAdmin()) {
-            return $this->error('Sesi ruang privat telah berakhir pada pukul 00:00.', 410);
+            return $this->error('Sesi ruang privat telah berakhir.', 410);
         }
 
         if ($isHost || $user->isAdmin()) {
@@ -437,21 +565,6 @@ class DiskusiController extends Controller
         );
 
         if ($pesertaAsli) {
-            return true;
-        }
-
-        $idUndanganAktif = $undanganDisetujui
-            ->filter(fn (Undangan $u) => ! $u->sudahKadaluarsa())
-            ->pluck('id_undangan');
-
-        $tamuDisetujui = $idUndanganAktif->isNotEmpty() && PermintaanGabungRuangan::query()
-            ->where('id_ruangan', $ruangan->id_ruangan)
-            ->whereIn('id_undangan', $idUndanganAktif)
-            ->where('id_pengguna', $user->id_pengguna)
-            ->where('status', 'disetujui')
-            ->exists();
-
-        if ($tamuDisetujui) {
             return true;
         }
 
@@ -489,7 +602,7 @@ class DiskusiController extends Controller
             return;
         }
 
-        $deepLink = $undangan->status === 'disetujui' && $undangan->tautan
+        $deepLink = $undangan->status === StatusUndangan::Disetujui->value && $undangan->tautan
             ? 'ven://diskusi/'.$undangan->tautan
             : null;
 
@@ -498,28 +611,5 @@ class DiskusiController extends Controller
         } catch (\Throwable $e) {
             Log::warning('Gagal mengirim email UndanganDitanggapiMail: '.$e->getMessage());
         }
-    }
-
-    private function pastikanPenyelenggara(Request $request, Undangan $undangan): void
-    {
-        $pemilik = $undangan->ruangan?->pameran?->id_pengguna;
-
-        abort_unless(
-            $pemilik && hash_equals((string) $pemilik, (string) $request->user()->id_pengguna),
-            403,
-            'Hanya pemilik pameran yang dapat menanggapi undangan ini.'
-        );
-    }
-
-    private function pastikanPeserta(Request $request, Undangan $undangan): void
-    {
-        $id = (string) $request->user()->id_pengguna;
-        $pemilik = (string) ($undangan->ruangan?->pameran?->id_pengguna ?? '');
-
-        abort_unless(
-            hash_equals((string) $undangan->id_pengguna, $id) || ($pemilik !== '' && hash_equals($pemilik, $id)),
-            403,
-            'Anda tidak berhak melihat undangan ini.'
-        );
     }
 }

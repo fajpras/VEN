@@ -77,6 +77,7 @@ fun RequestMeetingScreen(
     onMessageChange: (String) -> Unit,
     onSendRequestClick: () -> Unit,
     modifier: Modifier = Modifier,
+    compactInUnity: Boolean = false,
 ) {
     val colors = VexTheme.colors
 
@@ -129,15 +130,18 @@ fun RequestMeetingScreen(
                         .fillMaxWidth()
                         .padding(horizontal = VexSpace.s6),
                 ) {
-                    Spacer(modifier = Modifier.height(VexSpace.s5))
+                    Spacer(modifier = Modifier.height(if (compactInUnity) VexSpace.s2 else VexSpace.s5))
 
                     Text(
                         text = state.pameranTitle,
-                        style = MaterialTheme.typography.titleLarge,
+                        style = if (compactInUnity) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge,
                         color = colors.text,
-                        modifier = Modifier.padding(bottom = VexSpace.s4),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(bottom = if (compactInUnity) VexSpace.s2 else VexSpace.s4),
                     )
 
+                    if (!compactInUnity) {
                     // Banner dinamis berdasarkan pameran yang terhubung
                     val bannerBitmap = rememberAsyncImageBitmap(state.bannerUrl)
                     val baseColor = remember(state.bannerColor, colors.primary) {
@@ -211,6 +215,7 @@ fun RequestMeetingScreen(
                     }
 
                     Spacer(modifier = Modifier.height(VexSpace.s5))
+                    }
                 }
 
                 HorizontalDivider(
@@ -225,7 +230,7 @@ fun RequestMeetingScreen(
                         .fillMaxWidth()
                         .padding(horizontal = VexSpace.s6),
                 ) {
-                    Spacer(modifier = Modifier.height(VexSpace.s5))
+                    Spacer(modifier = Modifier.height(if (compactInUnity) VexSpace.s3 else VexSpace.s5))
 
                     Text(
                         text = stringResource(R.string.request_meeting_chose_date),

@@ -213,7 +213,7 @@ class DiskusiPrivatFlowTest extends TestCase
             ->assertStatus(410);
     }
 
-    public function test_waiting_room_knocking_sampai_diacc_host_dan_dapat_voice(): void
+    public function test_masuk_ruang_privat_langsung_dengan_token_sesi_dan_tolak_pengguna_tidak_terdaftar(): void
     {
         $waktu = now()->addMinutes(5);
         $undangan = Undangan::forceCreate([
@@ -223,51 +223,138 @@ class DiskusiPrivatFlowTest extends TestCase
             'durasi_menit' => 30,
             'catatan' => 'Diskusi bersama rekan',
             'status' => 'disetujui',
-            'tautan' => 'token-waiting-room-test',
+            'tautan' => 'token-langsung-test',
             'kadaluarsa_pada' => $waktu->copy()->endOfDay(),
         ]);
 
-        // 1. Tamu lain klik link → masuk waiting room (202 menunggu)
-        $knockRes = $this->actingAs($this->tamuKetok)
-            ->getJson('/api/undangan/tautan/token-waiting-room-test');
-        $knockRes->assertStatus(202);
-        $knockRes->assertJsonPath('data.status_akses', 'menunggu');
-
-        // Sebelum di-ACC, tamu tidak boleh dapat voice token
-        $this->actingAs($this->tamuKetok)
-            ->getJson("/api/ruangan/{$this->ruanganPrivat->id_ruangan}/voice")
-            ->assertStatus(403);
-
-        // 2. Host lihat daftar antrean
-        $antreanRes = $this->actingAs($this->penyelenggara)
-            ->getJson("/api/ruangan/{$this->ruanganPrivat->id_ruangan}/antrean");
-        $antreanRes->assertOk();
-        $this->assertCount(1, $antreanRes->json('data.menunggu'));
-        $permintaanId = $antreanRes->json('data.menunggu.0.id_permintaan');
-
-        // Bukan host ditolak melihat antrean
-        $this->actingAs($this->tamuKetok)
-            ->getJson("/api/ruangan/{$this->ruanganPrivat->id_ruangan}/antrean")
-            ->assertStatus(403);
-
-        // 3. Host ACC tamu dari antrean
+        // 1. Sistem waiting room sudah dihapus: endpoint antrean 404, pengguna tak terdaftar ditolak 403 tanpa layar tunggu
         $this->actingAs($this->penyelenggara)
-            ->patchJson("/api/ruangan/{$this->ruanganPrivat->id_ruangan}/antrean/{$permintaanId}", [
-                'status' => 'disetujui',
+            ->getJson("/api/ruangan/{$this->ruanganPrivat->id_ruangan}/antrean")
+            ->assertStatus(404);
+
+        $this->actingAs($this->tamuKetok)
+            ->getJson('/api/undangan/tautan/token-langsung-test')
+            ->assertStatus(403);
+
+        $this->actingAs($this->tamuKetok)
+            ->postJson("/api/undangan/{$undangan->id_undangan}/masuk")
+            ->assertStatus(403);
+
+        // 2. Kreator (pemilik pameran) masuk langsung → dapat session_token & role=creator
+        $creatorMasuk = $this->actingAs($this->penyelenggara)
+            ->postJson("/api/undangan/{$undangan->id_undangan}/masuk");
+        $creatorMasuk->assertOk()
+            ->assertJsonPath('data.role', 'creator')
+            ->assertJsonPath('data.mode', 'private')
+            ->assertJsonPath('data.can_voice', true);
+        $creatorToken = $creatorMasuk->json('data.session_token');
+        $this->assertNotEmpty($creatorToken);
+
+        // 3. Pengaju yang disetujui masuk langsung → dapat session_token & role=visitor
+        $visitorMasuk = $this->actingAs($this->pengundang)
+            ->postJson("/api/undangan/{$undangan->id_undangan}/masuk");
+        $visitorMasuk->assertOk()
+            ->assertJsonPath('data.role', 'visitor');
+        $visitorToken = $visitorMasuk->json('data.session_token');
+
+        // 4. Room DTO dengan X-Session-Token valid berhasil (200)
+        $this->actingAs($this->pengundang)
+            ->withHeader('X-Session-Token', $visitorToken)
+            ->getJson("/api/ruangan/{$this->ruanganPrivat->id_ruangan}/room-dto")
+            ->assertOk();
+
+        // 5. Token milik user lain ditolak (401)
+        $this->actingAs($this->penyelenggara)
+            ->withHeader('X-Session-Token', $visitorToken)
+            ->getJson("/api/ruangan/{$this->ruanganPrivat->id_ruangan}/room-dto")
+            ->assertStatus(401);
+    }
+
+    public function test_masuk_ruang_privat_ditolak_di_luar_jendela_waktu_dan_saat_dibatalkan(): void
+    {
+        // Jendela belum dibuka (jadwal 2 jam lagi, buka H-15 menit)
+        $undanganBelumBuka = Undangan::forceCreate([
+            'id_pengguna' => $this->pengundang->id_pengguna,
+            'id_ruangan' => $this->ruanganPrivat->id_ruangan,
+            'waktu' => now()->addHours(2),
+            'durasi_menit' => 30,
+            'catatan' => 'Sesi nanti sore',
+            'status' => 'disetujui',
+            'tautan' => 'token-belum-buka',
+            'kadaluarsa_pada' => now()->endOfDay(),
+        ]);
+
+        $this->actingAs($this->pengundang)
+            ->postJson("/api/undangan/{$undanganBelumBuka->id_undangan}/masuk")
+            ->assertStatus(403);
+
+        // Sesi sedang dalam jendela waktu → masuk lalu dibatalkan di tengah sesi → token langsung dicabut!
+        $undanganAktif = Undangan::forceCreate([
+            'id_pengguna' => $this->pengundang->id_pengguna,
+            'id_ruangan' => $this->ruanganPrivat->id_ruangan,
+            'waktu' => now()->addMinutes(5),
+            'durasi_menit' => 30,
+            'catatan' => 'Sesi aktif lalu batal',
+            'status' => 'disetujui',
+            'tautan' => 'token-aktif-batal',
+            'kadaluarsa_pada' => now()->endOfDay(),
+        ]);
+
+        $tokenAktif = $this->actingAs($this->pengundang)
+            ->postJson("/api/undangan/{$undanganAktif->id_undangan}/masuk")
+            ->assertOk()
+            ->json('data.session_token');
+
+        // Pemilik membatalkan sesi
+        $this->actingAs($this->penyelenggara)
+            ->postJson("/api/undangan/{$undanganAktif->id_undangan}/batal", [
+                'alasan' => 'Jadwal mendadak bentrok',
             ])
             ->assertOk()
-            ->assertJsonPath('data.status', 'disetujui');
+            ->assertJsonPath('data.status', 'dibatalkan');
 
-        // 4. Tamu sekarang akses tautan → 200 langsung, dan bisa dapat voice token!
-        $this->actingAs($this->tamuKetok)
-            ->getJson('/api/undangan/tautan/token-waiting-room-test')
-            ->assertOk()
-            ->assertJsonPath('data.status_akses', 'langsung');
+        // Token yang sudah terbit langsung ditolak (401) dan masuk ulang ditolak (410)
+        $this->actingAs($this->pengundang)
+            ->withHeader('X-Session-Token', $tokenAktif)
+            ->getJson("/api/ruangan/{$this->ruanganPrivat->id_ruangan}/room-dto")
+            ->assertStatus(401);
 
-        $this->actingAs($this->tamuKetok)
-            ->getJson("/api/ruangan/{$this->ruanganPrivat->id_ruangan}/voice")
+        $this->actingAs($this->pengundang)
+            ->postJson("/api/undangan/{$undanganAktif->id_undangan}/masuk")
+            ->assertStatus(410);
+
+        // State machine: undangan dibatalkan tidak bisa ditanggapi lagi (409)
+        $this->actingAs($this->penyelenggara)
+            ->patchJson("/api/undangan/{$undanganAktif->id_undangan}", ['status' => 'disetujui'])
+            ->assertStatus(409);
+    }
+
+    public function test_sesi_aktif_endpoint_mengembalikan_sesi_untuk_kreator_dan_pengunjung(): void
+    {
+        $undangan = Undangan::forceCreate([
+            'id_pengguna' => $this->pengundang->id_pengguna,
+            'id_ruangan' => $this->ruanganPrivat->id_ruangan,
+            'waktu' => now()->addMinutes(10),
+            'durasi_menit' => 30,
+            'catatan' => 'Sesi untuk slider pameran',
+            'status' => 'disetujui',
+            'tautan' => 'token-sesi-aktif',
+            'kadaluarsa_pada' => now()->endOfDay(),
+        ]);
+
+        $this->actingAs($this->penyelenggara)
+            ->getJson('/api/undangan/sesi-aktif')
             ->assertOk()
-            ->assertJsonPath('data.url', 'wss://livekit-uji.test');
+            ->assertJsonPath('data.0.id_undangan', $undangan->id_undangan)
+            ->assertJsonPath('data.0.peran', 'creator')
+            ->assertJsonPath('data.0.bisa_masuk', true);
+
+        $this->actingAs($this->pengundang)
+            ->getJson('/api/undangan/sesi-aktif')
+            ->assertOk()
+            ->assertJsonPath('data.0.id_undangan', $undangan->id_undangan)
+            ->assertJsonPath('data.0.peran', 'visitor')
+            ->assertJsonPath('data.0.bisa_masuk', true);
     }
 
     public function test_pengingat_h_minus_1_mengirim_email_sekali_dan_idempoten(): void

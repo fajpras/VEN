@@ -21,6 +21,15 @@ data class UndanganItemModel(
     @SerializedName("durasi_menit")
     val durasiMenit: Int = 30,
 
+    @SerializedName("jendela_mulai")
+    val jendelaMulai: String? = null,
+
+    @SerializedName("jendela_berakhir")
+    val jendelaBerakhir: String? = null,
+
+    @SerializedName("bisa_masuk")
+    val bisaMasuk: Boolean = false,
+
     @SerializedName("kadaluarsa_pada")
     val kadaluarsaPada: String? = null,
 
@@ -116,6 +125,90 @@ data class TanggapiUndanganRequest(
     val alasan: String? = null,
 )
 
+data class BatalUndanganRequest(
+    @SerializedName("alasan")
+    val alasan: String? = null,
+)
+
+data class SesiAktifModel(
+    @SerializedName("id_undangan")
+    val idUndangan: Int,
+
+    @SerializedName("id_ruangan")
+    val idRuangan: Int,
+
+    @SerializedName("id_pameran")
+    val idPameran: String,
+
+    @SerializedName("judul_pameran")
+    val judulPameran: String,
+
+    @SerializedName("banner_pameran")
+    val bannerPameran: String? = null,
+
+    @SerializedName("waktu")
+    val waktu: String? = null,
+
+    @SerializedName("waktu_wib")
+    val waktuWib: String? = null,
+
+    @SerializedName("durasi_menit")
+    val durasiMenit: Int = 30,
+
+    @SerializedName("jendela_mulai")
+    val jendelaMulai: String? = null,
+
+    @SerializedName("jendela_berakhir")
+    val jendelaBerakhir: String? = null,
+
+    @SerializedName("bisa_masuk")
+    val bisaMasuk: Boolean = false,
+
+    @SerializedName("peran")
+    val peran: String = "visitor",
+
+    @SerializedName("status")
+    val status: String = "disetujui",
+
+    @SerializedName("catatan")
+    val catatan: String? = null,
+)
+
+data class MasukRuangPrivatModel(
+    @SerializedName("session_token")
+    val sessionToken: String,
+
+    @SerializedName("expires_at")
+    val expiresAt: String? = null,
+
+    @SerializedName("id_undangan")
+    val idUndangan: Int,
+
+    @SerializedName("room_id")
+    val roomId: String,
+
+    @SerializedName("exhibition_id")
+    val exhibitionId: String,
+
+    @SerializedName("exhibition_title")
+    val exhibitionTitle: String = "",
+
+    @SerializedName("user_id")
+    val userId: String = "",
+
+    @SerializedName("display_name")
+    val displayName: String = "",
+
+    @SerializedName("role")
+    val role: String = "visitor",
+
+    @SerializedName("mode")
+    val mode: String = "private",
+
+    @SerializedName("can_voice")
+    val canVoice: Boolean = true,
+)
+
 data class VoiceTokenModel(
     @SerializedName("url")
     val url: String? = null,
@@ -149,63 +242,9 @@ data class AksesTautanModel(
     @SerializedName("durasi_menit")
     val durasiMenit: Int? = 30,
 
-    @SerializedName("kadaluarsa_pada")
-    val kadaluarsaPada: String? = null,
-
-    @SerializedName("id_permintaan")
-    val idPermintaan: Int? = null,
-)
-
-data class PermintaanGabungModel(
-    @SerializedName("id_permintaan")
-    val idPermintaan: Int,
-
-    @SerializedName("id_ruangan")
-    val idRuangan: Int,
-
-    @SerializedName("id_undangan")
-    val idUndangan: Int,
-
-    @SerializedName("id_pengguna")
-    val idPengguna: String,
-
-    @SerializedName("status")
-    val status: String,
-
-    @SerializedName("pengguna")
-    val pengguna: PenggunaRingkasModel? = null,
-)
-
-data class AntreanRuanganModel(
-    @SerializedName("id_ruangan")
-    val idRuangan: Int,
-
-    @SerializedName("id_pameran")
-    val idPameran: String? = null,
-
-    @SerializedName("judul_pameran")
-    val judulPameran: String? = null,
-
-    @SerializedName("tautan")
-    val tautan: String? = null,
-
-    @SerializedName("deep_link")
-    val deepLink: String? = null,
+    @SerializedName("bisa_masuk")
+    val bisaMasuk: Boolean = false,
 
     @SerializedName("kadaluarsa_pada")
     val kadaluarsaPada: String? = null,
-
-    @SerializedName("pengaju_utama")
-    val pengajuUtama: PenggunaRingkasModel? = null,
-
-    @SerializedName("menunggu")
-    val menunggu: List<PermintaanGabungModel> = emptyList(),
-
-    @SerializedName("disetujui")
-    val disetujui: List<PermintaanGabungModel> = emptyList(),
-)
-
-data class TanggapiAntreanRequest(
-    @SerializedName("status")
-    val status: String,
 )

@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ven.app.data.api.ApiClient
 import com.ven.app.data.api.ApiHome
+import com.ven.app.data.api.ApiUndangan
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.supervisorScope
@@ -42,7 +43,7 @@ class HomeViewModel(
                     currentSeen.take(30).joinToString(",")
                 } else null
 
-                val (pameranRes, karyaRes) = supervisorScope {
+                val (pameranRes, karyaRes, sesiAktifRes) = supervisorScope {
                     val pameranDeferred = async { apiHome.getRekomendasiPameran(page = 1) }
                     val karyaDeferred = async {
                         apiHome.getRekomendasiKarya(
@@ -51,8 +52,11 @@ class HomeViewModel(
                             refresh = if (isRefresh) true else null,
                         )
                     }
-                    Pair(pameranDeferred.await(), karyaDeferred.await())
+                    val sesiAktifDeferred = async { ApiUndangan.getSesiAktif() }
+                    Triple(pameranDeferred.await(), karyaDeferred.await(), sesiAktifDeferred.await())
                 }
+
+                val activePrivateSessions = sesiAktifRes.getOrNull() ?: emptyList()
 
                 val events = if (pameranRes.isSuccessful) {
                     pameranRes.body()?.data?.data?.map { it.toComingSoonEvent() } ?: emptyList()
@@ -148,6 +152,7 @@ class HomeViewModel(
                         canLoadMore = canMore,
                         currentPage = currentPage,
                         comingSoonEvents = safeEvents,
+                        activePrivateSessions = activePrivateSessions,
                         posts = safePosts,
                         seenPostIds = updatedSeen,
                         errorMessage = null,

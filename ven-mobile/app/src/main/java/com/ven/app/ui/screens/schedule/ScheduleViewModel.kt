@@ -85,7 +85,7 @@ class ScheduleViewModel(
                 val isExpired = DateFormatter.isExpiredAtMidnight(u.waktu, u.kadaluarsaPada)
                 val status = u.status.lowercase()
 
-                if (isExpired || status == "ditolak") {
+                if (isExpired || status == "ditolak" || status == "dibatalkan") {
                     history.add(mapToEventItem(u, isExpired = isExpired))
                 } else if (status == "disetujui") {
                     approved.add(mapToEventItem(u, isExpired = false))
@@ -99,7 +99,7 @@ class ScheduleViewModel(
                 val isExpired = DateFormatter.isExpiredAtMidnight(u.waktu, u.kadaluarsaPada)
                 val status = u.status.lowercase()
 
-                if (isExpired || status == "ditolak") {
+                if (isExpired || status == "ditolak" || status == "dibatalkan") {
                     if (history.none { it.id == u.idUndangan.toString() }) {
                         history.add(mapToEventItem(u, isExpired = isExpired))
                     }
@@ -216,6 +216,29 @@ class ScheduleViewModel(
         }
     }
 
+    fun cancelInvitation(event: ScheduleEventItem, reason: String? = null) {
+        viewModelScope.launch {
+            val result = apiUndangan.batalUndangan(id = event.id, alasan = reason)
+            if (result.isSuccess) {
+                _uiState.update {
+                    it.copy(
+                        approvedItems = it.approvedItems.filterNot { item -> item.id == event.id },
+                        waitingItems = it.waitingItems.filterNot { item -> item.id == event.id },
+                        historyItems = listOf(event.copy(status = "dibatalkan", isApproved = false, bisaMasuk = false)) + it.historyItems,
+                        activeEventDetail = null,
+                        userFeedbackMessage = "Sesi ruang privat dibatalkan.",
+                    )
+                }
+            } else {
+                _uiState.update {
+                    it.copy(
+                        userFeedbackMessage = result.exceptionOrNull()?.message ?: "Gagal membatalkan sesi.",
+                    )
+                }
+            }
+        }
+    }
+
     fun clearFeedbackMessage() {
         _uiState.update { it.copy(userFeedbackMessage = null) }
     }
@@ -241,6 +264,7 @@ class ScheduleViewModel(
             note = u.catatan,
             durationMinutes = u.durasiMenit,
             deepLink = u.deepLink,
+            bisaMasuk = u.bisaMasuk,
             isExpired = isExpired,
             isReminderDue = isApproved && DateFormatter.isReminderDue(u.waktu, u.kadaluarsaPada),
         )

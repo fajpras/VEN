@@ -1,8 +1,12 @@
 package com.ven.app.ui.screens.schedule.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
@@ -10,20 +14,23 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -46,12 +53,22 @@ fun EventDetailSheet(
     event: ScheduleEventItem,
     onDismissRequest: () -> Unit,
     onJoinRoom: () -> Unit,
+    onCancelSession: (() -> Unit)? = null,
     onCopyLink: (String) -> Unit = {},
     modifier: Modifier = Modifier,
     voiceStatus: VoiceSesi = VoiceSesi.Jeda,
 ) {
     val colors = VexTheme.colors
-    val canJoin = event.isApproved && !event.isExpired
+    val canJoin = event.isApproved && !event.isExpired && event.bisaMasuk
+
+    val (badgeLabel, badgeBg, badgeFg) = when {
+        event.status == "dibatalkan" -> Triple("Dibatalkan", colors.danger.copy(alpha = 0.14f), colors.danger)
+        event.status == "ditolak" -> Triple("Ditolak", colors.danger.copy(alpha = 0.14f), colors.danger)
+        event.isExpired -> Triple("Sesi Berakhir", colors.border.copy(alpha = 0.5f), colors.textMuted)
+        canJoin -> Triple("Aktif Sekarang", Color(0xFF16A34A).copy(alpha = 0.14f), Color(0xFF16A34A))
+        event.isApproved -> Triple("Disetujui • Terjadwal", colors.primary.copy(alpha = 0.14f), colors.primary)
+        else -> Triple("Menunggu Persetujuan", Color(0xFFD97706).copy(alpha = 0.14f), Color(0xFFD97706))
+    }
 
     VexBottomSheet(
         onDismissRequest = onDismissRequest,
@@ -60,14 +77,16 @@ fun EventDetailSheet(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = VexSpace.s6)
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = VexSpace.s5)
                 .padding(bottom = VexSpace.s6)
                 .navigationBarsPadding(),
         ) {
+            // Banner ringkas (21:9 agar hemat ruang vertikal & langsung fokus ke detail + tombol aksi)
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .aspectRatio(16f / 9f)
+                    .aspectRatio(21f / 9f)
                     .clip(RoundedCornerShape(VexRadius.md)),
             ) {
                 val bitmap = rememberAsyncImageBitmap(event.bannerUrl)
@@ -86,55 +105,100 @@ fun EventDetailSheet(
                         contentScale = ContentScale.Crop,
                     )
                 }
+
+                // Status pill di pojok kiri atas banner
+                Surface(
+                    color = badgeBg.copy(alpha = 0.92f),
+                    shape = RoundedCornerShape(999.dp),
+                    modifier = Modifier
+                        .align(Alignment.TopStart)
+                        .padding(10.dp),
+                ) {
+                    Text(
+                        text = badgeLabel,
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = badgeFg,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                    )
+                }
             }
 
-            Spacer(modifier = Modifier.height(VexSpace.s5))
+            Spacer(modifier = Modifier.height(VexSpace.s4))
 
             Text(
                 text = event.title,
-                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                 color = colors.text,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
             )
 
-            Spacer(modifier = Modifier.height(VexSpace.s2))
+            Spacer(modifier = Modifier.height(VexSpace.s3))
 
-            val prefix = if (event.isApproved) {
-                stringResource(R.string.schedule_approved_detail_prefix)
-            } else {
-                stringResource(R.string.schedule_waiting_detail_prefix)
-            }
+            // Kartu ringkasan jadwal & catatan yang mudah dipindai
+            Surface(
+                shape = RoundedCornerShape(VexRadius.md),
+                color = colors.surface,
+                border = BorderStroke(1.dp, colors.border),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(VexSpace.s4),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            text = "Jadwal Sesi",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = colors.textMuted,
+                        )
+                        Surface(
+                            color = colors.primary.copy(alpha = 0.10f),
+                            shape = RoundedCornerShape(6.dp),
+                        ) {
+                            Text(
+                                text = "${event.durationMinutes} menit",
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                                color = colors.primary,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                            )
+                        }
+                    }
 
-            val suffix = if (event.isApproved) {
-                stringResource(R.string.schedule_approved_detail_suffix)
-            } else {
-                stringResource(R.string.schedule_waiting_detail_suffix)
-            }
+                    Text(
+                        text = "${event.fullDateFormatted} WIB",
+                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+                        color = colors.text,
+                    )
 
-            val durationLabel = stringResource(R.string.schedule_duration_minutes, event.durationMinutes)
-            val annotatedMessage = buildAnnotatedString {
-                append(prefix)
-                withStyle(style = SpanStyle(fontWeight = FontWeight.SemiBold, color = colors.text)) {
-                    append("${event.fullDateFormatted} ($durationLabel)")
+                    if (!event.note.isNullOrBlank()) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(1.dp)
+                                .background(colors.border.copy(alpha = 0.6f)),
+                        )
+                        Text(
+                            text = "Catatan",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = colors.textMuted,
+                        )
+                        Text(
+                            text = event.note,
+                            style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 20.sp),
+                            color = colors.text,
+                        )
+                    }
                 }
-                append(suffix)
             }
 
-            Text(
-                text = annotatedMessage,
-                style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 22.sp),
-                color = colors.textMuted,
-            )
-
-            if (!event.note.isNullOrBlank()) {
-                Spacer(modifier = Modifier.height(VexSpace.s3))
-                Text(
-                    text = event.note,
-                    style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 20.sp),
-                    color = colors.text,
-                )
-            }
-
-            Spacer(modifier = Modifier.height(VexSpace.s5))
+            Spacer(modifier = Modifier.height(VexSpace.s4))
 
             if (canJoin && event.roomId != null) {
                 VoiceChatPanel(status = voiceStatus)
@@ -143,7 +207,8 @@ fun EventDetailSheet(
 
             val primaryButtonText = when {
                 event.isExpired -> stringResource(R.string.schedule_session_expired)
-                event.isApproved -> stringResource(R.string.schedule_join_room)
+                event.isApproved && event.bisaMasuk -> "Masuk Ruang Privat"
+                event.isApproved -> "Belum Waktunya Masuk"
                 else -> stringResource(R.string.schedule_waiting_approval)
             }
 
@@ -155,14 +220,32 @@ fun EventDetailSheet(
                 modifier = Modifier.fillMaxWidth(),
             )
 
-            if (canJoin && !event.deepLink.isNullOrBlank()) {
+            val showCopy = event.isApproved && !event.isExpired && !event.deepLink.isNullOrBlank()
+            val showCancel = onCancelSession != null && !event.isExpired && (event.status == "diproses" || event.status == "disetujui")
+
+            if (showCopy || showCancel) {
                 Spacer(modifier = Modifier.height(VexSpace.s3))
-                VexButton(
-                    text = stringResource(R.string.schedule_copy_link),
-                    onClick = { onCopyLink(event.deepLink) },
-                    variant = VexButtonVariant.Outline,
+                Row(
                     modifier = Modifier.fillMaxWidth(),
-                )
+                    horizontalArrangement = Arrangement.spacedBy(VexSpace.s3),
+                ) {
+                    if (showCopy) {
+                        VexButton(
+                            text = "Salin Link",
+                            onClick = { event.deepLink?.let(onCopyLink) },
+                            variant = VexButtonVariant.Outline,
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                    if (showCancel) {
+                        VexButton(
+                            text = "Batalkan",
+                            onClick = { onCancelSession?.invoke() },
+                            variant = VexButtonVariant.Danger,
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                }
             }
         }
     }
@@ -178,14 +261,14 @@ private fun EventDetailSheetApprovedPreview() {
                 title = "Open Source Competition",
                 dateText = "24 Sep 2026",
                 timeText = "02:00 PM",
-                fullDateFormatted = "Thursday, 24 September 2026 at 02:00 PM",
-                bannerRes = R.drawable.poster_3,
+                fullDateFormatted = "24 Sep 2026, 14:00",
                 isApproved = true,
-                durationMinutes = 45,
-                deepLink = "ven://diskusi/sampletoken",
+                bisaMasuk = true,
+                note = "Diskusi karya pameran virtual.",
             ),
             onDismissRequest = {},
             onJoinRoom = {},
+            onCancelSession = {},
         )
     }
 }

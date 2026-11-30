@@ -135,6 +135,23 @@ object UnityLauncher {
         }
     }
 
+    fun createPrivateRoomIntent(
+        context: Context,
+        exhibitionId: String,
+        roomId: Int,
+        sessionToken: String,
+        role: String,
+        title: String = "",
+    ): Intent {
+        return createViewerIntent(context, exhibitionId, roomId).apply {
+            putExtra("exhibitionId", exhibitionId)
+            putExtra("sessionToken", sessionToken)
+            putExtra("role", role)
+            putExtra("title", title)
+            addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        }
+    }
+
     fun launchEditor(
         context: Context,
         templateId: String = "template01",

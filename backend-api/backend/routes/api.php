@@ -52,6 +52,7 @@ Route::middleware(CatatKeamanan::class)->group(function () {
             Route::put('exhibitions/{pameran}', 'updateFromUnity')->whereUuid('pameran');
             Route::get('exhibitions/{pameran}/room-dto', 'roomDto')->whereUuid('pameran');
             Route::get('pameran/{pameran}', 'show')->whereUuid('pameran');
+            Route::get('pameran/{pameran}/karya', 'katalogKarya')->whereUuid('pameran');
             Route::get('pameran/{pameran}/room-dto', 'roomDto')->whereUuid('pameran');
             Route::match(['put', 'patch', 'post'], 'pameran/{pameran}', 'update')->whereUuid('pameran');
             Route::delete('pameran/{pameran}', 'destroy')->whereUuid('pameran');
@@ -72,13 +73,14 @@ Route::middleware(CatatKeamanan::class)->group(function () {
 
         Route::controller(Pengguna\DiskusiController::class)->group(function () {
             Route::get('undangan', 'index');
+            Route::get('undangan/sesi-aktif', 'sesiAktif');
             Route::post('undangan', 'store');
             Route::get('undangan/tautan/{token}', 'aksesTautan')->where('token', '[A-Za-z0-9_-]+');
             Route::get('undangan/{undangan}', 'show')->whereNumber('undangan');
             Route::get('undangan/{undangan}/status', 'status')->whereNumber('undangan');
             Route::patch('undangan/{undangan}', 'tanggapi')->whereNumber('undangan');
-            Route::get('ruangan/{ruangan}/antrean', 'antrean')->whereNumber('ruangan');
-            Route::patch('ruangan/{ruangan}/antrean/{permintaan}', 'tanggapiAntrean')->whereNumber('ruangan')->whereNumber('permintaan');
+            Route::post('undangan/{undangan}/batal', 'batal')->whereNumber('undangan');
+            Route::post('undangan/{undangan}/masuk', 'masuk')->whereNumber('undangan')->middleware('throttle:30,1');
             Route::get('ruangan/{ruangan}/voice', 'voiceToken')->whereNumber('ruangan')->middleware('throttle:30,1');
             Route::get('ruangan/{ruangan}/room-dto', 'roomDto')->whereNumber('ruangan');
         });

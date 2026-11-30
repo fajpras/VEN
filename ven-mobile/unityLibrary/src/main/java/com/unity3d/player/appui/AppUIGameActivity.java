@@ -103,7 +103,7 @@ public class AppUIGameActivity extends UnityPlayerGameActivity /*implements High
       Method highContrastMethod = null;
       if (accessibilityManager != null) {
         try {
-          highContrastMethod = accessibilityManager.getClass().getMethod("isHighTextContrastEnabled", null);
+          highContrastMethod = accessibilityManager.getClass().getMethod("isHighTextContrastEnabled", (Class<?>[]) null);
         }
         catch(NoSuchMethodException ignored) {}
       }
@@ -111,7 +111,7 @@ public class AppUIGameActivity extends UnityPlayerGameActivity /*implements High
       Object highContrast = null;
       if (highContrastMethod != null) {
         try {
-          highContrast = highContrastMethod.invoke(accessibilityManager, null);
+          highContrast = highContrastMethod.invoke(accessibilityManager, (Object[]) null);
         }
         catch(IllegalAccessException | InvocationTargetException ignored) {}
       }

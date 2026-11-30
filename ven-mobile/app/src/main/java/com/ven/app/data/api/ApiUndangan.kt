@@ -1,12 +1,12 @@
 package com.ven.app.data.api
 
 import com.ven.app.data.api.models.AksesTautanModel
-import com.ven.app.data.api.models.AntreanRuanganModel
 import com.ven.app.data.api.models.ApiResponse
+import com.ven.app.data.api.models.BatalUndanganRequest
 import com.ven.app.data.api.models.CreateUndanganRequest
+import com.ven.app.data.api.models.MasukRuangPrivatModel
 import com.ven.app.data.api.models.PaginatedData
-import com.ven.app.data.api.models.PermintaanGabungModel
-import com.ven.app.data.api.models.TanggapiAntreanRequest
+import com.ven.app.data.api.models.SesiAktifModel
 import com.ven.app.data.api.models.TanggapiUndanganRequest
 import com.ven.app.data.api.models.UndanganItemModel
 import com.ven.app.data.api.models.VoiceTokenModel
@@ -32,6 +32,9 @@ interface ApiUndanganService {
         @Query("page") page: Int? = 1,
     ): Response<ApiResponse<PaginatedData<UndanganItemModel>>>
 
+    @GET("undangan/sesi-aktif")
+    suspend fun getSesiAktif(): Response<ApiResponse<List<SesiAktifModel>>>
+
     @POST("undangan")
     suspend fun createUndangan(
         @Body request: CreateUndanganRequest,
@@ -48,22 +51,21 @@ interface ApiUndanganService {
         @Body request: TanggapiUndanganRequest,
     ): Response<ApiResponse<UndanganItemModel>>
 
+    @POST("undangan/{id}/batal")
+    suspend fun batalUndangan(
+        @Path("id") id: String,
+        @Body request: BatalUndanganRequest,
+    ): Response<ApiResponse<UndanganItemModel>>
+
+    @POST("undangan/{id}/masuk")
+    suspend fun masukRuangPrivat(
+        @Path("id") id: Int,
+    ): Response<ApiResponse<MasukRuangPrivatModel>>
+
     @GET("undangan/tautan/{token}")
     suspend fun aksesTautan(
         @Path("token") token: String,
     ): Response<ApiResponse<AksesTautanModel>>
-
-    @GET("ruangan/{id}/antrean")
-    suspend fun getAntrean(
-        @Path("id") id: Int,
-    ): Response<ApiResponse<AntreanRuanganModel>>
-
-    @PATCH("ruangan/{id}/antrean/{permintaan}")
-    suspend fun tanggapiAntrean(
-        @Path("id") id: Int,
-        @Path("permintaan") permintaanId: Int,
-        @Body request: TanggapiAntreanRequest,
-    ): Response<ApiResponse<PermintaanGabungModel>>
 
     @GET("ruangan/{id}/voice")
     suspend fun getVoiceToken(
@@ -85,6 +87,20 @@ object ApiUndangan {
     ): Result<PaginatedData<UndanganItemModel>> {
         return try {
             val response = service.getUndangan(sebagai, status, page)
+            val data = response.body()?.data
+            if (response.isSuccessful && data != null) {
+                Result.success(data)
+            } else {
+                Result.failure(ApiHttpException(response.code(), ApiClient.parseError(response.errorBody()?.string())))
+            }
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    suspend fun getSesiAktif(): Result<List<SesiAktifModel>> {
+        return try {
+            val response = service.getSesiAktif()
             val data = response.body()?.data
             if (response.isSuccessful && data != null) {
                 Result.success(data)
@@ -138,41 +154,37 @@ object ApiUndangan {
         }
     }
 
+    suspend fun batalUndangan(id: String, alasan: String? = null): Result<UndanganItemModel> {
+        return try {
+            val response = service.batalUndangan(id, BatalUndanganRequest(alasan))
+            val data = response.body()?.data
+            if (response.isSuccessful && data != null) {
+                Result.success(data)
+            } else {
+                Result.failure(ApiHttpException(response.code(), ApiClient.parseError(response.errorBody()?.string())))
+            }
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    suspend fun masukRuangPrivat(idUndangan: Int): Result<MasukRuangPrivatModel> {
+        return try {
+            val response = service.masukRuangPrivat(idUndangan)
+            val data = response.body()?.data
+            if (response.isSuccessful && data != null) {
+                Result.success(data)
+            } else {
+                Result.failure(ApiHttpException(response.code(), ApiClient.parseError(response.errorBody()?.string())))
+            }
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
     suspend fun aksesTautan(token: String): Result<AksesTautanModel> {
         return try {
             val response = service.aksesTautan(token)
-            val data = response.body()?.data
-            if (response.isSuccessful && data != null) {
-                Result.success(data)
-            } else {
-                Result.failure(ApiHttpException(response.code(), ApiClient.parseError(response.errorBody()?.string())))
-            }
-        } catch (e: Exception) {
-            Result.failure(e)
-        }
-    }
-
-    suspend fun getAntrean(idRuangan: Int): Result<AntreanRuanganModel> {
-        return try {
-            val response = service.getAntrean(idRuangan)
-            val data = response.body()?.data
-            if (response.isSuccessful && data != null) {
-                Result.success(data)
-            } else {
-                Result.failure(ApiHttpException(response.code(), ApiClient.parseError(response.errorBody()?.string())))
-            }
-        } catch (e: Exception) {
-            Result.failure(e)
-        }
-    }
-
-    suspend fun tanggapiAntrean(
-        idRuangan: Int,
-        permintaanId: Int,
-        status: String,
-    ): Result<PermintaanGabungModel> {
-        return try {
-            val response = service.tanggapiAntrean(idRuangan, permintaanId, TanggapiAntreanRequest(status))
             val data = response.body()?.data
             if (response.isSuccessful && data != null) {
                 Result.success(data)
