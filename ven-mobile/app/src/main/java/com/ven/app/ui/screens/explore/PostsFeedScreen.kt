@@ -20,12 +20,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
@@ -48,6 +46,8 @@ import com.ven.app.R
 import com.ven.app.ui.components.feature.PostCard
 import com.ven.app.ui.components.layout.VexTopBar
 import com.ven.app.ui.components.ui.VexBottomSheet
+import com.ven.app.ui.components.ui.VexPopup
+import com.ven.app.ui.components.ui.VexPopupTone
 import com.ven.app.ui.icons.VexIcon
 import com.ven.app.ui.icons.VexIcons
 import com.ven.app.ui.theme.ThemeMode
@@ -233,44 +233,17 @@ fun PostsFeedScreen(
     }
 
     deleteConfirmPost?.let { post ->
-        AlertDialog(
+        VexPopup(
             onDismissRequest = { deleteConfirmPost = null },
-            containerColor = colors.surface,
-            title = {
-                Text(
-                    text = stringResource(R.string.post_delete_confirm_title),
-                    color = colors.text,
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                )
-            },
-            text = {
-                Text(
-                    text = stringResource(R.string.post_delete_confirm_body),
-                    color = colors.textSecondary,
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-            },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        deleteConfirmPost = null
-                        onDeletePostClick?.invoke(post.id)
-                    },
-                ) {
-                    Text(
-                        text = stringResource(R.string.post_action_delete),
-                        color = colors.danger,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { deleteConfirmPost = null }) {
-                    Text(
-                        text = stringResource(R.string.common_cancel),
-                        color = colors.textMuted,
-                    )
-                }
+            icon = VexIcons.Close,
+            tone = VexPopupTone.Danger,
+            title = stringResource(R.string.post_delete_confirm_title),
+            message = stringResource(R.string.post_delete_confirm_body),
+            confirmText = stringResource(R.string.post_action_delete),
+            dismissText = stringResource(R.string.common_cancel),
+            onConfirm = {
+                deleteConfirmPost = null
+                onDeletePostClick?.invoke(post.id)
             },
         )
     }

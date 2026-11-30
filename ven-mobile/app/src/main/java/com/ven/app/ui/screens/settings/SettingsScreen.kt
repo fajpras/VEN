@@ -1,18 +1,12 @@
 package com.ven.app.ui.screens.settings
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -20,17 +14,23 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import com.ven.app.R
 import com.ven.app.ui.components.layout.VexTopBar
 import com.ven.app.ui.components.ui.VexListRow
+import com.ven.app.ui.components.ui.VexPopup
+import com.ven.app.ui.components.ui.VexPopupTone
 import com.ven.app.ui.components.ui.VexSectionLabel
+import com.ven.app.ui.icons.VexIcons
 import com.ven.app.ui.theme.ThemeMode
-import com.ven.app.ui.theme.VexRadius
 import com.ven.app.ui.theme.VexSpace
 import com.ven.app.ui.theme.VexTheme
+
+/** Jenis pop-up sukses yang ditampilkan di atas [SettingsScreen]. */
+enum class SettingsSuccessPopup {
+    EmailChanged,
+    PasswordChanged,
+}
 
 @Composable
 fun SettingsScreen(
@@ -46,6 +46,8 @@ fun SettingsScreen(
     onNavigateToHelp: () -> Unit,
     onLogoutConfirmed: () -> Unit,
     modifier: Modifier = Modifier,
+    successPopup: SettingsSuccessPopup? = null,
+    onDismissSuccessPopup: () -> Unit = {},
 ) {
     val colors = VexTheme.colors
     var showLogoutDialog by remember { mutableStateOf(false) }
@@ -136,6 +138,24 @@ fun SettingsScreen(
                 onDismiss = { showLogoutDialog = false },
             )
         }
+
+        successPopup?.let { popup ->
+            val (titleRes, msgRes) = when (popup) {
+                SettingsSuccessPopup.EmailChanged ->
+                    R.string.settings_email_changed_title to R.string.settings_email_changed_msg
+                SettingsSuccessPopup.PasswordChanged ->
+                    R.string.settings_password_changed_title to R.string.settings_password_changed_msg
+            }
+            VexPopup(
+                onDismissRequest = onDismissSuccessPopup,
+                icon = VexIcons.Check,
+                tone = VexPopupTone.Success,
+                title = stringResource(titleRes),
+                message = stringResource(msgRes),
+                confirmText = stringResource(R.string.common_done),
+                onConfirm = onDismissSuccessPopup,
+            )
+        }
     }
 }
 
@@ -145,58 +165,16 @@ fun LogoutConfirmationDialog(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val colors = VexTheme.colors
-    val dialogShape = RoundedCornerShape(VexRadius.xl)
-
-    AlertDialog(
+    VexPopup(
         onDismissRequest = onDismiss,
-        modifier = modifier.border(
-            width = 1.dp,
-            color = colors.border,
-            shape = dialogShape,
-        ),
-        shape = dialogShape,
-        containerColor = colors.surface,
-        tonalElevation = 0.dp,
-        titleContentColor = colors.text,
-        textContentColor = colors.textSecondary,
-        title = {
-            Text(
-                text = stringResource(R.string.settings_logout_dialog_title),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-            )
-        },
-        text = {
-            Text(
-                text = stringResource(R.string.settings_logout_dialog_msg),
-                style = MaterialTheme.typography.bodyMedium,
-            )
-        },
-        confirmButton = {
-            TextButton(
-                onClick = onConfirm,
-            ) {
-                Text(
-                    text = stringResource(R.string.settings_logout_confirm),
-                    style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.SemiBold,
-                    color = colors.danger,
-                )
-            }
-        },
-        dismissButton = {
-            TextButton(
-                onClick = onDismiss,
-            ) {
-                Text(
-                    text = stringResource(R.string.settings_logout_cancel),
-                    style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.Medium,
-                    color = colors.text,
-                )
-            }
-        },
+        modifier = modifier,
+        icon = VexIcons.SettingsLogout,
+        tone = VexPopupTone.Danger,
+        title = stringResource(R.string.settings_logout_dialog_title),
+        message = stringResource(R.string.settings_logout_dialog_msg),
+        confirmText = stringResource(R.string.settings_logout_confirm),
+        dismissText = stringResource(R.string.settings_logout_cancel),
+        onConfirm = onConfirm,
     )
 }
 

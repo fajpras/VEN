@@ -56,6 +56,11 @@ class ChangeEmailViewModel : ViewModel() {
     fun onOtpConsumed() =
         _uiState.update { it.copy(isOtpSent = false) }
 
+    /** Reset seluruh state setelah alur ganti email selesai. */
+    fun resetState() {
+        _uiState.value = ChangeEmailUiState()
+    }
+
     /** Langkah 1: kirim OTP ke email baru. */
     fun kirimOtp() {
         val state = _uiState.value

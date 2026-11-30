@@ -73,9 +73,12 @@ import com.ven.app.ui.screens.settings.LanguageScreen
 import com.ven.app.ui.screens.settings.ProfileSettingsRoute
 import com.ven.app.ui.screens.settings.SettingsPlaceholderScreen
 import com.ven.app.ui.screens.settings.SettingsScreen
+import com.ven.app.ui.screens.settings.SettingsSuccessPopup
 import com.ven.app.ui.screens.settings.ThemeScreen
 import com.ven.app.ui.screens.settings.VerifyEmailRoute
 import com.ven.app.ui.screens.splash.SplashScreen
+
+private const val SETTINGS_SUCCESS_POPUP_KEY = "settings_success_popup"
 
 @Composable
 fun AppNavHost(
@@ -724,7 +727,16 @@ fun AppNavHost(
             )
         }
 
-        composable(Screen.Settings.route) {
+        composable(Screen.Settings.route) { backStackEntry ->
+            val successPopupName by backStackEntry.savedStateHandle
+                .getStateFlow<String?>(SETTINGS_SUCCESS_POPUP_KEY, null)
+                .collectAsStateWithLifecycle()
+            val successPopup = remember(successPopupName) {
+                successPopupName?.let { name ->
+                    runCatching { SettingsSuccessPopup.valueOf(name) }.getOrNull()
+                }
+            }
+
             SettingsScreen(
                 onBackClick = { navController.popBackStack() },
                 onNavigateToProfile = { navController.navigate(Screen.SettingsProfile.route) },
@@ -736,6 +748,10 @@ fun AppNavHost(
                 onNavigateToLanguage = { navController.navigate(Screen.SettingsLanguage.route) },
                 onNavigateToPrivacyPolicy = { navController.navigate(Screen.SettingsPrivacy.route) },
                 onNavigateToHelp = { navController.navigate(Screen.SettingsHelp.route) },
+                successPopup = successPopup,
+                onDismissSuccessPopup = {
+                    backStackEntry.savedStateHandle[SETTINGS_SUCCESS_POPUP_KEY] = null
+                },
                 onLogoutConfirmed = {
                     coroutineScope.launch {
                         runCatching { ApiLogin.logout() }
@@ -783,6 +799,12 @@ fun AppNavHost(
                 viewModel = changeEmailViewModel,
                 onBackClick = { navController.popBackStack() },
                 onVerified = {
+                    runCatching {
+                        navController.getBackStackEntry(Screen.Settings.route)
+                            .savedStateHandle[SETTINGS_SUCCESS_POPUP_KEY] =
+                            SettingsSuccessPopup.EmailChanged.name
+                    }
+                    changeEmailViewModel.resetState()
                     navController.popBackStack(Screen.Settings.route, inclusive = false)
                 },
             )
@@ -791,7 +813,12 @@ fun AppNavHost(
         composable(Screen.SettingsPassword.route) {
             ChangePasswordRoute(
                 onBackClick = { navController.popBackStack() },
-                onSaved = { navController.popBackStack() },
+                onSaved = {
+                    navController.previousBackStackEntry
+                        ?.savedStateHandle
+                        ?.set(SETTINGS_SUCCESS_POPUP_KEY, SettingsSuccessPopup.PasswordChanged.name)
+                    navController.popBackStack()
+                },
             )
         }
 

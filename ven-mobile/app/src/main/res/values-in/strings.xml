@@ -528,4 +528,11 @@
     <string name="unity_artwork_detail_desc_label">Deskripsi</string>
     <string name="unity_artwork_detail_empty_desc">Tidak ada deskripsi.</string>
     <string name="unity_artwork_detail_close">Tutup</string>
+
+    <!-- Pop-up Sukses & Aksi Umum -->
+    <string name="common_done">Selesai</string>
+    <string name="settings_email_changed_title">Email berhasil diubah</string>
+    <string name="settings_email_changed_msg">Alamat email Anda telah diperbarui.\nSekarang Anda dapat menggunakannya untuk masuk.</string>
+    <string name="settings_password_changed_title">Kata sandi berhasil diubah</string>
+    <string name="settings_password_changed_msg">Kata sandi Anda telah diperbarui.\nGunakan kata sandi baru Anda saat masuk berikutnya.</string>
 </resources>

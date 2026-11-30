@@ -1,10 +1,17 @@
 # Status Proyek VEN — Daftar Modul, Verifikasi, dan Kendala
 
-> **Tanggal verifikasi:** 27 November 2026
+> **Tanggal verifikasi:** 30 November 2026
 >
 > **Branch aktif:** `main`
 >
-> **Commit terakhir:** commit ini (Discovery Explore di luar kategori minat + filter kategori aktif; melanjutkan perbaikan Penjadwalan 27 Nov); baseline sebelumnya `af32687`.
+> **Commit terakhir:** commit ini (Komponen reusable `VexPopup`/`VexPopupContainer`, pop-up sukses Settings, migrasi 6 `AlertDialog`, dan update `DESIGN.md` v0.7.2); baseline sebelumnya `f5587a8`.
+>
+> **Perubahan 30 November 2026 (Komponen Reusable VexPopup, Pop-up Sukses Settings & Migrasi Dialog):**
+> - **Android (`ven-mobile`):**
+>   - **Design Tokens & Komponen Reusable:** Menambahkan `popupMaxWidth` (`360.dp`), `popupIconBadge` (`64.dp`), `popupIconStroke` (`1.5.dp`) di `Dimens.kt`; membuat `ui/components/ui/VexPopup.kt` (`VexPopup` & `VexPopupContainer`) berlandaskan `Dialog` kustom (card `VexRadius.lg`, `surface`, border 1dp `border`, ikon lingkaran ber-outline berwarna per `VexPopupTone`: `Neutral`/`Primary`/`Success`/`Warning`/`Danger`, tombol `VexButtonShape.Boxed` 1 atau 2 aksi horizontal/vertikal, penguncian `isLoading`, serta `@Preview` Dark & Light).
+>   - **Pop-up Sukses Settings & Migrasi 6 `AlertDialog`:** Menambahkan pop-up sukses berwarna (`VexPopupTone.Success`, tombol `Boxed` `"Done"`/`"Selesai"`) pada `SettingsScreen` via `SavedStateHandle` setelah verifikasi ganti email (`VerifyEmailRoute`) dan ganti kata sandi (`ChangePasswordRoute`), plus `ChangeEmailViewModel.resetState()` dan string EN/ID (`strings.xml`). Memigrasikan seluruh 6 `AlertDialog` eksisting ke `VexPopup` / `VexPopupContainer` (`SettingsScreen`, `AccountStatusScreen` + perbaikan tombol ke `Danger`, `ChatHistoryDrawer`, `PostsFeedScreen`, `ProfileScreen`, `RegisterScreen`); tersisa 0 pemakaian `AlertDialog` di `ui/`.
+>   - **Dokumentasi:** Menyelaraskan `ven-mobile/docs/DESIGN.md` (v0.7.2: §3.2, §4.4, §6.1, §8.8, Changelog).
+> - **Verifikasi:** `.\gradlew.bat :app:compileDebugKotlin :app:testDebugUnitTest :app:assembleDebug` sukses (`BUILD SUCCESSFUL`); unit test Android **115/115 lulus (0 failure, 0 error, 0 skipped)**; `AlertDialog` grep di `ui/` = **0**; `git diff --check` bersih.
 >
 > **Perubahan 28 November 2026 (Discovery Explore di Luar Minat + Filter Kategori):**
 > - **Backend (`backend-api/backend`):** `PencarianController` memvalidasi `kategori[]`, `exclude`, dan `refresh`; Discovery karya/pameran mendukung konten di luar kategori minat pengguna (fallback semua kategori bila kosong); tanpa filter keyword tetap lintas kategori, dengan filter hasil keyword dibatasi ke kategori terpilih; filter eksplisit mengalahkan aturan luar-minat; `tipe=pameran` mendukung filter kategori melalui karya. Respons pameran kini menyertakan `kategori` perwakilan dari karya pertama (bukan `tipe`).
@@ -21,12 +28,6 @@
 >   - Schedule State & UI: Paginasi `loadMore()`, sorting berbasis waktu (approved/waiting urut naik, riwayat urut turun), toleransi 15 menit ke tab riwayat, auto-refresh 60 detik & tick 30 detik; Join Room dipagari `isJoinable` (hanya aktif dalam jendela sesi); `EventDetailSheet` menampilkan hint jendela sesi, alasan penolakan/kedaluwarsa, dan tombol salin kode sesi (tautan).
 >   - Integrasi Unity & Voice: `UnityLauncher` me-reset `UnityBridge.currentRoomJson = null` dan menghapus pre-populasi mock; `UnityBridge` mengirim `OnRoomError` jika ruangan privat ditolak (mencegah bypass fallback publik); `VoiceChatViewModel` dan `ApiUndangan` meneruskan `idUndangan` ke endpoint voice token.
 > - **Verifikasi:** PHPUnit backend (`DiskusiUndanganTest`, `DiskusiVoiceTest`, `DiskusiRuanganRoomDtoTest`, `EdgegapServerTest`, `KedaluwarsakanUndanganTest`, `PameranRuanganTest`) **36/36 lulus (104 assertions)**; Android unit tests (`:app:testDebugUnitTest --offline`) **99/99 lulus (0 failure, 0 error)**.
->
-> **Perubahan 25 November 2026 (Seeder Dummy + Aset, Audit Trail & Komponen Admin, Video Autoplay & Dialog Suspend Android):**
-> - **Fresh DB & Seeder Dummy:** `ven:initialize-db --fresh` pada DB lokal `ven`; `DummyKaryaPameranSeeder` + `GeneratesSeedAssets` + 2 klip MP4 ter-track (`database/seeders/assets/video/`) mengisi **8 kreator**, **10 pameran** (9 aktif, 1 arsip), **72 karya** lintas 14 kategori (**49 poster**, **23 video**, **4 arsip**) secara idempoten (`missing=0`, MIME `image/png` & `video/mp4` valid).
-> - **Audit Trail & Admin Web:** `LogSistem` menstandarkan format `[SEVERITY | KONTROL]` berbasis prinsip Keamanan Basis Data untuk **Security Log** dan **Activity Log** lengkap dengan modal **Audit Trail** di kolom paling kanan; tab **Accounts** pada Archive kini khusus akun tersuspend (`ditangguhkan`/`nonaktifkan`, bukan terhapus); seluruh komponen UI berulang dipisah terkategori di `resources/views/admin/components/{toolbar,navigation,modals}/`; titik (`•`) aturan sandi di Pengaturan Admin dihilangkan.
-> - **Android (`ven-mobile`):** `AutoPlayVideoPlayer` (`TextureView` + `MediaPlayer`, rasio `16:9`, mute/unmute, single-codec debounce `150ms`, `clipToBounds` + `clipToOutline`), optimasi `ImageCacheManager` (`RGB_565`, `MediaMetadataRetriever` thumbnail + semaphore 2, deduplikasi file, LRU disk cache 80 MB, OOM guard) & `HomeViewModel` (`distinctBy`, `takeLast(100)`), serta `AccountSuspendedDialog` bergaya Instagram (EN/ID) dari payload terstruktur `sanksi`.
-> - **Verifikasi:** `vite build` sukses (492 ms); PHPUnit (`AdminListViewTest`, `AdminPanelAksesTest`, `PenanganKesalahanApiTest`) **lulus seluruhnya**; stress test API bulk data (200 OK, 7–49 ms, peak 30 MB); Android `:app:testDebugUnitTest --offline` **89/89 lulus** (termasuk `BulkFeedStabilityTest`).
 >
 > **Lingkungan:** Windows + Laragon, PHP 8.3.30, Laravel 13.34.0, MySQL, Android Gradle 9.6
 
@@ -50,9 +51,9 @@ Dokumen ini merangkum hasil audit langsung terhadap repositori: modul apa yang s
 | Smoke test API live | `artisan serve` + login `fajri@ven.test` | ✅ Login, `/api/pameran`, `/api/karya/rekomendasi`, `/api/profil`, `/api/pencarian`, `/api/ai/tanya`, `/api/undangan` merespons normal |
 | Admin Web Panel | `GET /admin/login` | ✅ HTTP 200 |
 | Audit Lighthouse (desktop & mobile) | `npx lighthouse https://VEN.test/ven/backend-api/backend/public/admin/login --preset=desktop` / `--form-factor=mobile` | ✅ **100/100/100/100** (Performance, Accessibility, Best Practices, SEO) pada kedua profil; FCP/LCP 0,23–0,87 s, TBT 0–61 ms, CLS 0; verifikasi 24 November 2026 |
-| Build Android | `.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug` | ✅ **BUILD SUCCESSFUL** (build tanpa `--offline` karena dependensi LiveKit/core-splashscreen diunduh; `ndkVersion` app disamakan ke 27.2 karena NDK 28.2 lokal tidak lengkap) |
-| Artefak APK | `app/build/outputs/apk/debug/app-debug.apk` | ✅ Ada, 135.169.223 byte (~135,2 MB; bertambah karena lib native WebRTC LiveKit + aset splash/intro) |
-| Test Android | `.\gradlew.bat :app:testDebugUnitTest` | ✅ **115 test — 115 lulus** (0 failure, 0 error; termasuk 16 test `ExploreViewModelTest` untuk Discovery luar-minat, filter, riwayat, loading/error, dan load more) |
+| Build Android | `.\gradlew.bat :app:compileDebugKotlin :app:testDebugUnitTest :app:assembleDebug` | ✅ **BUILD SUCCESSFUL** (verifikasi 30 November 2026) |
+| Artefak APK | `app/build/outputs/apk/debug/app-debug.apk` | ✅ Ada, 91.685.800 byte (~87,4 MB) |
+| Test Android | `.\gradlew.bat :app:testDebugUnitTest` | ✅ **115 test — 115 lulus** (0 failure, 0 error, 0 skipped) |
 | Audit & perapian koding bersih | `git diff --check` + build/test | ✅ Tidak ada `dd/dump`, `!!`, `TODO/FIXME`, import tak terpakai, atau logging debug di rilis; struktur `Route`/`Screen` dipisah sesuai konvensi |
 
 **Catatan lingkungan:** perintah `php` tidak tersedia di PATH. Gunakan path Laragon:
@@ -95,7 +96,7 @@ Dokumentasi teknis: `backend-api/backend/docs/`.
 | 3 | Home feed & rekomendasi | `HomeViewModel` → `ApiHome` (`karya/rekomendasi`, `pameran/rekomendasi`), pull-to-refresh, double-tap tab | ✅ |
 | 4 | Explore & pencarian | `ExploreViewModel` → `ApiPencarian`; Discovery hanya karya di luar minat (fallback semua), filter kategori, riwayat query persisten, grid 3 kolom | ✅ |
 | 5 | Profil & User Profile | `ProfileUiState` → `ApiProfil` (profil, jumlah karya/pameran, karya milik) | ✅ |
-| 6 | Settings akun | Ganti email, ganti kata sandi, status akun, tema gelap/terang | ✅ |
+| 6 | Settings akun | Ganti email (+ pop-up sukses `VexPopup`), ganti kata sandi (+ pop-up sukses `VexPopup`), status akun, tema gelap/terang | ✅ |
 | 7 | Buat pameran (template & info) | `CreateExhibitViewModel`, upload banner via `ApiPameran` | ✅ |
 | 8 | Viewer 3D Unity | `UnityLoadingScreen` + `UnityLauncher` + endpoint `room-dto`, fallback DTO anti black screen (room Template01 berjalan); editor 3D lewat `Screen.CreateExhibitEditor` → `UnityLoadingScreen` | ✅ kolom `objek.id_pameran` sudah ada di `ven`, `room-dto` live berjalan |
 | 9 | AI Chat | `AiChatViewModel` → `ApiAiChat` + `AiChatHistoryPreferences`/`AiChatHistoryStore` + drawer riwayat chat persisten + hapus percakapan per item (menu ⋮, dialog konfirmasi), live Gemini | ✅ |
@@ -111,6 +112,7 @@ Dokumentasi teknis: `backend-api/backend/docs/`.
 | 19 | Voice chat ruangan privat (LiveKit) | `VoiceChatService` (foreground, proses utama, notifikasi CallStyle Bisu/Tutup), `VoiceChatViewModel` (UDF, `PenyediaTokenVoice` injectable), `KlienVoice`/`KlienVoiceLivekit` (audio-only), `ApiUndangan.voiceToken`, panel pre-join `VoiceChatPanel` di `EventDetailSheet`, izin RECORD_AUDIO/FOREGROUND_SERVICE_MICROPHONE/POST_NOTIFICATIONS, ikon `ic_voice_*`, strings `voice_*` EN+ID | ⚠️ kode + test selesai; smoke 2 perangkat menunggu kredensial LiveKit |
 | 20 | Routing ruangan privat (Join Room → Unity) | `ScheduleEventItem.roomId` (dari `ruangan.idRuangan`), `Screen.ViewExhibit` arg opsional `?roomId=`, `UnityLauncher` extra `roomType` + reset `currentRoomJson = null`, `UnityBridge` memilih `/ruangan/{id}/room-dto` dan mengirim `OnRoomError` jika ditolak (anti bypass fallback publik); Join Room memicu gating waktu → izin mic → token spesifik `?undangan=` → voice service → viewer 3D privat | ⚠️ kode + test selesai; smoke menyusul setelah kredensial LiveKit |
 | 21 | Splash native + Intro pra-login | `core-splashscreen` + `Theme.VEN.Splash` + `ic_splash_logo.xml` + `installSplashScreen()`; `SplashScreen.kt` (logo, tagline, progress); `ui/screens/onboarding/Intro*` (`IntroScreen`/`IntroRoute`/`IntroViewModel`/`IntroUiState`/`IntroSlide`, `HorizontalPager`, Skip/Next); `OnboardingPreferences` + `StartDestinationResolver`; aset `intro_3d_exhibit.png` & `intro_meet_connect.png` (1024px transparan); string EN+ID | ✅ kode + 82/82 unit test + `assembleDebug`; ⚠️ smoke visual belum (emulator tidak tersambung) |
+| 22 | Komponen reusable `VexPopup` & migrasi dialog | `ui/components/ui/VexPopup.kt` (`VexPopup` & `VexPopupContainer`), token `Dimens.kt`, pop-up sukses ganti email & sandi di `SettingsScreen`, migrasi seluruh 6 `AlertDialog` (`SettingsScreen`, `AccountStatusScreen`, `ChatHistoryDrawer`, `PostsFeedScreen`, `ProfileScreen`, `RegisterScreen`) + string EN/ID + `DESIGN.md` v0.7.2 | ✅ `compileDebugKotlin`, 115/115 unit test, `assembleDebug` |
 
 ### 2.3 Artefak Pendukung
 
