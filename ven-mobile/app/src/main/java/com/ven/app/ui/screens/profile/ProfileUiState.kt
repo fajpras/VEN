@@ -2,29 +2,19 @@ package com.ven.app.ui.screens.profile
 
 import androidx.annotation.DrawableRes
 import androidx.compose.runtime.Immutable
-import androidx.compose.ui.graphics.ImageBitmap
 import com.ven.app.ui.components.feature.MediaGridItem
 import com.ven.app.ui.screens.explore.PostsFeedItem
 
-/**
- * Tab pilihan pada halaman Profil.
- */
 enum class ProfileTab {
     Posts,
     Exhibits,
 }
 
-/**
- * Data keahlian / skill pengguna.
- */
 @Immutable
 data class Skill(
     val label: String,
 )
 
-/**
- * Data profil pengguna.
- */
 @Immutable
 data class Profile(
     val username: String,
@@ -33,18 +23,23 @@ data class Profile(
     val exhibitCount: Int,
     val skills: List<Skill>,
     val bio: String,
-    val email: String,
-    val phone: String,
+    val email: String = "",
+    val phone: String = "",
+    val avatarUrl: String? = null,
     @param:DrawableRes val avatarRes: Int? = null,
-)
+) {
+    val formattedUsername: String
+        get() = when {
+            username.isBlank() -> ""
+            username.startsWith("@") -> username
+            else -> "@$username"
+        }
+}
 
-/**
- * UI State untuk [ProfileScreen].
- * Mengikuti arsitektur MVI/MVVM dan Unidirectional Data Flow.
- */
 @Immutable
 data class ProfileUiState(
     val isLoading: Boolean = false,
+    val isRefreshing: Boolean = false,
     val isOwnProfile: Boolean = true,
     val profile: Profile? = null,
     val selectedTab: ProfileTab = ProfileTab.Posts,
@@ -52,7 +47,6 @@ data class ProfileUiState(
     val exhibits: List<MediaGridItem> = emptyList(),
     val feedPosts: List<PostsFeedItem> = emptyList(),
     val isSkillSheetOpen: Boolean = false,
-    val avatarBitmap: ImageBitmap? = null,
     val errorMessage: String? = null,
 ) {
     val visibleSkills: List<Skill>

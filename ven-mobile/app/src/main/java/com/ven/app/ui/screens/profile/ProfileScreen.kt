@@ -1,18 +1,14 @@
 package com.ven.app.ui.screens.profile
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -42,7 +38,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -52,26 +47,24 @@ import androidx.compose.ui.unit.dp
 import com.ven.app.R
 import com.ven.app.ui.components.feature.MediaGridItem
 import com.ven.app.ui.components.feature.MediaGridTile
+import com.ven.app.ui.components.feature.ProfileHeader
+import com.ven.app.ui.components.feature.ProfileSkillsBottomSheet
 import com.ven.app.ui.components.layout.AppScaffold
 import com.ven.app.ui.components.layout.VexTopBar
-import com.ven.app.ui.components.ui.Avatar
-import com.ven.app.ui.components.ui.AvatarSize
 import com.ven.app.ui.components.ui.VexBottomSheet
-import com.ven.app.ui.components.ui.VexCounterChip
-import com.ven.app.ui.components.ui.VexIconTabs
 import com.ven.app.ui.components.ui.VexPopup
 import com.ven.app.ui.components.ui.VexPopupTone
-import com.ven.app.ui.components.ui.VexSkillChip
 import com.ven.app.ui.icons.VexIcon
 import com.ven.app.ui.icons.VexIcons
 import com.ven.app.ui.navigation.BottomNavTab
 import com.ven.app.ui.theme.ThemeMode
 import com.ven.app.ui.theme.VexAspect
 import com.ven.app.ui.theme.VexRadius
+import com.ven.app.ui.theme.VexSize
 import com.ven.app.ui.theme.VexSpace
 import com.ven.app.ui.theme.VexTheme
 
-@OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProfileScreen(
     uiState: ProfileUiState,
@@ -88,7 +81,6 @@ fun ProfileScreen(
     onDeleteExhibitClick: ((String) -> Unit)? = null,
 ) {
     val colors = VexTheme.colors
-    val uriHandler = LocalUriHandler.current
     val profile = uiState.profile
     var actionTargetExhibit by remember { mutableStateOf<MediaGridItem?>(null) }
     var deleteConfirmExhibit by remember { mutableStateOf<MediaGridItem?>(null) }
@@ -99,7 +91,7 @@ fun ProfileScreen(
         modifier = modifier,
         topBar = {
             VexTopBar.Profile(
-                username = profile?.username.orEmpty(),
+                username = profile?.formattedUsername.orEmpty(),
                 onCreateClick = onCreateClick,
                 onMenuClick = onMenuClick,
             )
@@ -148,9 +140,12 @@ fun ProfileScreen(
                     ProfileTab.Posts -> uiState.posts
                     ProfileTab.Exhibits -> uiState.exhibits
                 }
+                val skillLabels = remember(uiState.allSkills) {
+                    uiState.allSkills.map { it.label }
+                }
 
                 PullToRefreshBox(
-                    isRefreshing = uiState.isLoading,
+                    isRefreshing = uiState.isRefreshing,
                     onRefresh = onRetryClick,
                     modifier = Modifier
                         .fillMaxSize()
@@ -163,307 +158,82 @@ fun ProfileScreen(
                         verticalArrangement = Arrangement.spacedBy(2.dp),
                         contentPadding = PaddingValues(bottom = VexSpace.s6),
                     ) {
-                    // -----------------------------------------------------
-                    // Item Span Penuh: Header Profil, Bio, Kontak & Tabs
-                    // -----------------------------------------------------
-                    item(span = { GridItemSpan(maxLineSpan) }) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .background(colors.bg)
-                                .padding(horizontal = VexSpace.s6, vertical = VexSpace.s4),
-                        ) {
-                            // Baris 1: Avatar besar + Nama & Statistik berdampingan
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Avatar(
-                                    initials = profile.username,
-                                    size = AvatarSize.Lg,
-                                    imageRes = profile.avatarRes,
-                                    imageBitmap = uiState.avatarBitmap,
-                                    contentDescription = profile.fullName,
-                                )
-
-                                Row(
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .padding(start = VexSpace.s4),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                ) {
-                                    Text(
-                                        text = profile.fullName,
-                                        style = MaterialTheme.typography.titleMedium.copy(
-                                            fontWeight = FontWeight.SemiBold,
-                                        ),
-                                        color = colors.text,
-                                        maxLines = 2,
-                                        modifier = Modifier.weight(1f),
-                                    )
-
-                                    Row(
-                                        horizontalArrangement = Arrangement.spacedBy(VexSpace.s5),
-                                    ) {
-                                        ProfileStat(
-                                            value = profile.postCount,
-                                            label = stringResource(R.string.profile_stat_posts),
-                                        )
-                                        ProfileStat(
-                                            value = profile.exhibitCount,
-                                            label = stringResource(R.string.profile_stat_exhibits),
-                                        )
-                                    }
-                                }
-                            }
-
-                            // Deskripsi/bio pengguna (tanpa label "Deskripsi")
-                            if (profile.bio.isNotBlank()) {
-                                Spacer(modifier = Modifier.height(VexSpace.s4))
-                                Text(
-                                    text = profile.bio,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = colors.text,
-                                )
-                            }
-
-                            Spacer(modifier = Modifier.height(VexSpace.s4))
-
-                            // Baris 2: Skill Chips — warna seragam, turun baris bila penuh
-                            FlowRow(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(VexSpace.s2),
-                                verticalArrangement = Arrangement.spacedBy(VexSpace.s2),
-                            ) {
-                                uiState.visibleSkills.forEach { skill ->
-                                    VexSkillChip(
-                                        text = skill.label,
-                                        categoryColor = colors.primary,
-                                        iconRes = null,
-                                        onClick = { onSkillSheetToggle(true) },
-                                    )
-                                }
-
-                                if (uiState.extraSkillCount > 0) {
-                                    VexCounterChip(
-                                        count = uiState.extraSkillCount,
-                                        onClick = { onSkillSheetToggle(true) },
-                                    )
-                                }
-                            }
-
-                            Spacer(modifier = Modifier.height(VexSpace.s4))
-
-                            // Baris 3: Tab Posts / Exhibits (di bawah skill, seperti desain)
-                            VexIconTabs(
-                                tabs = listOf(ProfileTab.Posts, ProfileTab.Exhibits),
+                        item(span = { GridItemSpan(maxLineSpan) }) {
+                            ProfileHeader(
+                                initials = profile.username.ifBlank { profile.fullName.ifBlank { "U" } },
+                                fullName = profile.fullName,
+                                postCount = profile.postCount,
+                                exhibitCount = profile.exhibitCount,
+                                skills = skillLabels,
+                                bio = profile.bio,
                                 selectedTab = uiState.selectedTab,
                                 onTabSelected = onProfileTabChange,
-                                iconFor = { tab, isSelected ->
-                                    when (tab) {
-                                        ProfileTab.Posts -> if (isSelected) VexIcons.Tab.Posts.filled else VexIcons.Tab.Posts.outline
-                                        ProfileTab.Exhibits -> if (isSelected) VexIcons.Tab.Exhibits.filled else VexIcons.Tab.Exhibits.outline
-                                    }
-                                },
-                                contentDescriptionFor = { tab ->
-                                    when (tab) {
-                                        ProfileTab.Posts -> stringResource(R.string.profile_tab_posts)
-                                        ProfileTab.Exhibits -> stringResource(R.string.profile_tab_exhibits)
-                                    }
-                                },
+                                avatarRes = profile.avatarRes,
+                                avatarUrl = profile.avatarUrl,
+                                maxVisibleSkills = ProfileUiState.MAX_VISIBLE_SKILLS,
+                                onSkillsClick = { onSkillSheetToggle(true) },
                             )
+                        }
 
-                            Spacer(modifier = Modifier.height(VexSpace.s4))
-
-                            // Kartu kontak: garis tipis dengan aksen pink di sisi kiri
-                            if (profile.email.isNotBlank() || profile.phone.isNotBlank()) {
+                        if (currentMediaItems.isNotEmpty()) {
+                            val isExhibits = uiState.selectedTab == ProfileTab.Exhibits
+                            items(
+                                items = currentMediaItems,
+                                key = { it.id },
+                                span = {
+                                    if (isExhibits) GridItemSpan(maxLineSpan) else GridItemSpan(1)
+                                },
+                            ) { item ->
+                                MediaGridTile(
+                                    item = item,
+                                    onClick = {
+                                        if (isExhibits && (onEditExhibitInfoClick != null || onEditExhibit3dClick != null || onDeleteExhibitClick != null)) {
+                                            actionTargetExhibit = item
+                                        } else {
+                                            onMediaClick(item)
+                                        }
+                                    },
+                                    aspectRatio = if (isExhibits) (16f / 9f) else VexAspect.poster,
+                                    modifier = if (isExhibits) {
+                                        Modifier
+                                            .fillMaxWidth()
+                                            .padding(horizontal = VexSpace.s1, vertical = VexSpace.s1)
+                                    } else {
+                                        Modifier
+                                    },
+                                )
+                            }
+                        } else {
+                            item(span = { GridItemSpan(maxLineSpan) }) {
                                 Box(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .border(
-                                            width = 1.dp,
-                                            color = colors.border,
-                                            shape = RoundedCornerShape(VexRadius.md),
-                                        )
-                                        .clip(RoundedCornerShape(VexRadius.md)),
+                                        .height(160.dp),
+                                    contentAlignment = Alignment.Center,
                                 ) {
-                                    Row(modifier = Modifier.fillMaxWidth()) {
-                                        Box(
-                                            modifier = Modifier
-                                                .width(3.dp)
-                                                .fillMaxHeight()
-                                                .background(colors.primaryText),
-                                        )
-
-                                        Column(
-                                            modifier = Modifier
-                                                .weight(1f)
-                                                .padding(
-                                                    vertical = VexSpace.s2,
-                                                    horizontal = VexSpace.s3,
-                                                ),
-                                        ) {
-                                            if (profile.email.isNotBlank()) {
-                                                Row(
-                                                    modifier = Modifier
-                                                        .fillMaxWidth()
-                                                        .clickable {
-                                                            runCatching { uriHandler.openUri("mailto:${profile.email}") }
-                                                        }
-                                                        .padding(vertical = VexSpace.s1),
-                                                    verticalAlignment = Alignment.CenterVertically,
-                                                    horizontalArrangement = Arrangement.spacedBy(VexSpace.s3),
-                                                ) {
-                                                    VexIcon(
-                                                        id = VexIcons.SettingsEmail,
-                                                        contentDescription = stringResource(R.string.profile_email_label),
-                                                        size = 18.dp,
-                                                        tint = colors.primaryText,
-                                                    )
-                                                    Column(modifier = Modifier.weight(1f)) {
-                                                        Text(
-                                                            text = stringResource(R.string.profile_email_label),
-                                                            style = MaterialTheme.typography.bodySmall,
-                                                            color = colors.primaryText,
-                                                        )
-                                                        Text(
-                                                            text = profile.email,
-                                                            style = MaterialTheme.typography.bodyMedium,
-                                                            color = colors.text,
-                                                        )
-                                                    }
-                                                }
-                                            }
-
-                                            if (profile.phone.isNotBlank()) {
-                                                Row(
-                                                    modifier = Modifier
-                                                        .fillMaxWidth()
-                                                        .clickable {
-                                                            runCatching { uriHandler.openUri("tel:${profile.phone}") }
-                                                        }
-                                                        .padding(vertical = VexSpace.s1),
-                                                    verticalAlignment = Alignment.CenterVertically,
-                                                    horizontalArrangement = Arrangement.spacedBy(VexSpace.s3),
-                                                ) {
-                                                    VexIcon(
-                                                        id = VexIcons.ContactPhone,
-                                                        contentDescription = stringResource(R.string.profile_phone_label),
-                                                        size = 18.dp,
-                                                        tint = colors.primaryText,
-                                                    )
-                                                    Column(modifier = Modifier.weight(1f)) {
-                                                        Text(
-                                                            text = stringResource(R.string.profile_phone_label),
-                                                            style = MaterialTheme.typography.bodySmall,
-                                                            color = colors.primaryText,
-                                                        )
-                                                        Text(
-                                                            text = profile.phone,
-                                                            style = MaterialTheme.typography.bodyMedium,
-                                                            color = colors.text,
-                                                        )
-                                                    }
-                                                }
-                                            }
-                                        }
+                                    val emptyText = when (uiState.selectedTab) {
+                                        ProfileTab.Posts -> stringResource(R.string.profile_empty_posts)
+                                        ProfileTab.Exhibits -> stringResource(R.string.profile_empty_exhibits)
                                     }
+                                    Text(
+                                        text = emptyText,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = colors.textMuted,
+                                        textAlign = TextAlign.Center,
+                                    )
                                 }
-                            }
-                        }
-                    }
-
-                    // -----------------------------------------------------
-                    // Media Items (Poster Grid 3 Kolom untuk Posts, Full Banner 16:9 untuk Exhibits)
-                    // -----------------------------------------------------
-                    if (currentMediaItems.isNotEmpty()) {
-                        val isExhibits = uiState.selectedTab == ProfileTab.Exhibits
-                        items(
-                            items = currentMediaItems,
-                            key = { it.id },
-                            span = {
-                                if (isExhibits) GridItemSpan(maxLineSpan) else GridItemSpan(1)
-                            },
-                        ) { item ->
-                            MediaGridTile(
-                                item = item,
-                                onClick = {
-                                    if (isExhibits && (onEditExhibitInfoClick != null || onEditExhibit3dClick != null || onDeleteExhibitClick != null)) {
-                                        actionTargetExhibit = item
-                                    } else {
-                                        onMediaClick(item)
-                                    }
-                                },
-                                aspectRatio = if (isExhibits) (16f / 9f) else VexAspect.poster,
-                                modifier = if (isExhibits) {
-                                    Modifier
-                                        .fillMaxWidth()
-                                        .padding(horizontal = 4.dp, vertical = 4.dp)
-                                } else {
-                                    Modifier
-                                },
-                            )
-                        }
-                    } else {
-                        item(span = { GridItemSpan(maxLineSpan) }) {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(180.dp),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                val emptyText = when (uiState.selectedTab) {
-                                    ProfileTab.Posts -> stringResource(R.string.profile_empty_posts)
-                                    ProfileTab.Exhibits -> stringResource(R.string.profile_empty_exhibits)
-                                }
-                                Text(
-                                    text = emptyText,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = colors.textMuted,
-                                )
                             }
                         }
                     }
                 }
             }
         }
-    }
 
         if (uiState.isSkillSheetOpen) {
-            VexBottomSheet(
+            ProfileSkillsBottomSheet(
+                skills = uiState.allSkills.map { it.label },
                 onDismissRequest = { onSkillSheetToggle(false) },
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = VexSpace.s6)
-                        .padding(bottom = VexSpace.s8)
-                        .navigationBarsPadding(),
-                ) {
-                    Text(
-                        text = stringResource(R.string.profile_skills_title),
-                        style = MaterialTheme.typography.titleLarge.copy(
-                            fontWeight = FontWeight.SemiBold,
-                        ),
-                        color = colors.text,
-                        modifier = Modifier.padding(bottom = VexSpace.s4),
-                    )
-
-                    FlowRow(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(VexSpace.s2),
-                        verticalArrangement = Arrangement.spacedBy(VexSpace.s2),
-                    ) {
-                        uiState.allSkills.forEach { skill ->
-                            VexSkillChip(
-                                text = skill.label,
-                                categoryColor = colors.primary,
-                                iconRes = null,
-                            )
-                        }
-                    }
-                }
-            }
+            )
         }
 
         actionTargetExhibit?.let { exhibit ->
@@ -586,7 +356,7 @@ private fun ProfileActionRow(
     ) {
         Box(
             modifier = Modifier
-                .size(40.dp)
+                .size(VexSize.avatarMd)
                 .clip(RoundedCornerShape(VexRadius.md))
                 .background(iconBgColor),
             contentAlignment = Alignment.Center,
@@ -595,7 +365,7 @@ private fun ProfileActionRow(
                 id = iconRes,
                 contentDescription = null,
                 tint = iconTint,
-                size = 20.dp,
+                size = VexSize.iconSm,
             )
         }
         Spacer(modifier = Modifier.width(VexSpace.s4))
@@ -607,33 +377,6 @@ private fun ProfileActionRow(
         )
     }
 }
-
-/** Satu blok statistik profil: angka di atas, label di bawah. */
-@Composable
-private fun ProfileStat(
-    value: Int,
-    label: String,
-) {
-    val colors = VexTheme.colors
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(
-            text = "$value",
-            style = MaterialTheme.typography.titleMedium.copy(
-                fontWeight = FontWeight.Bold,
-            ),
-            color = colors.text,
-        )
-        Text(
-            text = label,
-            style = MaterialTheme.typography.bodyMedium,
-            color = colors.textMuted,
-        )
-    }
-}
-
-// ---------------------------------------------------------
-// Previews
-// ---------------------------------------------------------
 
 @Preview(name = "Profile Screen - Dark Mode", showBackground = true, backgroundColor = 0xFF1F1F1F)
 @Composable

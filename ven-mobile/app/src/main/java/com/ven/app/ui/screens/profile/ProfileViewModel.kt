@@ -1,7 +1,5 @@
 package com.ven.app.ui.screens.profile
 
-import android.graphics.BitmapFactory
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ven.app.data.api.ApiClient
@@ -10,19 +8,12 @@ import com.ven.app.data.api.ApiProfil
 import com.ven.app.ui.components.feature.MediaGridItem
 import com.ven.app.ui.screens.explore.PostsFeedItem
 import com.ven.app.util.DateFormatter
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import java.net.HttpURLConnection
 import java.net.URI
-import java.net.URL
 
-/**
- * Memuat data profil pemilik akun beserta minat dan jumlah karyanya.
- */
 class ProfileViewModel : ViewModel() {
 
     private val _uiState = MutableStateFlow(ProfileUiState(isLoading = true))
@@ -31,7 +22,11 @@ class ProfileViewModel : ViewModel() {
     fun muat() {
         viewModelScope.launch {
             _uiState.update {
-                it.copy(isLoading = it.profile == null, errorMessage = null)
+                it.copy(
+                    isLoading = it.profile == null,
+                    isRefreshing = it.profile != null,
+                    errorMessage = null,
+                )
             }
 
             val profil = ApiProfil.profil()
@@ -47,6 +42,10 @@ class ProfileViewModel : ViewModel() {
             }
 
             val pengguna = profil.getOrThrow()
+            val normalizedAvatarUrl = pengguna.fotoProfil
+                ?.takeIf { it.isNotBlank() }
+                ?.let { normalisasiUrl(it) }
+
             val profile = Profile(
                 username = pengguna.namaPanggilan.orEmpty(),
                 fullName = pengguna.nama.orEmpty(),
@@ -56,6 +55,7 @@ class ProfileViewModel : ViewModel() {
                 bio = pengguna.deskripsi.orEmpty(),
                 email = pengguna.email.orEmpty(),
                 phone = pengguna.nomorHp.orEmpty(),
+                avatarUrl = normalizedAvatarUrl,
             )
 
             val rawKarya = ApiProfil.listKaryaMilikku().getOrDefault(emptyList())
@@ -82,7 +82,7 @@ class ProfileViewModel : ViewModel() {
                     id = k.idKarya,
                     username = if (authorName.startsWith("@")) authorName else "@$authorName",
                     userId = pengguna.idPengguna,
-                    userAvatarUrl = pengguna.fotoProfil,
+                    userAvatarUrl = normalizedAvatarUrl,
                     title = k.judul,
                     timestampText = DateFormatter.formatRelativeTime(k.createdAt),
                     description = k.deskripsi ?: "",
@@ -96,6 +96,7 @@ class ProfileViewModel : ViewModel() {
             _uiState.update {
                 it.copy(
                     isLoading = false,
+                    isRefreshing = false,
                     profile = profile,
                     posts = posts,
                     exhibits = exhibits,
@@ -103,8 +104,6 @@ class ProfileViewModel : ViewModel() {
                     errorMessage = null,
                 )
             }
-
-            muatAvatar(pengguna.fotoProfil)
         }
     }
 
@@ -127,52 +126,34 @@ class ProfileViewModel : ViewModel() {
     private fun tampilkanGagal(pesan: String) {
         _uiState.update {
             if (it.profile != null) {
-                it.copy(isLoading = false, errorMessage = null)
+                it.copy(isLoading = false, isRefreshing = false, errorMessage = null)
             } else {
-                it.copy(isLoading = false, errorMessage = pesan)
+                it.copy(isLoading = false, isRefreshing = false, errorMessage = pesan)
             }
         }
     }
 
-    private suspend fun muatAvatar(url: String?) {
-        if (url.isNullOrBlank()) return
+    companion object {
+        // Photo URLs saved via local dev requests may contain 127.0.0.1/localhost;
+        // rewrite the host to the active API base URL so devices/emulators can reach it.
+        internal fun normalisasiUrl(url: String, baseUrl: String = ApiClient.getBaseUrl()): String {
+            val asal = runCatching { URI(url) }.getOrNull() ?: return url
+            if (asal.host != "127.0.0.1" && asal.host != "localhost") return url
 
-        val bitmap = withContext(Dispatchers.IO) {
-            runCatching {
-                val koneksi = URL(normalisasiUrl(url)).openConnection() as HttpURLConnection
-                koneksi.connectTimeout = 5000
-                koneksi.readTimeout = 5000
-                koneksi.inputStream.use {
-                    BitmapFactory.decodeStream(it)?.asImageBitmap()
-                }
-            }.getOrNull()
+            val dasar = runCatching { URI(baseUrl) }.getOrNull() ?: return url
+            val host = dasar.host ?: return url
+
+            return runCatching {
+                URI(
+                    asal.scheme ?: dasar.scheme,
+                    null,
+                    host,
+                    if (dasar.port > 0) dasar.port else -1,
+                    asal.path,
+                    asal.query,
+                    asal.fragment,
+                ).toString()
+            }.getOrDefault(url)
         }
-
-        _uiState.update { it.copy(avatarBitmap = bitmap) }
-    }
-
-    /**
-     * URL foto bisa dibuat dari host request (mis. 127.0.0.1 saat diunggah
-     * lewat curl). Dari emulator/perangkat, host tersebut harus mengikuti
-     * alamat API yang sedang dipakai aplikasi.
-     */
-    private fun normalisasiUrl(url: String): String {
-        val asal = runCatching { URI(url) }.getOrNull() ?: return url
-        if (asal.host != "127.0.0.1" && asal.host != "localhost") return url
-
-        val dasar = runCatching { URI(ApiClient.getBaseUrl()) }.getOrNull() ?: return url
-        val host = dasar.host ?: return url
-
-        return runCatching {
-            URI(
-                asal.scheme ?: dasar.scheme,
-                null,
-                host,
-                if (dasar.port > 0) dasar.port else -1,
-                asal.path,
-                asal.query,
-                asal.fragment,
-            ).toString()
-        }.getOrDefault(url)
     }
 }

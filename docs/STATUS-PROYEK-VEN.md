@@ -1,10 +1,18 @@
 # Status Proyek VEN — Daftar Modul, Verifikasi, dan Kendala
 
-> **Tanggal verifikasi:** 30 November 2026
+> **Tanggal verifikasi:** 1 Desember 2026
 >
 > **Branch aktif:** `main`
 >
-> **Commit terakhir:** commit ini (Komponen reusable `VexPopup`/`VexPopupContainer`, pop-up sukses Settings, migrasi 6 `AlertDialog`, dan update `DESIGN.md` v0.7.2); baseline sebelumnya `f5587a8`.
+> **Commit terakhir:** commit ini (Sinkronisasi desain `ProfileScreen` & `UserProfileDetailScreen` via `ProfileHeader`, penghapusan kartu kontak di profil utama, dan routing klik profil sendiri ke tab Profil); baseline sebelumnya `58cc536`.
+>
+> **Perubahan 1 Desember 2026 (Sinkronisasi Desain Profil Pribadi dengan UserProfileDetailScreen & Routing Klik Profil Sendiri):**
+> - **Android (`ven-mobile`):**
+>   - **Komponen Header Bersama (`ProfileHeader.kt`):** Mengekstrak `ProfileHeader` dan `ProfileSkillsBottomSheet` di `ui/components/feature/ProfileHeader.kt` agar dipakai bersama oleh `ProfileScreen` dan `UserProfileDetailScreen` — menyamakan susunan nama lengkap di atas statistik `Posts`/`Exhibits`, urutan *Skill Chips* di atas *Bio*, pewarnaan per kategori dari `CategoryColorMap` dengan ikon bintang default (`ic_category_star`), indikator `+N` (`VexCounterChip`) + bottom sheet keahlian lengkap, serta menghapus kotak kartu kontak berbingkai dari halaman utama profil pribadi.
+>   - **TopBar, State & Caching Avatar:** Mempertahankan `VexTopBar.Profile` (ikon *Settings* & `+` di kanan khusus profil pribadi) dengan format `@username` (`Profile.formattedUsername`), menambahkan `PullToRefreshBox` dan state `isRefreshing` pada `ProfileScreen` & `UserProfileDetailScreen`, serta mengganti unduhan manual `HttpURLConnection` di `ProfileViewModel` dengan `avatarUrl` ter-normalisasi yang terhubung ke cache 2-level `ImageCacheManager`.
+>   - **Navigasi Klik Profil Sendiri (`AppNavigation.kt`):** Menambahkan deteksi `isOwnUserId` sehingga klik avatar/username pada postingan atau akun milik sendiri di Home, Explore, maupun Posts Feed langsung mengarah ke tab `BottomNavTab.Profile` (`ProfileScreen`), bukan membuka mode pengunjung `UserProfileDetailScreen`.
+>   - **Dokumentasi & Pengujian:** Menambahkan `ProfileUiStateTest.kt` (4 unit test baru) dan menyelaraskan `ven-mobile/docs/DESIGN.md` (v0.7.3: §8.7 & Changelog).
+> - **Verifikasi:** `.\gradlew.bat :app:compileDebugKotlin :app:testDebugUnitTest :app:assembleDebug` sukses (`BUILD SUCCESSFUL`); unit test Android **119/119 lulus (0 failure, 0 error, 0 skipped)**; `git diff --check` bersih.
 >
 > **Perubahan 30 November 2026 (Komponen Reusable VexPopup, Pop-up Sukses Settings & Migrasi Dialog):**
 > - **Android (`ven-mobile`):**
@@ -17,17 +25,6 @@
 > - **Backend (`backend-api/backend`):** `PencarianController` memvalidasi `kategori[]`, `exclude`, dan `refresh`; Discovery karya/pameran mendukung konten di luar kategori minat pengguna (fallback semua kategori bila kosong); tanpa filter keyword tetap lintas kategori, dengan filter hasil keyword dibatasi ke kategori terpilih; filter eksplisit mengalahkan aturan luar-minat; `tipe=pameran` mendukung filter kategori melalui karya. Respons pameran kini menyertakan `kategori` perwakilan dari karya pertama (bukan `tipe`).
 > - **Android (`ven-mobile`):** `ExploreViewModel` memuat kategori dari API (fallback 14 kategori), mengirim filter saat sheet ditutup, memuat karya Discovery, menyimpan riwayat query nyata (`ExploreHistoryPreferences`, maks 10), menghapus fallback hasil kosong ke Discovery, serta menampilkan state loading/error/empty. Discovery kembali berupa grid karya 3 kolom tanpa seksi pameran; badge kategori di kartu dihapus sehingga kartu hanya menampilkan gambar/judul; `ExploreScreen` menambahkan submit keyboard SearchBar dan tombol filter tetap tampil saat pencarian aktif. `selectedCategories` kini dikirim sebagai `kategori[]` (key ber-bracket agar diparse Laravel sebagai array) pada `searchSemua`, `searchKarya`, dan `searchPameran`; menutup sheet saat hasil aktif mengulang pencarian dengan filter terbaru.
 > - **Verifikasi:** PHPUnit `PencarianTest` + `PencarianDiscoveryTest` **19/19 lulus (83 assertions)**; suite penuh backend **146 test (136 lulus, 10 gagal non-Explore)**. Android `:app:testDebugUnitTest --offline` **115/115 lulus**; `:app:compileDebugKotlin` dan `:app:assembleDebug` sukses. Smoke emulator: Discovery/Home/Profil tanpa badge kategori (gambar/judul saja); filter `3D` + keyword `robot` berhasil menampilkan hasil tanpa error.
->
-> **Perubahan 27 November 2026 (Perbaikan Fitur Penjadwalan, Undangan Diskusi, Jendela Sesi 15 Menit & Proteksi Ruangan Privat):**
-> - **Backend (`backend-api/backend`):**
->   - Timezone & Database: Normalisasi penyimpanan `waktu` undangan ke UTC (`CarbonImmutable::parse()->utc()`) untuk mengatasi pergeseran jam lokal, penambahan kolom `alasan` via migrasi pada `undangan`, validasi `AjukanUndanganRequest` & `TanggapiUndanganRequest` dengan guard jadwal lampau (HTTP 409) dan penolakan bentrok sesi < 60 menit (HTTP 409).
->   - Jendela Sesi & Otorisasi: Implementasi `JendelaSesi` (-15m s.d. +15m) dan `PenjagaAksesRuangan` untuk `room-dto` dan Edgegap server (`/api/room-server/{roomKey}` & `/api/ruangan/{id}/server`); `LayananTokenVoice` mendukung query `?undangan=` untuk pemilihan sesi spesifik; `PameranController::storeRuangan` idempoten via `firstOrCreate`.
->   - Scheduled Command: `ven:kedaluwarsakan-undangan` (`KedaluwarsakanUndangan.php`) dijadwalkan tiap 5 menit untuk menandai undangan `diproses` yang terlewat > 15 menit menjadi `ditolak` dengan alasan terstruktur.
-> - **Android (`ven-mobile`):**
->   - Formatting & Waktu: `DateFormatter` mendukung parsing offset ISO 8601 (`+07:00` / `Z`), utilitas `isPastWithGrace` dan `isWithinSessionWindow`; `RequestMeetingViewModel` mengirim waktu dengan `ISO_OFFSET_DATE_TIME` dan menginjeksi clock; kalender menonaktifkan (`isEnabled = false`) tanggal lampau.
->   - Schedule State & UI: Paginasi `loadMore()`, sorting berbasis waktu (approved/waiting urut naik, riwayat urut turun), toleransi 15 menit ke tab riwayat, auto-refresh 60 detik & tick 30 detik; Join Room dipagari `isJoinable` (hanya aktif dalam jendela sesi); `EventDetailSheet` menampilkan hint jendela sesi, alasan penolakan/kedaluwarsa, dan tombol salin kode sesi (tautan).
->   - Integrasi Unity & Voice: `UnityLauncher` me-reset `UnityBridge.currentRoomJson = null` dan menghapus pre-populasi mock; `UnityBridge` mengirim `OnRoomError` jika ruangan privat ditolak (mencegah bypass fallback publik); `VoiceChatViewModel` dan `ApiUndangan` meneruskan `idUndangan` ke endpoint voice token.
-> - **Verifikasi:** PHPUnit backend (`DiskusiUndanganTest`, `DiskusiVoiceTest`, `DiskusiRuanganRoomDtoTest`, `EdgegapServerTest`, `KedaluwarsakanUndanganTest`, `PameranRuanganTest`) **36/36 lulus (104 assertions)**; Android unit tests (`:app:testDebugUnitTest --offline`) **99/99 lulus (0 failure, 0 error)**.
 >
 > **Lingkungan:** Windows + Laragon, PHP 8.3.30, Laravel 13.34.0, MySQL, Android Gradle 9.6
 
@@ -51,9 +48,9 @@ Dokumen ini merangkum hasil audit langsung terhadap repositori: modul apa yang s
 | Smoke test API live | `artisan serve` + login `fajri@ven.test` | ✅ Login, `/api/pameran`, `/api/karya/rekomendasi`, `/api/profil`, `/api/pencarian`, `/api/ai/tanya`, `/api/undangan` merespons normal |
 | Admin Web Panel | `GET /admin/login` | ✅ HTTP 200 |
 | Audit Lighthouse (desktop & mobile) | `npx lighthouse https://VEN.test/ven/backend-api/backend/public/admin/login --preset=desktop` / `--form-factor=mobile` | ✅ **100/100/100/100** (Performance, Accessibility, Best Practices, SEO) pada kedua profil; FCP/LCP 0,23–0,87 s, TBT 0–61 ms, CLS 0; verifikasi 24 November 2026 |
-| Build Android | `.\gradlew.bat :app:compileDebugKotlin :app:testDebugUnitTest :app:assembleDebug` | ✅ **BUILD SUCCESSFUL** (verifikasi 30 November 2026) |
-| Artefak APK | `app/build/outputs/apk/debug/app-debug.apk` | ✅ Ada, 91.685.800 byte (~87,4 MB) |
-| Test Android | `.\gradlew.bat :app:testDebugUnitTest` | ✅ **115 test — 115 lulus** (0 failure, 0 error, 0 skipped) |
+| Build Android | `.\gradlew.bat :app:compileDebugKotlin :app:testDebugUnitTest :app:assembleDebug` | ✅ **BUILD SUCCESSFUL** (verifikasi 1 Desember 2026) |
+| Artefak APK | `app/build/outputs/apk/debug/app-debug.apk` | ✅ Ada, 92.792.787 byte (~88,5 MB) |
+| Test Android | `.\gradlew.bat :app:testDebugUnitTest` | ✅ **119 test — 119 lulus** (0 failure, 0 error, 0 skipped) |
 | Audit & perapian koding bersih | `git diff --check` + build/test | ✅ Tidak ada `dd/dump`, `!!`, `TODO/FIXME`, import tak terpakai, atau logging debug di rilis; struktur `Route`/`Screen` dipisah sesuai konvensi |
 
 **Catatan lingkungan:** perintah `php` tidak tersedia di PATH. Gunakan path Laragon:
@@ -95,7 +92,7 @@ Dokumentasi teknis: `backend-api/backend/docs/`.
 | 2 | Onboarding minat | `InterestViewModel` → `ApiProfil.kategori()` / `minat()` | ✅ |
 | 3 | Home feed & rekomendasi | `HomeViewModel` → `ApiHome` (`karya/rekomendasi`, `pameran/rekomendasi`), pull-to-refresh, double-tap tab | ✅ |
 | 4 | Explore & pencarian | `ExploreViewModel` → `ApiPencarian`; Discovery hanya karya di luar minat (fallback semua), filter kategori, riwayat query persisten, grid 3 kolom | ✅ |
-| 5 | Profil & User Profile | `ProfileUiState` → `ApiProfil` (profil, jumlah karya/pameran, karya milik) | ✅ |
+| 5 | Profil & User Profile | `ProfileScreen` & `UserProfileDetailScreen` memakai komponen bersama `ProfileHeader` + `ProfileSkillsBottomSheet` (`CategoryColorMap`, `+N` counter chip, pull-to-refresh, tanpa kartu kontak di profil utama); klik profil sendiri di Home/Explore/Feed langsung ke tab `Profile` | ✅ |
 | 6 | Settings akun | Ganti email (+ pop-up sukses `VexPopup`), ganti kata sandi (+ pop-up sukses `VexPopup`), status akun, tema gelap/terang | ✅ |
 | 7 | Buat pameran (template & info) | `CreateExhibitViewModel`, upload banner via `ApiPameran` | ✅ |
 | 8 | Viewer 3D Unity | `UnityLoadingScreen` + `UnityLauncher` + endpoint `room-dto`, fallback DTO anti black screen (room Template01 berjalan); editor 3D lewat `Screen.CreateExhibitEditor` → `UnityLoadingScreen` | ✅ kolom `objek.id_pameran` sudah ada di `ven`, `room-dto` live berjalan |
@@ -106,7 +103,7 @@ Dokumentasi teknis: `backend-api/backend/docs/`.
 | 13 | Request Meeting (UC-17) | `RequestMeetingViewModel` → `ApiUndangan.createUndangan`, format ISO_OFFSET_DATE_TIME, pembatasan kalender hari lampau (`isEnabled = false`), validasi waktu lampau berbasis clock, input jam/menit/AM-PM, catatan | ✅ |
 | 14 | Riwayat Undangan di Settings | `HistoryScreen` tersambung ke `ScheduleViewModel` (menampilkan riwayat undangan riil dari API) | ✅ |
 | 15 | Penguatan keamanan mobile | `util/SecurePrefs` (AES-256-GCM AndroidKeyStore) + `SessionManager` terenkripsi; `ApiClient` logging BODY hanya debug & `setBaseUrl` menolak non-HTTPS di release; `network_security_config.xml` (release HTTPS-only), `backup_rules`/`data_extraction_rules` mengecualikan `ven_auth_pref` & `ven_ai_chat_pref`, activity Unity `exported=false`, `proguard-rules.pro` siap (minify off), cooldown OTP registrasi | ✅ |
-| 16 | Polish UI & konsistensi design token | Tombol `VexButton.Outline` adaptif tema (perbaikan mode terang), `themes.xml` light/night (window background sesuai mode), `RequestMeetingScreen` memakai `VexTextArea` + loading state banner + spacing/typography token, token `accentWarning` baru, warna hardcode dihapus dari `CarouselExhibitions`/`CreateOptionsBottomSheet`; pill kategori `VexSkillChip` memakai latar tint transparan dan aksen warna kategori adaptif tema; pill kategori pada kartu feed (`PostCard`) dihapus; kartu feed ditata ulang bergaya Instagram (header, aksi bawah media, caption paragraf); halaman profil ditata ulang (top bar kanan, tab Posts/Exhibits, pill keahlian seragam & wrap, kontak interaktif + divider, tombol Edit/Share Profile); form edit profil diperbaiki padding & label-nya | ✅ |
+| 16 | Polish UI & konsistensi design token | Tombol `VexButton.Outline` adaptif tema (perbaikan mode terang), `themes.xml` light/night (window background sesuai mode), `RequestMeetingScreen` memakai `VexTextArea` + loading state banner + spacing/typography token, token `accentWarning` baru, warna hardcode dihapus dari `CarouselExhibitions`/`CreateOptionsBottomSheet`; pill kategori `VexSkillChip` memakai latar tint transparan dan aksen warna kategori adaptif tema; pill kategori pada kartu feed (`PostCard`) dihapus; kartu feed ditata ulang bergaya Instagram (header, aksi bawah media, caption paragraf); halaman profil pribadi & publik diselaraskan via `ProfileHeader` (top bar kanan pada profil pribadi, susunan nama di atas statistik, pill keahlian per kategori `CategoryColorMap` di atas bio, tanpa kotak kontak di bawah tab); form edit profil diperbaiki padding & label-nya | ✅ |
 | 17 | Buat Post / unggah karya | `CreatePostRoute.kt` (picker foto/video nyata, validasi MIME & ukuran 50 MB, cache `File`, pratinjau bitmap/thumbnail video), `CreatePostViewModel.kt` (state/eventUDF), `CreatePostScreen.kt` stateless 2 langkah, kategori dari `ApiProfil.kategori()`, unggah multipart via `ApiKarya.kt` ke `POST /api/karya`; deskripsi wajib. Tanpa kolom `tautan`/Product Link | ✅ |
 | 18 | Perubahan UI login (Daffa) | Field Boxed + label di Login/Register, `VexButtonShape.Boxed` pada tombol login/register/lupa sandi (default `Pill` untuk layar lain) lewat `VexButton.kt` | ✅ |
 | 19 | Voice chat ruangan privat (LiveKit) | `VoiceChatService` (foreground, proses utama, notifikasi CallStyle Bisu/Tutup), `VoiceChatViewModel` (UDF, `PenyediaTokenVoice` injectable), `KlienVoice`/`KlienVoiceLivekit` (audio-only), `ApiUndangan.voiceToken`, panel pre-join `VoiceChatPanel` di `EventDetailSheet`, izin RECORD_AUDIO/FOREGROUND_SERVICE_MICROPHONE/POST_NOTIFICATIONS, ikon `ic_voice_*`, strings `voice_*` EN+ID | ⚠️ kode + test selesai; smoke 2 perangkat menunggu kredensial LiveKit |
@@ -168,7 +165,7 @@ Dokumentasi teknis: `backend-api/backend/docs/`.
 - **Dummy data dihapus total** dari controller web admin (`AdminAccountController`, `AdminPostController`, `AdminExhibitionController`, `AdminLogController`) serta jalur production mobile — seluruh daftar menampilkan empty state asli saat data kosong.
 - **Belum selesai:** kredensial LiveKit (voice belum bisa diuji live), smoke test 2 perangkat untuk voice + ruangan privat, publish pameran dari editor Compose (alur mock `delay(800)`, dikembalikan sesuai keputusan pengguna), dan halaman Privacy Policy / Help yang masih placeholder. **Multiplayer realtime pameran utama** menunggu source Unity `.cs` di repo — rencananya Laravel Reverb untuk presence + posisi avatar; kontrak `UnityBridge` yang ada siap jadi titik sambung.
 - **Catatan integrasi Unity:** UnityPlayerGameActivity terbuka normal; `room-dto` live berjalan (fallback RoomDto hanya untuk pameran publik jika backend bermasalah, ruangan privat mengirim `OnRoomError`). Source `.cs` Unity tidak ada di repo (hanya binary `il2cpp`).
-- **Test Android:** **115/115 lulus** (0 failure, 0 error), termasuk 16 test baru `ExploreViewModelTest` (Discovery luar-minat, filter kategori, riwayat, loading/error, load more).
+- **Test Android:** **119/119 lulus** (0 failure, 0 error), termasuk `ProfileUiStateTest` dan `ExploreViewModelTest`.
 
 ---
 

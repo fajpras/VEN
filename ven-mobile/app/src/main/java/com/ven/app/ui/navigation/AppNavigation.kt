@@ -79,6 +79,12 @@ import com.ven.app.ui.screens.settings.VerifyEmailRoute
 import com.ven.app.ui.screens.splash.SplashScreen
 
 private const val SETTINGS_SUCCESS_POPUP_KEY = "settings_success_popup"
+private const val SELECT_HOME_TAB_KEY = "select_home_tab"
+
+internal fun isOwnUserId(clickedUserId: String, currentUserId: String?): Boolean {
+    if (clickedUserId.isBlank()) return false
+    return clickedUserId == "me" || (!currentUserId.isNullOrBlank() && clickedUserId == currentUserId)
+}
 
 @Composable
 fun AppNavHost(
@@ -106,6 +112,23 @@ fun AppNavHost(
     val createExhibitState by createExhibitViewModel.uiState.collectAsStateWithLifecycle()
     val forgotState by forgotViewModel.uiState.collectAsStateWithLifecycle()
     val changeEmailViewModel: ChangeEmailViewModel = viewModel()
+
+    val navigateToProfileOrOwnTab: (String) -> Unit = { clickedUserId ->
+        val currentUserId = sessionManager.getUser()?.idPengguna
+        if (isOwnUserId(clickedUserId, currentUserId)) {
+            runCatching {
+                navController.getBackStackEntry(Screen.Home.route)
+                    .savedStateHandle[SELECT_HOME_TAB_KEY] = BottomNavTab.Profile.name
+            }
+            if (!navController.popBackStack(Screen.Home.route, inclusive = false)) {
+                navController.navigate(Screen.Home.route) {
+                    launchSingleTop = true
+                }
+            }
+        } else if (clickedUserId.isNotBlank()) {
+            navController.navigate(Screen.UserProfile.createRoute(clickedUserId))
+        }
+    }
 
     LaunchedEffect(Unit) {
         forgotViewModel.events.collect { event ->
@@ -289,11 +312,24 @@ fun AppNavHost(
             )
         }
 
-        composable(Screen.Home.route) {
+        composable(Screen.Home.route) { homeBackStackEntry ->
+            val requestedTabName by homeBackStackEntry.savedStateHandle
+                .getStateFlow<String?>(SELECT_HOME_TAB_KEY, null)
+                .collectAsStateWithLifecycle()
+            val requestedTab = remember(requestedTabName) {
+                requestedTabName?.let { name ->
+                    runCatching { BottomNavTab.valueOf(name) }.getOrNull()
+                }
+            }
+
             MainHomeScreen(
                 homeViewModel = homeViewModel,
                 exploreViewModel = exploreViewModel,
                 initialTab = if (showExplore) BottomNavTab.Explore else BottomNavTab.Home,
+                requestedTab = requestedTab,
+                onRequestedTabConsumed = {
+                    homeBackStackEntry.savedStateHandle[SELECT_HOME_TAB_KEY] = null
+                },
                 onRequestMeetingClick = { postId ->
                     navController.navigate(Screen.RequestMeeting.createRoute(postId))
                 },
@@ -327,11 +363,7 @@ fun AppNavHost(
                 onNavigateToExhibitViewer = { id, roomId ->
                     navController.navigate(Screen.ViewExhibit.createRoute(id, roomId))
                 },
-                onNavigateToUserProfile = { userId ->
-                    if (userId.isNotBlank()) {
-                        navController.navigate(Screen.UserProfile.createRoute(userId))
-                    }
-                },
+                onNavigateToUserProfile = navigateToProfileOrOwnTab,
                 onNavigateToScheduleHistory = {
                     navController.navigate(Screen.SettingsHistory.route)
                 },
@@ -600,9 +632,7 @@ fun AppNavHost(
                     onView3dClick = { id ->
                         navController.navigate(Screen.ViewExhibit.createRoute(id))
                     },
-                    onUserClick = { clickedUserId ->
-                        navController.navigate(Screen.UserProfile.createRoute(clickedUserId))
-                    },
+                    onUserClick = navigateToProfileOrOwnTab,
                     onEditPostClick = { editPostId ->
                         navController.navigate(Screen.EditPost.createRoute(editPostId))
                     },
@@ -623,9 +653,7 @@ fun AppNavHost(
                         navController.navigate(Screen.ViewExhibit.createRoute(id))
                     },
                     initialPostId = postId.ifBlank { null },
-                    onUserClick = { clickedUserId ->
-                        navController.navigate(Screen.UserProfile.createRoute(clickedUserId))
-                    },
+                    onUserClick = navigateToProfileOrOwnTab,
                 )
             }
         }
@@ -902,6 +930,8 @@ fun MainHomeScreen(
     exploreViewModel: ExploreViewModel = viewModel(),
     uiState: HomeUiState = HomeUiState(),
     initialTab: BottomNavTab = BottomNavTab.Home,
+    requestedTab: BottomNavTab? = null,
+    onRequestedTabConsumed: () -> Unit = {},
     onRequestMeetingClick: (postId: String) -> Unit = {},
     onNavigateToSettings: () -> Unit = {},
     onNavigateToPostsFeed: (postId: String, userId: String) -> Unit = { _, _ -> },
@@ -914,6 +944,8 @@ fun MainHomeScreen(
     onNavigateToUserProfile: (userId: String) -> Unit = {},
     onNavigateToScheduleHistory: () -> Unit = {},
 ) {
+    val context = LocalContext.current
+    val sessionManager = remember { SessionManager.getInstance(context) }
     var currentTab by rememberSaveable { mutableStateOf(initialTab) }
     val homeListState = rememberLazyListState()
     val exploreGridState = rememberLazyGridState()
@@ -924,6 +956,22 @@ fun MainHomeScreen(
     val profileState by profileViewModel.uiState.collectAsStateWithLifecycle()
     val liveHomeState by homeViewModel.uiState.collectAsStateWithLifecycle()
     var isCreateSheetOpen by remember { mutableStateOf(false) }
+
+    LaunchedEffect(requestedTab) {
+        if (requestedTab != null) {
+            currentTab = requestedTab
+            onRequestedTabConsumed()
+        }
+    }
+
+    val handleUserClick: (String) -> Unit = { clickedUserId ->
+        val currentUserId = sessionManager.getUser()?.idPengguna
+        if (isOwnUserId(clickedUserId, currentUserId)) {
+            currentTab = BottomNavTab.Profile
+        } else if (clickedUserId.isNotBlank()) {
+            onNavigateToUserProfile(clickedUserId)
+        }
+    }
 
     LaunchedEffect(currentTab) {
         if (currentTab == BottomNavTab.Home && liveHomeState.posts.isEmpty() && !liveHomeState.isLoading) {
@@ -996,7 +1044,7 @@ fun MainHomeScreen(
                     onView3dClick = { pameranId -> pameranId?.let { onNavigateToExhibitViewer(it, null) } ?: onNavigateToExhibitViewer("tpl_small", null) },
                     onBannerClick = { eventId -> onNavigateToExhibitViewer(eventId, null) },
                     onLoadMore = homeViewModel::loadNextChunk,
-                    onUserClick = onNavigateToUserProfile,
+                    onUserClick = handleUserClick,
                 )
             }
             BottomNavTab.Schedule -> {
@@ -1037,7 +1085,7 @@ fun MainHomeScreen(
                     onRefresh = { exploreViewModel.muatUlang(filterSeen = true) },
                     onMediaClick = { media -> onNavigateToPostsFeed(media.id, "") },
                     onExhibitClick = { exhibit -> onNavigateToExhibitViewer(exhibit.id, null) },
-                    onAccountClick = onNavigateToUserProfile,
+                    onAccountClick = handleUserClick,
                     viewModel = exploreViewModel,
                 )
             }
