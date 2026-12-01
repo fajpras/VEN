@@ -18,12 +18,28 @@ data class AiChatHistoryEntry(
 )
 
 /**
+ * Tautan rekomendasi pameran/karya terverifikasi dari backend untuk dibuka langsung dari chat AI.
+ */
+data class AiRecommendationModel(
+    @SerializedName("tipe")
+    val tipe: String = "pameran",
+    @SerializedName("id")
+    val id: String = "",
+    @SerializedName("judul")
+    val judul: String = "",
+    @SerializedName("subjudul")
+    val subjudul: String = "",
+)
+
+/**
  * Model data request dan response untuk API AI Assistant (DESIGN.md §8.12.6).
  * Endpoint Laravel: POST /api/ai/tanya (throttled 10/min, Sanctum auth).
  */
 data class AiChatRequest(
     @SerializedName("pertanyaan")
     val pertanyaan: String,
+    @SerializedName("bahasa")
+    val bahasa: String = "id",
     @SerializedName("riwayat")
     val riwayat: List<AiChatHistoryEntry> = emptyList(),
 )
@@ -31,6 +47,13 @@ data class AiChatRequest(
 data class AiChatResponse(
     @SerializedName("jawaban")
     val jawaban: String? = null,
+    @SerializedName("rekomendasi")
+    val rekomendasi: List<AiRecommendationModel>? = null,
+)
+
+data class AiChatReply(
+    val jawaban: String,
+    val rekomendasi: List<AiRecommendationModel> = emptyList(),
 )
 
 interface ApiAiChatService {
@@ -45,10 +68,11 @@ object ApiAiChat {
         ApiClient.createService(ApiAiChatService::class.java)
     }
 
-    suspend fun tanya(
+    suspend fun tanyaDenganRekomendasi(
         pertanyaan: String,
         riwayat: List<AiChatHistoryEntry> = emptyList(),
-    ): Result<String> {
+        bahasa: String = "id",
+    ): Result<AiChatReply> {
         return try {
             val safeHistory = riwayat
                 .takeLast(6)
@@ -56,18 +80,31 @@ object ApiAiChat {
                     val cleaned = entry.teks.trim().take(1000)
                     if (cleaned.isEmpty()) null else entry.copy(teks = cleaned)
                 }
+            val safeLang = if (bahasa.lowercase().startsWith("en")) "en" else "id"
 
             val response = service.tanyaAi(
                 AiChatRequest(
                     pertanyaan = pertanyaan.trim().take(1000),
+                    bahasa = safeLang,
                     riwayat = safeHistory,
                 ),
             )
-            val jawaban = response.body()?.data?.jawaban
+            val data = response.body()?.data
+            val jawaban = data?.jawaban
             if (response.isSuccessful && jawaban != null) {
-                Result.success(jawaban)
+                Result.success(
+                    AiChatReply(
+                        jawaban = jawaban,
+                        rekomendasi = data.rekomendasi.orEmpty().filter { it.id.isNotBlank() && it.judul.isNotBlank() },
+                    ),
+                )
             } else if (response.code() == 429) {
-                Result.failure(Exception("Batas permintaan tercapai. Silakan coba beberapa saat lagi."))
+                val msg = if (safeLang == "en") {
+                    "Request limit reached. Please try again shortly."
+                } else {
+                    "Batas permintaan tercapai. Silakan coba beberapa saat lagi."
+                }
+                Result.failure(Exception(msg))
             } else {
                 val errorMsg = ApiClient.parseError(response.errorBody()?.string())
                 Result.failure(Exception(errorMsg))
@@ -76,4 +113,10 @@ object ApiAiChat {
             Result.failure(Exception(e.localizedMessage ?: "Tidak dapat terhubung ke asisten AI"))
         }
     }
+
+    suspend fun tanya(
+        pertanyaan: String,
+        riwayat: List<AiChatHistoryEntry> = emptyList(),
+        bahasa: String = "id",
+    ): Result<String> = tanyaDenganRekomendasi(pertanyaan, riwayat, bahasa).map { it.jawaban }
 }

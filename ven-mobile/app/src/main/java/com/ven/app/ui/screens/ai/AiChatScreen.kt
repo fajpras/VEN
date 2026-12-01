@@ -47,6 +47,8 @@ import kotlinx.coroutines.launch
 fun AiChatScreen(
     onTabSelected: (BottomNavTab) -> Unit,
     modifier: Modifier = Modifier,
+    onOpenExhibition: (String) -> Unit = {},
+    onOpenArtwork: (String) -> Unit = {},
     viewModel: AiChatViewModel = viewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsState()
@@ -59,6 +61,8 @@ fun AiChatScreen(
         onNewChat = viewModel::onNewChat,
         onSelectConversation = viewModel::onSelectConversation,
         onDeleteConversation = viewModel::onDeleteConversation,
+        onOpenExhibition = onOpenExhibition,
+        onOpenArtwork = onOpenArtwork,
         modifier = modifier,
     )
 }
@@ -73,6 +77,8 @@ fun AiChatScreenContent(
     onSelectConversation: (ChatConversation) -> Unit,
     onDeleteConversation: (String) -> Unit,
     modifier: Modifier = Modifier,
+    onOpenExhibition: (String) -> Unit = {},
+    onOpenArtwork: (String) -> Unit = {},
 ) {
     val colors = VexTheme.colors
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
@@ -167,7 +173,12 @@ fun AiChatScreenContent(
                                         }
 
                                         ChatSender.Ai -> {
-                                            ChatMessageAi(text = message.text)
+                                            ChatMessageAi(
+                                                text = message.text,
+                                                recommendations = message.recommendations,
+                                                onOpenExhibition = onOpenExhibition,
+                                                onOpenArtwork = onOpenArtwork,
+                                            )
                                         }
                                     }
                                 }

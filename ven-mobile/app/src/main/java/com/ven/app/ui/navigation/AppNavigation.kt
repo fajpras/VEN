@@ -703,6 +703,12 @@ fun AppNavHost(
                         BottomNavTab.Ai -> { }
                     }
                 },
+                onOpenExhibition = { exhibitId ->
+                    navController.navigate(Screen.ViewExhibit.createRoute(exhibitId))
+                },
+                onOpenArtwork = { artworkId ->
+                    navController.navigate(Screen.PostsFeed.createRoute(postId = artworkId))
+                },
             )
         }
 
@@ -1028,6 +1034,8 @@ fun MainHomeScreen(
             BottomNavTab.Ai -> {
                 AiChatScreen(
                     onTabSelected = { currentTab = it },
+                    onOpenExhibition = { exhibitId -> onNavigateToExhibitViewer(exhibitId, null) },
+                    onOpenArtwork = { artworkId -> onNavigateToPostsFeed(artworkId, "") },
                 )
             }
             BottomNavTab.Explore -> {

@@ -425,6 +425,13 @@
     <string name="ai_chat_delete_dialog_msg">This conversation will be permanently deleted. This action cannot be undone.</string>
     <string name="ai_chat_delete_confirm">Delete</string>
     <string name="ai_chat_delete_cancel">Cancel</string>
+    <string name="ai_chat_open_exhibition">Open 3D Exhibition</string>
+    <string name="ai_chat_open_artwork">View Artwork</string>
+    <string name="ai_chat_subtitle">Ask about artworks, exhibitions, or 3D virtual spaces in VEN</string>
+    <string name="ai_chat_suggestion_exhibitions">Popular exhibition recommendations</string>
+    <string name="ai_chat_suggestion_artworks">Find the best 3D artworks</string>
+    <string name="ai_chat_suggestion_create">How to create a virtual exhibition</string>
+    <string name="ai_chat_service_unavailable">AI service is currently unreachable. Please check your internet connection or try again later.</string>
 <string name="create_exhibit_title_error_empty">Title cannot be empty</string>
 <string name="create_exhibit_title_error_max">Title cannot exceed 100 characters</string>
 <string name="create_exhibit_banner_required">Please select a cover banner</string>

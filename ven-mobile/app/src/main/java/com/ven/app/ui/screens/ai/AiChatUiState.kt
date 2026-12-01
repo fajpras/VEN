@@ -14,12 +14,21 @@ enum class MessageStatus {
 }
 
 @Immutable
+data class AiRecommendationLink(
+    val tipe: String,
+    val id: String,
+    val judul: String,
+    val subjudul: String = "",
+)
+
+@Immutable
 data class ChatMessage(
     val id: String,
     val sender: ChatSender,
     val text: String,
     val timestamp: Long = System.currentTimeMillis(),
     val status: MessageStatus = MessageStatus.Sent,
+    val recommendations: List<AiRecommendationLink> = emptyList(),
 )
 
 @Immutable

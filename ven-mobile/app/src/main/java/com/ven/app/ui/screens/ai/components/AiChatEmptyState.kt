@@ -35,10 +35,10 @@ import com.ven.app.ui.theme.ElmsSans
 import com.ven.app.ui.theme.ThemeMode
 import com.ven.app.ui.theme.VexTheme
 
-private val defaultSuggestions = listOf(
-    "Rekomendasi pameran populer",
-    "Cari karya seni 3D terbaik",
-    "Cara membuat pameran virtual",
+private val defaultSuggestionResIds = listOf(
+    R.string.ai_chat_suggestion_exhibitions,
+    R.string.ai_chat_suggestion_artworks,
+    R.string.ai_chat_suggestion_create,
 )
 
 @Composable
@@ -111,7 +111,7 @@ fun AiChatEmptyState(
             Spacer(modifier = Modifier.height(6.dp))
 
             Text(
-                text = "Tanyakan seputar karya, pameran, atau ruang virtual 3D di VEN",
+                text = stringResource(R.string.ai_chat_subtitle),
                 style = TextStyle(
                     fontFamily = ElmsSans,
                     fontWeight = FontWeight.Normal,
@@ -130,7 +130,8 @@ fun AiChatEmptyState(
                 verticalArrangement = Arrangement.spacedBy(10.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                defaultSuggestions.forEach { suggestion ->
+                defaultSuggestionResIds.forEach { suggestionResId ->
+                    val suggestion = stringResource(suggestionResId)
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()

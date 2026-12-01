@@ -18,6 +18,7 @@ class TanyaAiRequest extends FormRequest
     {
         return [
             'pertanyaan'        => ['required', 'string', 'max:1000'],
+            'bahasa'            => ['nullable', 'string', 'in:id,en'],
             'riwayat'           => ['nullable', 'array', 'max:8'],
             'riwayat.*.peran'   => ['required_with:riwayat', 'string', 'in:user,assistant,model'],
             'riwayat.*.teks'    => ['required_with:riwayat', 'string', 'max:1000'],

@@ -16,12 +16,14 @@ class AIChatController extends Controller
     public function ask(TanyaAiRequest $request): JsonResponse
     {
         $validated = $request->validated();
+        $bahasa = $validated['bahasa'] ?? 'id';
 
-        $jawaban = $this->asisten->jawab(
+        $hasil = $this->asisten->jawabDenganRekomendasi(
             pertanyaan: $validated['pertanyaan'],
             riwayat: $validated['riwayat'] ?? [],
+            bahasa: $bahasa,
         );
 
-        return $this->ok(['jawaban' => $jawaban]);
+        return $this->ok($hasil);
     }
 }

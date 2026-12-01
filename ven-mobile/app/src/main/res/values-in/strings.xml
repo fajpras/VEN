@@ -419,6 +419,13 @@
     <string name="ai_chat_delete_dialog_msg">Percakapan ini akan dihapus permanen. Tindakan ini tidak dapat dibatalkan.</string>
     <string name="ai_chat_delete_confirm">Hapus</string>
     <string name="ai_chat_delete_cancel">Batal</string>
+    <string name="ai_chat_open_exhibition">Buka Pameran 3D</string>
+    <string name="ai_chat_open_artwork">Lihat Karya</string>
+    <string name="ai_chat_subtitle">Tanyakan seputar karya, pameran, atau ruang virtual 3D di VEN</string>
+    <string name="ai_chat_suggestion_exhibitions">Rekomendasi pameran populer</string>
+    <string name="ai_chat_suggestion_artworks">Cari karya seni 3D terbaik</string>
+    <string name="ai_chat_suggestion_create">Cara membuat pameran virtual</string>
+    <string name="ai_chat_service_unavailable">Layanan AI sedang tidak dapat dijangkau. Mohon periksa koneksi internet Anda atau coba beberapa saat lagi.</string>
 <string name="create_exhibit_room_preview_desc">Pratinjau template ruang pameran %1$s</string>
 <string name="create_exhibit_editor_back">Kembali</string>
 <string name="create_exhibit_tool_details">Detail Pameran</string>

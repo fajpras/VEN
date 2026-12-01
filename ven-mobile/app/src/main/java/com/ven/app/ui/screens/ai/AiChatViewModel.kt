@@ -1,5 +1,6 @@
 package com.ven.app.ui.screens.ai
 
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ven.app.R
@@ -10,6 +11,7 @@ import com.ven.app.data.api.ApiAiChat
 import com.ven.app.data.api.SessionManager
 import com.ven.app.data.preference.AiChatHistoryPreferences
 import com.ven.app.data.preference.AiChatHistoryStore
+import java.util.Locale
 import java.util.UUID
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -87,15 +89,34 @@ class AiChatViewModel(
         }
 
         chatJob = viewModelScope.launch {
-            val result = ApiAiChat.tanya(currentInput, previousHistory)
-            val rawResponse = result.getOrNull()
+            val activeLanguage = resolveActiveLanguage()
+            val result = ApiAiChat.tanyaDenganRekomendasi(
+                pertanyaan = currentInput,
+                riwayat = previousHistory,
+                bahasa = activeLanguage,
+            )
+            val reply = result.getOrNull()
 
             if (_uiState.value.currentChatId != activeChatId) return@launch
 
-            val aiResponseText = if (rawResponse != null && !rawResponse.contains("belum dikonfigurasi")) {
+            val rawResponse = reply?.jawaban
+            val isValidResponse = rawResponse != null && !rawResponse.contains("belum dikonfigurasi")
+            val aiResponseText = if (isValidResponse) {
                 rawResponse
             } else {
                 getFallbackResponse(currentInput)
+            }
+            val recommendations = if (isValidResponse) {
+                reply?.rekomendasi.orEmpty().map { rec ->
+                    AiRecommendationLink(
+                        tipe = rec.tipe,
+                        id = rec.id,
+                        judul = rec.judul,
+                        subjudul = rec.subjudul,
+                    )
+                }
+            } else {
+                emptyList()
             }
 
             val aiMessage = ChatMessage(
@@ -104,6 +125,7 @@ class AiChatViewModel(
                 text = aiResponseText,
                 timestamp = System.currentTimeMillis(),
                 status = MessageStatus.Sent,
+                recommendations = recommendations,
             )
 
             _uiState.update { current ->
@@ -201,6 +223,15 @@ class AiChatViewModel(
         _uiState.update { it.copy(errorMessage = null) }
     }
 
+    private fun resolveActiveLanguage(): String {
+        val lang = try {
+            AppCompatDelegate.getApplicationLocales()[0]?.language
+        } catch (_: Exception) {
+            null
+        } ?: Locale.getDefault().language
+        return if (lang.lowercase(Locale.ROOT).startsWith("en")) "en" else "id"
+    }
+
     private fun getFallbackResponse(input: String): String {
         val lower = input.lowercase()
         val isAboutVen = lower.contains("karya") || lower.contains("pameran") ||
@@ -209,7 +240,7 @@ class AiChatViewModel(
             lower.contains("3d") || lower.contains("virtual") || lower.contains("ven")
 
         return if (isAboutVen) {
-            "Layanan AI sedang tidak dapat dijangkau. Mohon periksa koneksi internet Anda atau coba beberapa saat lagi."
+            AppStrings.get(R.string.ai_chat_service_unavailable)
         } else {
             AppStrings.get(R.string.ai_chat_out_of_scope_rejection)
         }

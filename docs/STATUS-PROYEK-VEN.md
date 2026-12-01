@@ -4,12 +4,12 @@
 >
 > **Branch aktif:** `main`
 >
-> **Commit terakhir:** commit ini (upgrade AI Assistant: Hybrid Retrieval karya/pameran/kreator, multi-turn `riwayat`, guard prompt-injection, boundary privasi, auto-prune riwayat lokal Android); baseline `4086198` (`64b6278`, `e32e2a4`).
+> **Commit terakhir:** commit ini (AI Assistant: link rekomendasi pameran/karya yang dapat diklik + sinkronisasi penuh bahasa EN/ID di backend & Android); baseline `d183f18` (`4086198`, `64b6278`, `e32e2a4`).
 >
-> **Perubahan 1 Desember 2026 (Upgrade AI Assistant: Hybrid Retrieval, Multi-Turn, Boundary Ketat & Auto-Prune Riwayat Lokal):**
-> - **Backend (`backend-api/backend`):** Ekstraksi `LayananAsistenVen` (`app/Services/Ai/LayananAsistenVen.php`) + validasi `TanyaAiRequest` (`FormRequest`: `riwayat` maks 8 pesan, role `user|assistant|model`); **Hybrid Retrieval** (prioritas kecocokan langsung di `judul`/`deskripsi`/`jenis` karya → relasi kategori/kreator/pameran → item terbaru hingga 20 karya & 12 pameran + ringkasan statistik kategori); **Boundary Ketat & Privasi** (pre-filter anti prompt-injection sebelum memanggil Gemini, anti-halusinasi `temperature: 0.4`, hanya membaca data publik non-deleted tanpa email/HP/sesi privat); + `AiChatAssistantTest` (3 feature test baru).
-> - **Android (`ven-mobile`):** `ApiAiChat` & `AiChatViewModel` mengirim 6 pesan terakhir (`riwayat`) ke `POST /api/ai/tanya` untuk percakapan *multi-turn*; `AiChatHistoryPreferences.pruneHistory()` membatasi maks 30 percakapan & 50 pesan/percakapan agar `SharedPreferences` tetap ringan (+ `AiChatHistoryPruningTest`); serta penyeragaman radius default `VexButton` ke `VexButtonShape.Boxed` (`4086198`).
-> - **Verifikasi:** PHPUnit backend **167/167 PASS (816 assertions)**; Android `:app:testDebugUnitTest` **122/122 PASS (`BUILD SUCCESSFUL`)**.
+> **Perubahan 1 Desember 2026 (Upgrade AI Assistant: Link Rekomendasi Klik-Langsung, Sinkronisasi Penuh EN/ID, Hybrid Retrieval & Auto-Prune):**
+> - **Backend (`backend-api/backend`):** `LayananAsistenVen::jawabDenganRekomendasi()` (`app/Services/Ai/LayananAsistenVen.php`), `TanyaAiRequest` (`bahasa: id|en`, `riwayat` maks 8), & `AIChatController` kini mengembalikan `jawaban` sekaligus array `rekomendasi` (`tipe: pameran|karya`, `id` UUID asli dari DB, `judul`, `subjudul`, maks 6 unik, 0 halusinasi ID) serta mengikuti bahasa aplikasi (`id`/`en`) termasuk instruksi LLM dan pesan penolakan *boundary*; dilengkapi Hybrid Retrieval, guard anti prompt-injection, & `AiChatAssistantTest` (4 feature test).
+> - **Android (`ven-mobile`):** `ApiAiChat.tanyaDenganRekomendasi()`, `AiChatViewModel` (deteksi locale aktif via `AppCompatDelegate.getApplicationLocales()` & fallback `AppStrings`), `ChatMessageAi` (kartu rekomendasi klik-langsung ke ruang 3D `Screen.ViewExhibit` atau detail karya `Screen.PostsFeed` yang terhubung di `AiChatScreen` & `AppNavigation`), pelokalan 100% UI AI (`AiChatEmptyState`, `strings.xml` EN & `values-in/strings.xml` ID), serta `AiChatHistoryPreferences.pruneHistory()` (maks 30 percakapan / 50 pesan, + `AiChatHistoryPruningTest`).
+> - **Verifikasi:** PHPUnit backend **168/168 PASS (824 assertions)**; Android `:app:testDebugUnitTest` **122/122 PASS (`BUILD SUCCESSFUL`)**.
 >
 > **Perubahan 1 Desember 2026 (Merge `feat/sync-profile-design`: Sinkronisasi Desain Profil Pribadi & Routing Profil Sendiri):**
 > - **Integrasi Branch (`main`, `--no-ff`):** Merge `origin/feat/sync-profile-design` (`096144c`) tanpa regresi terhadap Fase A–D maupun perbaikan UI/Vivox sebelumnya (`e32e2a4`).
@@ -35,7 +35,7 @@ Dokumen ini merangkum hasil audit langsung terhadap repositori: modul apa yang s
 |---|---|---|
 | Konfigurasi backend | `php artisan about` | ✅ Laravel 13.44.1, PHP 8.3.33, DB MySQL, storage link aktif |
 | Daftar route backend | `php artisan route:list --json` | ✅ 123 route terdaftar |
-| Test backend | `vendor\phpunit\phpunit\phpunit --testdox` | ✅ **164 test — 164 lulus (801 assertions)** (seluruh suite lulus di strict mode fresh DB `ven_testing`, termasuk `DiskusiPrivatFlowTest`, `KatalogPameranTest`, `NotifikasiPrivatTest`, `RiwayatPengajuanPrivatTest`, dan `SetupDatabaseGrantsTest`) |
+| Test backend | `vendor\phpunit\phpunit\phpunit --testdox` | ✅ **168 test — 168 lulus (824 assertions)** (seluruh suite lulus di strict mode fresh DB `ven_testing`, termasuk `AiChatAssistantTest`, `DiskusiPrivatFlowTest`, `KatalogPameranTest`, `NotifikasiPrivatTest`, `RiwayatPengajuanPrivatTest`, dan `SetupDatabaseGrantsTest`) |
 | Setup & grants DB | `php artisan ven:setup-db` | ✅ **0 warning** (grant `sesi_ruangan_tokens`, `notifications`, `fcm_tokens`, `jobs` selaras di `SetupDatabase::grantUser()`, tanpa `permintaan_gabung_ruangan`) |
 | Fallback galat API | `php artisan test --filter=PenanganKesalahanApiTest` | ✅ **9 test lulus** — 401, 403, 404, 405, 422, 500 tanpa kebocoran detail internal + redirect browser & JSON untuk klien API |
 | Halaman galat web | `GET /halaman-tidak-ada` | ✅ Blade 404 minimalis (tanpa kartu/dekorasi), mandiri (tanpa aset Vite), merek "Value Exhibition Network", respons `text/html`, tanpa tautan ke beranda |
@@ -46,7 +46,7 @@ Dokumen ini merangkum hasil audit langsung terhadap repositori: modul apa yang s
 | Audit Lighthouse (desktop & mobile) | `npx lighthouse https://VEN.test/ven/backend-api/backend/public/admin/login --preset=desktop` / `--form-factor=mobile` | ✅ **100/100/100/100** (Performance, Accessibility, Best Practices, SEO) pada kedua profil; FCP/LCP 0,23–0,87 s, TBT 0–61 ms, CLS 0; verifikasi 24 November 2026 |
 | Build Android & Unity | `.\gradlew.bat :app:assembleDebug --no-daemon` | ✅ **BUILD SUCCESSFUL (0 warning baru)** setelah export Unity 6 (`D:\UNITY\VEN`) & merge `feat/sync-profile-design`; `AppUIGameActivity.java` & `HapticFeedback.java` terjaga; `ndkVersion` `27.2.12479018` |
 | Artefak APK | `app/build/outputs/apk/debug/app-debug.apk` | ✅ Ada (~87,5 MB; filter ABI `arm64-v8a`) |
-| Test Android | `.\gradlew.bat :app:testDebugUnitTest --no-daemon` | ✅ **121 test — 121 lulus** (0 failure, 0 error; termasuk `VenStatusIconMapperTest`, `ProfileUiStateTest` & non-blocking `HomeViewModel`) |
+| Test Android | `.\gradlew.bat :app:testDebugUnitTest --no-daemon` | ✅ **122 test — 122 lulus** (0 failure, 0 error; termasuk `AiChatHistoryPruningTest`, `VenStatusIconMapperTest`, `ProfileUiStateTest` & non-blocking `HomeViewModel`) |
 | Audit & perapian koding bersih | `git diff --check` + build/test | ✅ Tidak ada `dd/dump`, `!!`, `TODO/FIXME`, import tak terpakai, atau logging debug di rilis; struktur `Route`/`Screen` dipisah sesuai konvensi |
 
 **Catatan lingkungan:** perintah `php` tidak tersedia di PATH. Gunakan path Laragon (`php-8.3.33`), dan tambahkan `--no-daemon` pada Gradle CLI saat Android Studio terbuka untuk mencegah race condition `R.jar`:
