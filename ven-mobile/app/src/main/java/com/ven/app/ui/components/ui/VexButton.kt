@@ -44,7 +44,7 @@ enum class VexButtonVariant {
     TextLink,
 }
 
-/** Bentuk tombol: pill (default, seluruh aplikasi) atau boxed (-radius 8dp, alur auth). */
+/** Bentuk tombol: boxed (default, radius [VexRadius.md] seragam dengan halaman Login) atau pill. */
 enum class VexButtonShape {
     Pill,
     Boxed,
@@ -59,7 +59,7 @@ fun VexButton(
     enabled: Boolean = true,
     loading: Boolean = false,
     @DrawableRes icon: Int? = null,
-    shape: VexButtonShape = VexButtonShape.Pill,
+    shape: VexButtonShape = VexButtonShape.Boxed,
 ) {
     val colors = VexTheme.colors
     val isInteractive = enabled && !loading
