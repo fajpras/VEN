@@ -20,6 +20,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ven.app.R
@@ -47,6 +49,7 @@ object VexTopBar {
                 .background(colors.bg)
                 .statusBarsPadding()
                 .height(VexSize.topBar),
+            contentAlignment = Alignment.Center,
         ) {
             Row(
                 modifier = Modifier
@@ -176,34 +179,48 @@ object VexTopBar {
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(VexSize.topBar),
+                contentAlignment = Alignment.Center,
             ) {
-                Text(
-                    text = username,
-                    style = MaterialTheme.typography.titleMedium.copy(
-                        fontWeight = FontWeight.SemiBold,
-                    ),
-                    color = colors.text,
-                    modifier = Modifier.align(Alignment.Center),
-                )
-
                 Row(
                     modifier = Modifier
-                        .align(Alignment.CenterEnd)
-                        .padding(end = VexSpace.s3),
+                        .fillMaxWidth()
+                        .padding(horizontal = VexSpace.s6),
+                    horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    IconButton(onClick = onMenuClick) {
+                    IconButton(
+                        onClick = onCreateClick,
+                        modifier = Modifier.padding(start = 0.dp),
+                    ) {
                         VexIcon(
-                            id = VexIcons.Settings,
-                            contentDescription = stringResource(R.string.settings_title),
+                            id = VexIcons.Add,
+                            contentDescription = stringResource(R.string.profile_add),
                             size = VexSize.icon,
                             tint = colors.text,
                         )
                     }
-                    IconButton(onClick = onCreateClick) {
+
+                    Text(
+                        text = username,
+                        style = MaterialTheme.typography.titleMedium.copy(
+                            fontWeight = FontWeight.SemiBold,
+                        ),
+                        color = colors.text,
+                        textAlign = TextAlign.Center,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier
+                            .weight(1f)
+                            .padding(horizontal = VexSpace.s2),
+                    )
+
+                    IconButton(
+                        onClick = onMenuClick,
+                        modifier = Modifier.padding(end = 0.dp),
+                    ) {
                         VexIcon(
-                            id = VexIcons.Add,
-                            contentDescription = stringResource(R.string.profile_add),
+                            id = VexIcons.Settings,
+                            contentDescription = stringResource(R.string.settings_title),
                             size = VexSize.icon,
                             tint = colors.text,
                         )
