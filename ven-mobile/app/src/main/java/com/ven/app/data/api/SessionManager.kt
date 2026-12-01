@@ -8,8 +8,9 @@ import com.ven.app.util.SecurePrefs
 
 class SessionManager(context: Context) {
 
+    private val appContext: Context = context.applicationContext
     private val preferences: SharedPreferences =
-        context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
+        appContext.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
     private val gson = Gson()
 
     fun saveToken(token: String?) {
@@ -63,6 +64,7 @@ class SessionManager(context: Context) {
     }
 
     fun clearSession() {
+        com.ven.app.util.FcmTokenManager.clearOnLogout(appContext)
         preferences.edit().clear().apply()
     }
 

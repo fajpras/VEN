@@ -95,6 +95,14 @@ Route::middleware(CatatKeamanan::class)->group(function () {
         Route::get('pencarian', [Pengguna\PencarianController::class, 'search']);
         Route::get('pengguna/{pengguna}', [Pengguna\ProfilController::class, 'detailPengguna'])->whereUuid('pengguna');
 
+        Route::controller(Pengguna\NotifikasiController::class)->group(function () {
+            Route::get('notifikasi', 'index');
+            Route::post('notifikasi/baca-semua', 'tandaiSemuaTerbaca');
+            Route::post('notifikasi/{id}/baca', 'tandaiTerbaca')->whereUuid('id');
+            Route::post('fcm-token', 'simpanTokenFcm');
+            Route::delete('fcm-token', 'hapusTokenFcm');
+        });
+
         Route::prefix('admin')->middleware(HanyaAdmin::class)->group(function () {
             Route::controller(Admin\PenggunaController::class)->group(function () {
                 Route::get('pengguna', 'index');

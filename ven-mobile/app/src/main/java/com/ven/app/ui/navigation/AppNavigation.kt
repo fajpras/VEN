@@ -332,6 +332,18 @@ fun AppNavHost(
                 onNavigateToScheduleHistory = {
                     navController.navigate(Screen.SettingsHistory.route)
                 },
+                onNavigateToNotifications = {
+                    navController.navigate(Screen.Notifications.route)
+                },
+            )
+        }
+
+        composable(Screen.Notifications.route) {
+            com.ven.app.ui.screens.notifications.NotificationListScreen(
+                onBackClick = { navController.popBackStack() },
+                onOpenScheduleDeepLink = { _ ->
+                    navController.popBackStack()
+                },
             )
         }
 
@@ -859,6 +871,7 @@ fun MainHomeScreen(
     onNavigateToExhibitViewer: (exhibitId: String, roomId: Int?) -> Unit = { _, _ -> },
     onNavigateToUserProfile: (userId: String) -> Unit = {},
     onNavigateToScheduleHistory: () -> Unit = {},
+    onNavigateToNotifications: () -> Unit = {},
 ) {
     var currentTab by rememberSaveable { mutableStateOf(initialTab) }
     val homeListState = rememberLazyListState()
@@ -949,6 +962,7 @@ fun MainHomeScreen(
                 ScheduleScreen(
                     onTabSelected = { currentTab = it },
                     onHistoryClick = onNavigateToScheduleHistory,
+                    onNotificationClick = onNavigateToNotifications,
                     onJoinRoom = { exhibitId, roomId ->
                         onNavigateToExhibitViewer(exhibitId?.ifBlank { "4" } ?: "4", roomId)
                     },

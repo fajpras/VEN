@@ -10,12 +10,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
 use Laravel\Sanctum\HasApiTokens;
 
 class Pengguna extends Authenticatable
 {
-    use HasApiTokens, HasFactory, HasUuids, SoftDeletes;
+    use HasApiTokens, HasFactory, HasUuids, Notifiable, SoftDeletes;
 
     protected $table = 'pengguna';
 
@@ -87,6 +88,11 @@ class Pengguna extends Authenticatable
     public function sanksi(): HasMany
     {
         return $this->hasMany(SanksiAkun::class, 'id_pengguna', 'id_pengguna');
+    }
+
+    public function fcmTokens(): HasMany
+    {
+        return $this->hasMany(FcmToken::class, 'id_pengguna', 'id_pengguna');
     }
 
     public function kategori(): BelongsToMany

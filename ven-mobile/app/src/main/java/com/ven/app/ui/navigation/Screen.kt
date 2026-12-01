@@ -76,6 +76,7 @@ sealed class Screen(val route: String) {
     data object SettingsLanguage : Screen("settings/language")
     data object SettingsAccountStatus : Screen("settings/account_status")
     data object SettingsHistory : Screen("settings/history")
+    data object Notifications : Screen("notifications")
     data object SettingsPrivacy : Screen("settings/privacy")
     data object SettingsHelp : Screen("settings/help")
 }

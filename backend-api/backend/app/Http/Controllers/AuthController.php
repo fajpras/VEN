@@ -89,6 +89,19 @@ class AuthController extends Controller
     public function logout(Request $request): JsonResponse
     {
         $pengguna = $request->user();
+
+        // Hapus token FCM milik pengguna agar tidak menerima notifikasi setelah logout
+        try {
+            $conn = config('database.connections.mysql_user') && ! app()->runningUnitTests()
+                ? 'mysql_user'
+                : config('database.default');
+            \App\Models\FcmToken::on($conn)
+                ->where('id_pengguna', $pengguna->id_pengguna)
+                ->delete();
+        } catch (\Throwable) {
+            // Jangan gagalkan logout bila tabel/koneksi sekunder tidak tersedia
+        }
+
         $pengguna->currentAccessToken()->delete();
 
         event(new Logout('sanctum', $pengguna));

@@ -76,6 +76,7 @@ import kotlinx.coroutines.launch
 fun ScheduleScreen(
     onTabSelected: (BottomNavTab) -> Unit,
     onHistoryClick: () -> Unit = {},
+    onNotificationClick: () -> Unit = {},
     modifier: Modifier = Modifier,
     viewModel: ScheduleViewModel = viewModel(),
     voiceViewModel: VoiceChatViewModel = viewModel(),
@@ -87,6 +88,13 @@ fun ScheduleScreen(
     val voiceState by voiceViewModel.uiState.collectAsStateWithLifecycle()
 
     var ruanganMenungguIzin by remember { mutableStateOf<Pair<Int, String?>?>(null) }
+    var unreadNotifications by remember { mutableStateOf(0) }
+
+    LaunchedEffect(Unit) {
+        com.ven.app.data.api.ApiNotifikasi.getNotifikasi(page = 1, perPage = 1).onSuccess {
+            unreadNotifications = it.unreadCount
+        }
+    }
 
     val izinMicLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions(),
@@ -144,6 +152,8 @@ fun ScheduleScreen(
             isRefreshing = uiState.isRefreshing,
             onRefresh = viewModel::refresh,
             onHistoryClick = onHistoryClick,
+            onNotificationClick = onNotificationClick,
+            unreadNotificationCount = unreadNotifications,
             onTabSelected = viewModel::selectTab,
             onSearchQueryChange = viewModel::setSearchQuery,
             onEventClick = viewModel::selectEventDetail,
@@ -199,6 +209,8 @@ fun ScheduleContent(
     onRejectRequest: (ScheduleRequestItem) -> Unit,
     modifier: Modifier = Modifier,
     onHistoryClick: () -> Unit = {},
+    onNotificationClick: () -> Unit = {},
+    unreadNotificationCount: Int = 0,
     onCopyLink: (String) -> Unit = {},
     isRefreshing: Boolean = false,
     onRefresh: () -> Unit = {},
@@ -226,15 +238,37 @@ fun ScheduleContent(
                 color = colors.text,
             )
 
-            IconButton(
-                onClick = onHistoryClick,
-            ) {
-                Icon(
-                    painter = painterResource(id = R.drawable.ic_settings_history),
-                    contentDescription = stringResource(R.string.schedule_history_desc),
-                    tint = colors.text,
-                    modifier = Modifier.size(22.dp),
-                )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                val notifVisual = VenStatusIconMapper.forNotificationBadge(unreadNotificationCount, colors)
+                IconButton(onClick = onNotificationClick) {
+                    Box {
+                        Icon(
+                            painter = painterResource(id = notifVisual.iconRes),
+                            contentDescription = "Notifikasi",
+                            tint = notifVisual.fgColor,
+                            modifier = Modifier.size(22.dp),
+                        )
+                        if (unreadNotificationCount > 0) {
+                            Box(
+                                modifier = Modifier
+                                    .size(9.dp)
+                                    .align(Alignment.TopEnd)
+                                    .background(colors.danger, androidx.compose.foundation.shape.CircleShape),
+                            )
+                        }
+                    }
+                }
+
+                IconButton(
+                    onClick = onHistoryClick,
+                ) {
+                    Icon(
+                        painter = painterResource(id = R.drawable.ic_settings_history),
+                        contentDescription = stringResource(R.string.schedule_history_desc),
+                        tint = colors.text,
+                        modifier = Modifier.size(22.dp),
+                    )
+                }
             }
         }
 

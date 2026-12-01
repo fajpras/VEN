@@ -13,6 +13,7 @@ use App\Models\Pameran;
 use App\Models\Ruangan;
 use App\Models\SesiRuanganToken;
 use App\Models\Undangan;
+use App\Notifications\NotifikasiUndanganPrivat;
 use App\Services\Livekit\LayananTokenVoice;
 use App\Services\Pameran\PenyusunRoomDto;
 use Illuminate\Http\Request;
@@ -94,6 +95,25 @@ class DiskusiController extends Controller
             ->map(function (Undangan $u) use ($id) {
                 $pameran = $u->ruangan->pameran;
                 $isCreator = hash_equals((string) $pameran->id_pengguna, $id);
+                $bisaMasuk = $u->bisaDimasukiSekarang();
+
+                if ($bisaMasuk && $u->pengingat_dikirim_pada === null) {
+                    $u->forceFill(['pengingat_dikirim_pada' => now()])->save();
+                    if ($u->pengguna) {
+                        NotifikasiUndanganPrivat::kirimSekali(
+                            $u->pengguna,
+                            NotifikasiUndanganPrivat::EVENT_PENGINGAT_SESI,
+                            $u,
+                        );
+                    }
+                    if ($pameran->pengguna) {
+                        NotifikasiUndanganPrivat::kirimSekali(
+                            $pameran->pengguna,
+                            NotifikasiUndanganPrivat::EVENT_PENGINGAT_SESI,
+                            $u,
+                        );
+                    }
+                }
 
                 return [
                     'id_undangan'      => $u->id_undangan,
@@ -106,7 +126,7 @@ class DiskusiController extends Controller
                     'durasi_menit'     => $u->durasi_menit ?? 30,
                     'jendela_mulai'    => $u->jendelaMasukMulai()?->toIso8601String(),
                     'jendela_berakhir' => $u->jendelaMasukBerakhir()?->toIso8601String(),
-                    'bisa_masuk'       => $u->bisaDimasukiSekarang(),
+                    'bisa_masuk'       => $bisaMasuk,
                     'peran'            => $isCreator ? 'creator' : 'visitor',
                     'status'           => $u->status,
                     'catatan'          => $u->catatan,
@@ -204,6 +224,14 @@ class DiskusiController extends Controller
 
         $this->kirimEmailUndanganMasuk($undangan);
 
+        if ($pemilik = $undangan->ruangan?->pameran?->pengguna) {
+            NotifikasiUndanganPrivat::kirimSekali(
+                $pemilik,
+                NotifikasiUndanganPrivat::EVENT_PENGAJUAN_DIBUAT,
+                $undangan,
+            );
+        }
+
         return $this->created($undangan, 'Undangan diskusi diajukan.');
     }
 
@@ -281,6 +309,34 @@ class DiskusiController extends Controller
 
         $this->kirimEmailHasilTanggapan($hasil['undangan']);
 
+        $undanganFinal = $hasil['undangan'];
+        $undanganFinal->loadMissing('ruangan.pameran.pengguna', 'pengguna');
+        if ($targetStatus === StatusUndangan::Disetujui) {
+            if ($pengaju = $undanganFinal->pengguna) {
+                NotifikasiUndanganPrivat::kirimSekali(
+                    $pengaju,
+                    NotifikasiUndanganPrivat::EVENT_PENGAJUAN_DISETUJUI,
+                    $undanganFinal,
+                );
+            }
+            if ($pemilik = $undanganFinal->ruangan?->pameran?->pengguna) {
+                NotifikasiUndanganPrivat::kirimSekali(
+                    $pemilik,
+                    NotifikasiUndanganPrivat::EVENT_UNDANGAN_DITERIMA,
+                    $undanganFinal,
+                );
+            }
+        } else {
+            if ($pengaju = $undanganFinal->pengguna) {
+                NotifikasiUndanganPrivat::kirimSekali(
+                    $pengaju,
+                    NotifikasiUndanganPrivat::EVENT_PENGAJUAN_DITOLAK,
+                    $undanganFinal,
+                    $undanganFinal->alasan,
+                );
+            }
+        }
+
         return $this->ok($hasil['undangan'], $hasil['message']);
     }
 
@@ -320,6 +376,23 @@ class DiskusiController extends Controller
 
         if (isset($hasil['error'])) {
             return $this->error($hasil['error'], $hasil['code']);
+        }
+
+        $undanganBatal = $hasil['undangan'];
+        $undanganBatal->loadMissing('ruangan.pameran.pengguna', 'pengguna');
+        $pemilik = $undanganBatal->ruangan?->pameran?->pengguna;
+        $pengaju = $undanganBatal->pengguna;
+        $penerimaBatal = ($pemilik && ! hash_equals((string) $pemilik->id_pengguna, (string) $user->id_pengguna))
+            ? $pemilik
+            : (($pengaju && ! hash_equals((string) $pengaju->id_pengguna, (string) $user->id_pengguna)) ? $pengaju : null);
+
+        if ($penerimaBatal) {
+            NotifikasiUndanganPrivat::kirimSekali(
+                $penerimaBatal,
+                NotifikasiUndanganPrivat::EVENT_PENGAJUAN_DIBATALKAN,
+                $undanganBatal,
+                $undanganBatal->alasan,
+            );
         }
 
         return $this->ok($hasil['undangan'], 'Undangan ruang privat dibatalkan.');
