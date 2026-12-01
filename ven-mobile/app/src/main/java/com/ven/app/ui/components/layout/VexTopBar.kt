@@ -6,9 +6,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
@@ -38,7 +40,7 @@ object VexTopBar {
     @Composable
     fun Home(
         onCreateClick: () -> Unit,
-        onSettingsClick: () -> Unit,
+        onSettingsClick: () -> Unit = {},
         modifier: Modifier = Modifier,
     ) {
         val colors = VexTheme.colors
@@ -75,17 +77,8 @@ object VexTopBar {
                     contentDescription = stringResource(R.string.app_name),
                 )
 
-                IconButton(
-                    onClick = onSettingsClick,
-                    modifier = Modifier.padding(end = 0.dp),
-                ) {
-                    VexIcon(
-                        id = VexIcons.Settings,
-                        contentDescription = stringResource(R.string.settings_title),
-                        size = VexSize.icon,
-                        tint = colors.text,
-                    )
-                }
+                // Penyeimbang lebar agar logo tetap tepat di tengah (ikon Settings hanya di tab Profil)
+                Spacer(modifier = Modifier.size(48.dp))
             }
         }
     }

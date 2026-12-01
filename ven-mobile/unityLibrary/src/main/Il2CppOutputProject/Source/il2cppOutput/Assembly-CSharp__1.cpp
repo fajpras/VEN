@@ -32255,7 +32255,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED02
 		return L_0;
 	}
 }
-// Method Definition Index: 106691
+// Method Definition Index: 106692
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF* RoomTemplate_get_Current_m070E1D2485998DACBEFA64129E68CD8B9DF10AC0_inline (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -33814,7 +33814,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Action_Invoke_m7126A54DACA72
 	typedef void (*FunctionPointerType) (RuntimeObject*, const RuntimeMethod*);
 	((FunctionPointerType)__this->___invoke_impl)((Il2CppObject*)__this->___method_code, reinterpret_cast<RuntimeMethod*>(__this->___method));
 }
-// Method Definition Index: 106769
+// Method Definition Index: 106770
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 VirtualJoystick_get_Value_mBB931E666E51283C0094E3121E223F2EA21B015C_inline (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;

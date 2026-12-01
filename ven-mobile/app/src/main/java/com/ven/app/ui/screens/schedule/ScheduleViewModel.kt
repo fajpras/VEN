@@ -82,7 +82,7 @@ class ScheduleViewModel(
 
             // Undangan yang diajukan user (sebagai pengundang)
             for (u in pengundangList) {
-                val isExpired = DateFormatter.isExpiredAtMidnight(u.waktu, u.kadaluarsaPada)
+                val isExpired = isSessionEnded(u)
                 val status = u.status.lowercase()
 
                 if (isExpired || status == "ditolak" || status == "dibatalkan") {
@@ -96,7 +96,7 @@ class ScheduleViewModel(
 
             // Undangan masuk untuk pameran user (sebagai penyelenggara)
             for (u in penyelenggaraList) {
-                val isExpired = DateFormatter.isExpiredAtMidnight(u.waktu, u.kadaluarsaPada)
+                val isExpired = isSessionEnded(u)
                 val status = u.status.lowercase()
 
                 if (isExpired || status == "ditolak" || status == "dibatalkan") {
@@ -268,6 +268,30 @@ class ScheduleViewModel(
             isExpired = isExpired,
             isReminderDue = isApproved && DateFormatter.isReminderDue(u.waktu, u.kadaluarsaPada),
         )
+    }
+
+    /**
+     * Sesi dianggap berakhir segera setelah jendela berakhir (`jendelaBerakhir` atau `waktu + durasiMenit`)
+     * terlewati, bukan menunggu tengah malam — sehingga sesi yang sudah selesai langsung pindah ke Riwayat.
+     */
+    private fun isSessionEnded(u: UndanganItemModel): Boolean {
+        val now = java.time.Instant.now()
+        // 1. Cek jendelaBerakhir dari backend jika tersedia
+        if (!u.jendelaBerakhir.isNullOrBlank()) {
+            val endInstant = runCatching { java.time.OffsetDateTime.parse(u.jendelaBerakhir).toInstant() }.getOrNull()
+                ?: runCatching { java.time.Instant.parse(u.jendelaBerakhir) }.getOrNull()
+            if (endInstant != null) return now.isAfter(endInstant)
+        }
+        // 2. Fallback: waktu + durasiMenit
+        if (!u.waktu.isNullOrBlank()) {
+            val startInstant = runCatching { java.time.OffsetDateTime.parse(u.waktu).toInstant() }.getOrNull()
+                ?: runCatching { java.time.Instant.parse(u.waktu) }.getOrNull()
+            if (startInstant != null) {
+                val endInstant = startInstant.plusSeconds(u.durasiMenit.coerceAtLeast(15).toLong() * 60L)
+                return now.isAfter(endInstant)
+            }
+        }
+        return DateFormatter.isExpiredAtMidnight(u.waktu, u.kadaluarsaPada)
     }
 
     private fun mapToRequestItem(u: UndanganItemModel): ScheduleRequestItem {

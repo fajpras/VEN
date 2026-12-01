@@ -27010,7 +27010,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR String_t* NativeBridge_get_AuthTo
 		return L_0;
 	}
 }
-// Method Definition Index: 106691
+// Method Definition Index: 106692
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF* RoomTemplate_get_Current_m070E1D2485998DACBEFA64129E68CD8B9DF10AC0_inline (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -27171,7 +27171,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool CameraController_get_IsFirst
 		return L_0;
 	}
 }
-// Method Definition Index: 106769
+// Method Definition Index: 106770
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 VirtualJoystick_get_Value_mBB931E666E51283C0094E3121E223F2EA21B015C_inline (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -27525,7 +27525,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D
 		return L_0;
 	}
 }
-// Method Definition Index: 106693
+// Method Definition Index: 106694
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float RoomTemplate_get_Radius_m78BDCE9E542DFF216DD83C4879DC5899276A066A_inline (RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF* __this, const RuntimeMethod* method) 
 {
 	{

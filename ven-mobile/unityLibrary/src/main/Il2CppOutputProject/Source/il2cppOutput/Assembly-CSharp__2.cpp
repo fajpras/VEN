@@ -773,6 +773,7 @@ IL2CPP_EXTERN_C const RuntimeMethod* List_1_Contains_m6BE79917E8F798727A4D39BF75
 IL2CPP_EXTERN_C const RuntimeMethod* List_1_ToArray_mA780184119FA48A4DA6DC015FAA36FE30CB23B1B_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* List_1__ctor_mA5D3E81247285DDDD6E376A91AA3E796BB0BB36D_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* MicButton_OnPressed_mAE9E7CF27690D01FD7203DB4BEE8DD8808DCA75C_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Object_FindAnyObjectByType_TisPlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC_mE4EE74152874072EA4E88AA6B30E547D66707C87_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* Object_FindAnyObjectByType_TisPlayerController_t7E8D7042FA2D0DFEC54A1FCDF395161D88DAAE95_m3C57AF7E5B7249D721E39BA85E78DAB5F2455FE6_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* Object_FindFirstObjectByType_TisNetworkManager_t3C1F76E0C1B39BB363D1C5C7667A5CC90A6CE468_m7520B1B388291F8FA2AACD4E3C6C35214BBA3DF3_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* Object_FindFirstObjectByType_TisPlayerController_t7E8D7042FA2D0DFEC54A1FCDF395161D88DAAE95_m7F3B86D5316975BED8C266D2757AF25F898576F4_RuntimeMethod_var;
@@ -794,7 +795,7 @@ IL2CPP_EXTERN_C const RuntimeMethod* PlayScreenUI_OpenCatalog_mE084FE9721D6F74FD
 IL2CPP_EXTERN_C const RuntimeMethod* PlayScreenUI_OpenSchedule_mF9E454EADBC9291954F977D469956E2E638E4DF6_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* PlayScreenUI_ToggleMic_m280A9D436AC0360A6FDC382DFEDEAC88A73AF511_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* PlayScreenUI_ToggleView_m625D10F7FB619FCF30BD2CF7354172B306307B26_RuntimeMethod_var;
-IL2CPP_EXTERN_C const RuntimeMethod* PlayScreenUI_U3CToggleMicU3Eb__46_0_mF3F2AE9917E22932F3FEA97EF0B53D712F9A8D70_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* PlayScreenUI_U3CToggleMicU3Eb__48_0_mF26AB1E55017BE642A81E66ABA0CC83F56D840DC_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* PlayerController_OnTap_mCEEB3D4AC8B9DD329049A99125842DDC9170B22B_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* Resources_FindObjectsOfTypeAll_TisVirtualJoystick_t1D14598E2C21457ADB7C58C2794F9ECA189278E9_mEB535868118CF852AA96ECEAFDA6B18CB0CD4EE1_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* RoomLoader_Build_m3FAF643FE5207E1634EADD5548BC4702EEC67E35_RuntimeMethod_var;
@@ -809,8 +810,8 @@ IL2CPP_EXTERN_C const RuntimeMethod* U3CBeginU3Ed__29_System_Collections_IEnumer
 IL2CPP_EXTERN_C const RuntimeMethod* U3CDownloadAndApplyTextureU3Ed__33_System_Collections_IEnumerator_Reset_mAF5B12B04A593778C9FA7D79F19BC5F22E070788_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* U3CDownloadAndPlayVideoU3Ed__27_System_Collections_IEnumerator_Reset_m447306288E356BA71AE806DD7F02C9BAAD72C9BE_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* U3CStartU3Ed__5_System_Collections_IEnumerator_Reset_mE67A4E67334EF426658D16C63D451BF080AA4645_RuntimeMethod_var;
-IL2CPP_EXTERN_C const RuntimeMethod* U3CU3Ec_U3CToggleMicU3Eb__46_1_mFB5E203093717EEFA988B29936F231B845B44450_RuntimeMethod_var;
-IL2CPP_EXTERN_C const RuntimeMethod* U3CU3Ec_U3CToggleMicU3Eb__46_2_m2EB3551D875B83AF2E534E71B0ABC670F0FEBBAB_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* U3CU3Ec_U3CToggleMicU3Eb__48_1_m7FE1C108F3FED8FA9E88134FC2BD0AF0FD11C8FD_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* U3CU3Ec_U3CToggleMicU3Eb__48_2_m062DFF3EF23C485EB4BCCC84C378F3A26EEF3B96_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* U3CU3Ec_U3CTryTapPanelU3Eb__46_0_m8461A826FF5F40B4C14DCDE865FC1E4A00A2839B_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeType* Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098_0_0_0_var;
 IL2CPP_EXTERN_C const RuntimeType* CanvasScaler_t3BC095205EAD308CF3EAC27136A73387AC32FC3B_0_0_0_var;
@@ -4265,8 +4266,8 @@ struct String_t_StaticFields
 struct U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5_StaticFields
 {
 	U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5* ___U3CU3E9;
-	Action_1_t3CB5D1A819C3ED3F99E9E39F890F18633253949A* ___U3CU3E9__46_1;
-	Action_1_t3CB5D1A819C3ED3F99E9E39F890F18633253949A* ___U3CU3E9__46_2;
+	Action_1_t3CB5D1A819C3ED3F99E9E39F890F18633253949A* ___U3CU3E9__48_1;
+	Action_1_t3CB5D1A819C3ED3F99E9E39F890F18633253949A* ___U3CU3E9__48_2;
 };
 struct U3CU3Ec_tF376CF809247F80D2836EB9DF4181D9E51EA49EF_StaticFields
 {
@@ -5217,6 +5218,7 @@ struct ColliderU5BU5D_t94A9D70F63D095AFF2A9B4613012A5F7F3141787  : public Runtim
 
 
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* Component_GetComponent_TisRuntimeObject_m7181F81CAEC2CF53F5D2BC79B7425C16E1F80D33_gshared (Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* Object_FindAnyObjectByType_TisRuntimeObject_mE7A79400E013891ADB85E4C6A5CF95B447D374BA_gshared (const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* AndroidJavaObject_GetStatic_TisRuntimeObject_m4EF4E4761A0A6E99E0A298F653E8129B1494E4C9_gshared (AndroidJavaObject_t8FFB930F335C1178405B82AC2BF512BB1EEF9EB0* __this, String_t* ___0_fieldName, const RuntimeMethod* method) ;
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR ObjectU5BU5D_t8061030B0A12A55D5AD8652A20C922FE99450918* Array_Empty_TisRuntimeObject_mFB8A63D602BB6974D31E20300D9EB89C6FE7C278_gshared_inline (const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* AndroidJavaObject_Call_TisRuntimeObject_mA5AF1A9E0463CE91F0ACB6AC2FE0C1922B579EF7_gshared (AndroidJavaObject_t8FFB930F335C1178405B82AC2BF512BB1EEF9EB0* __this, String_t* ___0_methodName, ObjectU5BU5D_t8061030B0A12A55D5AD8652A20C922FE99450918* ___1_args, const RuntimeMethod* method) ;
@@ -5229,7 +5231,6 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Action_1__ctor_m2E1DFA67718FC1A0B6E5DFEB
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* GameObject_GetComponent_TisRuntimeObject_m6EAED4AA356F0F48288F67899E5958792395563B_gshared (GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* JsonUtility_FromJson_TisRuntimeObject_m0CCF0FE109BF4C85AECC9C5D0DBB43422A24FB40_gshared (String_t* ___0_json, const RuntimeMethod* method) ;
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Action_1_Invoke_mF2422B2DD29F74CE66F791C3F68E288EC7C3DB9E_gshared_inline (Action_1_t6F9EB113EB3F16226AEF811A2744F4111C116C87* __this, RuntimeObject* ___0_obj, const RuntimeMethod* method) ;
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* Object_FindAnyObjectByType_TisRuntimeObject_mE7A79400E013891ADB85E4C6A5CF95B447D374BA_gshared (const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Action_1__ctor_m23EDF9F259C0FB6CB9AF2E2B6D9931C08F510841_gshared (Action_1_t17E52B12DC24FA6C9DD52F87043C85BEA889BB81* __this, RuntimeObject* ___0_object, intptr_t ___1_method, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR ObjectU5BU5D_t8061030B0A12A55D5AD8652A20C922FE99450918* Component_GetComponentsInChildren_TisRuntimeObject_m1F5B6FC0689B07D4FAAC0C605D9B2933A9B32543_gshared (Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3* __this, const RuntimeMethod* method) ;
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Action_1_Invoke_m69C8773D6967F3B224777183E24EA621CE056F8F_gshared_inline (Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* __this, bool ___0_obj, const RuntimeMethod* method) ;
@@ -5303,6 +5304,11 @@ inline RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* Component_GetCom
 }
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR VoiceServiceProvider_tA7AA2F3CEDBB68173254EB5965EBA740972FCF51* VoiceServiceProvider_get_Instance_m43623833D3B44058898D9AE62E0E6A55C17B3FD8_inline (const RuntimeMethod* method) ;
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* VoiceServiceProvider_get_Voice_mEF40A96765F1ECF8C25E4C175ECA964A39AD0B2D_inline (VoiceServiceProvider_tA7AA2F3CEDBB68173254EB5965EBA740972FCF51* __this, const RuntimeMethod* method) ;
+inline PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* Object_FindAnyObjectByType_TisPlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC_mE4EE74152874072EA4E88AA6B30E547D66707C87 (const RuntimeMethod* method)
+{
+	return ((  PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* (*) (const RuntimeMethod*))Object_FindAnyObjectByType_TisRuntimeObject_mE7A79400E013891ADB85E4C6A5CF95B447D374BA_gshared)(method);
+}
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Behaviour_set_enabled_mF1DCFE60EB09E0529FE9476CA804A3AA2D72B16A (Behaviour_t01970CFBBA658497AE30F311C447DB0440BAB7FA* __this, bool ___0_value, const RuntimeMethod* method) ;
 inline Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* Component_GetComponent_TisButton_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098_mFF8BA4CA5D7158D1D6249559A3289E7A6DF0A2BB (Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3* __this, const RuntimeMethod* method)
 {
 	return ((  Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* (*) (Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3*, const RuntimeMethod*))Component_GetComponent_TisRuntimeObject_m7181F81CAEC2CF53F5D2BC79B7425C16E1F80D33_gshared)(__this, method);
@@ -5310,6 +5316,7 @@ inline Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* Component_GetComponent_
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR ButtonClickedEvent_t8EA72E90B3BD1392FB3B3EF167D5121C23569E4C* Button_get_onClick_m701712A7F7F000CC80D517C4510697E15722C35C_inline (Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityAction__ctor_mC53E20D6B66E0D5688CD81B88DBB34F5A58B7131 (UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7* __this, RuntimeObject* ___0_object, intptr_t ___1_method, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEvent_AddListener_m8AA4287C16628486B41DA41CA5E7A856A706D302 (UnityEvent_tDC2C3548799DBC91D1E3F3DE60083A66F4751977* __this, UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7* ___0_call, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Behaviour_get_enabled_mAAC9F15E9EBF552217A5AE2681589CC0BFA300C1 (Behaviour_t01970CFBBA658497AE30F311C447DB0440BAB7FA* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void MicButton_Refresh_m31413FF2EA9363AA7D530AD360310E8821F36999 (MicButton_t55589C73CEE98B01A2924591898FB007A39C97FE* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool String_IsNullOrWhiteSpace_m42E1F3B2C358068D645E46F01CF1834DC77A5A10 (String_t* ___0_value, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* MicButton_get_Voice_mA86A1103D4EFE5854DE14E522FF4EB65468EC412 (MicButton_t55589C73CEE98B01A2924591898FB007A39C97FE* __this, const RuntimeMethod* method) ;
@@ -5719,7 +5726,6 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CStartU3Ed__5__ctor_mBDD99769A2A979F11
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR EventSystem_t61C51380B105BE9D2C39C4F15B7E655659957707* EventSystem_get_current_mC87C69FB418563DC2A571A10E2F9DB59A6785016 (const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayDiagnostics_Err_m6632637A110A53D0340F4411E0771245039AFFFB (PlayDiagnostics_t2032B5AC0DB776B3F00742A28A4D0035F1D461C9* __this, String_t* ___0_m, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Input_GetKey_mE5681EF775F3CEBA7EAD7C63984F7B34C8E8D434 (int32_t ___0_key, const RuntimeMethod* method) ;
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Behaviour_get_enabled_mAAC9F15E9EBF552217A5AE2681589CC0BFA300C1 (Behaviour_t01970CFBBA658497AE30F311C447DB0440BAB7FA* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool GameObject_get_activeInHierarchy_m49250F4F168DCC5388D5BE4F6A5681386907B109 (GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* String_Concat_m647EBF831F54B6DF7D5AFA5FD012CF4EE7571B6A (StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* ___0_values, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void StringBuilder__ctor_m1D99713357DE05DAFA296633639DB55F8C30587D (StringBuilder_t* __this, const RuntimeMethod* method) ;
@@ -5870,6 +5876,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool InteractiveSpotlightGuide_get_IsActive_m
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_StopTourFromExternal_mCF948B59E432CC3FAEB577B81AE89EE4F7F4CFF1 (const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_Leave_m79BB1776C4AB3D2BCB395C4141D72DEB42C68498 (PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* __this, const RuntimeMethod* method) ;
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR BridgeMessageV1_tE7009ADD4D37CF7C30F0DEA89824ECD8248D2392* PlayBridge_get_CurrentSession_m2530840A9E260C4151D5446D1714B4B4CFEC732B_inline (const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* PlayScreenUI_get_ActiveVoice_mAD513C247AD16B9ED391EB05DCAF2DB16E2AC974 (PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Selectable_set_interactable_m8DD581C1AD99B2EFA8B3EE9AF69EDDF26688B492 (Selectable_t3251808068A17B8E92FB33590A4C2FA66D456712* __this, bool ___0_value, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_SetMic_m9508E68034FC731E90799AD73E06210954A6F736 (PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* __this, bool ___0_on, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Permission_HasUserAuthorizedPermission_mF4C90E13124E28F6F672200E489CC25A9B645B8B (String_t* ___0_permission, const RuntimeMethod* method) ;
@@ -6471,21 +6478,43 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void MicButton_Awake_mB8FB71E49D39AAF1B82C68D
 	{
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Component_GetComponent_TisButton_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098_mFF8BA4CA5D7158D1D6249559A3289E7A6DF0A2BB_RuntimeMethod_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&MicButton_OnPressed_mAE9E7CF27690D01FD7203DB4BEE8DD8808DCA75C_RuntimeMethod_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Object_FindAnyObjectByType_TisPlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC_mE4EE74152874072EA4E88AA6B30E547D66707C87_RuntimeMethod_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7_il2cpp_TypeInfo_var);
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:30>
-		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_0;
-		L_0 = Component_GetComponent_TisButton_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098_mFF8BA4CA5D7158D1D6249559A3289E7A6DF0A2BB(__this, Component_GetComponent_TisButton_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098_mFF8BA4CA5D7158D1D6249559A3289E7A6DF0A2BB_RuntimeMethod_var);
-		NullCheck(L_0);
-		ButtonClickedEvent_t8EA72E90B3BD1392FB3B3EF167D5121C23569E4C* L_1;
-		L_1 = Button_get_onClick_m701712A7F7F000CC80D517C4510697E15722C35C_inline(L_0, NULL);
-		UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7* L_2 = (UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7*)il2cpp_codegen_object_new(UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7_il2cpp_TypeInfo_var);
-		UnityAction__ctor_mC53E20D6B66E0D5688CD81B88DBB34F5A58B7131(L_2, __this, (intptr_t)((void*)MicButton_OnPressed_mAE9E7CF27690D01FD7203DB4BEE8DD8808DCA75C_RuntimeMethod_var), NULL);
-		NullCheck(L_1);
-		UnityEvent_AddListener_m8AA4287C16628486B41DA41CA5E7A856A706D302(L_1, L_2, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:31>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:32>
+		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* L_0;
+		L_0 = Object_FindAnyObjectByType_TisPlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC_mE4EE74152874072EA4E88AA6B30E547D66707C87(Object_FindAnyObjectByType_TisPlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC_mE4EE74152874072EA4E88AA6B30E547D66707C87_RuntimeMethod_var);
+		bool L_1;
+		L_1 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_0, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+		if (!L_1)
+		{
+			goto IL_0015;
+		}
+	}
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:34>
+		Behaviour_set_enabled_mF1DCFE60EB09E0529FE9476CA804A3AA2D72B16A(__this, (bool)0, NULL);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:35>
+		return;
+	}
+
+IL_0015:
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:37>
+		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_2;
+		L_2 = Component_GetComponent_TisButton_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098_mFF8BA4CA5D7158D1D6249559A3289E7A6DF0A2BB(__this, Component_GetComponent_TisButton_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098_mFF8BA4CA5D7158D1D6249559A3289E7A6DF0A2BB_RuntimeMethod_var);
+		NullCheck(L_2);
+		ButtonClickedEvent_t8EA72E90B3BD1392FB3B3EF167D5121C23569E4C* L_3;
+		L_3 = Button_get_onClick_m701712A7F7F000CC80D517C4510697E15722C35C_inline(L_2, NULL);
+		UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7* L_4 = (UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7*)il2cpp_codegen_object_new(UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7_il2cpp_TypeInfo_var);
+		UnityAction__ctor_mC53E20D6B66E0D5688CD81B88DBB34F5A58B7131(L_4, __this, (intptr_t)((void*)MicButton_OnPressed_mAE9E7CF27690D01FD7203DB4BEE8DD8808DCA75C_RuntimeMethod_var), NULL);
+		NullCheck(L_3);
+		UnityEvent_AddListener_m8AA4287C16628486B41DA41CA5E7A856A706D302(L_3, L_4, NULL);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:38>
 		return;
 	}
 }
@@ -6493,9 +6522,24 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void MicButton_Awake_mB8FB71E49D39AAF1B82C68D
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void MicButton_Start_mB87CA233FB1481BD35771478F0588162F1C558E5 (MicButton_t55589C73CEE98B01A2924591898FB007A39C97FE* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:35>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:42>
+		bool L_0;
+		L_0 = Behaviour_get_enabled_mAAC9F15E9EBF552217A5AE2681589CC0BFA300C1(__this, NULL);
+		if (L_0)
+		{
+			goto IL_0009;
+		}
+	}
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:42>
+		return;
+	}
+
+IL_0009:
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:43>
 		MicButton_Refresh_m31413FF2EA9363AA7D530AD360310E8821F36999(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:36>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:44>
 		return;
 	}
 }
@@ -6509,7 +6553,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void MicButton_SetChannel_mE297AAF5E3AFC930EC
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:41>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:49>
 		String_t* L_0 = ___0_newChannel;
 		bool L_1;
 		L_1 = String_IsNullOrWhiteSpace_m42E1F3B2C358068D645E46F01CF1834DC77A5A10(L_0, NULL);
@@ -6519,17 +6563,17 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void MicButton_SetChannel_mE297AAF5E3AFC930EC
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:41>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:49>
 		return;
 	}
 
 IL_0009:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:42>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:50>
 		String_t* L_2 = ___0_newChannel;
 		__this->___channelName = L_2;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___channelName), (void*)L_2);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:43>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:51>
 		bool L_3 = __this->___joinRequested;
 		if (!L_3)
 		{
@@ -6548,7 +6592,7 @@ IL_0009:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:43>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:51>
 		VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* L_6;
 		L_6 = MicButton_get_Voice_mA86A1103D4EFE5854DE14E522FF4EB65468EC412(__this, NULL);
 		String_t* L_7 = __this->___channelName;
@@ -6558,7 +6602,7 @@ IL_0009:
 
 IL_0037:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:44>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:52>
 		return;
 	}
 }
@@ -6575,11 +6619,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void MicButton_OnPressed_mAE9E7CF27690D01FD72
 	}
 	VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* V_0 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:48>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:56>
 		VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* L_0;
 		L_0 = MicButton_get_Voice_mA86A1103D4EFE5854DE14E522FF4EB65468EC412(__this, NULL);
 		V_0 = L_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:49>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:57>
 		VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* L_1 = V_0;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_2;
@@ -6590,16 +6634,16 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void MicButton_OnPressed_mAE9E7CF27690D01FD72
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:51>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:59>
 		il2cpp_codegen_runtime_class_init_inline(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var);
 		Debug_LogError_mB00B2B4468EF3CAF041B038D840820FB84C924B2(_stringLiteral7DC1DCA0FA0F37239ABD1ECF58C52C1463F24DAF, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:52>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:60>
 		return;
 	}
 
 IL_001b:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:55>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:63>
 		bool L_3 = __this->___joinRequested;
 		if (L_3)
 		{
@@ -6607,16 +6651,16 @@ IL_001b:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:57>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:65>
 		__this->___joinRequested = (bool)1;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:58>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:66>
 		__this->___micOn = (bool)1;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:59>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:67>
 		VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* L_4 = V_0;
 		String_t* L_5 = __this->___channelName;
 		NullCheck(L_4);
 		VirtualActionInvoker1< String_t* >::Invoke(4, L_4, L_5);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:60>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:68>
 		VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* L_6 = V_0;
 		NullCheck(L_6);
 		VirtualActionInvoker1< bool >::Invoke(6, L_6, (bool)1);
@@ -6625,10 +6669,10 @@ IL_001b:
 
 IL_0046:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:64>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:72>
 		bool L_7 = __this->___micOn;
 		__this->___micOn = (bool)((((int32_t)L_7) == ((int32_t)0))? 1 : 0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:65>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:73>
 		VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* L_8 = V_0;
 		bool L_9 = __this->___micOn;
 		NullCheck(L_8);
@@ -6637,9 +6681,9 @@ IL_0046:
 
 IL_0061:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:68>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:76>
 		MicButton_Refresh_m31413FF2EA9363AA7D530AD360310E8821F36999(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:69>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:77>
 		return;
 	}
 }
@@ -6654,11 +6698,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void MicButton_LeaveCall_m26FEEE3B68A8009A78D
 	}
 	VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* V_0 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:73>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:81>
 		VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* L_0;
 		L_0 = MicButton_get_Voice_mA86A1103D4EFE5854DE14E522FF4EB65468EC412(__this, NULL);
 		V_0 = L_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:74>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:82>
 		VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* L_1 = V_0;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_2;
@@ -6669,27 +6713,27 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void MicButton_LeaveCall_m26FEEE3B68A8009A78D
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:74>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:82>
 		return;
 	}
 
 IL_0011:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:75>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:83>
 		__this->___joinRequested = (bool)0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:76>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:84>
 		__this->___micOn = (bool)0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:77>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:85>
 		VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* L_3 = V_0;
 		NullCheck(L_3);
 		VirtualActionInvoker1< bool >::Invoke(6, L_3, (bool)0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:78>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:86>
 		VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* L_4 = V_0;
 		NullCheck(L_4);
 		VirtualActionInvoker0::Invoke(5, L_4);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:79>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:87>
 		MicButton_Refresh_m31413FF2EA9363AA7D530AD360310E8821F36999(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:80>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:88>
 		return;
 	}
 }
@@ -6708,7 +6752,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void MicButton_Refresh_m31413FF2EA9363AA7D530
 	memset((&G_B4_0), 0, sizeof(G_B4_0));
 	Graphic_tCBFCA4585A19E2B75465AECFEAC43F4016BF7931* G_B4_1 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:84>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:92>
 		Graphic_tCBFCA4585A19E2B75465AECFEAC43F4016BF7931* L_0 = __this->___indicator;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -6719,7 +6763,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void MicButton_Refresh_m31413FF2EA9363AA7D530
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:84>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:92>
 		Graphic_tCBFCA4585A19E2B75465AECFEAC43F4016BF7931* L_2 = __this->___indicator;
 		bool L_3 = __this->___micOn;
 		if (L_3)
@@ -6751,7 +6795,7 @@ IL_002a:
 
 IL_002f:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:85>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/MicButton.cs:93>
 		return;
 	}
 }
@@ -19599,6 +19643,57 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool PlayLayout_get_IsLandscape_mC70E5D8B2779
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
 // Method Definition Index: 106541
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* PlayScreenUI_get_ActiveVoice_mAD513C247AD16B9ED391EB05DCAF2DB16E2AC974 (PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* __this, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:65>
+		VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* L_0 = __this->___voice;
+		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		bool L_1;
+		L_1 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_0, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+		if (L_1)
+		{
+			goto IL_0028;
+		}
+	}
+	{
+		VoiceServiceProvider_tA7AA2F3CEDBB68173254EB5965EBA740972FCF51* L_2;
+		L_2 = VoiceServiceProvider_get_Instance_m43623833D3B44058898D9AE62E0E6A55C17B3FD8_inline(NULL);
+		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		bool L_3;
+		L_3 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_2, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+		if (L_3)
+		{
+			goto IL_001d;
+		}
+	}
+	{
+		return (VoiceService_tF7F462008357E6ECDADF63192596084F6F481438*)NULL;
+	}
+
+IL_001d:
+	{
+		VoiceServiceProvider_tA7AA2F3CEDBB68173254EB5965EBA740972FCF51* L_4;
+		L_4 = VoiceServiceProvider_get_Instance_m43623833D3B44058898D9AE62E0E6A55C17B3FD8_inline(NULL);
+		NullCheck(L_4);
+		VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* L_5;
+		L_5 = VoiceServiceProvider_get_Voice_mEF40A96765F1ECF8C25E4C175ECA964A39AD0B2D_inline(L_4, NULL);
+		return L_5;
+	}
+
+IL_0028:
+	{
+		VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* L_6 = __this->___voice;
+		return L_6;
+	}
+}
+// Method Definition Index: 106542
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_OnEnable_mDC1DB94AE3BC6CCB76D9DD62C724637C3B8C0304 (PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -19609,15 +19704,15 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_OnEnable_mDC1DB94AE3BC6CCB7
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:64>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:67>
 		Action_1_tD9C95F49F034EDB778A813ADBC77D0F3E0B960CF* L_0 = (Action_1_tD9C95F49F034EDB778A813ADBC77D0F3E0B960CF*)il2cpp_codegen_object_new(Action_1_tD9C95F49F034EDB778A813ADBC77D0F3E0B960CF_il2cpp_TypeInfo_var);
 		Action_1__ctor_m0767A831A9E3FCF15BB044E9550195CBFFB22766(L_0, __this, (intptr_t)((void*)PlayScreenUI_OnRoomReady_mF0852462356C51E8336A8FAF47B5A20E85E91FC2_RuntimeMethod_var), NULL);
 		RoomLoader_add_RoomReady_m801293C1FF94DEDE35EC1170AAB05B297E2091EA(L_0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:64>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:67>
 		return;
 	}
 }
-// Method Definition Index: 106542
+// Method Definition Index: 106543
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_OnDisable_mF87B18FB74B7AA739CB4ACA1C863B069D3E35271 (PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -19628,15 +19723,15 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_OnDisable_mF87B18FB74B7AA73
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:65>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:68>
 		Action_1_tD9C95F49F034EDB778A813ADBC77D0F3E0B960CF* L_0 = (Action_1_tD9C95F49F034EDB778A813ADBC77D0F3E0B960CF*)il2cpp_codegen_object_new(Action_1_tD9C95F49F034EDB778A813ADBC77D0F3E0B960CF_il2cpp_TypeInfo_var);
 		Action_1__ctor_m0767A831A9E3FCF15BB044E9550195CBFFB22766(L_0, __this, (intptr_t)((void*)PlayScreenUI_OnRoomReady_mF0852462356C51E8336A8FAF47B5A20E85E91FC2_RuntimeMethod_var), NULL);
 		RoomLoader_remove_RoomReady_m7674C03ED8BA6BA18568ECD780C34AF9034DD2CC(L_0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:65>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:68>
 		return;
 	}
 }
-// Method Definition Index: 106543
+// Method Definition Index: 106544
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_Start_m5FE2F1943D9BD70016A159E63AACC61F08B6DD59 (PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -19659,107 +19754,107 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_Start_m5FE2F1943D9BD70016A1
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:69>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:72>
 		PlayScreenUI_AutoBindPillHierarchy_mC7A8535A956A4E903CFB6911B1EC94AA8000D1ED(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:71>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:74>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_0 = __this->___portraitExitButton;
 		UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7* L_1 = (UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7*)il2cpp_codegen_object_new(UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7_il2cpp_TypeInfo_var);
 		UnityAction__ctor_mC53E20D6B66E0D5688CD81B88DBB34F5A58B7131(L_1, __this, (intptr_t)((void*)PlayScreenUI_Leave_m79BB1776C4AB3D2BCB395C4141D72DEB42C68498_RuntimeMethod_var), NULL);
 		PlayScreenUI_Hook_m10003196648F9AE7BF069CDA6CB82B97B39D87FC(L_0, L_1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:72>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:75>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_2 = __this->___landscapeExitButton;
 		UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7* L_3 = (UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7*)il2cpp_codegen_object_new(UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7_il2cpp_TypeInfo_var);
 		UnityAction__ctor_mC53E20D6B66E0D5688CD81B88DBB34F5A58B7131(L_3, __this, (intptr_t)((void*)PlayScreenUI_Leave_m79BB1776C4AB3D2BCB395C4141D72DEB42C68498_RuntimeMethod_var), NULL);
 		PlayScreenUI_Hook_m10003196648F9AE7BF069CDA6CB82B97B39D87FC(L_2, L_3, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:73>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:76>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_4 = __this->___portraitCameraButton;
 		UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7* L_5 = (UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7*)il2cpp_codegen_object_new(UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7_il2cpp_TypeInfo_var);
 		UnityAction__ctor_mC53E20D6B66E0D5688CD81B88DBB34F5A58B7131(L_5, __this, (intptr_t)((void*)PlayScreenUI_ToggleView_m625D10F7FB619FCF30BD2CF7354172B306307B26_RuntimeMethod_var), NULL);
 		PlayScreenUI_Hook_m10003196648F9AE7BF069CDA6CB82B97B39D87FC(L_4, L_5, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:74>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:77>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_6 = __this->___landscapeCameraButton;
 		UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7* L_7 = (UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7*)il2cpp_codegen_object_new(UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7_il2cpp_TypeInfo_var);
 		UnityAction__ctor_mC53E20D6B66E0D5688CD81B88DBB34F5A58B7131(L_7, __this, (intptr_t)((void*)PlayScreenUI_ToggleView_m625D10F7FB619FCF30BD2CF7354172B306307B26_RuntimeMethod_var), NULL);
 		PlayScreenUI_Hook_m10003196648F9AE7BF069CDA6CB82B97B39D87FC(L_6, L_7, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:75>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:78>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_8 = __this->___portraitScheduleButton;
 		UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7* L_9 = (UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7*)il2cpp_codegen_object_new(UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7_il2cpp_TypeInfo_var);
 		UnityAction__ctor_mC53E20D6B66E0D5688CD81B88DBB34F5A58B7131(L_9, __this, (intptr_t)((void*)PlayScreenUI_OpenSchedule_mF9E454EADBC9291954F977D469956E2E638E4DF6_RuntimeMethod_var), NULL);
 		PlayScreenUI_Hook_m10003196648F9AE7BF069CDA6CB82B97B39D87FC(L_8, L_9, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:76>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:79>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_10 = __this->___landscapeScheduleButton;
 		UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7* L_11 = (UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7*)il2cpp_codegen_object_new(UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7_il2cpp_TypeInfo_var);
 		UnityAction__ctor_mC53E20D6B66E0D5688CD81B88DBB34F5A58B7131(L_11, __this, (intptr_t)((void*)PlayScreenUI_OpenSchedule_mF9E454EADBC9291954F977D469956E2E638E4DF6_RuntimeMethod_var), NULL);
 		PlayScreenUI_Hook_m10003196648F9AE7BF069CDA6CB82B97B39D87FC(L_10, L_11, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:77>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:80>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_12 = __this->___portraitMicButton;
 		UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7* L_13 = (UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7*)il2cpp_codegen_object_new(UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7_il2cpp_TypeInfo_var);
 		UnityAction__ctor_mC53E20D6B66E0D5688CD81B88DBB34F5A58B7131(L_13, __this, (intptr_t)((void*)PlayScreenUI_ToggleMic_m280A9D436AC0360A6FDC382DFEDEAC88A73AF511_RuntimeMethod_var), NULL);
 		PlayScreenUI_Hook_m10003196648F9AE7BF069CDA6CB82B97B39D87FC(L_12, L_13, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:78>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:81>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_14 = __this->___landscapeMicButton;
 		UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7* L_15 = (UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7*)il2cpp_codegen_object_new(UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7_il2cpp_TypeInfo_var);
 		UnityAction__ctor_mC53E20D6B66E0D5688CD81B88DBB34F5A58B7131(L_15, __this, (intptr_t)((void*)PlayScreenUI_ToggleMic_m280A9D436AC0360A6FDC382DFEDEAC88A73AF511_RuntimeMethod_var), NULL);
 		PlayScreenUI_Hook_m10003196648F9AE7BF069CDA6CB82B97B39D87FC(L_14, L_15, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:79>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:82>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_16 = __this->___portraitCatalogButton;
 		UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7* L_17 = (UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7*)il2cpp_codegen_object_new(UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7_il2cpp_TypeInfo_var);
 		UnityAction__ctor_mC53E20D6B66E0D5688CD81B88DBB34F5A58B7131(L_17, __this, (intptr_t)((void*)PlayScreenUI_OpenCatalog_mE084FE9721D6F74FD3A009BD77911FD5B7E370A1_RuntimeMethod_var), NULL);
 		PlayScreenUI_Hook_m10003196648F9AE7BF069CDA6CB82B97B39D87FC(L_16, L_17, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:80>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:83>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_18 = __this->___landscapeCatalogButton;
 		UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7* L_19 = (UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7*)il2cpp_codegen_object_new(UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7_il2cpp_TypeInfo_var);
 		UnityAction__ctor_mC53E20D6B66E0D5688CD81B88DBB34F5A58B7131(L_19, __this, (intptr_t)((void*)PlayScreenUI_OpenCatalog_mE084FE9721D6F74FD3A009BD77911FD5B7E370A1_RuntimeMethod_var), NULL);
 		PlayScreenUI_Hook_m10003196648F9AE7BF069CDA6CB82B97B39D87FC(L_18, L_19, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:83>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:86>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_20 = __this->___portraitPillVoice;
 		UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7* L_21 = (UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7*)il2cpp_codegen_object_new(UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7_il2cpp_TypeInfo_var);
 		UnityAction__ctor_mC53E20D6B66E0D5688CD81B88DBB34F5A58B7131(L_21, __this, (intptr_t)((void*)PlayScreenUI_ToggleView_m625D10F7FB619FCF30BD2CF7354172B306307B26_RuntimeMethod_var), NULL);
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_22 = __this->___portraitCameraButton;
 		PlayScreenUI_HookNamedButtonIn_m4A5FD83D7D632ED88785AD9BC5C1D8119224C19E(L_20, _stringLiteralAA9EB9BD37A8FBC74B62461A5496D17B414355DE, L_21, L_22, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:84>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:87>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_23 = __this->___portraitPillVoice;
 		UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7* L_24 = (UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7*)il2cpp_codegen_object_new(UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7_il2cpp_TypeInfo_var);
 		UnityAction__ctor_mC53E20D6B66E0D5688CD81B88DBB34F5A58B7131(L_24, __this, (intptr_t)((void*)PlayScreenUI_ToggleMic_m280A9D436AC0360A6FDC382DFEDEAC88A73AF511_RuntimeMethod_var), NULL);
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_25 = __this->___portraitMicButton;
 		PlayScreenUI_HookNamedButtonIn_m4A5FD83D7D632ED88785AD9BC5C1D8119224C19E(L_23, _stringLiteralEC0D5EFF44032D0ED4F8F10C00CE8DCBD1EA987D, L_24, L_25, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:85>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:88>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_26 = __this->___portraitPillVoice;
 		UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7* L_27 = (UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7*)il2cpp_codegen_object_new(UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7_il2cpp_TypeInfo_var);
 		UnityAction__ctor_mC53E20D6B66E0D5688CD81B88DBB34F5A58B7131(L_27, __this, (intptr_t)((void*)PlayScreenUI_OpenCatalog_mE084FE9721D6F74FD3A009BD77911FD5B7E370A1_RuntimeMethod_var), NULL);
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_28 = __this->___portraitCatalogButton;
 		PlayScreenUI_HookNamedButtonIn_m4A5FD83D7D632ED88785AD9BC5C1D8119224C19E(L_26, _stringLiteral0C7CE873730875BC46ED446670A4B23F70E6AEF3, L_27, L_28, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:86>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:89>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_29 = __this->___portraitPillNonVoice;
 		UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7* L_30 = (UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7*)il2cpp_codegen_object_new(UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7_il2cpp_TypeInfo_var);
 		UnityAction__ctor_mC53E20D6B66E0D5688CD81B88DBB34F5A58B7131(L_30, __this, (intptr_t)((void*)PlayScreenUI_ToggleView_m625D10F7FB619FCF30BD2CF7354172B306307B26_RuntimeMethod_var), NULL);
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_31 = __this->___portraitCameraButton;
 		PlayScreenUI_HookNamedButtonIn_m4A5FD83D7D632ED88785AD9BC5C1D8119224C19E(L_29, _stringLiteralAA9EB9BD37A8FBC74B62461A5496D17B414355DE, L_30, L_31, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:87>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:90>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_32 = __this->___portraitPillNonVoice;
 		UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7* L_33 = (UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7*)il2cpp_codegen_object_new(UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7_il2cpp_TypeInfo_var);
 		UnityAction__ctor_mC53E20D6B66E0D5688CD81B88DBB34F5A58B7131(L_33, __this, (intptr_t)((void*)PlayScreenUI_OpenSchedule_mF9E454EADBC9291954F977D469956E2E638E4DF6_RuntimeMethod_var), NULL);
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_34 = __this->___portraitScheduleButton;
 		PlayScreenUI_HookNamedButtonIn_m4A5FD83D7D632ED88785AD9BC5C1D8119224C19E(L_32, _stringLiteral593682A3677789FE9D6FBA49E1494D5B9289C797, L_33, L_34, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:88>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:91>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_35 = __this->___portraitPillNonVoice;
 		UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7* L_36 = (UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7*)il2cpp_codegen_object_new(UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7_il2cpp_TypeInfo_var);
 		UnityAction__ctor_mC53E20D6B66E0D5688CD81B88DBB34F5A58B7131(L_36, __this, (intptr_t)((void*)PlayScreenUI_OpenCatalog_mE084FE9721D6F74FD3A009BD77911FD5B7E370A1_RuntimeMethod_var), NULL);
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_37 = __this->___portraitCatalogButton;
 		PlayScreenUI_HookNamedButtonIn_m4A5FD83D7D632ED88785AD9BC5C1D8119224C19E(L_35, _stringLiteral0C7CE873730875BC46ED446670A4B23F70E6AEF3, L_36, L_37, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:90>
-		PlayScreenUI_BuildFillOverlays_m203EDC5E540C95BDCAFC4FF373344302D11A12B4(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:91>
-		PlayScreenUI_SetCanSpeak_m6EE3655081BC26EF2A976CE7CD0DBA8C6806ECCE(__this, (bool)0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:92>
-		PlayScreenUI_ApplyRolePillState_m6406D6F28091A9C66E300420BD691181BA96C82A(__this, (bool)0, (bool)0, NULL);
 		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:93>
-		PlayScreenUI_RefreshMicIcon_m60B9B01A229E1DA8B4901AC954405D4FE5D43664(__this, NULL);
+		PlayScreenUI_BuildFillOverlays_m203EDC5E540C95BDCAFC4FF373344302D11A12B4(__this, NULL);
 		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:94>
+		PlayScreenUI_SetCanSpeak_m6EE3655081BC26EF2A976CE7CD0DBA8C6806ECCE(__this, (bool)0, NULL);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:95>
+		PlayScreenUI_ApplyRolePillState_m6406D6F28091A9C66E300420BD691181BA96C82A(__this, (bool)0, (bool)0, NULL);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:96>
+		PlayScreenUI_RefreshMicIcon_m60B9B01A229E1DA8B4901AC954405D4FE5D43664(__this, NULL);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:97>
 		bool L_38;
 		L_38 = PlayLayout_get_IsLandscape_mC70E5D8B27797F517DFAA3C55876CBD797382608(NULL);
 		PlayScreenUI_ApplyLayout_m3917A747D21EB074BEF7C9DA9B879C2F51FAFF6B(__this, L_38, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:96>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:99>
 		PlayArtworkInteractUI_t1FBBBC03D49514221FEB89CD5FEAB69746A82137* L_39;
 		L_39 = Component_GetComponent_TisPlayArtworkInteractUI_t1FBBBC03D49514221FEB89CD5FEAB69746A82137_m2E87E20645244B39224B503EA6CF6EBB2E2C0092(__this, Component_GetComponent_TisPlayArtworkInteractUI_t1FBBBC03D49514221FEB89CD5FEAB69746A82137_m2E87E20645244B39224B503EA6CF6EBB2E2C0092_RuntimeMethod_var);
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
@@ -19771,7 +19866,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_Start_m5FE2F1943D9BD70016A1
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:97>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:100>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_41;
 		L_41 = Component_get_gameObject_m57AEFBB14DB39EC476F740BA000E170355DE691B(__this, NULL);
 		NullCheck(L_41);
@@ -19781,14 +19876,14 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_Start_m5FE2F1943D9BD70016A1
 
 IL_01f8:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:99>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:102>
 		il2cpp_codegen_runtime_class_init_inline(InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8_il2cpp_TypeInfo_var);
 		InteractiveSpotlightGuide_Attach_m3E46B11223AC64AF43A1DD98C4336E1964992F1F(__this, (bool)0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:100>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:103>
 		return;
 	}
 }
-// Method Definition Index: 106544
+// Method Definition Index: 106545
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_AutoBindPillHierarchy_mC7A8535A956A4E903CFB6911B1EC94AA8000D1ED (PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -19807,7 +19902,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_AutoBindPillHierarchy_mC7A8
 	}
 	List_1_tE6BB71ABF15905EFA2BE92C38A2716547AEADB19* V_0 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:104>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:107>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_0 = __this->___portraitHud;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -19818,7 +19913,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_AutoBindPillHierarchy_mC7A8
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:106>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:109>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_2 = __this->___portraitPillVoice;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_3;
@@ -19829,7 +19924,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_AutoBindPillHierarchy_mC7A8
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:107>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:110>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_4 = __this->___portraitHud;
 		NullCheck(L_4);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_5;
@@ -19842,7 +19937,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_AutoBindPillHierarchy_mC7A8
 
 IL_003a:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:108>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:111>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_7 = __this->___portraitPillNonVoice;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_8;
@@ -19853,7 +19948,7 @@ IL_003a:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:109>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:112>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_9 = __this->___portraitHud;
 		NullCheck(L_9);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_10;
@@ -19866,7 +19961,7 @@ IL_003a:
 
 IL_0063:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:110>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:113>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_12 = __this->___portraitCatalogButton;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_13;
@@ -19877,7 +19972,7 @@ IL_0063:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:111>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:114>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_14 = __this->___portraitHud;
 		NullCheck(L_14);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_15;
@@ -19890,7 +19985,7 @@ IL_0063:
 
 IL_008c:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:112>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:115>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_17 = __this->___portraitScheduleButton;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_18;
@@ -19911,7 +20006,7 @@ IL_008c:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:113>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:116>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_21 = __this->___portraitPillNonVoice;
 		NullCheck(L_21);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_22;
@@ -19924,7 +20019,7 @@ IL_008c:
 
 IL_00c3:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:114>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:117>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_24 = __this->___portraitMicButton;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_25;
@@ -19945,7 +20040,7 @@ IL_00c3:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:115>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:118>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_28 = __this->___portraitPillVoice;
 		NullCheck(L_28);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_29;
@@ -19958,7 +20053,7 @@ IL_00c3:
 
 IL_00fa:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:118>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:121>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_31 = __this->___landscapeHud;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_32;
@@ -19969,7 +20064,7 @@ IL_00fa:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:120>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:123>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_33 = __this->___landscapeCatalogButton;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_34;
@@ -19980,7 +20075,7 @@ IL_00fa:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:121>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:124>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_35 = __this->___landscapeHud;
 		NullCheck(L_35);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_36;
@@ -19993,7 +20088,7 @@ IL_00fa:
 
 IL_0131:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:122>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:125>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_38 = __this->___landscapeScheduleButton;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_39;
@@ -20004,7 +20099,7 @@ IL_0131:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:123>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:126>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_40 = __this->___landscapeHud;
 		NullCheck(L_40);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_41;
@@ -20017,7 +20112,7 @@ IL_0131:
 
 IL_015a:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:124>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:127>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_43 = __this->___landscapeMicButton;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_44;
@@ -20028,7 +20123,7 @@ IL_015a:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:125>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:128>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_45 = __this->___landscapeHud;
 		NullCheck(L_45);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_46;
@@ -20041,30 +20136,30 @@ IL_015a:
 
 IL_0183:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:129>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:132>
 		List_1_tE6BB71ABF15905EFA2BE92C38A2716547AEADB19* L_48 = (List_1_tE6BB71ABF15905EFA2BE92C38A2716547AEADB19*)il2cpp_codegen_object_new(List_1_tE6BB71ABF15905EFA2BE92C38A2716547AEADB19_il2cpp_TypeInfo_var);
 		List_1__ctor_mA5D3E81247285DDDD6E376A91AA3E796BB0BB36D(L_48, List_1__ctor_mA5D3E81247285DDDD6E376A91AA3E796BB0BB36D_RuntimeMethod_var);
 		V_0 = L_48;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:130>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:133>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_49 = __this->___portraitMicButton;
 		List_1_tE6BB71ABF15905EFA2BE92C38A2716547AEADB19* L_50 = V_0;
 		PlayScreenUI_TryCollectMicIcon_mF1EAC2C55BBCEE2DBA3A155F0351802C2A860869(L_49, L_50, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:131>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:134>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_51 = __this->___landscapeMicButton;
 		List_1_tE6BB71ABF15905EFA2BE92C38A2716547AEADB19* L_52 = V_0;
 		PlayScreenUI_TryCollectMicIcon_mF1EAC2C55BBCEE2DBA3A155F0351802C2A860869(L_51, L_52, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:132>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:135>
 		List_1_tE6BB71ABF15905EFA2BE92C38A2716547AEADB19* L_53 = V_0;
 		NullCheck(L_53);
 		ImageU5BU5D_t8869694C217655DA7B1315DC02C80F1308B78B78* L_54;
 		L_54 = List_1_ToArray_mA780184119FA48A4DA6DC015FAA36FE30CB23B1B(L_53, List_1_ToArray_mA780184119FA48A4DA6DC015FAA36FE30CB23B1B_RuntimeMethod_var);
 		__this->___micIcons = L_54;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___micIcons), (void*)L_54);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:133>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:136>
 		return;
 	}
 }
-// Method Definition Index: 106545
+// Method Definition Index: 106546
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_TryCollectMicIcon_mF1EAC2C55BBCEE2DBA3A155F0351802C2A860869 (Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* ___0_micBtn, List_1_tE6BB71ABF15905EFA2BE92C38A2716547AEADB19* ___1_list, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -20081,7 +20176,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_TryCollectMicIcon_mF1EAC2C5
 	Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* V_1 = NULL;
 	Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* G_B5_0 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:137>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:140>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_0 = ___0_micBtn;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -20092,13 +20187,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_TryCollectMicIcon_mF1EAC2C5
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:137>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:140>
 		return;
 	}
 
 IL_000a:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:138>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:141>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_2 = ___0_micBtn;
 		NullCheck(L_2);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_3;
@@ -20106,7 +20201,7 @@ IL_000a:
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_4;
 		L_4 = PlayScreenUI_FindChildObject_m2B8ECD330F192059AA3A0AC269341F30D7613424(L_3, _stringLiteralAA8377C0E73B7693B2561A3D923BAA006D1A5E37, NULL);
 		V_0 = L_4;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:139>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:142>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_5 = V_0;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_6;
@@ -20133,7 +20228,7 @@ IL_0027:
 IL_002d:
 	{
 		V_1 = G_B5_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:140>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:143>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_9 = V_1;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_10;
@@ -20155,7 +20250,7 @@ IL_002d:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:141>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:144>
 		List_1_tE6BB71ABF15905EFA2BE92C38A2716547AEADB19* L_14 = ___1_list;
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_15 = V_1;
 		NullCheck(L_14);
@@ -20164,11 +20259,11 @@ IL_002d:
 
 IL_0047:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:142>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:145>
 		return;
 	}
 }
-// Method Definition Index: 106546
+// Method Definition Index: 106547
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* PlayScreenUI_FindChildObject_m2B8ECD330F192059AA3A0AC269341F30D7613424 (Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* ___0_root, String_t* ___1_exactName, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -20182,7 +20277,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR GameObject_t76FEDD663AB33C991A9C9A23129337651
 	int32_t V_1 = 0;
 	Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* V_2 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:146>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:149>
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_0 = ___0_root;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -20193,13 +20288,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR GameObject_t76FEDD663AB33C991A9C9A23129337651
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:146>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:149>
 		return (GameObject_t76FEDD663AB33C991A9C9A23129337651094216F*)NULL;
 	}
 
 IL_000b:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:147>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:150>
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_2 = ___0_root;
 		NullCheck(L_2);
 		TransformU5BU5D_tBB9C5F5686CAE82E3D97D43DF0F3D68ABF75EC24* L_3;
@@ -20211,14 +20306,14 @@ IL_000b:
 
 IL_0017:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:147>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:150>
 		TransformU5BU5D_tBB9C5F5686CAE82E3D97D43DF0F3D68ABF75EC24* L_4 = V_0;
 		int32_t L_5 = V_1;
 		NullCheck(L_4);
 		int32_t L_6 = L_5;
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_7 = (L_4)->GetAt(static_cast<il2cpp_array_size_t>(L_6));
 		V_2 = L_7;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:149>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:152>
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_8 = V_2;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_9;
@@ -20242,7 +20337,7 @@ IL_0017:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:150>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:153>
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_14 = V_2;
 		NullCheck(L_14);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_15;
@@ -20258,7 +20353,7 @@ IL_003a:
 
 IL_003e:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:147>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:150>
 		int32_t L_17 = V_1;
 		TransformU5BU5D_tBB9C5F5686CAE82E3D97D43DF0F3D68ABF75EC24* L_18 = V_0;
 		NullCheck(L_18);
@@ -20268,11 +20363,11 @@ IL_003e:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:152>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:155>
 		return (GameObject_t76FEDD663AB33C991A9C9A23129337651094216F*)NULL;
 	}
 }
-// Method Definition Index: 106547
+// Method Definition Index: 106548
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* PlayScreenUI_FindChildButton_m2B19F63AB9EC58D70F4A86151C68D813EF1623E1 (Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* ___0_root, String_t* ___1_exactName, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -20284,13 +20379,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE
 	}
 	GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* V_0 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:157>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:160>
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_0 = ___0_root;
 		String_t* L_1 = ___1_exactName;
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_2;
 		L_2 = PlayScreenUI_FindChildObject_m2B8ECD330F192059AA3A0AC269341F30D7613424(L_0, L_1, NULL);
 		V_0 = L_2;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:158>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:161>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_3 = V_0;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_4;
@@ -20313,7 +20408,7 @@ IL_0013:
 		return L_6;
 	}
 }
-// Method Definition Index: 106548
+// Method Definition Index: 106549
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_HookNamedButtonIn_m4A5FD83D7D632ED88785AD9BC5C1D8119224C19E (GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* ___0_parent, String_t* ___1_childName, UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7* ___2_action, Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* ___3_alreadyHooked, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -20324,7 +20419,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_HookNamedButtonIn_m4A5FD83D
 	}
 	Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* V_0 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:163>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:166>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_0 = ___0_parent;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -20335,13 +20430,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_HookNamedButtonIn_m4A5FD83D
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:163>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:166>
 		return;
 	}
 
 IL_000a:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:164>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:167>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_2 = ___0_parent;
 		NullCheck(L_2);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_3;
@@ -20350,7 +20445,7 @@ IL_000a:
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_5;
 		L_5 = PlayScreenUI_FindChildButton_m2B19F63AB9EC58D70F4A86151C68D813EF1623E1(L_3, L_4, NULL);
 		V_0 = L_5;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:165>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:168>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_6 = V_0;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_7;
@@ -20372,7 +20467,7 @@ IL_000a:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:166>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:169>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_11 = V_0;
 		NullCheck(L_11);
 		ButtonClickedEvent_t8EA72E90B3BD1392FB3B3EF167D5121C23569E4C* L_12;
@@ -20384,11 +20479,11 @@ IL_000a:
 
 IL_0035:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:167>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:170>
 		return;
 	}
 }
-// Method Definition Index: 106549
+// Method Definition Index: 106550
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_Update_m07A70A50BFFC1448577801293E12432C3F22C9E4 (PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -20398,7 +20493,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_Update_m07A70A50BFFC1448577
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:171>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:174>
 		bool L_0;
 		L_0 = PlayLayout_get_IsLandscape_mC70E5D8B27797F517DFAA3C55876CBD797382608(NULL);
 		bool L_1 = __this->___lastLandscape;
@@ -20408,7 +20503,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_Update_m07A70A50BFFC1448577
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:171>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:174>
 		bool L_2;
 		L_2 = PlayLayout_get_IsLandscape_mC70E5D8B27797F517DFAA3C55876CBD797382608(NULL);
 		PlayScreenUI_ApplyLayout_m3917A747D21EB074BEF7C9DA9B879C2F51FAFF6B(__this, L_2, NULL);
@@ -20416,9 +20511,9 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_Update_m07A70A50BFFC1448577
 
 IL_0018:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:173>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:176>
 		PlayScreenUI_UpdateLevelMeter_m857E031677B789E56D2F556B083D37BE013B89B5(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:175>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:178>
 		bool L_3;
 		L_3 = Input_GetKeyDown_mB237DEA6244132670D38990BAB77D813FBB028D2(((int32_t)27), NULL);
 		if (!L_3)
@@ -20427,7 +20522,7 @@ IL_0018:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:177>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:180>
 		il2cpp_codegen_runtime_class_init_inline(InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8_il2cpp_TypeInfo_var);
 		bool L_4;
 		L_4 = InteractiveSpotlightGuide_get_IsActive_m0A709CC383059E4A859078B69FECC723F17C5DDE(NULL);
@@ -20437,7 +20532,7 @@ IL_0018:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:177>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:180>
 		il2cpp_codegen_runtime_class_init_inline(InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8_il2cpp_TypeInfo_var);
 		InteractiveSpotlightGuide_StopTourFromExternal_mCF948B59E432CC3FAEB577B81AE89EE4F7F4CFF1(NULL);
 		return;
@@ -20445,17 +20540,17 @@ IL_0018:
 
 IL_0034:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:178>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:181>
 		PlayScreenUI_Leave_m79BB1776C4AB3D2BCB395C4141D72DEB42C68498(__this, NULL);
 	}
 
 IL_003a:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:180>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:183>
 		return;
 	}
 }
-// Method Definition Index: 106550
+// Method Definition Index: 106551
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_Hook_m10003196648F9AE7BF069CDA6CB82B97B39D87FC (Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* ___0_b, UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7* ___1_a, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -20465,7 +20560,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_Hook_m10003196648F9AE7BF069
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:184>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:187>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_0 = ___0_b;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -20476,7 +20571,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_Hook_m10003196648F9AE7BF069
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:184>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:187>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_2 = ___0_b;
 		NullCheck(L_2);
 		ButtonClickedEvent_t8EA72E90B3BD1392FB3B3EF167D5121C23569E4C* L_3;
@@ -20488,11 +20583,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_Hook_m10003196648F9AE7BF069
 
 IL_0015:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:185>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:188>
 		return;
 	}
 }
-// Method Definition Index: 106551
+// Method Definition Index: 106552
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_ApplyLayout_m3917A747D21EB074BEF7C9DA9B879C2F51FAFF6B (PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* __this, bool ___0_landscape, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -20502,10 +20597,10 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_ApplyLayout_m3917A747D21EB0
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:189>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:192>
 		bool L_0 = ___0_landscape;
 		__this->___lastLandscape = L_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:190>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:193>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_1 = __this->___portraitHud;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_2;
@@ -20516,7 +20611,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_ApplyLayout_m3917A747D21EB0
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:190>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:193>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_3 = __this->___portraitHud;
 		bool L_4 = ___0_landscape;
 		NullCheck(L_3);
@@ -20525,7 +20620,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_ApplyLayout_m3917A747D21EB0
 
 IL_0024:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:191>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:194>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_5 = __this->___landscapeHud;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_6;
@@ -20536,7 +20631,7 @@ IL_0024:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:191>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:194>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_7 = __this->___landscapeHud;
 		bool L_8 = ___0_landscape;
 		NullCheck(L_7);
@@ -20545,11 +20640,11 @@ IL_0024:
 
 IL_003e:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:192>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:195>
 		return;
 	}
 }
-// Method Definition Index: 106552
+// Method Definition Index: 106553
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_OnRoomReady_mF0852462356C51E8336A8FAF47B5A20E85E91FC2 (PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* __this, RoomDto_t3BF0A14384D5A92ED2D96EBB26C646DD02B808AB* ___0_room, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -20562,6 +20657,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_OnRoomReady_mF0852462356C51
 		s_Il2CppMethodInitialized = true;
 	}
 	bool V_0 = false;
+	VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* V_1 = NULL;
 	String_t* G_B2_0 = NULL;
 	PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* G_B2_1 = NULL;
 	String_t* G_B1_0 = NULL;
@@ -20587,7 +20683,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_OnRoomReady_mF0852462356C51
 	PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* G_B14_1 = NULL;
 	int32_t G_B17_0 = 0;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:197>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:200>
 		RoomDto_t3BF0A14384D5A92ED2D96EBB26C646DD02B808AB* L_0 = ___0_room;
 		NullCheck(L_0);
 		String_t* L_1 = L_0->___roomId;
@@ -20611,9 +20707,9 @@ IL_0010:
 		NullCheck(G_B2_1);
 		G_B2_1->___roomId = G_B2_0;
 		Il2CppCodeGenWriteBarrier((void**)(&G_B2_1->___roomId), (void*)G_B2_0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:198>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:199>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:200>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:201>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:202>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:203>
 		BridgeMessageV1_tE7009ADD4D37CF7C30F0DEA89824ECD8248D2392* L_3;
 		L_3 = PlayBridge_get_CurrentSession_m2530840A9E260C4151D5446D1714B4B4CFEC732B_inline(NULL);
 		BridgeMessageV1_tE7009ADD4D37CF7C30F0DEA89824ECD8248D2392* L_4 = L_3;
@@ -20673,7 +20769,7 @@ IL_0040:
 		NullCheck(G_B8_1);
 		G_B8_1->___exhibitionId = G_B8_0;
 		Il2CppCodeGenWriteBarrier((void**)(&G_B8_1->___exhibitionId), (void*)G_B8_0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:201>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:204>
 		RoomDto_t3BF0A14384D5A92ED2D96EBB26C646DD02B808AB* L_10 = ___0_room;
 		NullCheck(L_10);
 		String_t* L_11 = L_10->___title;
@@ -20697,14 +20793,14 @@ IL_0055:
 		NullCheck(G_B10_1);
 		G_B10_1->___roomTitle = G_B10_0;
 		Il2CppCodeGenWriteBarrier((void**)(&G_B10_1->___roomTitle), (void*)G_B10_0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:203>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:206>
 		RoomDto_t3BF0A14384D5A92ED2D96EBB26C646DD02B808AB* L_13 = ___0_room;
 		NullCheck(L_13);
 		bool L_14 = L_13->___isPublic;
 		__this->___isPrivateRoom = (bool)((((int32_t)L_14) == ((int32_t)0))? 1 : 0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:204>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:205>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:206>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:207>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:208>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:209>
 		RoomDto_t3BF0A14384D5A92ED2D96EBB26C646DD02B808AB* L_15 = ___0_room;
 		NullCheck(L_15);
 		String_t* L_16 = L_15->___ownerId;
@@ -20754,7 +20850,7 @@ IL_0099:
 	{
 		NullCheck(G_B14_1);
 		G_B14_1->___isRoomOwner = (bool)G_B14_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:209>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:212>
 		bool L_26 = __this->___isPrivateRoom;
 		if (L_26)
 		{
@@ -20775,22 +20871,25 @@ IL_00ae:
 IL_00af:
 	{
 		V_0 = (bool)G_B17_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:210>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:213>
 		bool L_28 = V_0;
 		PlayScreenUI_SetCanSpeak_m6EE3655081BC26EF2A976CE7CD0DBA8C6806ECCE(__this, L_28, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:211>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:214>
 		bool L_29 = __this->___isPrivateRoom;
 		bool L_30 = __this->___isRoomOwner;
 		PlayScreenUI_ApplyRolePillState_m6406D6F28091A9C66E300420BD691181BA96C82A(__this, L_29, L_30, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:215>
-		VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* L_31 = __this->___voice;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:220>
+		VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* L_31;
+		L_31 = PlayScreenUI_get_ActiveVoice_mAD513C247AD16B9ED391EB05DCAF2DB16E2AC974(__this, NULL);
+		V_1 = L_31;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:221>
+		VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* L_32 = V_1;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
-		bool L_32;
-		L_32 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_31, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
-		bool L_33 = V_0;
-		if (!((int32_t)((int32_t)L_32&(int32_t)L_33)))
+		bool L_33;
+		L_33 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_32, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+		if (!L_33)
 		{
-			goto IL_0101;
+			goto IL_0103;
 		}
 	}
 	{
@@ -20801,33 +20900,37 @@ IL_00af:
 		L_36 = String_IsNullOrEmpty_mEA9E3FB005AC28FE02E69FCF95A7B8456192B478(L_35, NULL);
 		if (L_36)
 		{
-			goto IL_0101;
+			goto IL_0103;
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:216>
-		VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* L_37 = __this->___voice;
-		RoomDto_t3BF0A14384D5A92ED2D96EBB26C646DD02B808AB* L_38 = ___0_room;
-		NullCheck(L_38);
-		String_t* L_39 = L_38->___roomId;
-		String_t* L_40;
-		L_40 = String_Concat_m9E3155FB84015C823606188F53B47CB44C444991(_stringLiteralE80177B2E542D9367B5ABFD28E44F28612DEA593, L_39, NULL);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:223>
+		VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* L_37 = V_1;
 		NullCheck(L_37);
-		VirtualActionInvoker1< String_t* >::Invoke(4, L_37, L_40);
+		VirtualActionInvoker1< bool >::Invoke(6, L_37, (bool)0);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:224>
+		VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* L_38 = V_1;
+		RoomDto_t3BF0A14384D5A92ED2D96EBB26C646DD02B808AB* L_39 = ___0_room;
+		NullCheck(L_39);
+		String_t* L_40 = L_39->___roomId;
+		String_t* L_41;
+		L_41 = String_Concat_m9E3155FB84015C823606188F53B47CB44C444991(_stringLiteralE80177B2E542D9367B5ABFD28E44F28612DEA593, L_40, NULL);
+		NullCheck(L_38);
+		VirtualActionInvoker1< String_t* >::Invoke(4, L_38, L_41);
 	}
 
-IL_0101:
+IL_0103:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:218>
-		String_t* L_41 = __this->___roomId;
-		String_t* L_42 = __this->___exhibitionId;
-		String_t* L_43 = __this->___roomTitle;
-		PlayBridge_SendUnityEvent_m5A5CABDB5E30CBAE498DA6CCC67771C993DB896F(_stringLiteral3731DA0505180FD97FEB16EAF01FB23D94316C99, L_41, L_42, L_43, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:219>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:227>
+		String_t* L_42 = __this->___roomId;
+		String_t* L_43 = __this->___exhibitionId;
+		String_t* L_44 = __this->___roomTitle;
+		PlayBridge_SendUnityEvent_m5A5CABDB5E30CBAE498DA6CCC67771C993DB896F(_stringLiteral3731DA0505180FD97FEB16EAF01FB23D94316C99, L_42, L_43, L_44, NULL);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:228>
 		return;
 	}
 }
-// Method Definition Index: 106553
+// Method Definition Index: 106554
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_ApplyRolePillState_m6406D6F28091A9C66E300420BD691181BA96C82A (PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* __this, bool ___0_privateRoom, bool ___1_owner, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -20840,11 +20943,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_ApplyRolePillState_m6406D6F
 	bool V_1 = false;
 	int32_t G_B11_0 = 0;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:223>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:232>
 		bool L_0 = ___0_privateRoom;
 		bool L_1 = ___1_owner;
 		V_0 = (bool)((int32_t)((int32_t)L_0|(int32_t)L_1));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:225>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:234>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_2 = __this->___portraitPillVoice;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_3;
@@ -20855,7 +20958,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_ApplyRolePillState_m6406D6F
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:225>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:234>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_4 = __this->___portraitPillVoice;
 		bool L_5 = V_0;
 		NullCheck(L_4);
@@ -20864,7 +20967,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_ApplyRolePillState_m6406D6F
 
 IL_001e:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:226>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:235>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_6 = __this->___portraitPillNonVoice;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_7;
@@ -20875,7 +20978,7 @@ IL_001e:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:226>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:235>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_8 = __this->___portraitPillNonVoice;
 		bool L_9 = V_0;
 		NullCheck(L_8);
@@ -20884,7 +20987,7 @@ IL_001e:
 
 IL_003b:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:228>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:237>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_10 = __this->___portraitMicButton;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_11;
@@ -20895,7 +20998,7 @@ IL_003b:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:230>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:239>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_12 = __this->___portraitMicButton;
 		NullCheck(L_12);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_13;
@@ -20903,7 +21006,7 @@ IL_003b:
 		bool L_14 = V_0;
 		NullCheck(L_13);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_13, L_14, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:231>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:240>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_15 = __this->___portraitMicButton;
 		bool L_16 = V_0;
 		NullCheck(L_15);
@@ -20912,7 +21015,7 @@ IL_003b:
 
 IL_0066:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:233>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:242>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_17 = __this->___landscapeMicButton;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_18;
@@ -20923,7 +21026,7 @@ IL_0066:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:235>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:244>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_19 = __this->___landscapeMicButton;
 		NullCheck(L_19);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_20;
@@ -20931,7 +21034,7 @@ IL_0066:
 		bool L_21 = V_0;
 		NullCheck(L_20);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_20, L_21, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:236>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:245>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_22 = __this->___landscapeMicButton;
 		bool L_23 = V_0;
 		NullCheck(L_22);
@@ -20940,7 +21043,7 @@ IL_0066:
 
 IL_0091:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:241>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:250>
 		bool L_24 = ___0_privateRoom;
 		if (L_24)
 		{
@@ -20961,7 +21064,7 @@ IL_009a:
 IL_009b:
 	{
 		V_1 = (bool)G_B11_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:242>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:251>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_26 = __this->___portraitScheduleButton;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_27;
@@ -20972,7 +21075,7 @@ IL_009b:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:242>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:251>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_28 = __this->___portraitScheduleButton;
 		NullCheck(L_28);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_29;
@@ -20984,7 +21087,7 @@ IL_009b:
 
 IL_00bb:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:243>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:252>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_31 = __this->___landscapeScheduleButton;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_32;
@@ -20995,7 +21098,7 @@ IL_00bb:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:243>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:252>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_33 = __this->___landscapeScheduleButton;
 		NullCheck(L_33);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_34;
@@ -21007,7 +21110,7 @@ IL_00bb:
 
 IL_00da:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:245>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:254>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_36 = __this->___portraitCatalogButton;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_37;
@@ -21018,7 +21121,7 @@ IL_00da:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:245>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:254>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_38 = __this->___portraitCatalogButton;
 		NullCheck(L_38);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_39;
@@ -21029,7 +21132,7 @@ IL_00da:
 
 IL_00f9:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:246>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:255>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_40 = __this->___landscapeCatalogButton;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_41;
@@ -21040,7 +21143,7 @@ IL_00f9:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:246>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:255>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_42 = __this->___landscapeCatalogButton;
 		NullCheck(L_42);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_43;
@@ -21051,18 +21154,18 @@ IL_00f9:
 
 IL_0118:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:247>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:256>
 		return;
 	}
 }
-// Method Definition Index: 106554
+// Method Definition Index: 106555
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_SetCanSpeak_m6EE3655081BC26EF2A976CE7CD0DBA8C6806ECCE (PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* __this, bool ___0_value, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:251>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:260>
 		bool L_0 = ___0_value;
 		__this->___canSpeak = L_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:252>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:261>
 		bool L_1 = ___0_value;
 		if (L_1)
 		{
@@ -21077,17 +21180,17 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_SetCanSpeak_m6EE3655081BC26
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:252>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:261>
 		PlayScreenUI_SetMic_m9508E68034FC731E90799AD73E06210954A6F736(__this, (bool)0, NULL);
 	}
 
 IL_0019:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:253>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:262>
 		return;
 	}
 }
-// Method Definition Index: 106555
+// Method Definition Index: 106556
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_ToggleMic_m280A9D436AC0360A6FDC382DFEDEAC88A73AF511 (PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -21095,9 +21198,9 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_ToggleMic_m280A9D436AC0360A
 	{
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_1_t3CB5D1A819C3ED3F99E9E39F890F18633253949A_il2cpp_TypeInfo_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&PermissionCallbacks_t6C5002298E6649261FCB52C244695459E5C9890F_il2cpp_TypeInfo_var);
-		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&PlayScreenUI_U3CToggleMicU3Eb__46_0_mF3F2AE9917E22932F3FEA97EF0B53D712F9A8D70_RuntimeMethod_var);
-		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&U3CU3Ec_U3CToggleMicU3Eb__46_1_mFB5E203093717EEFA988B29936F231B845B44450_RuntimeMethod_var);
-		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&U3CU3Ec_U3CToggleMicU3Eb__46_2_m2EB3551D875B83AF2E534E71B0ABC670F0FEBBAB_RuntimeMethod_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&PlayScreenUI_U3CToggleMicU3Eb__48_0_mF26AB1E55017BE642A81E66ABA0CC83F56D840DC_RuntimeMethod_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&U3CU3Ec_U3CToggleMicU3Eb__48_1_m7FE1C108F3FED8FA9E88134FC2BD0AF0FD11C8FD_RuntimeMethod_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&U3CU3Ec_U3CToggleMicU3Eb__48_2_m062DFF3EF23C485EB4BCCC84C378F3A26EEF3B96_RuntimeMethod_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5_il2cpp_TypeInfo_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral6D2C56060B3F7353031AD314517C27945CC39748);
 		s_Il2CppMethodInitialized = true;
@@ -21112,7 +21215,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_ToggleMic_m280A9D436AC0360A
 	Action_1_t3CB5D1A819C3ED3F99E9E39F890F18633253949A* G_B8_0 = NULL;
 	PermissionCallbacks_t6C5002298E6649261FCB52C244695459E5C9890F* G_B8_1 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:258>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:267>
 		bool L_0 = __this->___canSpeak;
 		if (L_0)
 		{
@@ -21120,13 +21223,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_ToggleMic_m280A9D436AC0360A
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:258>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:267>
 		return;
 	}
 
 IL_0009:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:259>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:268>
 		bool L_1 = __this->___micOn;
 		if (!L_1)
 		{
@@ -21134,15 +21237,15 @@ IL_0009:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:259>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:268>
 		PlayScreenUI_SetMic_m9508E68034FC731E90799AD73E06210954A6F736(__this, (bool)0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:259>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:268>
 		return;
 	}
 
 IL_0019:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:262>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:271>
 		bool L_2;
 		L_2 = Permission_HasUserAuthorizedPermission_mF4C90E13124E28F6F672200E489CC25A9B645B8B(_stringLiteral6D2C56060B3F7353031AD314517C27945CC39748, NULL);
 		if (L_2)
@@ -21151,20 +21254,20 @@ IL_0019:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:264>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:273>
 		PermissionCallbacks_t6C5002298E6649261FCB52C244695459E5C9890F* L_3 = (PermissionCallbacks_t6C5002298E6649261FCB52C244695459E5C9890F*)il2cpp_codegen_object_new(PermissionCallbacks_t6C5002298E6649261FCB52C244695459E5C9890F_il2cpp_TypeInfo_var);
 		PermissionCallbacks__ctor_m91B14BBBC8913C131E400BA0D13576822AAE7A75(L_3, NULL);
 		V_0 = L_3;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:265>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:274>
 		PermissionCallbacks_t6C5002298E6649261FCB52C244695459E5C9890F* L_4 = V_0;
 		Action_1_t3CB5D1A819C3ED3F99E9E39F890F18633253949A* L_5 = (Action_1_t3CB5D1A819C3ED3F99E9E39F890F18633253949A*)il2cpp_codegen_object_new(Action_1_t3CB5D1A819C3ED3F99E9E39F890F18633253949A_il2cpp_TypeInfo_var);
-		Action_1__ctor_m9DC2953C55C4D7D4B7BEFE03D84DA1F9362D652C(L_5, __this, (intptr_t)((void*)PlayScreenUI_U3CToggleMicU3Eb__46_0_mF3F2AE9917E22932F3FEA97EF0B53D712F9A8D70_RuntimeMethod_var), NULL);
+		Action_1__ctor_m9DC2953C55C4D7D4B7BEFE03D84DA1F9362D652C(L_5, __this, (intptr_t)((void*)PlayScreenUI_U3CToggleMicU3Eb__48_0_mF26AB1E55017BE642A81E66ABA0CC83F56D840DC_RuntimeMethod_var), NULL);
 		NullCheck(L_4);
 		PermissionCallbacks_add_PermissionGranted_m74335D4200D9B1A7C80AB9C133F95C61FCDCDF89(L_4, L_5, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:266>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:275>
 		PermissionCallbacks_t6C5002298E6649261FCB52C244695459E5C9890F* L_6 = V_0;
 		il2cpp_codegen_runtime_class_init_inline(U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5_il2cpp_TypeInfo_var);
-		Action_1_t3CB5D1A819C3ED3F99E9E39F890F18633253949A* L_7 = ((U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5_StaticFields*)il2cpp_codegen_static_fields_for(U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5_il2cpp_TypeInfo_var))->___U3CU3E9__46_1;
+		Action_1_t3CB5D1A819C3ED3F99E9E39F890F18633253949A* L_7 = ((U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5_StaticFields*)il2cpp_codegen_static_fields_for(U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5_il2cpp_TypeInfo_var))->___U3CU3E9__48_1;
 		Action_1_t3CB5D1A819C3ED3F99E9E39F890F18633253949A* L_8 = L_7;
 		if (L_8)
 		{
@@ -21179,10 +21282,10 @@ IL_0019:
 		il2cpp_codegen_runtime_class_init_inline(U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5_il2cpp_TypeInfo_var);
 		U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5* L_9 = ((U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5_StaticFields*)il2cpp_codegen_static_fields_for(U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5_il2cpp_TypeInfo_var))->___U3CU3E9;
 		Action_1_t3CB5D1A819C3ED3F99E9E39F890F18633253949A* L_10 = (Action_1_t3CB5D1A819C3ED3F99E9E39F890F18633253949A*)il2cpp_codegen_object_new(Action_1_t3CB5D1A819C3ED3F99E9E39F890F18633253949A_il2cpp_TypeInfo_var);
-		Action_1__ctor_m9DC2953C55C4D7D4B7BEFE03D84DA1F9362D652C(L_10, L_9, (intptr_t)((void*)U3CU3Ec_U3CToggleMicU3Eb__46_1_mFB5E203093717EEFA988B29936F231B845B44450_RuntimeMethod_var), NULL);
+		Action_1__ctor_m9DC2953C55C4D7D4B7BEFE03D84DA1F9362D652C(L_10, L_9, (intptr_t)((void*)U3CU3Ec_U3CToggleMicU3Eb__48_1_m7FE1C108F3FED8FA9E88134FC2BD0AF0FD11C8FD_RuntimeMethod_var), NULL);
 		Action_1_t3CB5D1A819C3ED3F99E9E39F890F18633253949A* L_11 = L_10;
-		((U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5_StaticFields*)il2cpp_codegen_static_fields_for(U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5_il2cpp_TypeInfo_var))->___U3CU3E9__46_1 = L_11;
-		Il2CppCodeGenWriteBarrier((void**)(&((U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5_StaticFields*)il2cpp_codegen_static_fields_for(U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5_il2cpp_TypeInfo_var))->___U3CU3E9__46_1), (void*)L_11);
+		((U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5_StaticFields*)il2cpp_codegen_static_fields_for(U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5_il2cpp_TypeInfo_var))->___U3CU3E9__48_1 = L_11;
+		Il2CppCodeGenWriteBarrier((void**)(&((U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5_StaticFields*)il2cpp_codegen_static_fields_for(U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5_il2cpp_TypeInfo_var))->___U3CU3E9__48_1), (void*)L_11);
 		G_B7_0 = L_11;
 		G_B7_1 = G_B6_1;
 	}
@@ -21191,10 +21294,10 @@ IL_005d:
 	{
 		NullCheck(G_B7_1);
 		PermissionCallbacks_add_PermissionDenied_mE0B2826463785B050C999C70F443FCC3822563D0(G_B7_1, G_B7_0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:267>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:276>
 		PermissionCallbacks_t6C5002298E6649261FCB52C244695459E5C9890F* L_12 = V_0;
 		il2cpp_codegen_runtime_class_init_inline(U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5_il2cpp_TypeInfo_var);
-		Action_1_t3CB5D1A819C3ED3F99E9E39F890F18633253949A* L_13 = ((U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5_StaticFields*)il2cpp_codegen_static_fields_for(U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5_il2cpp_TypeInfo_var))->___U3CU3E9__46_2;
+		Action_1_t3CB5D1A819C3ED3F99E9E39F890F18633253949A* L_13 = ((U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5_StaticFields*)il2cpp_codegen_static_fields_for(U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5_il2cpp_TypeInfo_var))->___U3CU3E9__48_2;
 		Action_1_t3CB5D1A819C3ED3F99E9E39F890F18633253949A* L_14 = L_13;
 		if (L_14)
 		{
@@ -21209,10 +21312,10 @@ IL_005d:
 		il2cpp_codegen_runtime_class_init_inline(U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5_il2cpp_TypeInfo_var);
 		U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5* L_15 = ((U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5_StaticFields*)il2cpp_codegen_static_fields_for(U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5_il2cpp_TypeInfo_var))->___U3CU3E9;
 		Action_1_t3CB5D1A819C3ED3F99E9E39F890F18633253949A* L_16 = (Action_1_t3CB5D1A819C3ED3F99E9E39F890F18633253949A*)il2cpp_codegen_object_new(Action_1_t3CB5D1A819C3ED3F99E9E39F890F18633253949A_il2cpp_TypeInfo_var);
-		Action_1__ctor_m9DC2953C55C4D7D4B7BEFE03D84DA1F9362D652C(L_16, L_15, (intptr_t)((void*)U3CU3Ec_U3CToggleMicU3Eb__46_2_m2EB3551D875B83AF2E534E71B0ABC670F0FEBBAB_RuntimeMethod_var), NULL);
+		Action_1__ctor_m9DC2953C55C4D7D4B7BEFE03D84DA1F9362D652C(L_16, L_15, (intptr_t)((void*)U3CU3Ec_U3CToggleMicU3Eb__48_2_m062DFF3EF23C485EB4BCCC84C378F3A26EEF3B96_RuntimeMethod_var), NULL);
 		Action_1_t3CB5D1A819C3ED3F99E9E39F890F18633253949A* L_17 = L_16;
-		((U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5_StaticFields*)il2cpp_codegen_static_fields_for(U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5_il2cpp_TypeInfo_var))->___U3CU3E9__46_2 = L_17;
-		Il2CppCodeGenWriteBarrier((void**)(&((U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5_StaticFields*)il2cpp_codegen_static_fields_for(U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5_il2cpp_TypeInfo_var))->___U3CU3E9__46_2), (void*)L_17);
+		((U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5_StaticFields*)il2cpp_codegen_static_fields_for(U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5_il2cpp_TypeInfo_var))->___U3CU3E9__48_2 = L_17;
+		Il2CppCodeGenWriteBarrier((void**)(&((U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5_StaticFields*)il2cpp_codegen_static_fields_for(U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5_il2cpp_TypeInfo_var))->___U3CU3E9__48_2), (void*)L_17);
 		G_B9_0 = L_17;
 		G_B9_1 = G_B8_1;
 	}
@@ -21221,22 +21324,22 @@ IL_0082:
 	{
 		NullCheck(G_B9_1);
 		PermissionCallbacks_add_PermissionDeniedAndDontAskAgain_mEDE8C00FEF2F649F10A47F30AC4ECB09E52DB9AA(G_B9_1, G_B9_0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:268>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:277>
 		PermissionCallbacks_t6C5002298E6649261FCB52C244695459E5C9890F* L_18 = V_0;
 		Permission_RequestUserPermission_m7B8E817C03FDB5C99F22002C7181F27BF031F117(_stringLiteral6D2C56060B3F7353031AD314517C27945CC39748, L_18, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:269>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:278>
 		return;
 	}
 
 IL_0093:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:272>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:281>
 		PlayScreenUI_SetMic_m9508E68034FC731E90799AD73E06210954A6F736(__this, (bool)1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:273>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:282>
 		return;
 	}
 }
-// Method Definition Index: 106556
+// Method Definition Index: 106557
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_SetMic_m9508E68034FC731E90799AD73E06210954A6F736 (PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* __this, bool ___0_on, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -21245,37 +21348,42 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_SetMic_m9508E68034FC731E907
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		s_Il2CppMethodInitialized = true;
 	}
+	VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* V_0 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:277>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:286>
 		bool L_0 = ___0_on;
 		__this->___micOn = L_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:278>
-		VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* L_1 = __this->___voice;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:287>
+		VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* L_1;
+		L_1 = PlayScreenUI_get_ActiveVoice_mAD513C247AD16B9ED391EB05DCAF2DB16E2AC974(__this, NULL);
+		V_0 = L_1;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:288>
+		VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* L_2 = V_0;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
-		bool L_2;
-		L_2 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_1, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
-		if (!L_2)
+		bool L_3;
+		L_3 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_2, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+		if (!L_3)
 		{
-			goto IL_0021;
+			goto IL_001e;
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:278>
-		VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* L_3 = __this->___voice;
-		bool L_4 = ___0_on;
-		NullCheck(L_3);
-		VirtualActionInvoker1< bool >::Invoke(6, L_3, L_4);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:288>
+		VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* L_4 = V_0;
+		bool L_5 = ___0_on;
+		NullCheck(L_4);
+		VirtualActionInvoker1< bool >::Invoke(6, L_4, L_5);
 	}
 
-IL_0021:
+IL_001e:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:279>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:289>
 		PlayScreenUI_RefreshMicIcon_m60B9B01A229E1DA8B4901AC954405D4FE5D43664(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:280>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:290>
 		return;
 	}
 }
-// Method Definition Index: 106557
+// Method Definition Index: 106558
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_RefreshMicIcon_m60B9B01A229E1DA8B4901AC954405D4FE5D43664 (PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -21296,7 +21404,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_RefreshMicIcon_m60B9B01A229
 	memset((&G_B12_0), 0, sizeof(G_B12_0));
 	Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* G_B12_1 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:284>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:294>
 		bool L_0 = __this->___micOn;
 		if (L_0)
 		{
@@ -21318,21 +21426,21 @@ IL_0010:
 IL_0016:
 	{
 		V_0 = G_B3_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:285>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:295>
 		V_1 = 0;
 		goto IL_00c7;
 	}
 
 IL_001e:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:287>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:297>
 		ImageU5BU5D_t8869694C217655DA7B1315DC02C80F1308B78B78* L_3 = __this->___micIcons;
 		int32_t L_4 = V_1;
 		NullCheck(L_3);
 		int32_t L_5 = L_4;
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_6 = (L_3)->GetAt(static_cast<il2cpp_array_size_t>(L_5));
 		V_2 = L_6;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:288>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:298>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_7 = V_2;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_8;
@@ -21343,7 +21451,7 @@ IL_001e:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:289>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:299>
 		Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* L_9 = V_0;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_10;
@@ -21354,7 +21462,7 @@ IL_001e:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:289>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:299>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_11 = V_2;
 		Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* L_12 = V_0;
 		NullCheck(L_11);
@@ -21363,7 +21471,7 @@ IL_001e:
 
 IL_0043:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:290>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:300>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_13 = V_2;
 		bool L_14 = __this->___micOn;
 		if (L_14)
@@ -21411,7 +21519,7 @@ IL_007c:
 	{
 		NullCheck(G_B12_1);
 		VirtualActionInvoker1< Color_tD001788D726C3A7F1379BEED0260B9591F440C1F >::Invoke(23, G_B12_1, G_B12_0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:291>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:301>
 		ImageU5BU5D_t8869694C217655DA7B1315DC02C80F1308B78B78* L_19 = __this->___fillOverlays;
 		if (!L_19)
 		{
@@ -21433,7 +21541,7 @@ IL_007c:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:293>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:303>
 		ImageU5BU5D_t8869694C217655DA7B1315DC02C80F1308B78B78* L_25 = __this->___fillOverlays;
 		int32_t L_26 = V_1;
 		NullCheck(L_25);
@@ -21445,7 +21553,7 @@ IL_007c:
 		bool L_30 = __this->___micOn;
 		NullCheck(L_29);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_29, L_30, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:294>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:304>
 		ImageU5BU5D_t8869694C217655DA7B1315DC02C80F1308B78B78* L_31 = __this->___fillOverlays;
 		int32_t L_32 = V_1;
 		NullCheck(L_31);
@@ -21457,14 +21565,14 @@ IL_007c:
 
 IL_00c3:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:285>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:295>
 		int32_t L_35 = V_1;
 		V_1 = ((int32_t)il2cpp_codegen_add(L_35, 1));
 	}
 
 IL_00c7:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:285>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:295>
 		int32_t L_36 = V_1;
 		ImageU5BU5D_t8869694C217655DA7B1315DC02C80F1308B78B78* L_37 = __this->___micIcons;
 		NullCheck(L_37);
@@ -21474,13 +21582,13 @@ IL_00c7:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:297>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:307>
 		__this->___shownLevel = (0.0f);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:298>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:308>
 		return;
 	}
 }
-// Method Definition Index: 106558
+// Method Definition Index: 106559
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_BuildFillOverlays_m203EDC5E540C95BDCAFC4FF373344302D11A12B4 (PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -21508,27 +21616,27 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_BuildFillOverlays_m203EDC5E
 	Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* G_B5_1 = NULL;
 	GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* G_B5_2 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:303>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:313>
 		ImageU5BU5D_t8869694C217655DA7B1315DC02C80F1308B78B78* L_0 = __this->___micIcons;
 		NullCheck(L_0);
 		ImageU5BU5D_t8869694C217655DA7B1315DC02C80F1308B78B78* L_1 = (ImageU5BU5D_t8869694C217655DA7B1315DC02C80F1308B78B78*)(ImageU5BU5D_t8869694C217655DA7B1315DC02C80F1308B78B78*)SZArrayNew(ImageU5BU5D_t8869694C217655DA7B1315DC02C80F1308B78B78_il2cpp_TypeInfo_var, (uint32_t)((int32_t)(((RuntimeArray*)L_0)->max_length)));
 		__this->___fillOverlays = L_1;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___fillOverlays), (void*)L_1);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:304>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:314>
 		V_0 = 0;
 		goto IL_011c;
 	}
 
 IL_001a:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:306>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:316>
 		ImageU5BU5D_t8869694C217655DA7B1315DC02C80F1308B78B78* L_2 = __this->___micIcons;
 		int32_t L_3 = V_0;
 		NullCheck(L_2);
 		int32_t L_4 = L_3;
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_5 = (L_2)->GetAt(static_cast<il2cpp_array_size_t>(L_4));
 		V_1 = L_5;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:307>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:317>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_6 = V_1;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_7;
@@ -21539,7 +21647,7 @@ IL_001a:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:309>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:319>
 		TypeU5BU5D_t97234E1129B564EB38B8D85CAC2AD8B5B9522FFB* L_8 = (TypeU5BU5D_t97234E1129B564EB38B8D85CAC2AD8B5B9522FFB*)(TypeU5BU5D_t97234E1129B564EB38B8D85CAC2AD8B5B9522FFB*)SZArrayNew(TypeU5BU5D_t97234E1129B564EB38B8D85CAC2AD8B5B9522FFB_il2cpp_TypeInfo_var, (uint32_t)2);
 		TypeU5BU5D_t97234E1129B564EB38B8D85CAC2AD8B5B9522FFB* L_9 = L_8;
 		RuntimeTypeHandle_t332A452B8B6179E4469B69525D0FE82A88030F7B L_10 = { reinterpret_cast<intptr_t> (RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5_0_0_0_var) };
@@ -21558,7 +21666,7 @@ IL_001a:
 		(L_12)->SetAt(static_cast<il2cpp_array_size_t>(1), (Type_t*)L_14);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_15 = (GameObject_t76FEDD663AB33C991A9C9A23129337651094216F*)il2cpp_codegen_object_new(GameObject_t76FEDD663AB33C991A9C9A23129337651094216F_il2cpp_TypeInfo_var);
 		GameObject__ctor_m721D643351E55308EA4F5F41B67D5446D11C61F0(L_15, _stringLiteral22B4F5B4417A684D98572194CCDE7F858EF11749, L_12, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:310>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:320>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_16 = L_15;
 		NullCheck(L_16);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_17;
@@ -21569,41 +21677,41 @@ IL_001a:
 		L_19 = Component_get_transform_m2919A1D81931E6932C7F06D4C2F0AB8DDA9A5371(L_18, NULL);
 		NullCheck(L_17);
 		Transform_SetParent_m9BDD7B7476714B2D7919B10BDC22CE75C0A0A195(L_17, L_19, (bool)0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:312>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:322>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_20 = L_16;
 		NullCheck(L_20);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_21;
 		L_21 = GameObject_get_transform_m0BC10ADFA1632166AE5544BDF9038A2650C2AE56(L_20, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:313>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:323>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_22 = ((RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5*)CastclassSealed((RuntimeObject*)L_21, RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5_il2cpp_TypeInfo_var));
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_23;
 		L_23 = Vector2_get_zero_m32506C40EC2EE7D5D4410BF40D3EE683A3D5F32C_inline(NULL);
 		NullCheck(L_22);
 		RectTransform_set_anchorMin_m931442ABE3368D6D4309F43DF1D64AB64B0F52E3(L_22, L_23, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:314>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:324>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_24 = L_22;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_25;
 		L_25 = Vector2_get_one_m9097EB8DC23C26118A591AF16702796C3EF51DFB_inline(NULL);
 		NullCheck(L_24);
 		RectTransform_set_anchorMax_m52829ABEDD229ABD3DA20BCA676FA1DCA4A39B7D(L_24, L_25, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:315>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:325>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_26 = L_24;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_27;
 		L_27 = Vector2_get_zero_m32506C40EC2EE7D5D4410BF40D3EE683A3D5F32C_inline(NULL);
 		NullCheck(L_26);
 		RectTransform_set_offsetMin_m07F38B4105C7CA9CC9FBDC9ED0DB008602880AB9(L_26, L_27, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:316>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:326>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_28;
 		L_28 = Vector2_get_zero_m32506C40EC2EE7D5D4410BF40D3EE683A3D5F32C_inline(NULL);
 		NullCheck(L_26);
 		RectTransform_set_offsetMax_m5514D09D86516F2C0E25FA6D11A3A4274D3D002D(L_26, L_28, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:318>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:328>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_29 = L_20;
 		NullCheck(L_29);
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_30;
 		L_30 = GameObject_GetComponent_TisImage_tBC1D03F63BF71132E9A5E472B8742F172A011E7E_mA59EA7D5F9133B2593F4AB70B099928BA955EE7D(L_29, GameObject_GetComponent_TisImage_tBC1D03F63BF71132E9A5E472B8742F172A011E7E_mA59EA7D5F9133B2593F4AB70B099928BA955EE7D_RuntimeMethod_var);
 		V_2 = L_30;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:319>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:329>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_31 = V_2;
 		Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* L_32 = __this->___micOnSprite;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
@@ -21641,28 +21749,28 @@ IL_00c5:
 	{
 		NullCheck(G_B5_1);
 		Image_set_sprite_mC0C248340BA27AAEE56855A3FAFA0D8CA12956DE(G_B5_1, G_B5_0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:320>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:330>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_37 = V_2;
 		NullCheck(L_37);
 		Image_set_type_mECB8D34772AA393FFBC867B03D18EA0F1A8546BF(L_37, 3, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:321>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:331>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_38 = V_2;
 		NullCheck(L_38);
 		Image_set_fillMethod_m5361D29BA950BEFE72E7270AC3BFA0B00AE7E294(L_38, 1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:322>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:332>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_39 = V_2;
 		NullCheck(L_39);
 		Image_set_fillOrigin_m2D89BA820DABB26123A33059CA266212E7970B4E(L_39, 0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:323>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:333>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_40 = V_2;
 		NullCheck(L_40);
 		Image_set_fillAmount_m8A9B55F47F966A3214EAC4ACBFE198776A98FAA7(L_40, (0.0f), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:324>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:334>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_41 = V_2;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_42 = __this->___micActiveColor;
 		NullCheck(L_41);
 		VirtualActionInvoker1< Color_tD001788D726C3A7F1379BEED0260B9591F440C1F >::Invoke(23, L_41, L_42);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:325>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:335>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_43 = V_2;
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_44 = V_1;
 		NullCheck(L_44);
@@ -21670,14 +21778,14 @@ IL_00c5:
 		L_45 = Image_get_preserveAspect_mCF10199F127659628F58CDC7C91E686816B34B5F_inline(L_44, NULL);
 		NullCheck(L_43);
 		Image_set_preserveAspect_mF465AFD1313C0F002B37C8B86C75F98CB72A4098(L_43, L_45, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:326>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:336>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_46 = V_2;
 		NullCheck(L_46);
 		VirtualActionInvoker1< bool >::Invoke(25, L_46, (bool)0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:328>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:338>
 		NullCheck(G_B5_2);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(G_B5_2, (bool)0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:329>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:339>
 		ImageU5BU5D_t8869694C217655DA7B1315DC02C80F1308B78B78* L_47 = __this->___fillOverlays;
 		int32_t L_48 = V_0;
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_49 = V_2;
@@ -21688,14 +21796,14 @@ IL_00c5:
 
 IL_0118:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:304>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:314>
 		int32_t L_50 = V_0;
 		V_0 = ((int32_t)il2cpp_codegen_add(L_50, 1));
 	}
 
 IL_011c:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:304>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:314>
 		int32_t L_51 = V_0;
 		ImageU5BU5D_t8869694C217655DA7B1315DC02C80F1308B78B78* L_52 = __this->___micIcons;
 		NullCheck(L_52);
@@ -21705,11 +21813,11 @@ IL_011c:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:331>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:341>
 		return;
 	}
 }
-// Method Definition Index: 106559
+// Method Definition Index: 106560
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_UpdateLevelMeter_m857E031677B789E56D2F556B083D37BE013B89B5 (PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -21718,17 +21826,18 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_UpdateLevelMeter_m857E03167
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		s_Il2CppMethodInitialized = true;
 	}
-	float V_0 = 0.0f;
-	ImageU5BU5D_t8869694C217655DA7B1315DC02C80F1308B78B78* V_1 = NULL;
-	int32_t V_2 = 0;
-	Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* V_3 = NULL;
+	VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* V_0 = NULL;
+	float V_1 = 0.0f;
+	ImageU5BU5D_t8869694C217655DA7B1315DC02C80F1308B78B78* V_2 = NULL;
+	int32_t V_3 = 0;
+	Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* V_4 = NULL;
 	float G_B6_0 = 0.0f;
 	PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* G_B8_0 = NULL;
 	PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* G_B7_0 = NULL;
 	float G_B9_0 = 0.0f;
 	PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* G_B9_1 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:335>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:345>
 		ImageU5BU5D_t8869694C217655DA7B1315DC02C80F1308B78B78* L_0 = __this->___fillOverlays;
 		if (L_0)
 		{
@@ -21736,156 +21845,160 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_UpdateLevelMeter_m857E03167
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:335>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:345>
 		return;
 	}
 
 IL_0009:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:337>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:347>
 		bool L_1 = __this->___micOn;
 		if (!L_1)
 		{
-			goto IL_0079;
+			goto IL_0076;
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:340>
-		VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* L_2 = __this->___voice;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:350>
+		VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* L_2;
+		L_2 = PlayScreenUI_get_ActiveVoice_mAD513C247AD16B9ED391EB05DCAF2DB16E2AC974(__this, NULL);
+		V_0 = L_2;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:351>
+		VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* L_3 = V_0;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
-		bool L_3;
-		L_3 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_2, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
-		if (L_3)
+		bool L_4;
+		L_4 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_3, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+		if (L_4)
 		{
-			goto IL_0026;
+			goto IL_0028;
 		}
 	}
 	{
 		G_B6_0 = (0.0f);
-		goto IL_003d;
+		goto IL_003a;
 	}
 
-IL_0026:
+IL_0028:
 	{
-		VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* L_4 = __this->___voice;
-		NullCheck(L_4);
-		float L_5;
-		L_5 = VirtualFuncInvoker0< float >::Invoke(7, L_4);
-		float L_6 = __this->___levelGain;
-		float L_7;
-		L_7 = Mathf_Clamp01_mA7E048DBDA832D399A581BE4D6DED9FA44CE0F14_inline(((float)il2cpp_codegen_multiply(L_5, L_6)), NULL);
-		G_B6_0 = L_7;
+		VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* L_5 = V_0;
+		NullCheck(L_5);
+		float L_6;
+		L_6 = VirtualFuncInvoker0< float >::Invoke(7, L_5);
+		float L_7 = __this->___levelGain;
+		float L_8;
+		L_8 = Mathf_Clamp01_mA7E048DBDA832D399A581BE4D6DED9FA44CE0F14_inline(((float)il2cpp_codegen_multiply(L_6, L_7)), NULL);
+		G_B6_0 = L_8;
 	}
 
-IL_003d:
+IL_003a:
 	{
-		V_0 = G_B6_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:341>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:342>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:343>
-		float L_8 = V_0;
-		float L_9 = __this->___shownLevel;
-		if ((((float)L_8) > ((float)L_9)))
+		V_1 = G_B6_0;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:352>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:353>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:354>
+		float L_9 = V_1;
+		float L_10 = __this->___shownLevel;
+		if ((((float)L_9) > ((float)L_10)))
 		{
 			G_B8_0 = __this;
-			goto IL_0061;
+			goto IL_005e;
 		}
 		G_B7_0 = __this;
 	}
 	{
-		float L_10 = __this->___shownLevel;
-		float L_11 = V_0;
-		float L_12;
-		L_12 = Time_get_deltaTime_mC3195000401F0FD167DD2F948FD2BC58330D0865(NULL);
+		float L_11 = __this->___shownLevel;
+		float L_12 = V_1;
 		float L_13;
-		L_13 = Mathf_MoveTowards_m69751B5EC50D8E7127D4BB2C8D908E38808AF45D_inline(L_10, L_11, ((float)il2cpp_codegen_multiply(L_12, (2.0f))), NULL);
-		G_B9_0 = L_13;
+		L_13 = Time_get_deltaTime_mC3195000401F0FD167DD2F948FD2BC58330D0865(NULL);
+		float L_14;
+		L_14 = Mathf_MoveTowards_m69751B5EC50D8E7127D4BB2C8D908E38808AF45D_inline(L_11, L_12, ((float)il2cpp_codegen_multiply(L_13, (2.0f))), NULL);
+		G_B9_0 = L_14;
 		G_B9_1 = G_B7_0;
-		goto IL_0072;
+		goto IL_006f;
 	}
 
-IL_0061:
+IL_005e:
 	{
-		float L_14 = __this->___shownLevel;
-		float L_15 = V_0;
-		float L_16;
-		L_16 = Mathf_Lerp_m47EF2FFB7647BD0A1FDC26DC03E28B19812139B5_inline(L_14, L_15, (0.5f), NULL);
-		G_B9_0 = L_16;
+		float L_15 = __this->___shownLevel;
+		float L_16 = V_1;
+		float L_17;
+		L_17 = Mathf_Lerp_m47EF2FFB7647BD0A1FDC26DC03E28B19812139B5_inline(L_15, L_16, (0.5f), NULL);
+		G_B9_0 = L_17;
 		G_B9_1 = G_B8_0;
 	}
 
-IL_0072:
+IL_006f:
 	{
 		NullCheck(G_B9_1);
 		G_B9_1->___shownLevel = G_B9_0;
-		goto IL_0084;
+		goto IL_0081;
 	}
 
-IL_0079:
+IL_0076:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:345>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:356>
 		__this->___shownLevel = (0.0f);
 	}
 
-IL_0084:
+IL_0081:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:347>
-		ImageU5BU5D_t8869694C217655DA7B1315DC02C80F1308B78B78* L_17 = __this->___fillOverlays;
-		V_1 = L_17;
-		V_2 = 0;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:358>
+		ImageU5BU5D_t8869694C217655DA7B1315DC02C80F1308B78B78* L_18 = __this->___fillOverlays;
+		V_2 = L_18;
+		V_3 = 0;
 		goto IL_00ac;
 	}
 
-IL_008f:
+IL_008c:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:347>
-		ImageU5BU5D_t8869694C217655DA7B1315DC02C80F1308B78B78* L_18 = V_1;
-		int32_t L_19 = V_2;
-		NullCheck(L_18);
-		int32_t L_20 = L_19;
-		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_21 = (L_18)->GetAt(static_cast<il2cpp_array_size_t>(L_20));
-		V_3 = L_21;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:348>
-		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_22 = V_3;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:358>
+		ImageU5BU5D_t8869694C217655DA7B1315DC02C80F1308B78B78* L_19 = V_2;
+		int32_t L_20 = V_3;
+		NullCheck(L_19);
+		int32_t L_21 = L_20;
+		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_22 = (L_19)->GetAt(static_cast<il2cpp_array_size_t>(L_21));
+		V_4 = L_22;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:359>
+		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_23 = V_4;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
-		bool L_23;
-		L_23 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_22, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
-		if (!L_23)
+		bool L_24;
+		L_24 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_23, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+		if (!L_24)
 		{
 			goto IL_00a8;
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:348>
-		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_24 = V_3;
-		float L_25 = __this->___shownLevel;
-		NullCheck(L_24);
-		Image_set_fillAmount_m8A9B55F47F966A3214EAC4ACBFE198776A98FAA7(L_24, L_25, NULL);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:359>
+		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_25 = V_4;
+		float L_26 = __this->___shownLevel;
+		NullCheck(L_25);
+		Image_set_fillAmount_m8A9B55F47F966A3214EAC4ACBFE198776A98FAA7(L_25, L_26, NULL);
 	}
 
 IL_00a8:
 	{
-		int32_t L_26 = V_2;
-		V_2 = ((int32_t)il2cpp_codegen_add(L_26, 1));
+		int32_t L_27 = V_3;
+		V_3 = ((int32_t)il2cpp_codegen_add(L_27, 1));
 	}
 
 IL_00ac:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:347>
-		int32_t L_27 = V_2;
-		ImageU5BU5D_t8869694C217655DA7B1315DC02C80F1308B78B78* L_28 = V_1;
-		NullCheck(L_28);
-		if ((((int32_t)L_27) < ((int32_t)((int32_t)(((RuntimeArray*)L_28)->max_length)))))
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:358>
+		int32_t L_28 = V_3;
+		ImageU5BU5D_t8869694C217655DA7B1315DC02C80F1308B78B78* L_29 = V_2;
+		NullCheck(L_29);
+		if ((((int32_t)L_28) < ((int32_t)((int32_t)(((RuntimeArray*)L_29)->max_length)))))
 		{
-			goto IL_008f;
+			goto IL_008c;
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:349>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:360>
 		return;
 	}
 }
-// Method Definition Index: 106560
+// Method Definition Index: 106561
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_ToggleView_m625D10F7FB619FCF30BD2CF7354172B306307B26 (PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -21895,7 +22008,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_ToggleView_m625D10F7FB619FC
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:352>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:363>
 		PlayCameraRig_tF045E57A2ED5AC22EA367EFA06AC591E901997A7* L_0 = __this->___rig;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -21906,7 +22019,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_ToggleView_m625D10F7FB619FC
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:352>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:363>
 		PlayCameraRig_tF045E57A2ED5AC22EA367EFA06AC591E901997A7* L_2 = __this->___rig;
 		NullCheck(L_2);
 		PlayCameraRig_ToggleView_mE5AEF45784ADC9E409DC1F610FC7260EB9EC0905(L_2, NULL);
@@ -21914,15 +22027,15 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_ToggleView_m625D10F7FB619FC
 
 IL_0019:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:352>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:363>
 		return;
 	}
 }
-// Method Definition Index: 106561
+// Method Definition Index: 106562
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_OpenSchedule_mF9E454EADBC9291954F977D469956E2E638E4DF6 (PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:356>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:367>
 		bool L_0 = __this->___isPrivateRoom;
 		if (L_0)
 		{
@@ -21937,7 +22050,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_OpenSchedule_mF9E454EADBC92
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:357>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:368>
 		String_t* L_2 = __this->___exhibitionId;
 		String_t* L_3 = __this->___roomTitle;
 		PlayBridge_OpenPrivateMeetingRequest_mA0D2CA0D7E5A537DFD1DD9F2DB51C28514788755(L_2, L_3, NULL);
@@ -21945,23 +22058,23 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_OpenSchedule_mF9E454EADBC92
 
 IL_0021:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:358>
-		return;
-	}
-}
-// Method Definition Index: 106562
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_OpenCatalog_mE084FE9721D6F74FD3A009BD77911FD5B7E370A1 (PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* __this, const RuntimeMethod* method) 
-{
-	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:362>
-		String_t* L_0 = __this->___exhibitionId;
-		String_t* L_1 = __this->___roomTitle;
-		PlayBridge_OpenCatalog_m2D1839F7891C8DE58B857B1E96957D046C2EFFFC(L_0, L_1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:363>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:369>
 		return;
 	}
 }
 // Method Definition Index: 106563
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_OpenCatalog_mE084FE9721D6F74FD3A009BD77911FD5B7E370A1 (PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:373>
+		String_t* L_0 = __this->___exhibitionId;
+		String_t* L_1 = __this->___roomTitle;
+		PlayBridge_OpenCatalog_m2D1839F7891C8DE58B857B1E96957D046C2EFFFC(L_0, L_1, NULL);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:374>
+		return;
+	}
+}
+// Method Definition Index: 106564
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_Leave_m79BB1776C4AB3D2BCB395C4141D72DEB42C68498 (PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -21972,37 +22085,42 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_Leave_m79BB1776C4AB3D2BCB39
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteralDA39A3EE5E6B4B0D3255BFEF95601890AFD80709);
 		s_Il2CppMethodInitialized = true;
 	}
+	VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* V_0 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:367>
-		VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* L_0 = __this->___voice;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:378>
+		VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* L_0;
+		L_0 = PlayScreenUI_get_ActiveVoice_mAD513C247AD16B9ED391EB05DCAF2DB16E2AC974(__this, NULL);
+		V_0 = L_0;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:379>
+		VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* L_1 = V_0;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
-		bool L_1;
-		L_1 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_0, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
-		if (!L_1)
+		bool L_2;
+		L_2 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_1, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+		if (!L_2)
 		{
-			goto IL_0019;
+			goto IL_0016;
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:367>
-		VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* L_2 = __this->___voice;
-		NullCheck(L_2);
-		VirtualActionInvoker0::Invoke(5, L_2);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:379>
+		VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* L_3 = V_0;
+		NullCheck(L_3);
+		VirtualActionInvoker0::Invoke(5, L_3);
 	}
 
-IL_0019:
+IL_0016:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:368>
-		String_t* L_3 = __this->___roomId;
-		String_t* L_4 = __this->___exhibitionId;
-		PlayBridge_SendUnityEvent_m5A5CABDB5E30CBAE498DA6CCC67771C993DB896F(_stringLiteral8739227E8E687EF781DA0D923452C2686CFF10A2, L_3, L_4, _stringLiteralDA39A3EE5E6B4B0D3255BFEF95601890AFD80709, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:369>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:380>
+		String_t* L_4 = __this->___roomId;
+		String_t* L_5 = __this->___exhibitionId;
+		PlayBridge_SendUnityEvent_m5A5CABDB5E30CBAE498DA6CCC67771C993DB896F(_stringLiteral8739227E8E687EF781DA0D923452C2686CFF10A2, L_4, L_5, _stringLiteralDA39A3EE5E6B4B0D3255BFEF95601890AFD80709, NULL);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:381>
 		PlayBridge_Close_m5FD5E4D38229D434E648945C8C47C11CF54C0351(NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:370>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:382>
 		return;
 	}
 }
-// Method Definition Index: 106564
+// Method Definition Index: 106565
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI__ctor_m6BF64F5898403B5017D70EF850B7BCF096FF6A32 (PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -22037,11 +22155,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI__ctor_m6BF64F5898403B5017D7
 		return;
 	}
 }
-// Method Definition Index: 106565
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_U3CToggleMicU3Eb__46_0_mF3F2AE9917E22932F3FEA97EF0B53D712F9A8D70 (PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* __this, String_t* ___0__, const RuntimeMethod* method) 
+// Method Definition Index: 106566
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_U3CToggleMicU3Eb__48_0_mF26AB1E55017BE642A81E66ABA0CC83F56D840DC (PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* __this, String_t* ___0__, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:265>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:274>
 		PlayScreenUI_SetMic_m9508E68034FC731E90799AD73E06210954A6F736(__this, (bool)1, NULL);
 		return;
 	}
@@ -22054,7 +22172,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayScreenUI_U3CToggleMicU3Eb__46_0_mF3F
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 106566
+// Method Definition Index: 106567
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__cctor_m0A3D61055A8C14032D2D9D74C002ED876FFFC074 (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -22072,7 +22190,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__cctor_m0A3D61055A8C14032D2D9D74
 		return;
 	}
 }
-// Method Definition Index: 106567
+// Method Definition Index: 106568
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__ctor_m353AC37019BF4910A3A508F9FE9D6D2E509020E5 (U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -22081,8 +22199,8 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__ctor_m353AC37019BF4910A3A508F9F
 		return;
 	}
 }
-// Method Definition Index: 106568
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec_U3CToggleMicU3Eb__46_1_mFB5E203093717EEFA988B29936F231B845B44450 (U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5* __this, String_t* ___0__, const RuntimeMethod* method) 
+// Method Definition Index: 106569
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec_U3CToggleMicU3Eb__48_1_m7FE1C108F3FED8FA9E88134FC2BD0AF0FD11C8FD (U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5* __this, String_t* ___0__, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
@@ -22092,14 +22210,14 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec_U3CToggleMicU3Eb__46_1_mFB5E2030
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:266>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:275>
 		il2cpp_codegen_runtime_class_init_inline(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var);
 		Debug_Log_m87A9A3C761FF5C43ED8A53B16190A53D08F818BB(_stringLiteralCDD13A68BF7EF092E604DC85E0F6FCF764A186E3, NULL);
 		return;
 	}
 }
-// Method Definition Index: 106569
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec_U3CToggleMicU3Eb__46_2_m2EB3551D875B83AF2E534E71B0ABC670F0FEBBAB (U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5* __this, String_t* ___0__, const RuntimeMethod* method) 
+// Method Definition Index: 106570
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec_U3CToggleMicU3Eb__48_2_m062DFF3EF23C485EB4BCCC84C378F3A26EEF3B96 (U3CU3Ec_t10F837152660B81183FE765DFBCB261042EEFDD5* __this, String_t* ___0__, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
@@ -22109,7 +22227,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec_U3CToggleMicU3Eb__46_2_m2EB3551D
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:267>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/PlayScreenUI.cs:276>
 		il2cpp_codegen_runtime_class_init_inline(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var);
 		Debug_Log_m87A9A3C761FF5C43ED8A53B16190A53D08F818BB(_stringLiteralA537EFF8A3FB4E13A1E0A062BEB7509C7C6A768B, NULL);
 		return;
@@ -22123,7 +22241,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec_U3CToggleMicU3Eb__46_2_m2EB3551D
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 106570
+// Method Definition Index: 106571
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayerController_add_PanelTooFar_m9DBFDF284383A8617E8924CE985ACB2011468D29 (Action_1_tBB299ABBBB243382829D16231667D20DFB3A9E6E* ___0_value, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -22167,7 +22285,7 @@ IL_0006:
 		return;
 	}
 }
-// Method Definition Index: 106571
+// Method Definition Index: 106572
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayerController_remove_PanelTooFar_m165F4132E2C35C6A2BF9CA0AF511E96C55F8DE0B (Action_1_tBB299ABBBB243382829D16231667D20DFB3A9E6E* ___0_value, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -22211,7 +22329,7 @@ IL_0006:
 		return;
 	}
 }
-// Method Definition Index: 106572
+// Method Definition Index: 106573
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayerController_add_NearestPanelChanged_mC7FDBF6B302270B2538ACC44EA09AF3434C6972D (Action_1_tBB299ABBBB243382829D16231667D20DFB3A9E6E* ___0_value, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -22255,7 +22373,7 @@ IL_0006:
 		return;
 	}
 }
-// Method Definition Index: 106573
+// Method Definition Index: 106574
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayerController_remove_NearestPanelChanged_m41A3EF72837AE21A66577BD283E715BE54CDD6BB (Action_1_tBB299ABBBB243382829D16231667D20DFB3A9E6E* ___0_value, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -22299,7 +22417,7 @@ IL_0006:
 		return;
 	}
 }
-// Method Definition Index: 106574
+// Method Definition Index: 106575
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayerController_Awake_m82639826DE098DC447C79B43900C5F2A630B3DC3 (PlayerController_t7E8D7042FA2D0DFEC54A1FCDF395161D88DAAE95* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -22359,7 +22477,7 @@ IL_003e:
 		return;
 	}
 }
-// Method Definition Index: 106575
+// Method Definition Index: 106576
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayerController_OnEnable_m1558047F72022F1A32FC373A927E122D1F3CF5CC (PlayerController_t7E8D7042FA2D0DFEC54A1FCDF395161D88DAAE95* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -22378,7 +22496,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayerController_OnEnable_m1558047F72022
 		return;
 	}
 }
-// Method Definition Index: 106576
+// Method Definition Index: 106577
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayerController_OnDisable_m16524B89F1DDB4EB1E201CCEB7E9502967BF57DB (PlayerController_t7E8D7042FA2D0DFEC54A1FCDF395161D88DAAE95* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -22397,7 +22515,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayerController_OnDisable_m16524B89F1DD
 		return;
 	}
 }
-// Method Definition Index: 106577
+// Method Definition Index: 106578
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayerController_Start_m1D83076E8B136A71051F2F02545EE04947D3A8CF (PlayerController_t7E8D7042FA2D0DFEC54A1FCDF395161D88DAAE95* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -22432,7 +22550,7 @@ IL_001a:
 		return;
 	}
 }
-// Method Definition Index: 106578
+// Method Definition Index: 106579
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool PlayerController_TeleportToArtwork_mB866D6D272AB5B2290960F4D5BCF0FBB3F4DCC5A (PlayerController_t7E8D7042FA2D0DFEC54A1FCDF395161D88DAAE95* __this, String_t* ___0_karyaId, String_t* ___1_title, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -22951,7 +23069,7 @@ IL_02b6:
 		return (bool)1;
 	}
 }
-// Method Definition Index: 106579
+// Method Definition Index: 106580
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayerController_OnDestroy_mBACF79169C488FF036B4FFA236852D6605281EFF (PlayerController_t7E8D7042FA2D0DFEC54A1FCDF395161D88DAAE95* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -23025,7 +23143,7 @@ IL_0050:
 		return;
 	}
 }
-// Method Definition Index: 106580
+// Method Definition Index: 106581
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayerController_CreatePathLine_m75E4C57E963BDA0EF50C8132E4A0CA2852B682F4 (PlayerController_t7E8D7042FA2D0DFEC54A1FCDF395161D88DAAE95* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -23183,7 +23301,7 @@ IL_0139:
 		return;
 	}
 }
-// Method Definition Index: 106581
+// Method Definition Index: 106582
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* PlayerController_MakeDotTexture_m7C45C733B4C5174BA732509F138E6A8E7974C937 (float ___0_diameterFraction, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -23317,7 +23435,7 @@ IL_00d3:
 		return L_30;
 	}
 }
-// Method Definition Index: 106582
+// Method Definition Index: 106583
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayerController_SetPathVisible_m54472F8E65CCB6E07DA5DCD0A5F8ECDA9F4B8617 (PlayerController_t7E8D7042FA2D0DFEC54A1FCDF395161D88DAAE95* __this, bool ___0_visible, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -23351,7 +23469,7 @@ IL_001a:
 		return;
 	}
 }
-// Method Definition Index: 106583
+// Method Definition Index: 106584
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayerController_UpdatePathLine_m7950D998199B390B99D6D67A430D6D1A6DC13FBC (PlayerController_t7E8D7042FA2D0DFEC54A1FCDF395161D88DAAE95* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -23538,7 +23656,7 @@ IL_00ae:
 		return;
 	}
 }
-// Method Definition Index: 106584
+// Method Definition Index: 106585
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayerController_TeleportTo_m5CA2B745657EC13E6129CF745A72178558006202 (PlayerController_t7E8D7042FA2D0DFEC54A1FCDF395161D88DAAE95* __this, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___0_position, float ___1_yaw, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -23649,7 +23767,7 @@ IL_00ca:
 		return;
 	}
 }
-// Method Definition Index: 106585
+// Method Definition Index: 106586
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayerController_ClearTarget_m820D3E6E148D035CA51AB4031320F069F4B0131C (PlayerController_t7E8D7042FA2D0DFEC54A1FCDF395161D88DAAE95* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -23689,7 +23807,7 @@ IL_0028:
 		return;
 	}
 }
-// Method Definition Index: 106586
+// Method Definition Index: 106587
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool PlayerController_TryTapPanel_mAFBD6E64D4E7300A0724DEE88FC31E55C5A5B21B (PlayerController_t7E8D7042FA2D0DFEC54A1FCDF395161D88DAAE95* __this, Ray_t2B1742D7958DC05BDC3EFC7461D3593E1430DC00 ___0_ray, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -23957,7 +24075,7 @@ IL_0131:
 		return (bool)0;
 	}
 }
-// Method Definition Index: 106587
+// Method Definition Index: 106588
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayerController_OpenPanelDetail_m01759766DBEFCA0267E462E2C14DB83A95FDE428 (PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* ___0_po, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -24049,7 +24167,7 @@ IL_002f:
 		return;
 	}
 }
-// Method Definition Index: 106588
+// Method Definition Index: 106589
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayerController_ScanNearestInteractablePanel_mC22A4C1EFAF8BB3729CBD5011F4C22D790300CDE (PlayerController_t7E8D7042FA2D0DFEC54A1FCDF395161D88DAAE95* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -24271,7 +24389,7 @@ IL_00ec:
 		return;
 	}
 }
-// Method Definition Index: 106589
+// Method Definition Index: 106590
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* PlayerController_GuessContentType_m2562E72545A0342E5E5DFD39341D1C7327E153A9 (String_t* ___0_url, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -24395,7 +24513,7 @@ IL_0071:
 		return _stringLiteralC3B3B7ACBC0F8F50E84C2570A76A848F78D95D56;
 	}
 }
-// Method Definition Index: 106590
+// Method Definition Index: 106591
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayerController_OnTap_mCEEB3D4AC8B9DD329049A99125842DDC9170B22B (PlayerController_t7E8D7042FA2D0DFEC54A1FCDF395161D88DAAE95* __this, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_screenPos, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -24638,7 +24756,7 @@ IL_012c:
 		return;
 	}
 }
-// Method Definition Index: 106591
+// Method Definition Index: 106592
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 PlayerController_PathDirection_m9120000715855017E3E2AD87AB59AB85A4ECE04E (PlayerController_t7E8D7042FA2D0DFEC54A1FCDF395161D88DAAE95* __this, const RuntimeMethod* method) 
 {
 	Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 V_0;
@@ -24752,7 +24870,7 @@ IL_0090:
 		return L_18;
 	}
 }
-// Method Definition Index: 106592
+// Method Definition Index: 106593
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayerController_Update_m1F4051EB5BCBCCE5EEE2E3E49B7E278C3B14EC33 (PlayerController_t7E8D7042FA2D0DFEC54A1FCDF395161D88DAAE95* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -25063,7 +25181,7 @@ IL_0195:
 		return;
 	}
 }
-// Method Definition Index: 106593
+// Method Definition Index: 106594
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayerController__ctor_mDDAB7C7D82E1A5B3E6C197B1AB9D653DFE554F33 (PlayerController_t7E8D7042FA2D0DFEC54A1FCDF395161D88DAAE95* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -25114,7 +25232,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayerController__ctor_mDDAB7C7D82E1A5B3
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 106594
+// Method Definition Index: 106595
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__cctor_m334000E250E37EF70716A1BAFB21E62916574681 (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -25132,7 +25250,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__cctor_m334000E250E37EF70716A1BA
 		return;
 	}
 }
-// Method Definition Index: 106595
+// Method Definition Index: 106596
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__ctor_m91C495C66D26C012BD096FCB5837A4A5668A845E (U3CU3Ec_tF376CF809247F80D2836EB9DF4181D9E51EA49EF* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -25141,7 +25259,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__ctor_m91C495C66D26C012BD096FCB5
 		return;
 	}
 }
-// Method Definition Index: 106596
+// Method Definition Index: 106597
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t U3CU3Ec_U3CTryTapPanelU3Eb__46_0_m8461A826FF5F40B4C14DCDE865FC1E4A00A2839B (U3CU3Ec_tF376CF809247F80D2836EB9DF4181D9E51EA49EF* __this, RaycastHit_t6F30BD0B38B56401CA833A1B87BD74F2ACD2F2B5 ___0_a, RaycastHit_t6F30BD0B38B56401CA833A1B87BD74F2ACD2F2B5 ___1_b, const RuntimeMethod* method) 
 {
 	float V_0 = 0.0f;
@@ -25165,7 +25283,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t U3CU3Ec_U3CTryTapPanelU3Eb__46_0_m846
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 106597
+// Method Definition Index: 106598
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RoomDto_t3BF0A14384D5A92ED2D96EBB26C646DD02B808AB* RoomLoader_get_CurrentRoom_mDDC436BBB8A601C45B84F9FDA14F43D5F96A5538 (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -25180,7 +25298,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RoomDto_t3BF0A14384D5A92ED2D96EBB26C646DD02B8
 		return L_0;
 	}
 }
-// Method Definition Index: 106598
+// Method Definition Index: 106599
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomLoader_set_CurrentRoom_m523DE16A81849EA8B7A47F6A6D7EC0D5DF842FEF (RoomDto_t3BF0A14384D5A92ED2D96EBB26C646DD02B808AB* ___0_value, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -25197,7 +25315,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomLoader_set_CurrentRoom_m523DE16A8184
 		return;
 	}
 }
-// Method Definition Index: 106599
+// Method Definition Index: 106600
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomLoader_add_RoomReady_m801293C1FF94DEDE35EC1170AAB05B297E2091EA (Action_1_tD9C95F49F034EDB778A813ADBC77D0F3E0B960CF* ___0_value, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -25241,7 +25359,7 @@ IL_0006:
 		return;
 	}
 }
-// Method Definition Index: 106600
+// Method Definition Index: 106601
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomLoader_remove_RoomReady_m7674C03ED8BA6BA18568ECD780C34AF9034DD2CC (Action_1_tD9C95F49F034EDB778A813ADBC77D0F3E0B960CF* ___0_value, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -25285,7 +25403,7 @@ IL_0006:
 		return;
 	}
 }
-// Method Definition Index: 106601
+// Method Definition Index: 106602
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomLoader_add_RoomFailed_m0AD3DA29F31B9B8F32ADD153DFB226D70A12AB94 (Action_1_t3CB5D1A819C3ED3F99E9E39F890F18633253949A* ___0_value, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -25329,7 +25447,7 @@ IL_0006:
 		return;
 	}
 }
-// Method Definition Index: 106602
+// Method Definition Index: 106603
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomLoader_remove_RoomFailed_mE044004A60766B22B520D9EE91678784421B7EAA (Action_1_t3CB5D1A819C3ED3F99E9E39F890F18633253949A* ___0_value, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -25373,7 +25491,7 @@ IL_0006:
 		return;
 	}
 }
-// Method Definition Index: 106603
+// Method Definition Index: 106604
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomLoader_add_ItemSpawned_m366BF16201E3F13C4E9E7762B33CF91C0DBB9C01 (Action_2_t1E9405204A77CFCB1CFCAE2E673107C868E74388* ___0_value, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -25417,7 +25535,7 @@ IL_0006:
 		return;
 	}
 }
-// Method Definition Index: 106604
+// Method Definition Index: 106605
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomLoader_remove_ItemSpawned_m0BD5F46BBDCE939F1DAE0B06984F43384293AC52 (Action_2_t1E9405204A77CFCB1CFCAE2E673107C868E74388* ___0_value, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -25461,7 +25579,7 @@ IL_0006:
 		return;
 	}
 }
-// Method Definition Index: 106605
+// Method Definition Index: 106606
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomLoader_OnEnable_mC272230BEBB976CA7951993213DA438E52CE537E (RoomLoader_t3FAF9B0F9038D53EB6B709EBFB058B0D6DBADE19* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -25486,7 +25604,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomLoader_OnEnable_mC272230BEBB976CA795
 		return;
 	}
 }
-// Method Definition Index: 106606
+// Method Definition Index: 106607
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomLoader_OnDisable_mA81620DFB36A0D90E50CE0EA5AFE1533E0D9D28E (RoomLoader_t3FAF9B0F9038D53EB6B709EBFB058B0D6DBADE19* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -25511,7 +25629,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomLoader_OnDisable_mA81620DFB36A0D90E5
 		return;
 	}
 }
-// Method Definition Index: 106607
+// Method Definition Index: 106608
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomLoader_Start_mDC231572E82494F1FC661F00B1D3786240A26ECE (RoomLoader_t3FAF9B0F9038D53EB6B709EBFB058B0D6DBADE19* __this, const RuntimeMethod* method) 
 {
 	{
@@ -25524,7 +25642,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomLoader_Start_mDC231572E82494F1FC661F
 		return;
 	}
 }
-// Method Definition Index: 106608
+// Method Definition Index: 106609
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* RoomLoader_Begin_mCAE80E31F9ADAB56E059400F2AC7989D9446B402 (RoomLoader_t3FAF9B0F9038D53EB6B709EBFB058B0D6DBADE19* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -25544,7 +25662,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* RoomLoader_Begin_mCAE80E31F9AD
 		return L_1;
 	}
 }
-// Method Definition Index: 106609
+// Method Definition Index: 106610
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* RoomLoader_AndroidRoomFallbackWatchdog_mB267A16D666383CBCEC9A21A0753EA65994F5C6E (RoomLoader_t3FAF9B0F9038D53EB6B709EBFB058B0D6DBADE19* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -25564,7 +25682,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* RoomLoader_AndroidRoomFallback
 		return L_1;
 	}
 }
-// Method Definition Index: 106610
+// Method Definition Index: 106611
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomLoader_Fail_m2EF77BEF4A71C06ED2DB1C2A136DB6A096D56236 (RoomLoader_t3FAF9B0F9038D53EB6B709EBFB058B0D6DBADE19* __this, String_t* ___0_message, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -25629,7 +25747,7 @@ IL_0039:
 		return;
 	}
 }
-// Method Definition Index: 106611
+// Method Definition Index: 106612
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomLoader_Build_m3FAF643FE5207E1634EADD5548BC4702EEC67E35 (RoomLoader_t3FAF9B0F9038D53EB6B709EBFB058B0D6DBADE19* __this, RoomDto_t3BF0A14384D5A92ED2D96EBB26C646DD02B808AB* ___0_dto, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -26364,7 +26482,7 @@ IL_03e7:
 		return;
 	}
 }
-// Method Definition Index: 106612
+// Method Definition Index: 106613
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF* RoomLoader_FindTemplate_m674C37DE248C88B7938BD433E8922D3AB5B670CD (RoomLoader_t3FAF9B0F9038D53EB6B709EBFB058B0D6DBADE19* __this, String_t* ___0_id, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -26708,7 +26826,7 @@ IL_0139:
 		return (RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF*)NULL;
 	}
 }
-// Method Definition Index: 106613
+// Method Definition Index: 106614
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* RoomLoader_FindPrefab_mE231465875AE5552765B7B40711CAD27F8196803 (RoomLoader_t3FAF9B0F9038D53EB6B709EBFB058B0D6DBADE19* __this, String_t* ___0_id, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -26801,7 +26919,7 @@ IL_0036:
 		return (PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035*)NULL;
 	}
 }
-// Method Definition Index: 106614
+// Method Definition Index: 106615
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomLoader_ApplyWallColor_m4920D0DFB959B71895DE429E9553DAEC67F191C1 (RoomLoader_t3FAF9B0F9038D53EB6B709EBFB058B0D6DBADE19* __this, RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF* ___0_room, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___1_c, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -27026,7 +27144,7 @@ IL_00cb:
 		return;
 	}
 }
-// Method Definition Index: 106615
+// Method Definition Index: 106616
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomLoader_BuildNavMesh_m287A6E8B7FB0F7B1ECE5D0EEDD4F5FB49755E389 (RoomLoader_t3FAF9B0F9038D53EB6B709EBFB058B0D6DBADE19* __this, RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF* ___0_room, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -27212,7 +27330,7 @@ IL_0095:
 		return;
 	}
 }
-// Method Definition Index: 106616
+// Method Definition Index: 106617
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* RoomLoader_FindDeep_m4313B6FFB9B40DB09EC5E7B107849FFD56DBFCD0 (Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* ___0_root, String_t* ___1_name, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -27285,7 +27403,7 @@ IL_0024:
 		return (Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1*)NULL;
 	}
 }
-// Method Definition Index: 106617
+// Method Definition Index: 106618
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomLoader__ctor_mED5448E3BC0436410D00CFE0FC8E0478D7CBC920 (RoomLoader_t3FAF9B0F9038D53EB6B709EBFB058B0D6DBADE19* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -27320,7 +27438,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomLoader__ctor_mED5448E3BC0436410D00CF
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 106618
+// Method Definition Index: 106619
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CAndroidRoomFallbackWatchdogU3Ed__30__ctor_mA3A66B26CBD64932ADD4D3402C74B13D12E09B45 (U3CAndroidRoomFallbackWatchdogU3Ed__30_t80AACB5013120B82559605ED2ACEABFF70E5C478* __this, int32_t ___0_U3CU3E1__state, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -27331,7 +27449,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CAndroidRoomFallbackWatchdogU3Ed__30__
 		return;
 	}
 }
-// Method Definition Index: 106619
+// Method Definition Index: 106620
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CAndroidRoomFallbackWatchdogU3Ed__30_System_IDisposable_Dispose_m9D7EB4AD40B8E413C989286F38FE1D58CB77A545 (U3CAndroidRoomFallbackWatchdogU3Ed__30_t80AACB5013120B82559605ED2ACEABFF70E5C478* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -27339,7 +27457,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CAndroidRoomFallbackWatchdogU3Ed__30_S
 		return;
 	}
 }
-// Method Definition Index: 106620
+// Method Definition Index: 106621
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CAndroidRoomFallbackWatchdogU3Ed__30_MoveNext_mFC6EBDF5271C4814E9EEBE559ACFB6979505A7AE (U3CAndroidRoomFallbackWatchdogU3Ed__30_t80AACB5013120B82559605ED2ACEABFF70E5C478* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -27601,7 +27719,7 @@ IL_010b:
 		return (bool)0;
 	}
 }
-// Method Definition Index: 106621
+// Method Definition Index: 106622
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CAndroidRoomFallbackWatchdogU3Ed__30_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_m3BEF3A57EBAC9041259286A78FF0FE315378C8CA (U3CAndroidRoomFallbackWatchdogU3Ed__30_t80AACB5013120B82559605ED2ACEABFF70E5C478* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -27610,7 +27728,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CAndroidRoomFallbackWatchdog
 		return L_0;
 	}
 }
-// Method Definition Index: 106622
+// Method Definition Index: 106623
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CAndroidRoomFallbackWatchdogU3Ed__30_System_Collections_IEnumerator_Reset_mF0ED2E0B51688F1EDB2D18A5541BB1AEF88465D5 (U3CAndroidRoomFallbackWatchdogU3Ed__30_t80AACB5013120B82559605ED2ACEABFF70E5C478* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -27620,7 +27738,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CAndroidRoomFallbackWatchdogU3Ed__30_S
 		IL2CPP_RAISE_MANAGED_EXCEPTION(L_0, ((RuntimeMethod*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&U3CAndroidRoomFallbackWatchdogU3Ed__30_System_Collections_IEnumerator_Reset_mF0ED2E0B51688F1EDB2D18A5541BB1AEF88465D5_RuntimeMethod_var)));
 	}
 }
-// Method Definition Index: 106623
+// Method Definition Index: 106624
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CAndroidRoomFallbackWatchdogU3Ed__30_System_Collections_IEnumerator_get_Current_m64AEDCC974010938F71295F90B99E88158038A96 (U3CAndroidRoomFallbackWatchdogU3Ed__30_t80AACB5013120B82559605ED2ACEABFF70E5C478* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -27637,7 +27755,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CAndroidRoomFallbackWatchdog
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 106624
+// Method Definition Index: 106625
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CBeginU3Ed__29__ctor_m702AFE762FE79FF64B2D86C60349E581B234607F (U3CBeginU3Ed__29_tB806F43010046CC017FD9E0B3138902B16A05214* __this, int32_t ___0_U3CU3E1__state, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -27648,7 +27766,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CBeginU3Ed__29__ctor_m702AFE762FE79FF6
 		return;
 	}
 }
-// Method Definition Index: 106625
+// Method Definition Index: 106626
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CBeginU3Ed__29_System_IDisposable_Dispose_m8E36022268B03B73A04F2E2FCAB2AF8FB4391BA6 (U3CBeginU3Ed__29_tB806F43010046CC017FD9E0B3138902B16A05214* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -27656,7 +27774,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CBeginU3Ed__29_System_IDisposable_Disp
 		return;
 	}
 }
-// Method Definition Index: 106626
+// Method Definition Index: 106627
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CBeginU3Ed__29_MoveNext_m85C216E4C1C4925BB8935AB02D03ABF8FB951F08 (U3CBeginU3Ed__29_tB806F43010046CC017FD9E0B3138902B16A05214* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -27740,7 +27858,7 @@ IL_004f:
 		return (bool)0;
 	}
 }
-// Method Definition Index: 106627
+// Method Definition Index: 106628
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CBeginU3Ed__29_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_m53ACCBF9DEFC578FC6D11BB44CA698ABD684B720 (U3CBeginU3Ed__29_tB806F43010046CC017FD9E0B3138902B16A05214* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -27749,7 +27867,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CBeginU3Ed__29_System_Collec
 		return L_0;
 	}
 }
-// Method Definition Index: 106628
+// Method Definition Index: 106629
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CBeginU3Ed__29_System_Collections_IEnumerator_Reset_mB6D245D5AABB67DF873D3290DDA8E495E6E6E493 (U3CBeginU3Ed__29_tB806F43010046CC017FD9E0B3138902B16A05214* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -27759,7 +27877,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CBeginU3Ed__29_System_Collections_IEnu
 		IL2CPP_RAISE_MANAGED_EXCEPTION(L_0, ((RuntimeMethod*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&U3CBeginU3Ed__29_System_Collections_IEnumerator_Reset_mB6D245D5AABB67DF873D3290DDA8E495E6E6E493_RuntimeMethod_var)));
 	}
 }
-// Method Definition Index: 106629
+// Method Definition Index: 106630
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CBeginU3Ed__29_System_Collections_IEnumerator_get_Current_m12126C1F5F51A7D8B524D40F68600810A1319B4F (U3CBeginU3Ed__29_tB806F43010046CC017FD9E0B3138902B16A05214* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -27776,7 +27894,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CBeginU3Ed__29_System_Collec
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 106630
+// Method Definition Index: 106631
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomMultiplayerSync_PrepareNetworkConfig_m915C26D78B91A2D4DD0C0D70E711C1212E249BA6 (NetworkManager_t3C1F76E0C1B39BB363D1C5C7667A5CC90A6CE468* ___0_manager, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -27838,7 +27956,7 @@ IL_0012:
 		return;
 	}
 }
-// Method Definition Index: 106631
+// Method Definition Index: 106632
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomMultiplayerSync_AutoAttach_m6102F64266722856E8DC8CCDE7C631F5C7E23690 (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -27867,7 +27985,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomMultiplayerSync_AutoAttach_m6102F642
 		return;
 	}
 }
-// Method Definition Index: 106632
+// Method Definition Index: 106633
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomMultiplayerSync_OnSceneLoaded_m4FBA4C280A6A818A5D4A2E483D07EDAD3E563261 (Scene_tA1DC762B79745EB5140F054C884855B922318356 ___0_scene, int32_t ___1_mode, const RuntimeMethod* method) 
 {
 	{
@@ -27878,7 +27996,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomMultiplayerSync_OnSceneLoaded_m4FBA4
 		return;
 	}
 }
-// Method Definition Index: 106633
+// Method Definition Index: 106634
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomMultiplayerSync_TryAttach_m5E1FED7B080062F5E4211E60BF2B27D94DF7BA23 (Scene_tA1DC762B79745EB5140F054C884855B922318356 ___0_scene, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -27993,7 +28111,7 @@ IL_005c:
 		return;
 	}
 }
-// Method Definition Index: 106634
+// Method Definition Index: 106635
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomMultiplayerSync_Update_m020B2458CABB49BDF7129CC1B7627C74FBA8375A (RoomMultiplayerSync_t215F2D8E854E3FE5E877737E2B12B53289F7A832* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -28134,7 +28252,7 @@ IL_0092:
 		return;
 	}
 }
-// Method Definition Index: 106635
+// Method Definition Index: 106636
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomMultiplayerSync_RegisterHandlers_m403A6C9DC851E78C76D2FD50503D6379F3DBA534 (RoomMultiplayerSync_t215F2D8E854E3FE5E877737E2B12B53289F7A832* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -28238,7 +28356,7 @@ IL_00c4:
 		return;
 	}
 }
-// Method Definition Index: 106636
+// Method Definition Index: 106637
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomMultiplayerSync_OnClientDisconnected_m35BD4FC77CEF93014954BD6CEBF78B9BAE3FA351 (RoomMultiplayerSync_t215F2D8E854E3FE5E877737E2B12B53289F7A832* __this, uint64_t ___0_clientId, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -28346,7 +28464,7 @@ IL_007a:
 		return;
 	}
 }
-// Method Definition Index: 106637
+// Method Definition Index: 106638
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomMultiplayerSync_OnServerReceivePose_mFCECE280F56E3F795FDC53B4A5EF1ED7B750C937 (RoomMultiplayerSync_t215F2D8E854E3FE5E877737E2B12B53289F7A832* __this, uint64_t ___0_senderClientId, FastBufferReader_t1FA49C2063B2EAAADB8DE7FF571FF284719D0E99 ___1_reader, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -28417,7 +28535,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomMultiplayerSync_OnServerReceivePose_
 		return;
 	}
 }
-// Method Definition Index: 106638
+// Method Definition Index: 106639
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomMultiplayerSync_ServerTick_m57E96199A3BBA6B57468EFBEA8A37C6266639DE0 (RoomMultiplayerSync_t215F2D8E854E3FE5E877737E2B12B53289F7A832* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -28665,7 +28783,7 @@ IL_01ab:
 		return;
 	}
 }
-// Method Definition Index: 106639
+// Method Definition Index: 106640
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomMultiplayerSync_EnsureLocalPlayerRef_m062B601F3963D4F90233B97F9E3EF401481F9FBD (RoomMultiplayerSync_t215F2D8E854E3FE5E877737E2B12B53289F7A832* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -28749,7 +28867,7 @@ IL_005f:
 		return;
 	}
 }
-// Method Definition Index: 106640
+// Method Definition Index: 106641
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomMultiplayerSync_ApplyNonOverlappingSpawnOnce_mEED456665E0623FC1C69068DDFCB9B1C5F925FE7 (RoomMultiplayerSync_t215F2D8E854E3FE5E877737E2B12B53289F7A832* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -28843,7 +28961,7 @@ IL_007c:
 		return;
 	}
 }
-// Method Definition Index: 106641
+// Method Definition Index: 106642
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomMultiplayerSync_ClientTick_m0E869DD5741D500A3B2E1D67C8124D633F7B66F2 (RoomMultiplayerSync_t215F2D8E854E3FE5E877737E2B12B53289F7A832* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -29342,7 +29460,7 @@ IL_0314:
 		return;
 	}
 }
-// Method Definition Index: 106642
+// Method Definition Index: 106643
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomMultiplayerSync_OnClientReceiveSnapshot_m83163645A0C8064FA1BA4C71CAACD0239FB2B948 (RoomMultiplayerSync_t215F2D8E854E3FE5E877737E2B12B53289F7A832* __this, uint64_t ___0_senderClientId, FastBufferReader_t1FA49C2063B2EAAADB8DE7FF571FF284719D0E99 ___1_reader, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -29574,7 +29692,7 @@ IL_0155:
 		return;
 	}
 }
-// Method Definition Index: 106643
+// Method Definition Index: 106644
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomMultiplayerSync_OnClientReceiveLeave_m7CD37F29AF896044159C01E1D9280E4E83246354 (RoomMultiplayerSync_t215F2D8E854E3FE5E877737E2B12B53289F7A832* __this, uint64_t ___0_senderClientId, FastBufferReader_t1FA49C2063B2EAAADB8DE7FF571FF284719D0E99 ___1_reader, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -29598,7 +29716,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomMultiplayerSync_OnClientReceiveLeave
 		return;
 	}
 }
-// Method Definition Index: 106644
+// Method Definition Index: 106645
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RemoteAvatar_t56F9DC4CF7A01A20DA565C2CDE8AF89BBBCE7754* RoomMultiplayerSync_CreateRemoteAvatar_mAFF2368014150254E4C491C3371C2A6CC60168C9 (RoomMultiplayerSync_t215F2D8E854E3FE5E877737E2B12B53289F7A832* __this, uint64_t ___0_clientId, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___1_pos, float ___2_yaw, String_t* ___3_label, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -30004,7 +30122,7 @@ IL_01ec:
 		return L_110;
 	}
 }
-// Method Definition Index: 106645
+// Method Definition Index: 106646
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomMultiplayerSync_RemoveRemoteAvatar_m143BE464E8C39CEB96BB636F034296778556E6CA (RoomMultiplayerSync_t215F2D8E854E3FE5E877737E2B12B53289F7A832* __this, uint64_t ___0_clientId, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -30066,7 +30184,7 @@ IL_0036:
 		return;
 	}
 }
-// Method Definition Index: 106646
+// Method Definition Index: 106647
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomMultiplayerSync_CleanupAllRemoteAvatars_m4CF5A4E16F8DEF158CAF15CA3BCAA756C84FF887 (RoomMultiplayerSync_t215F2D8E854E3FE5E877737E2B12B53289F7A832* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -30168,7 +30286,7 @@ IL_0054:
 		return;
 	}
 }
-// Method Definition Index: 106647
+// Method Definition Index: 106648
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomMultiplayerSync_OnDestroy_m9290ECF365B9FA237B22D5014A177438363102A4 (RoomMultiplayerSync_t215F2D8E854E3FE5E877737E2B12B53289F7A832* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -30242,7 +30360,7 @@ IL_0071:
 		return;
 	}
 }
-// Method Definition Index: 106648
+// Method Definition Index: 106649
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomMultiplayerSync__ctor_m58DA8DE3B6CCD1600D7699CBE074FF0AA6E4B17C (RoomMultiplayerSync_t215F2D8E854E3FE5E877737E2B12B53289F7A832* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -30276,7 +30394,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RoomMultiplayerSync__ctor_m58DA8DE3B6CCD
 #ifdef __clang__
 #pragma clang diagnostic pop
 #endif
-// Method Definition Index: 106798
+// Method Definition Index: 106799
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR VoiceServiceProvider_tA7AA2F3CEDBB68173254EB5965EBA740972FCF51* VoiceServiceProvider_get_Instance_m43623833D3B44058898D9AE62E0E6A55C17B3FD8_inline (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -30291,7 +30409,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR VoiceServiceProvider_tA7AA2F3CEDB
 		return L_0;
 	}
 }
-// Method Definition Index: 106800
+// Method Definition Index: 106801
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR VoiceService_tF7F462008357E6ECDADF63192596084F6F481438* VoiceServiceProvider_get_Voice_mEF40A96765F1ECF8C25E4C175ECA964A39AD0B2D_inline (VoiceServiceProvider_tA7AA2F3CEDBB68173254EB5965EBA740972FCF51* __this, const RuntimeMethod* method) 
 {
 	{
@@ -32281,7 +32399,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2D
 		return L_4;
 	}
 }
-// Method Definition Index: 106769
+// Method Definition Index: 106770
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 VirtualJoystick_get_Value_mBB931E666E51283C0094E3121E223F2EA21B015C_inline (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -32498,7 +32616,7 @@ IL_0010:
 		return L_5;
 	}
 }
-// Method Definition Index: 115952
+// Method Definition Index: 115953
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 NavMeshHit_get_position_m09E8FF6DEF5BFA3F30B3C4BCA4642442FF1BCBF1_inline (NavMeshHit_t6323FC1F2D00E24FBFFC3E27C2F349A3BAD16F8B* __this, const RuntimeMethod* method) 
 {
 	{
@@ -32818,7 +32936,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR String_t* Vector3_ToString_m6C24B
 		return L_0;
 	}
 }
-// Method Definition Index: 106598
+// Method Definition Index: 106599
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void RoomLoader_set_CurrentRoom_m523DE16A81849EA8B7A47F6A6D7EC0D5DF842FEF_inline (RoomDto_t3BF0A14384D5A92ED2D96EBB26C646DD02B808AB* ___0_value, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -32835,7 +32953,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void RoomLoader_set_CurrentRoom_m
 		return;
 	}
 }
-// Method Definition Index: 116382
+// Method Definition Index: 116383
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void NavMeshSurface_set_collectObjects_m839298DE05EDEE5DD83CE5F457A279BFCA4015FA_inline (NavMeshSurface_t6AD4A78CE9075724C0508F2F3F822BD46C4330B8* __this, int32_t ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -32846,7 +32964,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void NavMeshSurface_set_collectOb
 		return;
 	}
 }
-// Method Definition Index: 116390
+// Method Definition Index: 116391
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void NavMeshSurface_set_useGeometry_m833DBA1F0A13334E67C614D3F95CD5F45A441CD1_inline (NavMeshSurface_t6AD4A78CE9075724C0508F2F3F822BD46C4330B8* __this, int32_t ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -32857,7 +32975,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void NavMeshSurface_set_useGeomet
 		return;
 	}
 }
-// Method Definition Index: 116388
+// Method Definition Index: 116389
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void NavMeshSurface_set_layerMask_mB4BFD78C2C2A8EA8CC8570EE19EC64C68558626F_inline (NavMeshSurface_t6AD4A78CE9075724C0508F2F3F822BD46C4330B8* __this, LayerMask_t97CB6BDADEDC3D6423C7BCFEA7F86DA2EC6241DB ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -32868,7 +32986,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void NavMeshSurface_set_layerMask
 		return;
 	}
 }
-// Method Definition Index: 116402
+// Method Definition Index: 116403
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void NavMeshSurface_set_overrideVoxelSize_mFCBB7333250E282F78042B6B8DFBE5BA67C76F3F_inline (NavMeshSurface_t6AD4A78CE9075724C0508F2F3F822BD46C4330B8* __this, bool ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -32879,7 +32997,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void NavMeshSurface_set_overrideV
 		return;
 	}
 }
-// Method Definition Index: 116404
+// Method Definition Index: 116405
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void NavMeshSurface_set_voxelSize_m996BA33AF229FF73FE009D31C2440C65A2440BBD_inline (NavMeshSurface_t6AD4A78CE9075724C0508F2F3F822BD46C4330B8* __this, float ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -32890,7 +33008,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void NavMeshSurface_set_voxelSize
 		return;
 	}
 }
-// Method Definition Index: 116398
+// Method Definition Index: 116399
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void NavMeshSurface_set_overrideTileSize_m48A28EE4E06B536A31AACB152511A54271E95B48_inline (NavMeshSurface_t6AD4A78CE9075724C0508F2F3F822BD46C4330B8* __this, bool ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -32901,7 +33019,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void NavMeshSurface_set_overrideT
 		return;
 	}
 }
-// Method Definition Index: 106597
+// Method Definition Index: 106598
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR RoomDto_t3BF0A14384D5A92ED2D96EBB26C646DD02B808AB* RoomLoader_get_CurrentRoom_mDDC436BBB8A601C45B84F9FDA14F43D5F96A5538_inline (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;

@@ -8239,7 +8239,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnmanagedTypeSerializer_1_Unity_Netcode_
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 107835
+// Method Definition Index: 107836
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnsafeDynamicRingQueue_1__ctor_m977748DDEBE913184E4E46447CAA801CD8ACB7D6_gshared (UnsafeDynamicRingQueue_1_tCB8FC7A71EB4C153A6969382CE19A0B5C811DE34* __this, int32_t ___0_initialCapacity, int32_t ___1_allocator, const RuntimeMethod* method) 
 {
 	{
@@ -8296,7 +8296,7 @@ IL2CPP_EXTERN_C  void UnsafeDynamicRingQueue_1__ctor_m977748DDEBE913184E4E46447C
 	_thisAdjusted = reinterpret_cast<UnsafeDynamicRingQueue_1_tCB8FC7A71EB4C153A6969382CE19A0B5C811DE34*>(__this + _offset);
 	UnsafeDynamicRingQueue_1__ctor_m977748DDEBE913184E4E46447CAA801CD8ACB7D6(_thisAdjusted, ___0_initialCapacity, ___1_allocator, method);
 }
-// Method Definition Index: 107836
+// Method Definition Index: 107837
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool UnsafeDynamicRingQueue_1_get_IsCreated_mB96AE786E637D9D852BF8B7186005FBA8760B54A_gshared (UnsafeDynamicRingQueue_1_tCB8FC7A71EB4C153A6969382CE19A0B5C811DE34* __this, const RuntimeMethod* method) 
 {
 	{
@@ -8314,7 +8314,7 @@ IL2CPP_EXTERN_C  bool UnsafeDynamicRingQueue_1_get_IsCreated_mB96AE786E637D9D852
 	_returnValue = UnsafeDynamicRingQueue_1_get_IsCreated_mB96AE786E637D9D852BF8B7186005FBA8760B54A(_thisAdjusted, method);
 	return _returnValue;
 }
-// Method Definition Index: 107837
+// Method Definition Index: 107838
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnsafeDynamicRingQueue_1_Enqueue_mD0161078A555BB7719BE7526C985E9A660D33CDC_gshared (UnsafeDynamicRingQueue_1_tCB8FC7A71EB4C153A6969382CE19A0B5C811DE34* __this, Il2CppFullySharedGenericStruct ___0_item, const RuntimeMethod* method) 
 {
 	const uint32_t SizeOf_T_t27004153397CF496B7EB052FA04EAABAA0B72901 = il2cpp_codegen_sizeof(il2cpp_rgctx_data_no_init(InitializedTypeInfo(method->klass)->rgctx_data, 12));
@@ -8428,7 +8428,7 @@ IL2CPP_EXTERN_C  void UnsafeDynamicRingQueue_1_Enqueue_mD0161078A555BB7719BE7526
 	_thisAdjusted = reinterpret_cast<UnsafeDynamicRingQueue_1_tCB8FC7A71EB4C153A6969382CE19A0B5C811DE34*>(__this + _offset);
 	UnsafeDynamicRingQueue_1_Enqueue_mD0161078A555BB7719BE7526C985E9A660D33CDC(_thisAdjusted, ___0_item, method);
 }
-// Method Definition Index: 107838
+// Method Definition Index: 107839
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool UnsafeDynamicRingQueue_1_TryDequeue_m6C198FE0A40A2AF45F18C584E1F3B00634629D6B_gshared (UnsafeDynamicRingQueue_1_tCB8FC7A71EB4C153A6969382CE19A0B5C811DE34* __this, Il2CppFullySharedGenericStruct* ___0_item, const RuntimeMethod* method) 
 {
 	const uint32_t SizeOf_T_t27004153397CF496B7EB052FA04EAABAA0B72901 = il2cpp_codegen_sizeof(il2cpp_rgctx_data_no_init(InitializedTypeInfo(method->klass)->rgctx_data, 12));
@@ -8496,7 +8496,7 @@ IL2CPP_EXTERN_C  bool UnsafeDynamicRingQueue_1_TryDequeue_m6C198FE0A40A2AF45F18C
 	_returnValue = UnsafeDynamicRingQueue_1_TryDequeue_m6C198FE0A40A2AF45F18C584E1F3B00634629D6B(_thisAdjusted, ___0_item, method);
 	return _returnValue;
 }
-// Method Definition Index: 107839
+// Method Definition Index: 107840
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool UnsafeDynamicRingQueue_1_TryPeek_mA586E20D7D479BEE5F2B04B57AB9BFAF7551C420_gshared (UnsafeDynamicRingQueue_1_tCB8FC7A71EB4C153A6969382CE19A0B5C811DE34* __this, Il2CppFullySharedGenericStruct* ___0_item, const RuntimeMethod* method) 
 {
 	const uint32_t SizeOf_T_t27004153397CF496B7EB052FA04EAABAA0B72901 = il2cpp_codegen_sizeof(il2cpp_rgctx_data_no_init(InitializedTypeInfo(method->klass)->rgctx_data, 12));
@@ -8545,7 +8545,7 @@ IL2CPP_EXTERN_C  bool UnsafeDynamicRingQueue_1_TryPeek_mA586E20D7D479BEE5F2B04B5
 	_returnValue = UnsafeDynamicRingQueue_1_TryPeek_mA586E20D7D479BEE5F2B04B57AB9BFAF7551C420(_thisAdjusted, ___0_item, method);
 	return _returnValue;
 }
-// Method Definition Index: 107840
+// Method Definition Index: 107841
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnsafeDynamicRingQueue_1_Dispose_m9DF319A9C412C46B938525C296FEDDCACA94F861_gshared (UnsafeDynamicRingQueue_1_tCB8FC7A71EB4C153A6969382CE19A0B5C811DE34* __this, const RuntimeMethod* method) 
 {
 	{
@@ -8586,7 +8586,7 @@ IL2CPP_EXTERN_C  void UnsafeDynamicRingQueue_1_Dispose_m9DF319A9C412C46B938525C2
 	_thisAdjusted = reinterpret_cast<UnsafeDynamicRingQueue_1_tCB8FC7A71EB4C153A6969382CE19A0B5C811DE34*>(__this + _offset);
 	UnsafeDynamicRingQueue_1_Dispose_m9DF319A9C412C46B938525C296FEDDCACA94F861(_thisAdjusted, method);
 }
-// Method Definition Index: 107841
+// Method Definition Index: 107842
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnsafeDynamicRingQueue_1_CheckIsCreated_m248160EC5E835799BA3C7B4FD6790BE93F0B4789_gshared (UnsafeDynamicRingQueue_1_tCB8FC7A71EB4C153A6969382CE19A0B5C811DE34* __this, const RuntimeMethod* method) 
 {
 	{
@@ -8626,7 +8626,7 @@ IL2CPP_EXTERN_C  void UnsafeDynamicRingQueue_1_CheckIsCreated_m248160EC5E835799B
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 107835
+// Method Definition Index: 107836
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnsafeDynamicRingQueue_1__ctor_m1D8513A27B93F98877BE6A0663A0C03E3F9B010C_gshared (UnsafeDynamicRingQueue_1_tB11211D5D91EB6BB24321499454A7711AFB8AFC6* __this, int32_t ___0_initialCapacity, int32_t ___1_allocator, const RuntimeMethod* method) 
 {
 	{
@@ -8683,7 +8683,7 @@ IL2CPP_EXTERN_C  void UnsafeDynamicRingQueue_1__ctor_m1D8513A27B93F98877BE6A0663
 	_thisAdjusted = reinterpret_cast<UnsafeDynamicRingQueue_1_tB11211D5D91EB6BB24321499454A7711AFB8AFC6*>(__this + _offset);
 	UnsafeDynamicRingQueue_1__ctor_m1D8513A27B93F98877BE6A0663A0C03E3F9B010C(_thisAdjusted, ___0_initialCapacity, ___1_allocator, method);
 }
-// Method Definition Index: 107836
+// Method Definition Index: 107837
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool UnsafeDynamicRingQueue_1_get_IsCreated_mB0A424797DA61206F557B4F791996A9C7E1ABA99_gshared (UnsafeDynamicRingQueue_1_tB11211D5D91EB6BB24321499454A7711AFB8AFC6* __this, const RuntimeMethod* method) 
 {
 	{
@@ -8701,7 +8701,7 @@ IL2CPP_EXTERN_C  bool UnsafeDynamicRingQueue_1_get_IsCreated_mB0A424797DA61206F5
 	_returnValue = UnsafeDynamicRingQueue_1_get_IsCreated_mB0A424797DA61206F557B4F791996A9C7E1ABA99(_thisAdjusted, method);
 	return _returnValue;
 }
-// Method Definition Index: 107837
+// Method Definition Index: 107838
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnsafeDynamicRingQueue_1_Enqueue_mAAB11539F71D5A0025475D24D799D70AB1903D93_gshared (UnsafeDynamicRingQueue_1_tB11211D5D91EB6BB24321499454A7711AFB8AFC6* __this, Sample_t3BE5915021631BD79173E66EC224867714256407 ___0_item, const RuntimeMethod* method) 
 {
 	int32_t V_0 = 0;
@@ -8813,7 +8813,7 @@ IL2CPP_EXTERN_C  void UnsafeDynamicRingQueue_1_Enqueue_mAAB11539F71D5A0025475D24
 	_thisAdjusted = reinterpret_cast<UnsafeDynamicRingQueue_1_tB11211D5D91EB6BB24321499454A7711AFB8AFC6*>(__this + _offset);
 	UnsafeDynamicRingQueue_1_Enqueue_mAAB11539F71D5A0025475D24D799D70AB1903D93(_thisAdjusted, ___0_item, method);
 }
-// Method Definition Index: 107838
+// Method Definition Index: 107839
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool UnsafeDynamicRingQueue_1_TryDequeue_mBA0BBD469F551514B20130D048B32390EEE9B7F3_gshared (UnsafeDynamicRingQueue_1_tB11211D5D91EB6BB24321499454A7711AFB8AFC6* __this, Sample_t3BE5915021631BD79173E66EC224867714256407* ___0_item, const RuntimeMethod* method) 
 {
 	{
@@ -8879,7 +8879,7 @@ IL2CPP_EXTERN_C  bool UnsafeDynamicRingQueue_1_TryDequeue_mBA0BBD469F551514B2013
 	_returnValue = UnsafeDynamicRingQueue_1_TryDequeue_mBA0BBD469F551514B20130D048B32390EEE9B7F3(_thisAdjusted, ___0_item, method);
 	return _returnValue;
 }
-// Method Definition Index: 107839
+// Method Definition Index: 107840
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool UnsafeDynamicRingQueue_1_TryPeek_m61E3695DC52728B8A4336C92EFC7C3645D867A5A_gshared (UnsafeDynamicRingQueue_1_tB11211D5D91EB6BB24321499454A7711AFB8AFC6* __this, Sample_t3BE5915021631BD79173E66EC224867714256407* ___0_item, const RuntimeMethod* method) 
 {
 	{
@@ -8926,7 +8926,7 @@ IL2CPP_EXTERN_C  bool UnsafeDynamicRingQueue_1_TryPeek_m61E3695DC52728B8A4336C92
 	_returnValue = UnsafeDynamicRingQueue_1_TryPeek_m61E3695DC52728B8A4336C92EFC7C3645D867A5A(_thisAdjusted, ___0_item, method);
 	return _returnValue;
 }
-// Method Definition Index: 107840
+// Method Definition Index: 107841
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnsafeDynamicRingQueue_1_Dispose_mCD9754EF15F07F6A439C71D7372F4F8FB293511F_gshared (UnsafeDynamicRingQueue_1_tB11211D5D91EB6BB24321499454A7711AFB8AFC6* __this, const RuntimeMethod* method) 
 {
 	{
@@ -8967,7 +8967,7 @@ IL2CPP_EXTERN_C  void UnsafeDynamicRingQueue_1_Dispose_mCD9754EF15F07F6A439C71D7
 	_thisAdjusted = reinterpret_cast<UnsafeDynamicRingQueue_1_tB11211D5D91EB6BB24321499454A7711AFB8AFC6*>(__this + _offset);
 	UnsafeDynamicRingQueue_1_Dispose_mCD9754EF15F07F6A439C71D7372F4F8FB293511F(_thisAdjusted, method);
 }
-// Method Definition Index: 107841
+// Method Definition Index: 107842
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnsafeDynamicRingQueue_1_CheckIsCreated_m3D4446A3D2AA78893ACD96D450E0E159E0A6F62D_gshared (UnsafeDynamicRingQueue_1_tB11211D5D91EB6BB24321499454A7711AFB8AFC6* __this, const RuntimeMethod* method) 
 {
 	{

@@ -194,32 +194,16 @@ fun EventDetailSheet(
                 modifier = Modifier.fillMaxWidth(),
             )
 
-            val showCopy = event.isApproved && !event.isExpired && !event.deepLink.isNullOrBlank()
             val showCancel = onCancelSession != null && !event.isExpired && (event.status == "diproses" || event.status == "disetujui")
 
-            if (showCopy || showCancel) {
+            if (showCancel) {
                 Spacer(modifier = Modifier.height(VexSpace.s3))
-                Row(
+                VexButton(
+                    text = "Batalkan Sesi",
+                    onClick = { onCancelSession?.invoke() },
+                    variant = VexButtonVariant.Danger,
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(VexSpace.s3),
-                ) {
-                    if (showCopy) {
-                        VexButton(
-                            text = "Salin Link",
-                            onClick = { event.deepLink?.let(onCopyLink) },
-                            variant = VexButtonVariant.Outline,
-                            modifier = Modifier.weight(1f),
-                        )
-                    }
-                    if (showCancel) {
-                        VexButton(
-                            text = "Batalkan",
-                            onClick = { onCancelSession?.invoke() },
-                            variant = VexButtonVariant.Danger,
-                            modifier = Modifier.weight(1f),
-                        )
-                    }
-                }
+                )
             }
         }
     }
