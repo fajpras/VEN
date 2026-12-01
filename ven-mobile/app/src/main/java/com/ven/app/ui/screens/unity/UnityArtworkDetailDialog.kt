@@ -8,6 +8,8 @@ import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -20,8 +22,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
@@ -29,11 +33,20 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.font.FontWeight
@@ -81,6 +94,13 @@ fun UnityArtworkDetailDialog(
     val labelDesc = if (isIndonesian) "Deskripsi" else "Description"
     val labelEmptyDesc = if (isIndonesian) "Tidak ada deskripsi." else "No description."
     val labelClose = if (isIndonesian) "Tutup" else "Close"
+    val labelTapToZoom = if (isIndonesian) "Ketuk untuk perbesar" else "Tap to zoom"
+
+    var isZoomViewerOpen by remember { mutableStateOf(false) }
+
+    LaunchedEffect(visible, detail.contentUrl) {
+        if (!visible) isZoomViewerOpen = false
+    }
 
     Box(
         modifier = Modifier.fillMaxSize(),
@@ -179,12 +199,25 @@ fun UnityArtworkDetailDialog(
                                         modifier = Modifier.fillMaxSize(),
                                     )
                                 } else if (previewBitmap != null) {
-                                    Image(
-                                        bitmap = previewBitmap,
-                                        contentDescription = detail.title,
-                                        contentScale = ContentScale.Fit,
-                                        modifier = Modifier.fillMaxSize(),
-                                    )
+                                    Box(
+                                        modifier = Modifier
+                                            .fillMaxSize()
+                                            .clickable { isZoomViewerOpen = true },
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        Image(
+                                            bitmap = previewBitmap,
+                                            contentDescription = detail.title,
+                                            contentScale = ContentScale.Fit,
+                                            modifier = Modifier.fillMaxSize(),
+                                        )
+                                        ZoomHintPill(
+                                            label = labelTapToZoom,
+                                            modifier = Modifier
+                                                .align(Alignment.BottomEnd)
+                                                .padding(6.dp),
+                                        )
+                                    }
                                 } else {
                                     VexIcon(
                                         id = VexIcons.Tab.Posts.filled,
@@ -308,12 +341,25 @@ fun UnityArtworkDetailDialog(
                                         modifier = Modifier.fillMaxSize(),
                                     )
                                 } else if (previewBitmap != null) {
-                                    Image(
-                                        bitmap = previewBitmap,
-                                        contentDescription = detail.title,
-                                        contentScale = ContentScale.Fit,
-                                        modifier = Modifier.fillMaxSize(),
-                                    )
+                                    Box(
+                                        modifier = Modifier
+                                            .fillMaxSize()
+                                            .clickable { isZoomViewerOpen = true },
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        Image(
+                                            bitmap = previewBitmap,
+                                            contentDescription = detail.title,
+                                            contentScale = ContentScale.Fit,
+                                            modifier = Modifier.fillMaxSize(),
+                                        )
+                                        ZoomHintPill(
+                                            label = labelTapToZoom,
+                                            modifier = Modifier
+                                                .align(Alignment.BottomEnd)
+                                                .padding(6.dp),
+                                        )
+                                    }
                                 } else {
                                     VexIcon(
                                         id = VexIcons.Tab.Posts.filled,
@@ -362,6 +408,181 @@ fun UnityArtworkDetailDialog(
                         )
                     }
                 }
+            }
+        }
+        // Fullscreen Pinch-to-Zoom & Double-Tap Zoom Viewer
+        if (visible && isZoomViewerOpen && previewBitmap != null) {
+            FullscreenZoomImageOverlay(
+                bitmap = previewBitmap,
+                title = detail.title,
+                isIndonesian = isIndonesian,
+                onDismiss = { isZoomViewerOpen = false },
+            )
+        }
+    }
+}
+
+@Composable
+private fun ZoomHintPill(
+    label: String,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier = modifier
+            .clip(RoundedCornerShape(999.dp))
+            .background(Color.Black.copy(alpha = 0.62f))
+            .padding(horizontal = 10.dp, vertical = 5.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        VexIcon(
+            id = VexIcons.Search,
+            contentDescription = label,
+            tint = Color.White,
+            size = 13.dp,
+        )
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelSmall,
+            color = Color.White,
+        )
+    }
+}
+
+@Composable
+private fun FullscreenZoomImageOverlay(
+    bitmap: ImageBitmap,
+    title: String,
+    isIndonesian: Boolean,
+    onDismiss: () -> Unit,
+) {
+    var scale by remember { mutableFloatStateOf(1f) }
+    var offset by remember { mutableStateOf(Offset.Zero) }
+    val labelHint = if (isIndonesian) "Cubit atau ketuk 2x untuk zoom" else "Pinch or double-tap to zoom"
+    val labelReset = if (isIndonesian) "Reset" else "Reset"
+    val labelClose = if (isIndonesian) "Tutup" else "Close"
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color.Black.copy(alpha = 0.94f))
+            .pointerInput(Unit) {
+                detectTransformGestures { _, pan, zoom, _ ->
+                    val newScale = (scale * zoom).coerceIn(1f, 5f)
+                    if (newScale > 1f) {
+                        val maxOffsetX = (size.width * (newScale - 1f)) / 2f
+                        val maxOffsetY = (size.height * (newScale - 1f)) / 2f
+                        val nextOffset = offset + pan
+                        offset = Offset(
+                            x = nextOffset.x.coerceIn(-maxOffsetX, maxOffsetX),
+                            y = nextOffset.y.coerceIn(-maxOffsetY, maxOffsetY),
+                        )
+                    } else {
+                        offset = Offset.Zero
+                    }
+                    scale = newScale
+                }
+            }
+            .pointerInput(Unit) {
+                detectTapGestures(
+                    onDoubleTap = {
+                        if (scale > 1.2f) {
+                            scale = 1f
+                            offset = Offset.Zero
+                        } else {
+                            scale = 2.5f
+                            offset = Offset.Zero
+                        }
+                    },
+                )
+            },
+    ) {
+        Image(
+            bitmap = bitmap,
+            contentDescription = title,
+            contentScale = ContentScale.Fit,
+            modifier = Modifier
+                .fillMaxSize()
+                .graphicsLayer(
+                    scaleX = scale,
+                    scaleY = scale,
+                    translationX = offset.x,
+                    translationY = offset.y,
+                ),
+        )
+
+        // Top Bar: Title + Reset Zoom + Close
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .statusBarsPadding()
+                .padding(horizontal = VexSpace.s4, vertical = VexSpace.s3),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = title.ifBlank { labelHint },
+                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                color = Color.White,
+                maxLines = 1,
+                modifier = Modifier.weight(1f).padding(end = VexSpace.s3),
+            )
+
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(VexSpace.s2),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (scale > 1.05f) {
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(999.dp))
+                            .background(Color.White.copy(alpha = 0.18f))
+                            .clickable {
+                                scale = 1f
+                                offset = Offset.Zero
+                            }
+                            .padding(horizontal = 12.dp, vertical = 6.dp),
+                    ) {
+                        Text(
+                            text = "${(scale * 10).toInt() / 10f}x · $labelReset",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = Color.White,
+                        )
+                    }
+                }
+
+                IconButton(
+                    onClick = onDismiss,
+                    modifier = Modifier
+                        .size(38.dp)
+                        .clip(CircleShape)
+                        .background(Color.White.copy(alpha = 0.18f)),
+                ) {
+                    VexIcon(
+                        id = VexIcons.Close,
+                        contentDescription = labelClose,
+                        tint = Color.White,
+                        size = 20.dp,
+                    )
+                }
+            }
+        }
+
+        // Bottom Hint
+        if (scale <= 1.05f) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = VexSpace.s6)
+                    .clip(RoundedCornerShape(999.dp))
+                    .background(Color.White.copy(alpha = 0.14f))
+                    .padding(horizontal = 14.dp, vertical = 6.dp),
+            ) {
+                Text(
+                    text = labelHint,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = Color.White.copy(alpha = 0.9f),
+                )
             }
         }
     }

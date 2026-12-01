@@ -6,6 +6,7 @@ import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
+import android.media.AudioManager
 import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
@@ -111,6 +112,27 @@ class VenUnityActivity : UnityPlayerGameActivity() {
         syncThemeAndLanguageFromIntent(intent)
         super.onCreate(savedInstanceState)
         applySystemBarTheme()
+        configureVoiceAudioForViewer(intent)
+    }
+
+    private fun configureVoiceAudioForViewer(targetIntent: Intent?) {
+        if (!targetIntent?.getStringExtra("mode").equals("viewer", ignoreCase = true)) return
+        // Pastikan audio voice chat keluar melalui speaker HP & volume dikontrol via media/voice
+        try {
+            val audioManager = getSystemService(AUDIO_SERVICE) as? AudioManager
+            if (audioManager != null) {
+                audioManager.mode = AudioManager.MODE_IN_COMMUNICATION
+                @Suppress("DEPRECATION")
+                audioManager.isSpeakerphoneOn = true
+            }
+            volumeControlStream = AudioManager.STREAM_VOICE_CALL
+        } catch (e: Exception) {
+            Log.w(TAG, "Gagal mengatur AudioManager untuk voice chat: ${e.message}")
+        }
+
+        // Jangan paksa minta izin RECORD_AUDIO saat baru masuk viewer,
+        // karena pengunjung ruang publik hanya mendengarkan (agar indikator mic hijau Android tidak menyala).
+        // Izin mic diminta oleh PlayScreenUI saat pemilik/peserta ruang privat benar-benar menekan tombol Mic.
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -163,6 +185,15 @@ class VenUnityActivity : UnityPlayerGameActivity() {
         mainHandler.removeCallbacks(fallbackDismissRunnable)
         mainHandler.removeCallbacks(hideComposeOverlayRunnable)
         progressAnimator?.cancel()
+        try {
+            val audioManager = getSystemService(AUDIO_SERVICE) as? AudioManager
+            if (audioManager != null) {
+                @Suppress("DEPRECATION")
+                audioManager.isSpeakerphoneOn = false
+                audioManager.mode = AudioManager.MODE_NORMAL
+            }
+        } catch (_: Exception) {
+        }
         if (activeInstance?.get() === this) {
             activeInstance = null
         }
