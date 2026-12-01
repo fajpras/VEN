@@ -248,3 +248,72 @@ data class AksesTautanModel(
     @SerializedName("kadaluarsa_pada")
     val kadaluarsaPada: String? = null,
 )
+
+data class RiwayatPihakLainModel(
+    @SerializedName("id_pengguna")
+    val idPengguna: String? = null,
+
+    @SerializedName("nama")
+    val nama: String = "Pengguna",
+
+    @SerializedName("foto_profil")
+    val fotoProfil: String? = null,
+)
+
+data class RiwayatPengajuanItemModel(
+    @SerializedName("id_undangan")
+    val idUndangan: Int,
+
+    @SerializedName("id_ruangan")
+    val idRuangan: Int? = null,
+
+    @SerializedName("id_pameran")
+    val idPameran: String? = null,
+
+    @SerializedName("judul_pameran")
+    val judulPameran: String = "Pameran VEN",
+
+    @SerializedName("banner_pameran")
+    val bannerPameran: String? = null,
+
+    @SerializedName("peran_saya")
+    val peranSaya: String = "pengunjung",
+
+    @SerializedName("pihak_lain")
+    val pihakLain: RiwayatPihakLainModel? = null,
+
+    @SerializedName("status")
+    val status: String = "diproses",
+
+    @SerializedName("waktu")
+    val waktu: String? = null,
+
+    @SerializedName("waktu_wib")
+    val waktuWib: String? = null,
+
+    @SerializedName("durasi_menit")
+    val durasiMenit: Int = 30,
+
+    @SerializedName("catatan")
+    val catatan: String? = null,
+
+    @SerializedName("alasan")
+    val alasan: String? = null,
+
+    @SerializedName("bisa_masuk")
+    val bisaMasuk: Boolean = false,
+)
+
+data class RiwayatPengajuanPageModel(
+    @SerializedName("data")
+    val data: List<RiwayatPengajuanItemModel> = emptyList(),
+
+    @SerializedName("current_page")
+    val currentPage: Int = 1,
+
+    @SerializedName("last_page")
+    val lastPage: Int = 1,
+
+    @SerializedName("total")
+    val total: Int = 0,
+)

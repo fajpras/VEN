@@ -6,6 +6,7 @@ import com.ven.app.data.api.models.BatalUndanganRequest
 import com.ven.app.data.api.models.CreateUndanganRequest
 import com.ven.app.data.api.models.MasukRuangPrivatModel
 import com.ven.app.data.api.models.PaginatedData
+import com.ven.app.data.api.models.RiwayatPengajuanPageModel
 import com.ven.app.data.api.models.SesiAktifModel
 import com.ven.app.data.api.models.TanggapiUndanganRequest
 import com.ven.app.data.api.models.UndanganItemModel
@@ -34,6 +35,14 @@ interface ApiUndanganService {
 
     @GET("undangan/sesi-aktif")
     suspend fun getSesiAktif(): Response<ApiResponse<List<SesiAktifModel>>>
+
+    @GET("undangan/riwayat")
+    suspend fun getRiwayat(
+        @Query("status") status: String? = null,
+        @Query("peran") peran: String? = null,
+        @Query("page") page: Int = 1,
+        @Query("per_page") perPage: Int = 20,
+    ): Response<ApiResponse<RiwayatPengajuanPageModel>>
 
     @POST("undangan")
     suspend fun createUndangan(
@@ -193,6 +202,24 @@ object ApiUndangan {
             }
         } catch (e: Exception) {
             Result.failure(e)
+        }
+    }
+
+    suspend fun getRiwayat(
+        status: String? = null,
+        peran: String? = null,
+        page: Int = 1,
+    ): Result<RiwayatPengajuanPageModel> {
+        return try {
+            val response = service.getRiwayat(status = status, peran = peran, page = page)
+            val data = response.body()?.data
+            if (response.isSuccessful && data != null) {
+                Result.success(data)
+            } else {
+                Result.failure(ApiHttpException(response.code(), ApiClient.parseError(response.errorBody()?.string())))
+            }
+        } catch (e: Exception) {
+            Result.failure(Exception("Tidak dapat terhubung ke server. Periksa koneksi internet Anda.", e))
         }
     }
 

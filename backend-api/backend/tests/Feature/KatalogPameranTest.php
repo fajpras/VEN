@@ -26,7 +26,7 @@ class KatalogPameranTest extends TestCase
         $kreator = Pengguna::factory()->create(['status' => 'aktif']);
         $pengunjung = Pengguna::factory()->create(['status' => 'aktif']);
         $kategori = Kategori::first() ?? Kategori::create(['kategori' => 'Seni 3D']);
-        $model = Model3D::first() ?? Model3D::create(['nama' => 'Hall Test', 'jenis' => 'hall', 'file' => 'template01']);
+        $model = Model3D::first() ?? Model3D::create(['nama' => 'Hall Test', 'jenis' => 'hall', 'file' => 'template01', 'kapasitas' => 10, 'gambar' => 'model/template01.png']);
 
         $pameranA = Pameran::create([
             'id_pengguna' => $kreator->id_pengguna,
@@ -99,7 +99,7 @@ class KatalogPameranTest extends TestCase
         $kreator = Pengguna::factory()->create(['status' => 'aktif']);
         $pengunjung = Pengguna::factory()->create(['status' => 'aktif']);
         $kategori = Kategori::first() ?? Kategori::create(['kategori' => 'Seni Digital']);
-        $model = Model3D::first() ?? Model3D::create(['nama' => 'Hall N1', 'jenis' => 'hall', 'file' => 'template01']);
+        $model = Model3D::first() ?? Model3D::create(['nama' => 'Hall N1', 'jenis' => 'hall', 'file' => 'template01', 'kapasitas' => 10, 'gambar' => 'model/template01.png']);
 
         $pameran = Pameran::create([
             'id_pengguna' => $kreator->id_pengguna,

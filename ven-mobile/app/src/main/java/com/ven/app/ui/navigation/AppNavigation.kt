@@ -814,26 +814,7 @@ fun AppNavHost(
         }
 
         composable(Screen.SettingsHistory.route) {
-            val scheduleViewModel: ScheduleViewModel = viewModel()
-            val scheduleState by scheduleViewModel.uiState.collectAsStateWithLifecycle()
-
-            val historyEntries = remember(scheduleState.historyItems) {
-                scheduleState.historyItems.map { item ->
-                    com.ven.app.ui.components.feature.HistoryEntry(
-                        id = item.id,
-                        title = item.title,
-                        dateText = item.dateText,
-                        timeText = item.timeText,
-                        fullDateFormatted = item.fullDateFormatted,
-                        bannerRes = item.bannerRes,
-                        bannerUrl = item.bannerUrl,
-                        statusText = item.status,
-                    )
-                }
-            }
-
-            HistoryScreen(
-                entries = historyEntries,
+            com.ven.app.ui.screens.history.PrivateHistoryScreen(
                 onBackClick = { navController.popBackStack() },
             )
         }

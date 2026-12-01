@@ -62,6 +62,80 @@ class DiskusiController extends Controller
     }
 
     /**
+     * Riwayat pengajuan & undangan Ruang Privat (paginated) dengan filter status & peran.
+     * Menghormati hak akses: pengguna hanya melihat data di mana ia menjadi pengaju atau pemilik pameran.
+     */
+    public function riwayat(Request $request)
+    {
+        $request->validate([
+            'status'   => ['nullable', Rule::in(['diproses', 'disetujui', 'ditolak', 'dibatalkan'])],
+            'peran'    => ['nullable', Rule::in(['pengundang', 'penyelenggara', 'pengunjung', 'kreator'])],
+            'per_page' => ['nullable', 'integer', 'min:1', 'max:50'],
+        ]);
+
+        $id = (string) $request->user()->id_pengguna;
+        $peran = $request->query('peran');
+        $perPage = (int) $request->integer('per_page', 20);
+
+        $query = Undangan::with([
+            'ruangan.pameran:id_pameran,judul,id_pengguna,banner',
+            'ruangan.pameran.pengguna:id_pengguna,nama,nama_panggilan,foto_profil',
+            'pengguna:id_pengguna,nama,nama_panggilan,foto_profil',
+        ]);
+
+        if (in_array($peran, ['penyelenggara', 'kreator'], true)) {
+            $query->whereHas('ruangan.pameran', fn ($p) => $p->where('id_pengguna', $id));
+        } elseif (in_array($peran, ['pengundang', 'pengunjung'], true)) {
+            $query->where('id_pengguna', $id);
+        } else {
+            $query->where(function ($q) use ($id) {
+                $q->where('id_pengguna', $id)
+                    ->orWhereHas('ruangan.pameran', fn ($p) => $p->where('id_pengguna', $id));
+            });
+        }
+
+        if ($request->filled('status')) {
+            $query->where('status', $request->query('status'));
+        }
+
+        $paginated = $query->latest('waktu')->latest('id_undangan')->paginate($perPage);
+
+        $items = $paginated->getCollection()->map(function (Undangan $u) use ($id) {
+            $pameran = $u->ruangan?->pameran;
+            $isKreator = $pameran && hash_equals((string) $pameran->id_pengguna, $id);
+            $pihakLain = $isKreator ? $u->pengguna : $pameran?->pengguna;
+
+            return [
+                'id_undangan'    => $u->id_undangan,
+                'id_ruangan'     => $u->id_ruangan,
+                'id_pameran'     => $pameran?->id_pameran,
+                'judul_pameran'  => $pameran?->judul ?? 'Pameran VEN',
+                'banner_pameran' => $pameran?->banner ? URL::to($pameran->banner) : null,
+                'peran_saya'     => $isKreator ? 'kreator' : 'pengunjung',
+                'pihak_lain'     => [
+                    'id_pengguna'    => $pihakLain?->id_pengguna,
+                    'nama'           => $pihakLain?->nama_panggilan ?: ($pihakLain?->nama ?? 'Pengguna'),
+                    'foto_profil'    => $pihakLain?->foto_profil,
+                ],
+                'status'         => $u->status,
+                'waktu'          => $u->waktu?->toIso8601String(),
+                'waktu_wib'      => $u->waktu?->copy()->setTimezone('Asia/Jakarta')->format('d M Y, H:i') . ' WIB',
+                'durasi_menit'   => (int) ($u->durasi_menit ?? 30),
+                'catatan'        => $u->catatan,
+                'alasan'         => $u->alasan,
+                'bisa_masuk'     => $u->bisaDimasukiSekarang(),
+            ];
+        })->values();
+
+        return $this->ok([
+            'data'         => $items,
+            'current_page' => $paginated->currentPage(),
+            'last_page'    => $paginated->lastPage(),
+            'total'        => $paginated->total(),
+        ], 'Riwayat pengajuan ruang privat berhasil dimuat.');
+    }
+
+    /**
      * Daftar sesi privat disetujui yang sedang berlangsung atau akan segera dimulai
      * (untuk kartu pintasan "Ruang Privat" di slider Pameran & tab Jadwal).
      */

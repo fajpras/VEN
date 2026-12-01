@@ -74,6 +74,7 @@ Route::middleware(CatatKeamanan::class)->group(function () {
         Route::controller(Pengguna\DiskusiController::class)->group(function () {
             Route::get('undangan', 'index');
             Route::get('undangan/sesi-aktif', 'sesiAktif');
+            Route::get('undangan/riwayat', 'riwayat');
             Route::post('undangan', 'store');
             Route::get('undangan/tautan/{token}', 'aksesTautan')->where('token', '[A-Za-z0-9_-]+');
             Route::get('undangan/{undangan}', 'show')->whereNumber('undangan');
