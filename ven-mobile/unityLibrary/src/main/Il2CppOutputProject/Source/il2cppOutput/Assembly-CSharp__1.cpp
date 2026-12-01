@@ -568,6 +568,7 @@ IL2CPP_EXTERN_C String_t* _stringLiteral75E80614390B5912E6474521B417669E832A0846
 IL2CPP_EXTERN_C String_t* _stringLiteral77B4E4AACA297F6A91E7E34C838A083B95A04B70;
 IL2CPP_EXTERN_C String_t* _stringLiteral7A6AD7B4A71E800F7ACEA9F17F82E45B0FFAAB9F;
 IL2CPP_EXTERN_C String_t* _stringLiteral7ACA34FD81900767B6FAD748BAAEF3F03C87EF79;
+IL2CPP_EXTERN_C String_t* _stringLiteral7AEEA07166704ECC637A40B245D302DE2E39ED6D;
 IL2CPP_EXTERN_C String_t* _stringLiteral7B15225DB93728A555950C4648B36D90887F2B50;
 IL2CPP_EXTERN_C String_t* _stringLiteral7C00530E4A7690C2C9671EA521514A6C849590DD;
 IL2CPP_EXTERN_C String_t* _stringLiteral7C31733F8AA396FC4A984CB0324C5193EE37DBDC;
@@ -632,6 +633,7 @@ IL2CPP_EXTERN_C String_t* _stringLiteralB023BA12C656419C44BD9BFC8BCF3213C6F464A0
 IL2CPP_EXTERN_C String_t* _stringLiteralB1033C6C7C64C30E6648025702D6AAC6539BE62A;
 IL2CPP_EXTERN_C String_t* _stringLiteralB22A76F0BB11BB7C486060F6AED5279B6E20E318;
 IL2CPP_EXTERN_C String_t* _stringLiteralB328122786773AB8F0249298E447EA945B0E2F5C;
+IL2CPP_EXTERN_C String_t* _stringLiteralB3F14BF976EFD974E34846B742502C802FABAE9D;
 IL2CPP_EXTERN_C String_t* _stringLiteralB49DFC7B41E207C478A9839BD6146DCE0498128A;
 IL2CPP_EXTERN_C String_t* _stringLiteralB5225F196A325C3B7F25A83B303FD8A795EAE291;
 IL2CPP_EXTERN_C String_t* _stringLiteralB533C250737D14996A3828C3293A690FDDF45592;
@@ -790,6 +792,7 @@ IL2CPP_EXTERN_C const RuntimeMethod* GameObject_GetComponent_TisCanvas_t2DB4CEFD
 IL2CPP_EXTERN_C const RuntimeMethod* GameObject_GetComponent_TisGraphic_tCBFCA4585A19E2B75465AECFEAC43F4016BF7931_m80F11D9CC2DF54B8A1F27C9D6757B3EBBE3874AE_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* GameObject_GetComponent_TisPlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035_m821911FC3501A47D0D8FD55142A28A6991BBE6FC_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* GameObject_GetComponent_TisRectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5_m1592DCB5AA07291F73A76006F0913A64DFB8A9C4_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* GameObject_GetComponentsInChildren_TisButton_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098_m36D9096C7A880D43DE8F16498E8ACAC23E1C59DF_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* GameObject_GetComponentsInChildren_TisCollider_t1CC3163924FCD6C4CC2E816373A929C1E3D55E76_mEB861FF41A6625D346B9D34D7A5A1E761E27963D_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* GameObject_GetComponentsInChildren_TisRenderer_t320575F223BCB177A982E5DDB5DB19FAA89E7FBF_mA2746088DB45856FD76C725AB403CEF5A8997734_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* GameObject_GetComponentsInChildren_TisRenderer_t320575F223BCB177A982E5DDB5DB19FAA89E7FBF_mB17EF84B788D0B2A40AC0A670404F8967B5384E2_RuntimeMethod_var;
@@ -5779,6 +5782,10 @@ inline TransformU5BU5D_tBB9C5F5686CAE82E3D97D43DF0F3D68ABF75EC24* Object_FindObj
 }
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Selectable_set_targetGraphic_m23DB0DF4E5F2DABD50C662C708B4555162171FB9 (Selectable_t3251808068A17B8E92FB33590A4C2FA66D456712* __this, Graphic_tCBFCA4585A19E2B75465AECFEAC43F4016BF7931* ___0_value, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void UnityEvent_RemoveListener_m0E138F5575CB4363019D3DA570E98FAD502B812C (UnityEvent_tDC2C3548799DBC91D1E3F3DE60083A66F4751977* __this, UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7* ___0_call, const RuntimeMethod* method) ;
+inline ButtonU5BU5D_t0D512FF2FF5A72DAC04754F2C10182F850328BEF* GameObject_GetComponentsInChildren_TisButton_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098_m36D9096C7A880D43DE8F16498E8ACAC23E1C59DF (GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* __this, bool ___0_includeInactive, const RuntimeMethod* method)
+{
+	return ((  ButtonU5BU5D_t0D512FF2FF5A72DAC04754F2C10182F850328BEF* (*) (GameObject_t76FEDD663AB33C991A9C9A23129337651094216F*, bool, const RuntimeMethod*))GameObject_GetComponentsInChildren_TisRuntimeObject_m511E687BF2424F8D832EA2EAA459870887FB9540_gshared)(__this, ___0_includeInactive, method);
+}
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* InteractiveSpotlightGuide_CreateCircleSprite_mCBF37C9F21DEEA25AD6D7233E0E03346C081EC98 (int32_t ___0_size, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* InteractiveSpotlightGuide_CreateRoundedOutlineSprite_m610FADFAD587213AD3D78B238617086E74142A61 (int32_t ___0_size, int32_t ___1_radius, int32_t ___2_thickness, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* InteractiveSpotlightGuide_CreateRoundedRectSprite_mF676C3A67AE29196E2D91AA5AB5C670971FAD423 (int32_t ___0_size, int32_t ___1_radius, const RuntimeMethod* method) ;
@@ -24560,14 +24567,18 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_HookExistingIn
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&GameObject_GetComponent_TisBlocksWorldInput_t6B56BA186916324C8066C3645779B6E002FA5F98_m513418419446FF83617E578B40FBCDE7E484CB85_RuntimeMethod_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&GameObject_GetComponent_TisButton_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098_mB997CBF78A37938DC1624352E12D0205078CB290_RuntimeMethod_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&GameObject_GetComponent_TisGraphic_tCBFCA4585A19E2B75465AECFEAC43F4016BF7931_m80F11D9CC2DF54B8A1F27C9D6757B3EBBE3874AE_RuntimeMethod_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&GameObject_GetComponentsInChildren_TisButton_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098_m36D9096C7A880D43DE8F16498E8ACAC23E1C59DF_RuntimeMethod_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&InteractiveSpotlightGuide_StartTour_m0EAB793418862D67F125217A96FEFF1B80ACC43E_RuntimeMethod_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8_il2cpp_TypeInfo_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_Add_m4F809219B2B92D16365B4B27F60BA2DD8F5A5650_RuntimeMethod_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_Clear_mA44D7453AD861432A068BDB8B927D1639AA9F2AF_RuntimeMethod_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Object_FindObjectsByType_TisTransform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1_m84A7F2EDE372AE42DD93A432F528E79F9DE76BDF_RuntimeMethod_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248_il2cpp_TypeInfo_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7_il2cpp_TypeInfo_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral566C86F1C85BD478D493FDADFCA7CC7758ECC206);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral7AEEA07166704ECC637A40B245D302DE2E39ED6D);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteralB3F14BF976EFD974E34846B742502C802FABAE9D);
 		s_Il2CppMethodInitialized = true;
 	}
 	TransformU5BU5D_tBB9C5F5686CAE82E3D97D43DF0F3D68ABF75EC24* V_0 = NULL;
@@ -24576,6 +24587,10 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_HookExistingIn
 	GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* V_3 = NULL;
 	Graphic_tCBFCA4585A19E2B75465AECFEAC43F4016BF7931* V_4 = NULL;
 	Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* V_5 = NULL;
+	ButtonU5BU5D_t0D512FF2FF5A72DAC04754F2C10182F850328BEF* V_6 = NULL;
+	ButtonU5BU5D_t0D512FF2FF5A72DAC04754F2C10182F850328BEF* V_7 = NULL;
+	int32_t V_8 = 0;
+	Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* V_9 = NULL;
 	{
 		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:198>
 		List_1_tCB5B3B0C70F6DFB6B059BB2C65DC77B101849444* L_0 = __this->___existingInfoButtons;
@@ -24588,7 +24603,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_HookExistingIn
 		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:200>
 		V_0 = L_1;
 		V_1 = 0;
-		goto IL_00ff;
+		goto IL_01cb;
 	}
 
 IL_001a:
@@ -24607,7 +24622,7 @@ IL_001a:
 		L_7 = Object_op_Equality_mB6120F782D83091EF56A198FCEBCF066DB4A9605(L_6, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
 		if (L_7)
 		{
-			goto IL_00fb;
+			goto IL_01c7;
 		}
 	}
 	{
@@ -24620,7 +24635,7 @@ IL_001a:
 		L_10 = InteractiveSpotlightGuide_IsInfoButtonName_m2722E30226E75AC6FD58DF9B8BA3679A3C83EACA(L_9, NULL);
 		if (!L_10)
 		{
-			goto IL_00fb;
+			goto IL_01c7;
 		}
 	}
 	{
@@ -24752,36 +24767,173 @@ IL_00a9:
 		UnityAction__ctor_mC53E20D6B66E0D5688CD81B88DBB34F5A58B7131(L_41, __this, (intptr_t)((void*)InteractiveSpotlightGuide_StartTour_m0EAB793418862D67F125217A96FEFF1B80ACC43E_RuntimeMethod_var), NULL);
 		NullCheck(L_40);
 		UnityEvent_AddListener_m8AA4287C16628486B41DA41CA5E7A856A706D302(L_40, L_41, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:223>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:226>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_42 = V_3;
 		NullCheck(L_42);
-		String_t* L_43;
-		L_43 = Object_get_name_mAC2F6B897CF1303BA4249B4CB55271AFACBB6392(L_42, NULL);
-		String_t* L_44;
-		L_44 = String_Concat_m9E3155FB84015C823606188F53B47CB44C444991(_stringLiteral566C86F1C85BD478D493FDADFCA7CC7758ECC206, L_43, NULL);
-		il2cpp_codegen_runtime_class_init_inline(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var);
-		Debug_Log_m87A9A3C761FF5C43ED8A53B16190A53D08F818BB(L_44, NULL);
+		ButtonU5BU5D_t0D512FF2FF5A72DAC04754F2C10182F850328BEF* L_43;
+		L_43 = GameObject_GetComponentsInChildren_TisButton_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098_m36D9096C7A880D43DE8F16498E8ACAC23E1C59DF(L_42, (bool)1, GameObject_GetComponentsInChildren_TisButton_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098_m36D9096C7A880D43DE8F16498E8ACAC23E1C59DF_RuntimeMethod_var);
+		V_6 = L_43;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:227>
+		ButtonU5BU5D_t0D512FF2FF5A72DAC04754F2C10182F850328BEF* L_44 = V_6;
+		V_7 = L_44;
+		V_8 = 0;
+		goto IL_017b;
 	}
 
 IL_00fb:
 	{
-		int32_t L_45 = V_1;
-		V_1 = ((int32_t)il2cpp_codegen_add(L_45, 1));
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:227>
+		ButtonU5BU5D_t0D512FF2FF5A72DAC04754F2C10182F850328BEF* L_45 = V_7;
+		int32_t L_46 = V_8;
+		NullCheck(L_45);
+		int32_t L_47 = L_46;
+		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_48 = (L_45)->GetAt(static_cast<il2cpp_array_size_t>(L_47));
+		V_9 = L_48;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:229>
+		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_49 = V_9;
+		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		bool L_50;
+		L_50 = Object_op_Equality_mB6120F782D83091EF56A198FCEBCF066DB4A9605(L_49, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+		if (L_50)
+		{
+			goto IL_0175;
+		}
+	}
+	{
+		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_51 = V_9;
+		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_52 = V_5;
+		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		bool L_53;
+		L_53 = Object_op_Equality_mB6120F782D83091EF56A198FCEBCF066DB4A9605(L_51, L_52, NULL);
+		if (L_53)
+		{
+			goto IL_0175;
+		}
+	}
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:230>
+		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_54 = V_9;
+		NullCheck(L_54);
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_55;
+		L_55 = Component_get_gameObject_m57AEFBB14DB39EC476F740BA000E170355DE691B(L_54, NULL);
+		NullCheck(L_55);
+		BlocksWorldInput_t6B56BA186916324C8066C3645779B6E002FA5F98* L_56;
+		L_56 = GameObject_GetComponent_TisBlocksWorldInput_t6B56BA186916324C8066C3645779B6E002FA5F98_m513418419446FF83617E578B40FBCDE7E484CB85(L_55, GameObject_GetComponent_TisBlocksWorldInput_t6B56BA186916324C8066C3645779B6E002FA5F98_m513418419446FF83617E578B40FBCDE7E484CB85_RuntimeMethod_var);
+		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		bool L_57;
+		L_57 = Object_op_Equality_mB6120F782D83091EF56A198FCEBCF066DB4A9605(L_56, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+		if (!L_57)
+		{
+			goto IL_0138;
+		}
+	}
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:231>
+		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_58 = V_9;
+		NullCheck(L_58);
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_59;
+		L_59 = Component_get_gameObject_m57AEFBB14DB39EC476F740BA000E170355DE691B(L_58, NULL);
+		NullCheck(L_59);
+		BlocksWorldInput_t6B56BA186916324C8066C3645779B6E002FA5F98* L_60;
+		L_60 = GameObject_AddComponent_TisBlocksWorldInput_t6B56BA186916324C8066C3645779B6E002FA5F98_m7EE022AF34FBF4AF4BA8659356EA9E497B4FE335(L_59, GameObject_AddComponent_TisBlocksWorldInput_t6B56BA186916324C8066C3645779B6E002FA5F98_m7EE022AF34FBF4AF4BA8659356EA9E497B4FE335_RuntimeMethod_var);
 	}
 
-IL_00ff:
+IL_0138:
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:232>
+		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_61 = V_9;
+		NullCheck(L_61);
+		ButtonClickedEvent_t8EA72E90B3BD1392FB3B3EF167D5121C23569E4C* L_62;
+		L_62 = Button_get_onClick_m701712A7F7F000CC80D517C4510697E15722C35C_inline(L_61, NULL);
+		UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7* L_63 = (UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7*)il2cpp_codegen_object_new(UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7_il2cpp_TypeInfo_var);
+		UnityAction__ctor_mC53E20D6B66E0D5688CD81B88DBB34F5A58B7131(L_63, __this, (intptr_t)((void*)InteractiveSpotlightGuide_StartTour_m0EAB793418862D67F125217A96FEFF1B80ACC43E_RuntimeMethod_var), NULL);
+		NullCheck(L_62);
+		UnityEvent_RemoveListener_m0E138F5575CB4363019D3DA570E98FAD502B812C(L_62, L_63, NULL);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:233>
+		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_64 = V_9;
+		NullCheck(L_64);
+		ButtonClickedEvent_t8EA72E90B3BD1392FB3B3EF167D5121C23569E4C* L_65;
+		L_65 = Button_get_onClick_m701712A7F7F000CC80D517C4510697E15722C35C_inline(L_64, NULL);
+		UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7* L_66 = (UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7*)il2cpp_codegen_object_new(UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7_il2cpp_TypeInfo_var);
+		UnityAction__ctor_mC53E20D6B66E0D5688CD81B88DBB34F5A58B7131(L_66, __this, (intptr_t)((void*)InteractiveSpotlightGuide_StartTour_m0EAB793418862D67F125217A96FEFF1B80ACC43E_RuntimeMethod_var), NULL);
+		NullCheck(L_65);
+		UnityEvent_AddListener_m8AA4287C16628486B41DA41CA5E7A856A706D302(L_65, L_66, NULL);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:234>
+		List_1_tCB5B3B0C70F6DFB6B059BB2C65DC77B101849444* L_67 = __this->___existingInfoButtons;
+		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_68 = V_9;
+		NullCheck(L_67);
+		List_1_Add_m4F809219B2B92D16365B4B27F60BA2DD8F5A5650_inline(L_67, L_68, List_1_Add_m4F809219B2B92D16365B4B27F60BA2DD8F5A5650_RuntimeMethod_var);
+	}
+
+IL_0175:
+	{
+		int32_t L_69 = V_8;
+		V_8 = ((int32_t)il2cpp_codegen_add(L_69, 1));
+	}
+
+IL_017b:
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:227>
+		int32_t L_70 = V_8;
+		ButtonU5BU5D_t0D512FF2FF5A72DAC04754F2C10182F850328BEF* L_71 = V_7;
+		NullCheck(L_71);
+		if ((((int32_t)L_70) < ((int32_t)((int32_t)(((RuntimeArray*)L_71)->max_length)))))
+		{
+			goto IL_00fb;
+		}
+	}
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:236>
+		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_72 = (StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248*)(StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248*)SZArrayNew(StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248_il2cpp_TypeInfo_var, (uint32_t)5);
+		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_73 = L_72;
+		NullCheck(L_73);
+		(L_73)->SetAt(static_cast<il2cpp_array_size_t>(0), (String_t*)_stringLiteral566C86F1C85BD478D493FDADFCA7CC7758ECC206);
+		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_74 = L_73;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_75 = V_3;
+		NullCheck(L_75);
+		String_t* L_76;
+		L_76 = Object_get_name_mAC2F6B897CF1303BA4249B4CB55271AFACBB6392(L_75, NULL);
+		NullCheck(L_74);
+		(L_74)->SetAt(static_cast<il2cpp_array_size_t>(1), (String_t*)L_76);
+		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_77 = L_74;
+		NullCheck(L_77);
+		(L_77)->SetAt(static_cast<il2cpp_array_size_t>(2), (String_t*)_stringLiteral7AEEA07166704ECC637A40B245D302DE2E39ED6D);
+		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_78 = L_77;
+		ButtonU5BU5D_t0D512FF2FF5A72DAC04754F2C10182F850328BEF* L_79 = V_6;
+		NullCheck(L_79);
+		V_8 = ((int32_t)(((RuntimeArray*)L_79)->max_length));
+		String_t* L_80;
+		L_80 = Int32_ToString_m030E01C24E294D6762FB0B6F37CB541581F55CA5((&V_8), NULL);
+		NullCheck(L_78);
+		(L_78)->SetAt(static_cast<il2cpp_array_size_t>(3), (String_t*)L_80);
+		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_81 = L_78;
+		NullCheck(L_81);
+		(L_81)->SetAt(static_cast<il2cpp_array_size_t>(4), (String_t*)_stringLiteralB3F14BF976EFD974E34846B742502C802FABAE9D);
+		String_t* L_82;
+		L_82 = String_Concat_m647EBF831F54B6DF7D5AFA5FD012CF4EE7571B6A(L_81, NULL);
+		il2cpp_codegen_runtime_class_init_inline(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var);
+		Debug_Log_m87A9A3C761FF5C43ED8A53B16190A53D08F818BB(L_82, NULL);
+	}
+
+IL_01c7:
+	{
+		int32_t L_83 = V_1;
+		V_1 = ((int32_t)il2cpp_codegen_add(L_83, 1));
+	}
+
+IL_01cb:
 	{
 		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:200>
-		int32_t L_46 = V_1;
-		TransformU5BU5D_tBB9C5F5686CAE82E3D97D43DF0F3D68ABF75EC24* L_47 = V_0;
-		NullCheck(L_47);
-		if ((((int32_t)L_46) < ((int32_t)((int32_t)(((RuntimeArray*)L_47)->max_length)))))
+		int32_t L_84 = V_1;
+		TransformU5BU5D_tBB9C5F5686CAE82E3D97D43DF0F3D68ABF75EC24* L_85 = V_0;
+		NullCheck(L_85);
+		if ((((int32_t)L_84) < ((int32_t)((int32_t)(((RuntimeArray*)L_85)->max_length)))))
 		{
 			goto IL_001a;
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:225>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:238>
 		return;
 	}
 }
@@ -24804,31 +24956,31 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_BuildOverlayCa
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:229>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:242>
 		il2cpp_codegen_runtime_class_init_inline(InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8_il2cpp_TypeInfo_var);
 		Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* L_0;
 		L_0 = InteractiveSpotlightGuide_CreateCircleSprite_mCBF37C9F21DEEA25AD6D7233E0E03346C081EC98(((int32_t)96), NULL);
 		__this->___circleSprite = L_0;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___circleSprite), (void*)L_0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:230>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:243>
 		Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* L_1;
 		L_1 = InteractiveSpotlightGuide_CreateRoundedOutlineSprite_m610FADFAD587213AD3D78B238617086E74142A61(((int32_t)96), ((int32_t)22), 6, NULL);
 		__this->___ringOutlineSprite = L_1;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___ringOutlineSprite), (void*)L_1);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:231>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:244>
 		Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* L_2;
 		L_2 = InteractiveSpotlightGuide_CreateRoundedRectSprite_mF676C3A67AE29196E2D91AA5AB5C670971FAD423(((int32_t)64), ((int32_t)24), NULL);
 		__this->___pillSprite = L_2;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___pillSprite), (void*)L_2);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:232>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:245>
 		Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* L_3;
 		L_3 = InteractiveSpotlightGuide_CreateRoundedRectSprite_mF676C3A67AE29196E2D91AA5AB5C670971FAD423(((int32_t)64), ((int32_t)16), NULL);
 		__this->___cardSprite = L_3;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___cardSprite), (void*)L_3);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:234>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:235>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:236>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:237>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:247>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:248>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:249>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:250>
 		TypeU5BU5D_t97234E1129B564EB38B8D85CAC2AD8B5B9522FFB* L_4 = (TypeU5BU5D_t97234E1129B564EB38B8D85CAC2AD8B5B9522FFB*)(TypeU5BU5D_t97234E1129B564EB38B8D85CAC2AD8B5B9522FFB*)SZArrayNew(TypeU5BU5D_t97234E1129B564EB38B8D85CAC2AD8B5B9522FFB_il2cpp_TypeInfo_var, (uint32_t)3);
 		TypeU5BU5D_t97234E1129B564EB38B8D85CAC2AD8B5B9522FFB* L_5 = L_4;
 		RuntimeTypeHandle_t332A452B8B6179E4469B69525D0FE82A88030F7B L_6 = { reinterpret_cast<intptr_t> (Canvas_t2DB4CEFDFF732884866C83F11ABF75F5AE8FFB26_0_0_0_var) };
@@ -24856,65 +25008,65 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_BuildOverlayCa
 		GameObject__ctor_m721D643351E55308EA4F5F41B67D5446D11C61F0(L_14, _stringLiteralF213941FE795CEBC1FB55D910D332C6387BD4578, L_11, NULL);
 		__this->___canvasObj = L_14;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___canvasObj), (void*)L_14);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:239>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:252>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_15 = __this->___canvasObj;
 		NullCheck(L_15);
 		Canvas_t2DB4CEFDFF732884866C83F11ABF75F5AE8FFB26* L_16;
 		L_16 = GameObject_GetComponent_TisCanvas_t2DB4CEFDFF732884866C83F11ABF75F5AE8FFB26_mE5A2711FA84F57F5EA0876DB106B1A146956CEFE(L_15, GameObject_GetComponent_TisCanvas_t2DB4CEFDFF732884866C83F11ABF75F5AE8FFB26_mE5A2711FA84F57F5EA0876DB106B1A146956CEFE_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:240>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:253>
 		Canvas_t2DB4CEFDFF732884866C83F11ABF75F5AE8FFB26* L_17 = L_16;
 		NullCheck(L_17);
 		Canvas_set_renderMode_mD73E953F8A115CF469508448A00D0EDAFAF5AB47(L_17, 0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:241>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:254>
 		Canvas_t2DB4CEFDFF732884866C83F11ABF75F5AE8FFB26* L_18 = L_17;
 		NullCheck(L_18);
 		Canvas_set_sortingOrder_m70D89DB61A3C0589C0FAB525E613DE9D0C799AAC(L_18, ((int32_t)65), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:242>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:243>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:244>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:245>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:255>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:256>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:257>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:258>
 		NullCheck(L_18);
 		Canvas_set_additionalShaderChannels_m182712BE72B72BE41FAFE97F2FD79C2476132DB0(L_18, ((int32_t)25), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:247>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:260>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_19 = __this->___canvasObj;
 		NullCheck(L_19);
 		CanvasScaler_t3BC095205EAD308CF3EAC27136A73387AC32FC3B* L_20;
 		L_20 = GameObject_GetComponent_TisCanvasScaler_t3BC095205EAD308CF3EAC27136A73387AC32FC3B_m1AF8F471893D04BF1E6A139B25EA4CE07B23F8F8(L_19, GameObject_GetComponent_TisCanvasScaler_t3BC095205EAD308CF3EAC27136A73387AC32FC3B_m1AF8F471893D04BF1E6A139B25EA4CE07B23F8F8_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:248>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:261>
 		CanvasScaler_t3BC095205EAD308CF3EAC27136A73387AC32FC3B* L_21 = L_20;
 		NullCheck(L_21);
 		CanvasScaler_set_uiScaleMode_m064C83FFA35E2AED4E9FA7D5EC1AD19630D8FC2A_inline(L_21, 1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:249>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:262>
 		CanvasScaler_t3BC095205EAD308CF3EAC27136A73387AC32FC3B* L_22 = L_21;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_23;
 		memset((&L_23), 0, sizeof(L_23));
 		Vector2__ctor_m9525B79969AFFE3254B303A40997A56DEEB6F548_inline((&L_23), (420.0f), (860.0f), NULL);
 		NullCheck(L_22);
 		CanvasScaler_set_referenceResolution_m793679B8505AF9BBF64F45D80AFE39F3F99FAB8D(L_22, L_23, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:250>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:263>
 		NullCheck(L_22);
 		CanvasScaler_set_matchWidthOrHeight_m44635DC3E4424255C312814C325A48E37E6B6E30_inline(L_22, (0.5f), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:252>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:265>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_24 = __this->___canvasObj;
 		NullCheck(L_24);
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_25;
 		L_25 = GameObject_GetComponent_TisRectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5_m1592DCB5AA07291F73A76006F0913A64DFB8A9C4(L_24, GameObject_GetComponent_TisRectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5_m1592DCB5AA07291F73A76006F0913A64DFB8A9C4_RuntimeMethod_var);
 		__this->___canvasRt = L_25;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___canvasRt), (void*)L_25);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:254>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:267>
 		InteractiveSpotlightGuide_BuildTourOverlay_mCEBF95BFC075FD534BE92E671819B6D6CFCECB8D(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:255>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:268>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_26 = __this->___canvasObj;
 		InteractiveSpotlightGuide_SetLayerRecursive_m70335CC14750C5860262D2C9D2CD551FDA1B0CFA(L_26, 5, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:257>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:270>
 		int32_t L_27;
 		L_27 = Screen_get_width_mF608FF3252213E7EFA1F0D2F744C28110E9E5AC9(NULL);
 		int32_t L_28;
 		L_28 = Screen_get_height_m01A3102DE71EE1FBEA51D09D6B0261CF864FE8F9(NULL);
 		__this->___lastLandscape = (bool)((((int32_t)L_27) > ((int32_t)L_28))? 1 : 0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:258>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:271>
 		__this->___built = (bool)1;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:259>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:272>
 		return;
 	}
 }
@@ -25010,13 +25162,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_BuildTourOverl
 	InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* G_B14_3 = NULL;
 	InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* G_B14_4 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:263>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:276>
 		il2cpp_codegen_runtime_class_init_inline(NativeBridge_t136DD5FBDFE3F0B6A2120ACF6A46008BAC1971C2_il2cpp_TypeInfo_var);
 		bool L_0;
 		L_0 = NativeBridge_get_IsIndonesian_m66C8B847419687192826B0CDEAF3579AD4F4A248(NULL);
 		V_0 = L_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:265>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:266>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:278>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:279>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_1 = __this->___canvasObj;
 		NullCheck(L_1);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_2;
@@ -25035,23 +25187,23 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_BuildTourOverl
 		L_7 = InteractiveSpotlightGuide_CreateRect_mA00A20058C995ED109C1F8BC6F0A22774EB8DEFE(_stringLiteral69FD2EF9152015229CD4DCEA11DFBCAE4DF6800C, L_2, L_3, L_4, L_5, L_6, NULL);
 		__this->___tourRoot = L_7;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___tourRoot), (void*)L_7);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:267>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:280>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_8 = __this->___tourRoot;
 		NullCheck(L_8);
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_9;
 		L_9 = GameObject_GetComponent_TisRectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5_m1592DCB5AA07291F73A76006F0913A64DFB8A9C4(L_8, GameObject_GetComponent_TisRectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5_m1592DCB5AA07291F73A76006F0913A64DFB8A9C4_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:268>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:281>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_10 = L_9;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_11;
 		L_11 = Vector2_get_zero_m32506C40EC2EE7D5D4410BF40D3EE683A3D5F32C_inline(NULL);
 		NullCheck(L_10);
 		RectTransform_set_offsetMin_m07F38B4105C7CA9CC9FBDC9ED0DB008602880AB9(L_10, L_11, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:269>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:282>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_12;
 		L_12 = Vector2_get_zero_m32506C40EC2EE7D5D4410BF40D3EE683A3D5F32C_inline(NULL);
 		NullCheck(L_10);
 		RectTransform_set_offsetMax_m5514D09D86516F2C0E25FA6D11A3A4274D3D002D(L_10, L_12, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:271>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:284>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_13 = __this->___tourRoot;
 		NullCheck(L_13);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_14;
@@ -25060,7 +25212,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_BuildTourOverl
 		L_15 = InteractiveSpotlightGuide_CreateDimPanel_m9849E8FC295072B55EC58F39CA3A5BD0A63CE731(__this, _stringLiteral14F2BE852CF904AC28CB9727DA541DD264387953, L_14, NULL);
 		__this->___dimTop = L_15;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___dimTop), (void*)L_15);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:272>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:285>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_16 = __this->___tourRoot;
 		NullCheck(L_16);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_17;
@@ -25069,7 +25221,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_BuildTourOverl
 		L_18 = InteractiveSpotlightGuide_CreateDimPanel_m9849E8FC295072B55EC58F39CA3A5BD0A63CE731(__this, _stringLiteral96F9A810FF53B39CCCFC7449FCFCE7B3D5BF9A9B, L_17, NULL);
 		__this->___dimBottom = L_18;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___dimBottom), (void*)L_18);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:273>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:286>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_19 = __this->___tourRoot;
 		NullCheck(L_19);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_20;
@@ -25078,7 +25230,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_BuildTourOverl
 		L_21 = InteractiveSpotlightGuide_CreateDimPanel_m9849E8FC295072B55EC58F39CA3A5BD0A63CE731(__this, _stringLiteral87D9B8ACD14D33716221F69F56DE39CB8D9E5788, L_20, NULL);
 		__this->___dimLeft = L_21;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___dimLeft), (void*)L_21);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:274>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:287>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_22 = __this->___tourRoot;
 		NullCheck(L_22);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_23;
@@ -25087,8 +25239,8 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_BuildTourOverl
 		L_24 = InteractiveSpotlightGuide_CreateDimPanel_m9849E8FC295072B55EC58F39CA3A5BD0A63CE731(__this, _stringLiteralD1A39595582BDDB3C0A4BB3D6F43E6AA70DD1EF4, L_23, NULL);
 		__this->___dimRight = L_24;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___dimRight), (void*)L_24);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:276>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:277>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:289>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:290>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_25 = __this->___tourRoot;
 		NullCheck(L_25);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_26;
@@ -25105,40 +25257,40 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_BuildTourOverl
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_31;
 		L_31 = InteractiveSpotlightGuide_CreateRect_mA00A20058C995ED109C1F8BC6F0A22774EB8DEFE(_stringLiteral9470294685A4C5D17F90611219526ADDFB5A1B0C, L_26, L_27, L_28, L_29, L_30, NULL);
 		V_1 = L_31;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:278>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:291>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_32 = V_1;
 		NullCheck(L_32);
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_33;
 		L_33 = GameObject_GetComponent_TisRectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5_m1592DCB5AA07291F73A76006F0913A64DFB8A9C4(L_32, GameObject_GetComponent_TisRectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5_m1592DCB5AA07291F73A76006F0913A64DFB8A9C4_RuntimeMethod_var);
 		__this->___spotlightRingRt = L_33;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___spotlightRingRt), (void*)L_33);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:279>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:292>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_34 = V_1;
 		NullCheck(L_34);
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_35;
 		L_35 = GameObject_AddComponent_TisImage_tBC1D03F63BF71132E9A5E472B8742F172A011E7E_mA327C9E1CA12BC531D587E7567F2067B96E6B6A0(L_34, GameObject_AddComponent_TisImage_tBC1D03F63BF71132E9A5E472B8742F172A011E7E_mA327C9E1CA12BC531D587E7567F2067B96E6B6A0_RuntimeMethod_var);
 		__this->___spotlightRingImg = L_35;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___spotlightRingImg), (void*)L_35);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:280>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:293>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_36 = __this->___spotlightRingImg;
 		Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* L_37 = __this->___ringOutlineSprite;
 		NullCheck(L_36);
 		Image_set_sprite_mC0C248340BA27AAEE56855A3FAFA0D8CA12956DE(L_36, L_37, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:281>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:294>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_38 = __this->___spotlightRingImg;
 		NullCheck(L_38);
 		Image_set_type_mECB8D34772AA393FFBC867B03D18EA0F1A8546BF(L_38, 1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:282>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:295>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_39 = __this->___spotlightRingImg;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_40 = ((InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8_StaticFields*)il2cpp_codegen_static_fields_for(InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8_il2cpp_TypeInfo_var))->___AccentPurple;
 		NullCheck(L_39);
 		VirtualActionInvoker1< Color_tD001788D726C3A7F1379BEED0260B9591F440C1F >::Invoke(23, L_39, L_40);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:283>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:296>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_41 = __this->___spotlightRingImg;
 		NullCheck(L_41);
 		VirtualActionInvoker1< bool >::Invoke(25, L_41, (bool)0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:285>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:286>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:298>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:299>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_42 = __this->___tourRoot;
 		NullCheck(L_42);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_43;
@@ -25155,49 +25307,49 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_BuildTourOverl
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_48;
 		L_48 = InteractiveSpotlightGuide_CreateRect_mA00A20058C995ED109C1F8BC6F0A22774EB8DEFE(_stringLiteral05A8BE847B83D4278749B32C49DDC6AF8B8B11CE, L_43, L_44, L_45, L_46, L_47, NULL);
 		V_2 = L_48;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:287>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:300>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_49 = V_2;
 		NullCheck(L_49);
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_50;
 		L_50 = GameObject_GetComponent_TisRectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5_m1592DCB5AA07291F73A76006F0913A64DFB8A9C4(L_49, GameObject_GetComponent_TisRectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5_m1592DCB5AA07291F73A76006F0913A64DFB8A9C4_RuntimeMethod_var);
 		__this->___gestureDotRt = L_50;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___gestureDotRt), (void*)L_50);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:288>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:301>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_51 = __this->___gestureDotRt;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_52;
 		memset((&L_52), 0, sizeof(L_52));
 		Vector2__ctor_m9525B79969AFFE3254B303A40997A56DEEB6F548_inline((&L_52), (28.0f), (28.0f), NULL);
 		NullCheck(L_51);
 		RectTransform_set_sizeDelta_mC9A980EA6036E6725EF24CEDF3EE80A9B2B50EE5(L_51, L_52, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:289>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:302>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_53 = V_2;
 		NullCheck(L_53);
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_54;
 		L_54 = GameObject_AddComponent_TisImage_tBC1D03F63BF71132E9A5E472B8742F172A011E7E_mA327C9E1CA12BC531D587E7567F2067B96E6B6A0(L_53, GameObject_AddComponent_TisImage_tBC1D03F63BF71132E9A5E472B8742F172A011E7E_mA327C9E1CA12BC531D587E7567F2067B96E6B6A0_RuntimeMethod_var);
 		__this->___gestureDotImg = L_54;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___gestureDotImg), (void*)L_54);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:290>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:303>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_55 = __this->___gestureDotImg;
 		Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* L_56 = __this->___circleSprite;
 		NullCheck(L_55);
 		Image_set_sprite_mC0C248340BA27AAEE56855A3FAFA0D8CA12956DE(L_55, L_56, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:291>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:304>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_57 = __this->___gestureDotImg;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_58;
 		memset((&L_58), 0, sizeof(L_58));
 		Color__ctor_m3786F0D6E510D9CFA544523A955870BD2A514C8C_inline((&L_58), (1.0f), (1.0f), (1.0f), (0.879999995f), NULL);
 		NullCheck(L_57);
 		VirtualActionInvoker1< Color_tD001788D726C3A7F1379BEED0260B9591F440C1F >::Invoke(23, L_57, L_58);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:292>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:305>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_59 = __this->___gestureDotImg;
 		NullCheck(L_59);
 		VirtualActionInvoker1< bool >::Invoke(25, L_59, (bool)0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:293>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:306>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_60 = V_2;
 		NullCheck(L_60);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_60, (bool)0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:295>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:296>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:308>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:309>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_61 = __this->___tourRoot;
 		NullCheck(L_61);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_62;
@@ -25214,94 +25366,94 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_BuildTourOverl
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_67;
 		L_67 = InteractiveSpotlightGuide_CreateRect_mA00A20058C995ED109C1F8BC6F0A22774EB8DEFE(_stringLiteral6312E38F2478534C1FAD450C9FE3CCC3C2FE678D, L_62, L_63, L_64, L_65, L_66, NULL);
 		V_3 = L_67;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:297>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:310>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_68 = V_3;
 		NullCheck(L_68);
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_69;
 		L_69 = GameObject_GetComponent_TisRectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5_m1592DCB5AA07291F73A76006F0913A64DFB8A9C4(L_68, GameObject_GetComponent_TisRectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5_m1592DCB5AA07291F73A76006F0913A64DFB8A9C4_RuntimeMethod_var);
 		__this->___tooltipRt = L_69;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___tooltipRt), (void*)L_69);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:298>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:311>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_70 = __this->___tooltipRt;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_71;
 		memset((&L_71), 0, sizeof(L_71));
 		Vector2__ctor_m9525B79969AFFE3254B303A40997A56DEEB6F548_inline((&L_71), (316.0f), (188.0f), NULL);
 		NullCheck(L_70);
 		RectTransform_set_sizeDelta_mC9A980EA6036E6725EF24CEDF3EE80A9B2B50EE5(L_70, L_71, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:299>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:312>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_72 = V_3;
 		NullCheck(L_72);
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_73;
 		L_73 = GameObject_AddComponent_TisImage_tBC1D03F63BF71132E9A5E472B8742F172A011E7E_mA327C9E1CA12BC531D587E7567F2067B96E6B6A0(L_72, GameObject_AddComponent_TisImage_tBC1D03F63BF71132E9A5E472B8742F172A011E7E_mA327C9E1CA12BC531D587E7567F2067B96E6B6A0_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:300>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:313>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_74 = L_73;
 		Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* L_75 = __this->___cardSprite;
 		NullCheck(L_74);
 		Image_set_sprite_mC0C248340BA27AAEE56855A3FAFA0D8CA12956DE(L_74, L_75, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:301>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:314>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_76 = L_74;
 		NullCheck(L_76);
 		Image_set_type_mECB8D34772AA393FFBC867B03D18EA0F1A8546BF(L_76, 1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:302>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:315>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_77 = L_76;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_78 = __this->___colCardBg;
 		NullCheck(L_77);
 		VirtualActionInvoker1< Color_tD001788D726C3A7F1379BEED0260B9591F440C1F >::Invoke(23, L_77, L_78);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:303>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:316>
 		NullCheck(L_77);
 		VirtualActionInvoker1< bool >::Invoke(25, L_77, (bool)1);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:304>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:317>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_79 = V_3;
 		NullCheck(L_79);
 		BlocksWorldInput_t6B56BA186916324C8066C3645779B6E002FA5F98* L_80;
 		L_80 = GameObject_AddComponent_TisBlocksWorldInput_t6B56BA186916324C8066C3645779B6E002FA5F98_m7EE022AF34FBF4AF4BA8659356EA9E497B4FE335(L_79, GameObject_AddComponent_TisBlocksWorldInput_t6B56BA186916324C8066C3645779B6E002FA5F98_m7EE022AF34FBF4AF4BA8659356EA9E497B4FE335_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:306>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:319>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_81 = V_3;
 		NullCheck(L_81);
 		VerticalLayoutGroup_t06B5E51FC8051BF2009E6494876FBB9F3E5320B8* L_82;
 		L_82 = GameObject_AddComponent_TisVerticalLayoutGroup_t06B5E51FC8051BF2009E6494876FBB9F3E5320B8_m8FC80304C9EFC42F9CAE9588753536DC6F224521(L_81, GameObject_AddComponent_TisVerticalLayoutGroup_t06B5E51FC8051BF2009E6494876FBB9F3E5320B8_m8FC80304C9EFC42F9CAE9588753536DC6F224521_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:307>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:320>
 		VerticalLayoutGroup_t06B5E51FC8051BF2009E6494876FBB9F3E5320B8* L_83 = L_82;
 		RectOffset_t6358774A0DEEABA4586840CB9BC7DC88B39660B5* L_84 = (RectOffset_t6358774A0DEEABA4586840CB9BC7DC88B39660B5*)il2cpp_codegen_object_new(RectOffset_t6358774A0DEEABA4586840CB9BC7DC88B39660B5_il2cpp_TypeInfo_var);
 		RectOffset__ctor_m30E309D1C1C0864870686683EF1FCA8DA791D179(L_84, ((int32_t)18), ((int32_t)18), ((int32_t)16), ((int32_t)16), NULL);
 		NullCheck(L_83);
 		LayoutGroup_set_padding_m9F415F3402E5E4AE684FD153493CE3E8D64D3EB7(L_83, L_84, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:308>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:321>
 		VerticalLayoutGroup_t06B5E51FC8051BF2009E6494876FBB9F3E5320B8* L_85 = L_83;
 		NullCheck(L_85);
 		HorizontalOrVerticalLayoutGroup_set_spacing_m90373F54D37DA8DFA90E102DC60EC33E542FD859(L_85, (10.0f), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:309>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:322>
 		VerticalLayoutGroup_t06B5E51FC8051BF2009E6494876FBB9F3E5320B8* L_86 = L_85;
 		NullCheck(L_86);
 		LayoutGroup_set_childAlignment_mA97DF1F2CF43C0CD1B83CFE7883626AA86ABB0AF(L_86, 0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:310>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:323>
 		VerticalLayoutGroup_t06B5E51FC8051BF2009E6494876FBB9F3E5320B8* L_87 = L_86;
 		NullCheck(L_87);
 		HorizontalOrVerticalLayoutGroup_set_childControlWidth_m0B9A78B8284E17C438645684984796AC0E2D1BD8(L_87, (bool)1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:311>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:324>
 		VerticalLayoutGroup_t06B5E51FC8051BF2009E6494876FBB9F3E5320B8* L_88 = L_87;
 		NullCheck(L_88);
 		HorizontalOrVerticalLayoutGroup_set_childControlHeight_m8DD189C9B1F926641F4A2FD41F41F2097E4D7751(L_88, (bool)1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:312>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:325>
 		VerticalLayoutGroup_t06B5E51FC8051BF2009E6494876FBB9F3E5320B8* L_89 = L_88;
 		NullCheck(L_89);
 		HorizontalOrVerticalLayoutGroup_set_childForceExpandWidth_m351827AA1A453ACD17C2EAC7B4DAB9C5DB1760E5(L_89, (bool)1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:313>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:326>
 		NullCheck(L_89);
 		HorizontalOrVerticalLayoutGroup_set_childForceExpandHeight_mA144CF421614F41813DE346AA9D1C64621C6C2E5(L_89, (bool)0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:315>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:328>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_90 = V_3;
 		NullCheck(L_90);
 		ContentSizeFitter_tC40AED5F772F1F140F69E0F1BB7D4AE31D64A87B* L_91;
 		L_91 = GameObject_AddComponent_TisContentSizeFitter_tC40AED5F772F1F140F69E0F1BB7D4AE31D64A87B_mE355CF11732DFA17C3424D3F059C43F140652423(L_90, GameObject_AddComponent_TisContentSizeFitter_tC40AED5F772F1F140F69E0F1BB7D4AE31D64A87B_mE355CF11732DFA17C3424D3F059C43F140652423_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:316>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:329>
 		ContentSizeFitter_tC40AED5F772F1F140F69E0F1BB7D4AE31D64A87B* L_92 = L_91;
 		NullCheck(L_92);
 		ContentSizeFitter_set_horizontalFit_m7B0DB223B08B8D578F749DEC381349E7D66DCDE4(L_92, 0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:317>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:330>
 		NullCheck(L_92);
 		ContentSizeFitter_set_verticalFit_m8F61CFD01D4C3D3DC253F30BA8FC2F44F8F927CF(L_92, 2, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:320>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:333>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_93 = V_3;
 		NullCheck(L_93);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_94;
@@ -25318,34 +25470,34 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_BuildTourOverl
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_99;
 		L_99 = InteractiveSpotlightGuide_CreateRect_mA00A20058C995ED109C1F8BC6F0A22774EB8DEFE(_stringLiteral5A7DE9828562E975C837431DD9792269BCAD7D7B, L_94, L_95, L_96, L_97, L_98, NULL);
 		V_4 = L_99;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:321>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:334>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_100 = V_4;
 		NullCheck(L_100);
 		LayoutElement_tB1F24CC11AF4AA87015C8D8EE06D22349C5BF40A* L_101;
 		L_101 = GameObject_AddComponent_TisLayoutElement_tB1F24CC11AF4AA87015C8D8EE06D22349C5BF40A_mCAEF1A4C92D1C856A46417BA645409AE42F005D2(L_100, GameObject_AddComponent_TisLayoutElement_tB1F24CC11AF4AA87015C8D8EE06D22349C5BF40A_mCAEF1A4C92D1C856A46417BA645409AE42F005D2_RuntimeMethod_var);
 		NullCheck(L_101);
 		VirtualActionInvoker1< float >::Invoke(34, L_101, (20.0f));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:322>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:335>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_102 = V_4;
 		NullCheck(L_102);
 		HorizontalLayoutGroup_t615DFEC1382E2E207BC9CBAA9A511F7ED93965BA* L_103;
 		L_103 = GameObject_AddComponent_TisHorizontalLayoutGroup_t615DFEC1382E2E207BC9CBAA9A511F7ED93965BA_mDF05C81771378B8EEC5C01D6F0F85665B6BAB5D4(L_102, GameObject_AddComponent_TisHorizontalLayoutGroup_t615DFEC1382E2E207BC9CBAA9A511F7ED93965BA_mDF05C81771378B8EEC5C01D6F0F85665B6BAB5D4_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:323>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:336>
 		HorizontalLayoutGroup_t615DFEC1382E2E207BC9CBAA9A511F7ED93965BA* L_104 = L_103;
 		NullCheck(L_104);
 		LayoutGroup_set_childAlignment_mA97DF1F2CF43C0CD1B83CFE7883626AA86ABB0AF(L_104, 3, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:324>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:337>
 		HorizontalLayoutGroup_t615DFEC1382E2E207BC9CBAA9A511F7ED93965BA* L_105 = L_104;
 		NullCheck(L_105);
 		HorizontalOrVerticalLayoutGroup_set_childControlWidth_m0B9A78B8284E17C438645684984796AC0E2D1BD8(L_105, (bool)1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:325>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:338>
 		HorizontalLayoutGroup_t615DFEC1382E2E207BC9CBAA9A511F7ED93965BA* L_106 = L_105;
 		NullCheck(L_106);
 		HorizontalOrVerticalLayoutGroup_set_childControlHeight_m8DD189C9B1F926641F4A2FD41F41F2097E4D7751(L_106, (bool)1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:326>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:339>
 		NullCheck(L_106);
 		HorizontalOrVerticalLayoutGroup_set_childForceExpandWidth_m351827AA1A453ACD17C2EAC7B4DAB9C5DB1760E5(L_106, (bool)0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:328>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:341>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_107 = V_4;
 		NullCheck(L_107);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_108;
@@ -25362,21 +25514,21 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_BuildTourOverl
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_113;
 		L_113 = InteractiveSpotlightGuide_CreateRect_mA00A20058C995ED109C1F8BC6F0A22774EB8DEFE(_stringLiteral7F8D63900071B600F9D765A9BD52B90D9467D1CC, L_108, L_109, L_110, L_111, L_112, NULL);
 		V_5 = L_113;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:329>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:342>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_114 = V_5;
 		NullCheck(L_114);
 		LayoutElement_tB1F24CC11AF4AA87015C8D8EE06D22349C5BF40A* L_115;
 		L_115 = GameObject_AddComponent_TisLayoutElement_tB1F24CC11AF4AA87015C8D8EE06D22349C5BF40A_mCAEF1A4C92D1C856A46417BA645409AE42F005D2(L_114, GameObject_AddComponent_TisLayoutElement_tB1F24CC11AF4AA87015C8D8EE06D22349C5BF40A_mCAEF1A4C92D1C856A46417BA645409AE42F005D2_RuntimeMethod_var);
 		NullCheck(L_115);
 		VirtualActionInvoker1< float >::Invoke(40, L_115, (1.0f));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:330>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:343>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_116 = V_5;
 		NullCheck(L_116);
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_117;
 		L_117 = GameObject_AddComponent_TisTextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957_m15E50057DA76710B136ADF4E7CA55A463D9DA3EB(L_116, GameObject_AddComponent_TisTextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957_m15E50057DA76710B136ADF4E7CA55A463D9DA3EB_RuntimeMethod_var);
 		__this->___stepBadgeText = L_117;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___stepBadgeText), (void*)L_117);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:331>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:344>
 		TMP_FontAsset_t923BF2F78D7C5AC36376E168A1193B7CB4855160* L_118 = __this->___cachedFont;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_119;
@@ -25387,7 +25539,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_BuildTourOverl
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:331>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:344>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_120 = __this->___stepBadgeText;
 		TMP_FontAsset_t923BF2F78D7C5AC36376E168A1193B7CB4855160* L_121 = __this->___cachedFont;
 		NullCheck(L_120);
@@ -25396,28 +25548,28 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_BuildTourOverl
 
 IL_03b8:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:332>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:345>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_122 = __this->___stepBadgeText;
 		NullCheck(L_122);
 		TMP_Text_set_fontSize_m1C3A3BA2BC88E5E1D89375FD35A0AA91E75D3AAD(L_122, (13.0f), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:333>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:346>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_123 = __this->___stepBadgeText;
 		NullCheck(L_123);
 		TMP_Text_set_fontStyle_m61931944B2E922D50087312D80F8685A2F29EBF8(L_123, 1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:334>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:347>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_124 = __this->___stepBadgeText;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_125 = __this->___colMuted;
 		NullCheck(L_124);
 		VirtualActionInvoker1< Color_tD001788D726C3A7F1379BEED0260B9591F440C1F >::Invoke(23, L_124, L_125);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:335>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:348>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_126 = __this->___stepBadgeText;
 		NullCheck(L_126);
 		TMP_Text_set_alignment_mE5216A28797987CC19927ED3CB8DFAC438C6B95A(L_126, ((int32_t)513), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:336>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:349>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_127 = __this->___stepBadgeText;
 		NullCheck(L_127);
 		VirtualActionInvoker1< bool >::Invoke(25, L_127, (bool)0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:338>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:351>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_128 = V_4;
 		NullCheck(L_128);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_129;
@@ -25435,34 +25587,34 @@ IL_03b8:
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_134;
 		L_134 = InteractiveSpotlightGuide_CreateRect_mA00A20058C995ED109C1F8BC6F0A22774EB8DEFE(_stringLiteral0F3E5C985362819E0BA38E41F8BFB2CFC7FC59E8, L_129, L_130, L_131, L_132, L_133, NULL);
 		V_6 = L_134;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:339>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:352>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_135 = V_6;
 		NullCheck(L_135);
 		HorizontalLayoutGroup_t615DFEC1382E2E207BC9CBAA9A511F7ED93965BA* L_136;
 		L_136 = GameObject_AddComponent_TisHorizontalLayoutGroup_t615DFEC1382E2E207BC9CBAA9A511F7ED93965BA_mDF05C81771378B8EEC5C01D6F0F85665B6BAB5D4(L_135, GameObject_AddComponent_TisHorizontalLayoutGroup_t615DFEC1382E2E207BC9CBAA9A511F7ED93965BA_mDF05C81771378B8EEC5C01D6F0F85665B6BAB5D4_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:340>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:353>
 		HorizontalLayoutGroup_t615DFEC1382E2E207BC9CBAA9A511F7ED93965BA* L_137 = L_136;
 		NullCheck(L_137);
 		HorizontalOrVerticalLayoutGroup_set_spacing_m90373F54D37DA8DFA90E102DC60EC33E542FD859(L_137, (5.0f), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:341>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:354>
 		HorizontalLayoutGroup_t615DFEC1382E2E207BC9CBAA9A511F7ED93965BA* L_138 = L_137;
 		NullCheck(L_138);
 		LayoutGroup_set_childAlignment_mA97DF1F2CF43C0CD1B83CFE7883626AA86ABB0AF(L_138, 5, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:342>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:355>
 		HorizontalLayoutGroup_t615DFEC1382E2E207BC9CBAA9A511F7ED93965BA* L_139 = L_138;
 		NullCheck(L_139);
 		HorizontalOrVerticalLayoutGroup_set_childControlWidth_m0B9A78B8284E17C438645684984796AC0E2D1BD8(L_139, (bool)0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:343>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:356>
 		NullCheck(L_139);
 		HorizontalOrVerticalLayoutGroup_set_childControlHeight_m8DD189C9B1F926641F4A2FD41F41F2097E4D7751(L_139, (bool)0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:344>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:357>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_140 = V_6;
 		NullCheck(L_140);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_141;
 		L_141 = GameObject_get_transform_m0BC10ADFA1632166AE5544BDF9038A2650C2AE56(L_140, NULL);
 		__this->___dotsContainer = L_141;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___dotsContainer), (void*)L_141);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:347>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:360>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_142 = V_3;
 		NullCheck(L_142);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_143;
@@ -25479,14 +25631,14 @@ IL_03b8:
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_148;
 		L_148 = InteractiveSpotlightGuide_CreateRect_mA00A20058C995ED109C1F8BC6F0A22774EB8DEFE(_stringLiteral40E83ACCE0D042A519B971EC5FA530E519DEAD8E, L_143, L_144, L_145, L_146, L_147, NULL);
 		V_7 = L_148;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:348>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:361>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_149 = V_7;
 		NullCheck(L_149);
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_150;
 		L_150 = GameObject_AddComponent_TisTextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957_m15E50057DA76710B136ADF4E7CA55A463D9DA3EB(L_149, GameObject_AddComponent_TisTextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957_m15E50057DA76710B136ADF4E7CA55A463D9DA3EB_RuntimeMethod_var);
 		__this->___titleText = L_150;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___titleText), (void*)L_150);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:349>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:362>
 		TMP_FontAsset_t923BF2F78D7C5AC36376E168A1193B7CB4855160* L_151 = __this->___cachedFont;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_152;
@@ -25497,7 +25649,7 @@ IL_03b8:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:349>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:362>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_153 = __this->___titleText;
 		TMP_FontAsset_t923BF2F78D7C5AC36376E168A1193B7CB4855160* L_154 = __this->___cachedFont;
 		NullCheck(L_153);
@@ -25506,28 +25658,28 @@ IL_03b8:
 
 IL_04c1:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:350>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:363>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_155 = __this->___titleText;
 		NullCheck(L_155);
 		TMP_Text_set_fontSize_m1C3A3BA2BC88E5E1D89375FD35A0AA91E75D3AAD(L_155, (18.0f), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:351>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:364>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_156 = __this->___titleText;
 		NullCheck(L_156);
 		TMP_Text_set_fontStyle_m61931944B2E922D50087312D80F8685A2F29EBF8(L_156, 1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:352>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:365>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_157 = __this->___titleText;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_158 = __this->___colText;
 		NullCheck(L_157);
 		VirtualActionInvoker1< Color_tD001788D726C3A7F1379BEED0260B9591F440C1F >::Invoke(23, L_157, L_158);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:353>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:366>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_159 = __this->___titleText;
 		NullCheck(L_159);
 		TMP_Text_set_alignment_mE5216A28797987CC19927ED3CB8DFAC438C6B95A(L_159, ((int32_t)513), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:354>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:367>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_160 = __this->___titleText;
 		NullCheck(L_160);
 		VirtualActionInvoker1< bool >::Invoke(25, L_160, (bool)0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:357>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:370>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_161 = V_3;
 		NullCheck(L_161);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_162;
@@ -25545,14 +25697,14 @@ IL_04c1:
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_167;
 		L_167 = InteractiveSpotlightGuide_CreateRect_mA00A20058C995ED109C1F8BC6F0A22774EB8DEFE(_stringLiteralF440D148FAC830B2FDADE8496A7552FE5AC2A628, L_162, L_163, L_164, L_165, L_166, NULL);
 		V_8 = L_167;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:358>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:371>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_168 = V_8;
 		NullCheck(L_168);
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_169;
 		L_169 = GameObject_AddComponent_TisTextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957_m15E50057DA76710B136ADF4E7CA55A463D9DA3EB(L_168, GameObject_AddComponent_TisTextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957_m15E50057DA76710B136ADF4E7CA55A463D9DA3EB_RuntimeMethod_var);
 		__this->___descText = L_169;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___descText), (void*)L_169);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:359>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:372>
 		TMP_FontAsset_t923BF2F78D7C5AC36376E168A1193B7CB4855160* L_170 = __this->___cachedFont;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_171;
@@ -25563,7 +25715,7 @@ IL_04c1:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:359>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:372>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_172 = __this->___descText;
 		TMP_FontAsset_t923BF2F78D7C5AC36376E168A1193B7CB4855160* L_173 = __this->___cachedFont;
 		NullCheck(L_172);
@@ -25572,32 +25724,32 @@ IL_04c1:
 
 IL_0566:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:360>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:373>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_174 = __this->___descText;
 		NullCheck(L_174);
 		TMP_Text_set_fontSize_m1C3A3BA2BC88E5E1D89375FD35A0AA91E75D3AAD(L_174, (14.5f), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:361>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:374>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_175 = __this->___descText;
 		NullCheck(L_175);
 		TMP_Text_set_fontStyle_m61931944B2E922D50087312D80F8685A2F29EBF8(L_175, 0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:362>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:375>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_176 = __this->___descText;
 		NullCheck(L_176);
 		TMP_Text_set_lineSpacing_m1BA54B315F7472AE0E7B721CA7481016643591A7(L_176, (4.0f), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:363>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:376>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_177 = __this->___descText;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_178 = __this->___colMuted;
 		NullCheck(L_177);
 		VirtualActionInvoker1< Color_tD001788D726C3A7F1379BEED0260B9591F440C1F >::Invoke(23, L_177, L_178);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:364>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:377>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_179 = __this->___descText;
 		NullCheck(L_179);
 		TMP_Text_set_alignment_mE5216A28797987CC19927ED3CB8DFAC438C6B95A(L_179, ((int32_t)513), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:365>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:378>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_180 = __this->___descText;
 		NullCheck(L_180);
 		VirtualActionInvoker1< bool >::Invoke(25, L_180, (bool)0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:368>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:381>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_181 = V_3;
 		NullCheck(L_181);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_182;
@@ -25616,14 +25768,14 @@ IL_0566:
 		L_187 = InteractiveSpotlightGuide_CreateRect_mA00A20058C995ED109C1F8BC6F0A22774EB8DEFE(_stringLiteralCEC701C27317572948A52BCE2F025018C69B3AE1, L_182, L_183, L_184, L_185, L_186, NULL);
 		__this->___hintPillObj = L_187;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___hintPillObj), (void*)L_187);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:369>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:382>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_188 = __this->___hintPillObj;
 		NullCheck(L_188);
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_189;
 		L_189 = GameObject_AddComponent_TisTextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957_m15E50057DA76710B136ADF4E7CA55A463D9DA3EB(L_188, GameObject_AddComponent_TisTextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957_m15E50057DA76710B136ADF4E7CA55A463D9DA3EB_RuntimeMethod_var);
 		__this->___hintText = L_189;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___hintText), (void*)L_189);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:370>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:383>
 		TMP_FontAsset_t923BF2F78D7C5AC36376E168A1193B7CB4855160* L_190 = __this->___cachedFont;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_191;
@@ -25634,7 +25786,7 @@ IL_0566:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:370>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:383>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_192 = __this->___hintText;
 		TMP_FontAsset_t923BF2F78D7C5AC36376E168A1193B7CB4855160* L_193 = __this->___cachedFont;
 		NullCheck(L_192);
@@ -25643,33 +25795,33 @@ IL_0566:
 
 IL_0623:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:371>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:384>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_194 = __this->___hintText;
 		NullCheck(L_194);
 		TMP_Text_set_fontSize_m1C3A3BA2BC88E5E1D89375FD35A0AA91E75D3AAD(L_194, (13.5f), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:372>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:385>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_195 = __this->___hintText;
 		NullCheck(L_195);
 		TMP_Text_set_fontStyle_m61931944B2E922D50087312D80F8685A2F29EBF8(L_195, 1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:373>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:386>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_196 = __this->___hintText;
 		il2cpp_codegen_runtime_class_init_inline(InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8_il2cpp_TypeInfo_var);
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_197 = ((InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8_StaticFields*)il2cpp_codegen_static_fields_for(InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8_il2cpp_TypeInfo_var))->___AccentGreen;
 		NullCheck(L_196);
 		VirtualActionInvoker1< Color_tD001788D726C3A7F1379BEED0260B9591F440C1F >::Invoke(23, L_196, L_197);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:374>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:387>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_198 = __this->___hintText;
 		NullCheck(L_198);
 		TMP_Text_set_alignment_mE5216A28797987CC19927ED3CB8DFAC438C6B95A(L_198, ((int32_t)513), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:375>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:388>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_199 = __this->___hintText;
 		NullCheck(L_199);
 		VirtualActionInvoker1< bool >::Invoke(25, L_199, (bool)0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:376>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:389>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_200 = __this->___hintPillObj;
 		NullCheck(L_200);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_200, (bool)0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:379>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:392>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_201 = V_3;
 		NullCheck(L_201);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_202;
@@ -25686,42 +25838,42 @@ IL_0623:
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_207;
 		L_207 = InteractiveSpotlightGuide_CreateRect_mA00A20058C995ED109C1F8BC6F0A22774EB8DEFE(_stringLiteralBBC432365932545BE65751374AD0185159485BF1, L_202, L_203, L_204, L_205, L_206, NULL);
 		V_9 = L_207;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:380>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:393>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_208 = V_9;
 		NullCheck(L_208);
 		LayoutElement_tB1F24CC11AF4AA87015C8D8EE06D22349C5BF40A* L_209;
 		L_209 = GameObject_AddComponent_TisLayoutElement_tB1F24CC11AF4AA87015C8D8EE06D22349C5BF40A_mCAEF1A4C92D1C856A46417BA645409AE42F005D2(L_208, GameObject_AddComponent_TisLayoutElement_tB1F24CC11AF4AA87015C8D8EE06D22349C5BF40A_mCAEF1A4C92D1C856A46417BA645409AE42F005D2_RuntimeMethod_var);
 		NullCheck(L_209);
 		VirtualActionInvoker1< float >::Invoke(34, L_209, (40.0f));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:381>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:394>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_210 = V_9;
 		NullCheck(L_210);
 		HorizontalLayoutGroup_t615DFEC1382E2E207BC9CBAA9A511F7ED93965BA* L_211;
 		L_211 = GameObject_AddComponent_TisHorizontalLayoutGroup_t615DFEC1382E2E207BC9CBAA9A511F7ED93965BA_mDF05C81771378B8EEC5C01D6F0F85665B6BAB5D4(L_210, GameObject_AddComponent_TisHorizontalLayoutGroup_t615DFEC1382E2E207BC9CBAA9A511F7ED93965BA_mDF05C81771378B8EEC5C01D6F0F85665B6BAB5D4_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:382>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:395>
 		HorizontalLayoutGroup_t615DFEC1382E2E207BC9CBAA9A511F7ED93965BA* L_212 = L_211;
 		NullCheck(L_212);
 		HorizontalOrVerticalLayoutGroup_set_spacing_m90373F54D37DA8DFA90E102DC60EC33E542FD859(L_212, (8.0f), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:383>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:396>
 		HorizontalLayoutGroup_t615DFEC1382E2E207BC9CBAA9A511F7ED93965BA* L_213 = L_212;
 		NullCheck(L_213);
 		LayoutGroup_set_childAlignment_mA97DF1F2CF43C0CD1B83CFE7883626AA86ABB0AF(L_213, 3, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:384>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:397>
 		HorizontalLayoutGroup_t615DFEC1382E2E207BC9CBAA9A511F7ED93965BA* L_214 = L_213;
 		NullCheck(L_214);
 		HorizontalOrVerticalLayoutGroup_set_childControlWidth_m0B9A78B8284E17C438645684984796AC0E2D1BD8(L_214, (bool)1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:385>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:398>
 		HorizontalLayoutGroup_t615DFEC1382E2E207BC9CBAA9A511F7ED93965BA* L_215 = L_214;
 		NullCheck(L_215);
 		HorizontalOrVerticalLayoutGroup_set_childControlHeight_m8DD189C9B1F926641F4A2FD41F41F2097E4D7751(L_215, (bool)1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:386>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:399>
 		HorizontalLayoutGroup_t615DFEC1382E2E207BC9CBAA9A511F7ED93965BA* L_216 = L_215;
 		NullCheck(L_216);
 		HorizontalOrVerticalLayoutGroup_set_childForceExpandWidth_m351827AA1A453ACD17C2EAC7B4DAB9C5DB1760E5(L_216, (bool)0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:387>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:400>
 		NullCheck(L_216);
 		HorizontalOrVerticalLayoutGroup_set_childForceExpandHeight_mA144CF421614F41813DE346AA9D1C64621C6C2E5(L_216, (bool)1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:389>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:402>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_217 = V_9;
 		NullCheck(L_217);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_218;
@@ -25738,42 +25890,42 @@ IL_0623:
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_223;
 		L_223 = InteractiveSpotlightGuide_CreateRect_mA00A20058C995ED109C1F8BC6F0A22774EB8DEFE(_stringLiteral017CA0C866991FA4E1EFA541571A5FCC6890EBDC, L_218, L_219, L_220, L_221, L_222, NULL);
 		V_10 = L_223;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:390>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:403>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_224 = V_10;
 		NullCheck(L_224);
 		LayoutElement_tB1F24CC11AF4AA87015C8D8EE06D22349C5BF40A* L_225;
 		L_225 = GameObject_AddComponent_TisLayoutElement_tB1F24CC11AF4AA87015C8D8EE06D22349C5BF40A_mCAEF1A4C92D1C856A46417BA645409AE42F005D2(L_224, GameObject_AddComponent_TisLayoutElement_tB1F24CC11AF4AA87015C8D8EE06D22349C5BF40A_mCAEF1A4C92D1C856A46417BA645409AE42F005D2_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:391>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:404>
 		LayoutElement_tB1F24CC11AF4AA87015C8D8EE06D22349C5BF40A* L_226 = L_225;
 		NullCheck(L_226);
 		VirtualActionInvoker1< float >::Invoke(32, L_226, (72.0f));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:392>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:405>
 		NullCheck(L_226);
 		VirtualActionInvoker1< float >::Invoke(36, L_226, (72.0f));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:393>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:406>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_227 = V_10;
 		NullCheck(L_227);
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_228;
 		L_228 = GameObject_AddComponent_TisImage_tBC1D03F63BF71132E9A5E472B8742F172A011E7E_mA327C9E1CA12BC531D587E7567F2067B96E6B6A0(L_227, GameObject_AddComponent_TisImage_tBC1D03F63BF71132E9A5E472B8742F172A011E7E_mA327C9E1CA12BC531D587E7567F2067B96E6B6A0_RuntimeMethod_var);
 		V_11 = L_228;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:394>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:407>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_229 = V_11;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_230;
 		memset((&L_230), 0, sizeof(L_230));
 		Color__ctor_m3786F0D6E510D9CFA544523A955870BD2A514C8C_inline((&L_230), (0.0f), (0.0f), (0.0f), (0.00999999978f), NULL);
 		NullCheck(L_229);
 		VirtualActionInvoker1< Color_tD001788D726C3A7F1379BEED0260B9591F440C1F >::Invoke(23, L_229, L_230);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:395>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:408>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_231 = V_10;
 		NullCheck(L_231);
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_232;
 		L_232 = GameObject_AddComponent_TisButton_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098_m60FA17F75591FF93A15D1D1FE5969B8CB9E5FAAC(L_231, GameObject_AddComponent_TisButton_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098_m60FA17F75591FF93A15D1D1FE5969B8CB9E5FAAC_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:396>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:409>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_233 = L_232;
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_234 = V_11;
 		NullCheck(L_233);
 		Selectable_set_targetGraphic_m23DB0DF4E5F2DABD50C662C708B4555162171FB9(L_233, L_234, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:397>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:410>
 		NullCheck(L_233);
 		ButtonClickedEvent_t8EA72E90B3BD1392FB3B3EF167D5121C23569E4C* L_235;
 		L_235 = Button_get_onClick_m701712A7F7F000CC80D517C4510697E15722C35C_inline(L_233, NULL);
@@ -25781,7 +25933,7 @@ IL_0623:
 		UnityAction__ctor_mC53E20D6B66E0D5688CD81B88DBB34F5A58B7131(L_236, __this, (intptr_t)((void*)InteractiveSpotlightGuide_StopTour_mB425D78E8D67C0D33C411A3E33275E65611344CC_RuntimeMethod_var), NULL);
 		NullCheck(L_235);
 		UnityEvent_AddListener_m8AA4287C16628486B41DA41CA5E7A856A706D302(L_235, L_236, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:398>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:411>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_237 = V_10;
 		NullCheck(L_237);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_238;
@@ -25820,10 +25972,10 @@ IL_07a3:
 		NullCheck(G_B11_3);
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_241;
 		L_241 = InteractiveSpotlightGuide_CreateLabel_m17E258E973600F80DF42FE225A33ABEF85663E4C(G_B11_3, G_B11_2, G_B11_1, G_B11_0, (14.0f), 1, L_240, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:399>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:412>
 		NullCheck(L_241);
 		TMP_Text_set_alignment_mE5216A28797987CC19927ED3CB8DFAC438C6B95A(L_241, ((int32_t)513), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:401>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:414>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_242 = V_9;
 		NullCheck(L_242);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_243;
@@ -25840,13 +25992,13 @@ IL_07a3:
 		il2cpp_codegen_runtime_class_init_inline(InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8_il2cpp_TypeInfo_var);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_248;
 		L_248 = InteractiveSpotlightGuide_CreateRect_mA00A20058C995ED109C1F8BC6F0A22774EB8DEFE(_stringLiteral292735AD7E23CC563E7F7FA8AFD6382D97BBF36B, L_243, L_244, L_245, L_246, L_247, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:402>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:415>
 		NullCheck(L_248);
 		LayoutElement_tB1F24CC11AF4AA87015C8D8EE06D22349C5BF40A* L_249;
 		L_249 = GameObject_AddComponent_TisLayoutElement_tB1F24CC11AF4AA87015C8D8EE06D22349C5BF40A_mCAEF1A4C92D1C856A46417BA645409AE42F005D2(L_248, GameObject_AddComponent_TisLayoutElement_tB1F24CC11AF4AA87015C8D8EE06D22349C5BF40A_mCAEF1A4C92D1C856A46417BA645409AE42F005D2_RuntimeMethod_var);
 		NullCheck(L_249);
 		VirtualActionInvoker1< float >::Invoke(40, L_249, (1.0f));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:404>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:417>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_250 = V_9;
 		NullCheck(L_250);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_251;
@@ -25863,51 +26015,51 @@ IL_07a3:
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_256;
 		L_256 = InteractiveSpotlightGuide_CreateRect_mA00A20058C995ED109C1F8BC6F0A22774EB8DEFE(_stringLiteralCF0C1837DE558E0FB2D0B5BAE20DDBDE2A43D20B, L_251, L_252, L_253, L_254, L_255, NULL);
 		V_12 = L_256;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:405>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:418>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_257 = V_12;
 		NullCheck(L_257);
 		LayoutElement_tB1F24CC11AF4AA87015C8D8EE06D22349C5BF40A* L_258;
 		L_258 = GameObject_AddComponent_TisLayoutElement_tB1F24CC11AF4AA87015C8D8EE06D22349C5BF40A_mCAEF1A4C92D1C856A46417BA645409AE42F005D2(L_257, GameObject_AddComponent_TisLayoutElement_tB1F24CC11AF4AA87015C8D8EE06D22349C5BF40A_mCAEF1A4C92D1C856A46417BA645409AE42F005D2_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:406>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:419>
 		LayoutElement_tB1F24CC11AF4AA87015C8D8EE06D22349C5BF40A* L_259 = L_258;
 		NullCheck(L_259);
 		VirtualActionInvoker1< float >::Invoke(32, L_259, (42.0f));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:407>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:420>
 		NullCheck(L_259);
 		VirtualActionInvoker1< float >::Invoke(36, L_259, (42.0f));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:408>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:421>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_260 = V_12;
 		NullCheck(L_260);
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_261;
 		L_261 = GameObject_AddComponent_TisImage_tBC1D03F63BF71132E9A5E472B8742F172A011E7E_mA327C9E1CA12BC531D587E7567F2067B96E6B6A0(L_260, GameObject_AddComponent_TisImage_tBC1D03F63BF71132E9A5E472B8742F172A011E7E_mA327C9E1CA12BC531D587E7567F2067B96E6B6A0_RuntimeMethod_var);
 		V_13 = L_261;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:409>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:422>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_262 = V_13;
 		Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* L_263 = __this->___pillSprite;
 		NullCheck(L_262);
 		Image_set_sprite_mC0C248340BA27AAEE56855A3FAFA0D8CA12956DE(L_262, L_263, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:410>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:423>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_264 = V_13;
 		NullCheck(L_264);
 		Image_set_type_mECB8D34772AA393FFBC867B03D18EA0F1A8546BF(L_264, 1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:411>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:424>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_265 = V_13;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_266 = __this->___colBtnMuted;
 		NullCheck(L_265);
 		VirtualActionInvoker1< Color_tD001788D726C3A7F1379BEED0260B9591F440C1F >::Invoke(23, L_265, L_266);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:412>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:425>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_267 = V_12;
 		NullCheck(L_267);
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_268;
 		L_268 = GameObject_AddComponent_TisButton_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098_m60FA17F75591FF93A15D1D1FE5969B8CB9E5FAAC(L_267, GameObject_AddComponent_TisButton_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098_m60FA17F75591FF93A15D1D1FE5969B8CB9E5FAAC_RuntimeMethod_var);
 		__this->___prevBtn = L_268;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___prevBtn), (void*)L_268);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:413>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:426>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_269 = __this->___prevBtn;
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_270 = V_13;
 		NullCheck(L_269);
 		Selectable_set_targetGraphic_m23DB0DF4E5F2DABD50C662C708B4555162171FB9(L_269, L_270, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:414>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:427>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_271 = __this->___prevBtn;
 		NullCheck(L_271);
 		ButtonClickedEvent_t8EA72E90B3BD1392FB3B3EF167D5121C23569E4C* L_272;
@@ -25916,7 +26068,7 @@ IL_07a3:
 		UnityAction__ctor_mC53E20D6B66E0D5688CD81B88DBB34F5A58B7131(L_273, __this, (intptr_t)((void*)InteractiveSpotlightGuide_PrevStep_m29A03DAFBF49C3702A4D069E91073B362B8C43DF_RuntimeMethod_var), NULL);
 		NullCheck(L_272);
 		UnityEvent_AddListener_m8AA4287C16628486B41DA41CA5E7A856A706D302(L_272, L_273, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:415>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:428>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_274 = V_12;
 		NullCheck(L_274);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_275;
@@ -25924,7 +26076,7 @@ IL_07a3:
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_276 = __this->___colText;
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_277;
 		L_277 = InteractiveSpotlightGuide_CreateLabel_m17E258E973600F80DF42FE225A33ABEF85663E4C(__this, _stringLiteral0E80AA43BC50A1B408DE7E4F7D61EC6D745E11B5, L_275, _stringLiteral725B1CAFF9B49E1231FDA15B85166BBEFAA36A11, (15.0f), 1, L_276, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:417>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:430>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_278 = V_9;
 		NullCheck(L_278);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_279;
@@ -25941,51 +26093,51 @@ IL_07a3:
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_284;
 		L_284 = InteractiveSpotlightGuide_CreateRect_mA00A20058C995ED109C1F8BC6F0A22774EB8DEFE(_stringLiteral92A4D1C6B8BD6BBF571BCE6F618A02D5C4D1E093, L_279, L_280, L_281, L_282, L_283, NULL);
 		V_14 = L_284;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:418>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:431>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_285 = V_14;
 		NullCheck(L_285);
 		LayoutElement_tB1F24CC11AF4AA87015C8D8EE06D22349C5BF40A* L_286;
 		L_286 = GameObject_AddComponent_TisLayoutElement_tB1F24CC11AF4AA87015C8D8EE06D22349C5BF40A_mCAEF1A4C92D1C856A46417BA645409AE42F005D2(L_285, GameObject_AddComponent_TisLayoutElement_tB1F24CC11AF4AA87015C8D8EE06D22349C5BF40A_mCAEF1A4C92D1C856A46417BA645409AE42F005D2_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:419>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:432>
 		LayoutElement_tB1F24CC11AF4AA87015C8D8EE06D22349C5BF40A* L_287 = L_286;
 		NullCheck(L_287);
 		VirtualActionInvoker1< float >::Invoke(32, L_287, (114.0f));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:420>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:433>
 		NullCheck(L_287);
 		VirtualActionInvoker1< float >::Invoke(36, L_287, (114.0f));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:421>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:434>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_288 = V_14;
 		NullCheck(L_288);
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_289;
 		L_289 = GameObject_AddComponent_TisImage_tBC1D03F63BF71132E9A5E472B8742F172A011E7E_mA327C9E1CA12BC531D587E7567F2067B96E6B6A0(L_288, GameObject_AddComponent_TisImage_tBC1D03F63BF71132E9A5E472B8742F172A011E7E_mA327C9E1CA12BC531D587E7567F2067B96E6B6A0_RuntimeMethod_var);
 		V_15 = L_289;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:422>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:435>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_290 = V_15;
 		Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* L_291 = __this->___pillSprite;
 		NullCheck(L_290);
 		Image_set_sprite_mC0C248340BA27AAEE56855A3FAFA0D8CA12956DE(L_290, L_291, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:423>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:436>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_292 = V_15;
 		NullCheck(L_292);
 		Image_set_type_mECB8D34772AA393FFBC867B03D18EA0F1A8546BF(L_292, 1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:424>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:437>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_293 = V_15;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_294 = ((InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8_StaticFields*)il2cpp_codegen_static_fields_for(InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8_il2cpp_TypeInfo_var))->___AccentPurple;
 		NullCheck(L_293);
 		VirtualActionInvoker1< Color_tD001788D726C3A7F1379BEED0260B9591F440C1F >::Invoke(23, L_293, L_294);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:425>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:438>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_295 = V_14;
 		NullCheck(L_295);
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_296;
 		L_296 = GameObject_AddComponent_TisButton_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098_m60FA17F75591FF93A15D1D1FE5969B8CB9E5FAAC(L_295, GameObject_AddComponent_TisButton_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098_m60FA17F75591FF93A15D1D1FE5969B8CB9E5FAAC_RuntimeMethod_var);
 		__this->___nextBtn = L_296;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___nextBtn), (void*)L_296);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:426>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:439>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_297 = __this->___nextBtn;
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_298 = V_15;
 		NullCheck(L_297);
 		Selectable_set_targetGraphic_m23DB0DF4E5F2DABD50C662C708B4555162171FB9(L_297, L_298, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:427>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:440>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_299 = __this->___nextBtn;
 		NullCheck(L_299);
 		ButtonClickedEvent_t8EA72E90B3BD1392FB3B3EF167D5121C23569E4C* L_300;
@@ -25994,7 +26146,7 @@ IL_07a3:
 		UnityAction__ctor_mC53E20D6B66E0D5688CD81B88DBB34F5A58B7131(L_301, __this, (intptr_t)((void*)InteractiveSpotlightGuide_NextStep_m99F45BDC407A35F8F88187DC42A0B3A993D8CC75_RuntimeMethod_var), NULL);
 		NullCheck(L_300);
 		UnityEvent_AddListener_m8AA4287C16628486B41DA41CA5E7A856A706D302(L_300, L_301, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:428>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:441>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_302 = V_14;
 		NullCheck(L_302);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_303;
@@ -26041,11 +26193,11 @@ IL_0998:
 		NullCheck(G_B14_4);
 		G_B14_4->___nextBtnLabel = L_306;
 		Il2CppCodeGenWriteBarrier((void**)(&G_B14_4->___nextBtnLabel), (void*)L_306);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:430>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:443>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_307 = __this->___tourRoot;
 		NullCheck(L_307);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_307, (bool)0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:431>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:444>
 		return;
 	}
 }
@@ -26062,7 +26214,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:435>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:448>
 		String_t* L_0 = ___0_name;
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_1 = ___1_parent;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_2;
@@ -26076,25 +26228,25 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 		il2cpp_codegen_runtime_class_init_inline(InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8_il2cpp_TypeInfo_var);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_6;
 		L_6 = InteractiveSpotlightGuide_CreateRect_mA00A20058C995ED109C1F8BC6F0A22774EB8DEFE(L_0, L_1, L_2, L_3, L_4, L_5, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:436>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:449>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_7 = L_6;
 		NullCheck(L_7);
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_8;
 		L_8 = GameObject_AddComponent_TisImage_tBC1D03F63BF71132E9A5E472B8742F172A011E7E_mA327C9E1CA12BC531D587E7567F2067B96E6B6A0(L_7, GameObject_AddComponent_TisImage_tBC1D03F63BF71132E9A5E472B8742F172A011E7E_mA327C9E1CA12BC531D587E7567F2067B96E6B6A0_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:437>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:450>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_9 = L_8;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_10 = ((InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8_StaticFields*)il2cpp_codegen_static_fields_for(InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8_il2cpp_TypeInfo_var))->___DimColor;
 		NullCheck(L_9);
 		VirtualActionInvoker1< Color_tD001788D726C3A7F1379BEED0260B9591F440C1F >::Invoke(23, L_9, L_10);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:438>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:451>
 		NullCheck(L_9);
 		VirtualActionInvoker1< bool >::Invoke(25, L_9, (bool)1);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:439>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:452>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_11 = L_7;
 		NullCheck(L_11);
 		BlocksWorldInput_t6B56BA186916324C8066C3645779B6E002FA5F98* L_12;
 		L_12 = GameObject_AddComponent_TisBlocksWorldInput_t6B56BA186916324C8066C3645779B6E002FA5F98_m7EE022AF34FBF4AF4BA8659356EA9E497B4FE335(L_11, GameObject_AddComponent_TisBlocksWorldInput_t6B56BA186916324C8066C3645779B6E002FA5F98_m7EE022AF34FBF4AF4BA8659356EA9E497B4FE335_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:440>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:453>
 		NullCheck(L_11);
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_13;
 		L_13 = GameObject_GetComponent_TisRectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5_m1592DCB5AA07291F73A76006F0913A64DFB8A9C4(L_11, GameObject_GetComponent_TisRectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5_m1592DCB5AA07291F73A76006F0913A64DFB8A9C4_RuntimeMethod_var);
@@ -26113,7 +26265,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_StartTour_m0EA
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:447>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:460>
 		bool L_0 = __this->___built;
 		if (L_0)
 		{
@@ -26121,13 +26273,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_StartTour_m0EA
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:447>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:460>
 		return;
 	}
 
 IL_0009:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:448>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:461>
 		bool L_1 = __this->___guideRunning;
 		if (L_1)
 		{
@@ -26135,19 +26287,19 @@ IL_0009:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:450>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:463>
 		bool L_2 = ((GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0_StaticFields*)il2cpp_codegen_static_fields_for(GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0_il2cpp_TypeInfo_var))->___ExternalCameraLock;
 		__this->___prevExternalLock = L_2;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:451>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:464>
 		bool L_3 = ((PlayInput_t9C737200A759E48DE195FD1519C7FE5C55170C1B_StaticFields*)il2cpp_codegen_static_fields_for(PlayInput_t9C737200A759E48DE195FD1519C7FE5C55170C1B_il2cpp_TypeInfo_var))->___Blocked;
 		__this->___prevPlayBlocked = L_3;
 	}
 
 IL_0027:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:454>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:467>
 		InteractiveSpotlightGuide_BuildStepsForCurrentContext_m42B05C7B1596A92A752D59E9941BF0316374F637(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:455>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:468>
 		List_1_t8391D3E1D26CF9832A7E9A31E2ABE59933C5E2B8* L_4 = __this->___steps;
 		NullCheck(L_4);
 		int32_t L_5;
@@ -26158,34 +26310,34 @@ IL_0027:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:455>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:468>
 		return;
 	}
 
 IL_003b:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:457>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:470>
 		__this->___guideRunning = (bool)1;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:458>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:471>
 		__this->___spotInitialized = (bool)0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:459>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:472>
 		__this->___currentStepIndex = 0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:460>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:473>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_6 = __this->___tourRoot;
 		NullCheck(L_6);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_6, (bool)1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:461>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:474>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_7 = __this->___tourRoot;
 		NullCheck(L_7);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_8;
 		L_8 = GameObject_get_transform_m0BC10ADFA1632166AE5544BDF9038A2650C2AE56(L_7, NULL);
 		NullCheck(L_8);
 		Transform_SetAsLastSibling_m848AF1A0B4C7912FE88D8CBCF92B83D57B2B917E(L_8, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:463>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:476>
 		InteractiveSpotlightGuide_RebuildStepDots_mA7F8DA2424985B868EAA51878F286668C130EF4F(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:464>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:477>
 		InteractiveSpotlightGuide_ApplyStep_mED6B1D5EF13D6C9B732AE07D591287C136279B7A(__this, 0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:465>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:478>
 		return;
 	}
 }
@@ -26199,7 +26351,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_StopTour_mB425
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:469>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:482>
 		bool L_0 = __this->___guideRunning;
 		if (L_0)
 		{
@@ -26207,15 +26359,15 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_StopTour_mB425
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:469>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:482>
 		return;
 	}
 
 IL_0009:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:470>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:483>
 		__this->___guideRunning = (bool)0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:471>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:484>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_1 = __this->___tourRoot;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_2;
@@ -26226,7 +26378,7 @@ IL_0009:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:471>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:484>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_3 = __this->___tourRoot;
 		NullCheck(L_3);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_3, (bool)0, NULL);
@@ -26234,7 +26386,7 @@ IL_0009:
 
 IL_002a:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:474>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:487>
 		bool L_4 = __this->___isEditorScene;
 		if (!L_4)
 		{
@@ -26242,7 +26394,7 @@ IL_002a:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:476>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:489>
 		int32_t L_5;
 		L_5 = Screen_get_width_mF608FF3252213E7EFA1F0D2F744C28110E9E5AC9(NULL);
 		int32_t L_6;
@@ -26263,7 +26415,7 @@ IL_002a:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:477>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:490>
 		EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* L_9 = __this->___landscapeHud;
 		NullCheck(L_9);
 		EditorLandscapeHUD_PublicSetTray_m71A6CD05C397514BACD80C99747CBE73A51A2662(L_9, 0, NULL);
@@ -26272,7 +26424,7 @@ IL_002a:
 
 IL_005a:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:478>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:491>
 		ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* L_10 = __this->___editorUI;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_11;
@@ -26283,7 +26435,7 @@ IL_005a:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:479>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:492>
 		ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* L_12 = __this->___editorUI;
 		NullCheck(L_12);
 		ExhibitionEditorUI_PublicShowMain_m06E313E798041C834D413CF651FF2AFBD03876B8(L_12, NULL);
@@ -26291,9 +26443,9 @@ IL_005a:
 
 IL_0073:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:482>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:495>
 		InteractiveSpotlightGuide_RestoreInputLocks_mCA05E8C4DCA0C60AB2DDF40BD7825DF23DF7B2D4(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:483>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:496>
 		return;
 	}
 }
@@ -26308,13 +26460,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_RestoreInputLo
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:487>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:500>
 		bool L_0 = __this->___prevExternalLock;
 		((GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0_StaticFields*)il2cpp_codegen_static_fields_for(GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0_il2cpp_TypeInfo_var))->___ExternalCameraLock = L_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:488>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:501>
 		bool L_1 = __this->___prevPlayBlocked;
 		((PlayInput_t9C737200A759E48DE195FD1519C7FE5C55170C1B_StaticFields*)il2cpp_codegen_static_fields_for(PlayInput_t9C737200A759E48DE195FD1519C7FE5C55170C1B_il2cpp_TypeInfo_var))->___Blocked = L_1;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:489>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:502>
 		return;
 	}
 }
@@ -26328,7 +26480,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_NextStep_m99F4
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:493>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:506>
 		int32_t L_0 = __this->___currentStepIndex;
 		List_1_t8391D3E1D26CF9832A7E9A31E2ABE59933C5E2B8* L_1 = __this->___steps;
 		NullCheck(L_1);
@@ -26340,18 +26492,18 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_NextStep_m99F4
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:495>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:508>
 		InteractiveSpotlightGuide_StopTour_mB425D78E8D67C0D33C411A3E33275E65611344CC(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:496>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:509>
 		return;
 	}
 
 IL_001c:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:498>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:511>
 		int32_t L_3 = __this->___currentStepIndex;
 		InteractiveSpotlightGuide_ApplyStep_mED6B1D5EF13D6C9B732AE07D591287C136279B7A(__this, ((int32_t)il2cpp_codegen_add(L_3, 1)), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:499>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:512>
 		return;
 	}
 }
@@ -26359,7 +26511,7 @@ IL_001c:
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_PrevStep_m29A03DAFBF49C3702A4D069E91073B362B8C43DF (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:503>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:516>
 		int32_t L_0 = __this->___currentStepIndex;
 		if ((((int32_t)L_0) <= ((int32_t)0)))
 		{
@@ -26367,14 +26519,14 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_PrevStep_m29A0
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:504>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:517>
 		int32_t L_1 = __this->___currentStepIndex;
 		InteractiveSpotlightGuide_ApplyStep_mED6B1D5EF13D6C9B732AE07D591287C136279B7A(__this, ((int32_t)il2cpp_codegen_subtract(L_1, 1)), NULL);
 	}
 
 IL_0017:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:505>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:518>
 		return;
 	}
 }
@@ -26577,17 +26729,17 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_BuildStepsForC
 	bool V_0 = false;
 	U3CU3Ec__DisplayClass83_0_tAE6128F603B3FF32733FB2298AE505B8EEF838D1* V_1 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:509>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:522>
 		List_1_t8391D3E1D26CF9832A7E9A31E2ABE59933C5E2B8* L_0 = __this->___steps;
 		NullCheck(L_0);
 		List_1_Clear_m259A5DAE7B24F65E1BD470A6B2744C3B634CC606_inline(L_0, List_1_Clear_m259A5DAE7B24F65E1BD470A6B2744C3B634CC606_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:510>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:523>
 		int32_t L_1;
 		L_1 = Screen_get_width_mF608FF3252213E7EFA1F0D2F744C28110E9E5AC9(NULL);
 		int32_t L_2;
 		L_2 = Screen_get_height_m01A3102DE71EE1FBEA51D09D6B0261CF864FE8F9(NULL);
 		V_0 = (bool)((((int32_t)L_1) > ((int32_t)L_2))? 1 : 0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:512>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:525>
 		bool L_3 = __this->___isEditorScene;
 		if (!L_3)
 		{
@@ -26595,7 +26747,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_BuildStepsForC
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:514>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:527>
 		ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* L_4 = __this->___editorUI;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_5;
@@ -26606,7 +26758,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_BuildStepsForC
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:514>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:527>
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* L_6;
 		L_6 = Object_FindAnyObjectByType_TisExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88_m9EBD5A3C1E2E0049992976D129C617AEB0494277(Object_FindAnyObjectByType_TisExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88_m9EBD5A3C1E2E0049992976D129C617AEB0494277_RuntimeMethod_var);
@@ -26616,7 +26768,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_BuildStepsForC
 
 IL_003c:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:515>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:528>
 		EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* L_7 = __this->___landscapeHud;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_8;
@@ -26627,7 +26779,7 @@ IL_003c:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:515>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:528>
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* L_9;
 		L_9 = Object_FindAnyObjectByType_TisEditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A_m0C804A214C0229FE0342B86F96A709AD638EC5D8(Object_FindAnyObjectByType_TisEditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A_m0C804A214C0229FE0342B86F96A709AD638EC5D8_RuntimeMethod_var);
@@ -26637,7 +26789,7 @@ IL_003c:
 
 IL_0055:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:517>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:530>
 		bool L_10 = V_0;
 		if (!L_10)
 		{
@@ -26655,21 +26807,21 @@ IL_0055:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:520>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:521>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:522>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:523>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:524>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:525>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:526>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:527>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:528>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:529>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:530>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:531>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:532>
 		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:533>
 		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:534>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:535>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:536>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:537>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:538>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:539>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:540>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:541>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:542>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:543>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:544>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:545>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:546>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:547>
 		List_1_t8391D3E1D26CF9832A7E9A31E2ABE59933C5E2B8* L_13 = __this->___steps;
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_14 = (TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D*)il2cpp_codegen_object_new(TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D_il2cpp_TypeInfo_var);
 		TourStep__ctor_m4909E1489C2A61050216A2C292E432E1CCB81679(L_14, NULL);
@@ -26723,16 +26875,16 @@ IL_0055:
 		L_28->___padding = (6.0f);
 		NullCheck(L_13);
 		List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_inline(L_13, L_28, List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:535>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:536>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:537>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:538>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:539>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:540>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:541>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:542>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:543>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:544>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:548>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:549>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:550>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:551>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:552>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:553>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:554>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:555>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:556>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:557>
 		List_1_t8391D3E1D26CF9832A7E9A31E2ABE59933C5E2B8* L_29 = __this->___steps;
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_30 = (TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D*)il2cpp_codegen_object_new(TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D_il2cpp_TypeInfo_var);
 		TourStep__ctor_m4909E1489C2A61050216A2C292E432E1CCB81679(L_30, NULL);
@@ -26769,19 +26921,19 @@ IL_0055:
 		L_39->___padding = (10.0f);
 		NullCheck(L_29);
 		List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_inline(L_29, L_39, List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:545>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:546>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:547>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:548>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:549>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:550>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:551>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:552>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:553>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:554>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:555>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:556>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:557>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:558>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:559>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:560>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:561>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:562>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:563>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:564>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:565>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:566>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:567>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:568>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:569>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:570>
 		List_1_t8391D3E1D26CF9832A7E9A31E2ABE59933C5E2B8* L_40 = __this->___steps;
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_41 = (TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D*)il2cpp_codegen_object_new(TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D_il2cpp_TypeInfo_var);
 		TourStep__ctor_m4909E1489C2A61050216A2C292E432E1CCB81679(L_41, NULL);
@@ -26829,16 +26981,16 @@ IL_0055:
 		L_53->___padding = (8.0f);
 		NullCheck(L_40);
 		List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_inline(L_40, L_53, List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:558>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:559>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:560>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:561>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:562>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:563>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:564>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:565>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:566>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:567>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:571>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:572>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:573>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:574>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:575>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:576>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:577>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:578>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:579>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:580>
 		List_1_t8391D3E1D26CF9832A7E9A31E2ABE59933C5E2B8* L_54 = __this->___steps;
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_55 = (TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D*)il2cpp_codegen_object_new(TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D_il2cpp_TypeInfo_var);
 		TourStep__ctor_m4909E1489C2A61050216A2C292E432E1CCB81679(L_55, NULL);
@@ -26875,19 +27027,19 @@ IL_0055:
 		L_64->___padding = (10.0f);
 		NullCheck(L_54);
 		List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_inline(L_54, L_64, List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:568>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:569>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:570>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:571>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:572>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:573>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:574>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:575>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:576>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:577>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:578>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:579>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:580>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:581>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:582>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:583>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:584>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:585>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:586>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:587>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:588>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:589>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:590>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:591>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:592>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:593>
 		List_1_t8391D3E1D26CF9832A7E9A31E2ABE59933C5E2B8* L_65 = __this->___steps;
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_66 = (TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D*)il2cpp_codegen_object_new(TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D_il2cpp_TypeInfo_var);
 		TourStep__ctor_m4909E1489C2A61050216A2C292E432E1CCB81679(L_66, NULL);
@@ -26935,16 +27087,16 @@ IL_0055:
 		L_78->___padding = (8.0f);
 		NullCheck(L_65);
 		List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_inline(L_65, L_78, List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:581>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:582>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:583>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:584>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:585>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:586>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:587>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:588>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:589>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:590>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:594>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:595>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:596>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:597>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:598>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:599>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:600>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:601>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:602>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:603>
 		List_1_t8391D3E1D26CF9832A7E9A31E2ABE59933C5E2B8* L_79 = __this->___steps;
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_80 = (TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D*)il2cpp_codegen_object_new(TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D_il2cpp_TypeInfo_var);
 		TourStep__ctor_m4909E1489C2A61050216A2C292E432E1CCB81679(L_80, NULL);
@@ -26981,16 +27133,16 @@ IL_0055:
 		L_89->___padding = (10.0f);
 		NullCheck(L_79);
 		List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_inline(L_79, L_89, List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:591>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:592>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:593>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:594>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:595>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:596>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:597>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:598>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:599>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:600>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:604>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:605>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:606>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:607>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:608>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:609>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:610>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:611>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:612>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:613>
 		List_1_t8391D3E1D26CF9832A7E9A31E2ABE59933C5E2B8* L_90 = __this->___steps;
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_91 = (TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D*)il2cpp_codegen_object_new(TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D_il2cpp_TypeInfo_var);
 		TourStep__ctor_m4909E1489C2A61050216A2C292E432E1CCB81679(L_91, NULL);
@@ -27027,16 +27179,16 @@ IL_0055:
 		L_100->___padding = (8.0f);
 		NullCheck(L_90);
 		List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_inline(L_90, L_100, List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:601>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:602>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:603>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:604>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:605>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:606>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:607>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:608>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:609>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:610>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:614>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:615>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:616>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:617>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:618>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:619>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:620>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:621>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:622>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:623>
 		List_1_t8391D3E1D26CF9832A7E9A31E2ABE59933C5E2B8* L_101 = __this->___steps;
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_102 = (TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D*)il2cpp_codegen_object_new(TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D_il2cpp_TypeInfo_var);
 		TourStep__ctor_m4909E1489C2A61050216A2C292E432E1CCB81679(L_102, NULL);
@@ -27073,16 +27225,16 @@ IL_0055:
 		L_111->___padding = (10.0f);
 		NullCheck(L_101);
 		List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_inline(L_101, L_111, List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:611>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:612>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:613>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:614>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:615>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:616>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:617>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:618>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:619>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:620>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:624>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:625>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:626>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:627>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:628>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:629>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:630>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:631>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:632>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:633>
 		List_1_t8391D3E1D26CF9832A7E9A31E2ABE59933C5E2B8* L_112 = __this->___steps;
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_113 = (TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D*)il2cpp_codegen_object_new(TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D_il2cpp_TypeInfo_var);
 		TourStep__ctor_m4909E1489C2A61050216A2C292E432E1CCB81679(L_113, NULL);
@@ -27124,7 +27276,7 @@ IL_0055:
 
 IL_0495:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:622>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:635>
 		ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* L_123 = __this->___editorUI;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_124;
@@ -27135,16 +27287,16 @@ IL_0495:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:625>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:626>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:627>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:628>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:629>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:630>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:631>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:632>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:633>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:634>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:638>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:639>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:640>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:641>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:642>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:643>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:644>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:645>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:646>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:647>
 		List_1_t8391D3E1D26CF9832A7E9A31E2ABE59933C5E2B8* L_125 = __this->___steps;
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_126 = (TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D*)il2cpp_codegen_object_new(TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D_il2cpp_TypeInfo_var);
 		TourStep__ctor_m4909E1489C2A61050216A2C292E432E1CCB81679(L_126, NULL);
@@ -27181,16 +27333,16 @@ IL_0495:
 		L_135->___padding = (10.0f);
 		NullCheck(L_125);
 		List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_inline(L_125, L_135, List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:635>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:636>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:637>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:638>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:639>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:640>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:641>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:642>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:643>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:644>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:648>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:649>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:650>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:651>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:652>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:653>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:654>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:655>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:656>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:657>
 		List_1_t8391D3E1D26CF9832A7E9A31E2ABE59933C5E2B8* L_136 = __this->___steps;
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_137 = (TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D*)il2cpp_codegen_object_new(TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D_il2cpp_TypeInfo_var);
 		TourStep__ctor_m4909E1489C2A61050216A2C292E432E1CCB81679(L_137, NULL);
@@ -27227,19 +27379,19 @@ IL_0495:
 		L_146->___padding = (10.0f);
 		NullCheck(L_136);
 		List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_inline(L_136, L_146, List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:645>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:646>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:647>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:648>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:649>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:650>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:651>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:652>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:653>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:654>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:655>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:656>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:657>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:658>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:659>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:660>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:661>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:662>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:663>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:664>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:665>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:666>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:667>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:668>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:669>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:670>
 		List_1_t8391D3E1D26CF9832A7E9A31E2ABE59933C5E2B8* L_147 = __this->___steps;
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_148 = (TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D*)il2cpp_codegen_object_new(TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D_il2cpp_TypeInfo_var);
 		TourStep__ctor_m4909E1489C2A61050216A2C292E432E1CCB81679(L_148, NULL);
@@ -27287,16 +27439,16 @@ IL_0495:
 		L_160->___padding = (4.0f);
 		NullCheck(L_147);
 		List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_inline(L_147, L_160, List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:658>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:659>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:660>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:661>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:662>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:663>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:664>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:665>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:666>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:667>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:671>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:672>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:673>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:674>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:675>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:676>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:677>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:678>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:679>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:680>
 		List_1_t8391D3E1D26CF9832A7E9A31E2ABE59933C5E2B8* L_161 = __this->___steps;
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_162 = (TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D*)il2cpp_codegen_object_new(TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D_il2cpp_TypeInfo_var);
 		TourStep__ctor_m4909E1489C2A61050216A2C292E432E1CCB81679(L_162, NULL);
@@ -27333,19 +27485,19 @@ IL_0495:
 		L_171->___padding = (10.0f);
 		NullCheck(L_161);
 		List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_inline(L_161, L_171, List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:668>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:669>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:670>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:671>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:672>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:673>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:674>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:675>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:676>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:677>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:678>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:679>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:680>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:681>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:682>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:683>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:684>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:685>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:686>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:687>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:688>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:689>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:690>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:691>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:692>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:693>
 		List_1_t8391D3E1D26CF9832A7E9A31E2ABE59933C5E2B8* L_172 = __this->___steps;
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_173 = (TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D*)il2cpp_codegen_object_new(TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D_il2cpp_TypeInfo_var);
 		TourStep__ctor_m4909E1489C2A61050216A2C292E432E1CCB81679(L_173, NULL);
@@ -27393,16 +27545,16 @@ IL_0495:
 		L_185->___padding = (4.0f);
 		NullCheck(L_172);
 		List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_inline(L_172, L_185, List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:681>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:682>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:683>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:684>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:685>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:686>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:687>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:688>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:689>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:690>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:694>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:695>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:696>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:697>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:698>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:699>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:700>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:701>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:702>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:703>
 		List_1_t8391D3E1D26CF9832A7E9A31E2ABE59933C5E2B8* L_186 = __this->___steps;
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_187 = (TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D*)il2cpp_codegen_object_new(TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D_il2cpp_TypeInfo_var);
 		TourStep__ctor_m4909E1489C2A61050216A2C292E432E1CCB81679(L_187, NULL);
@@ -27439,17 +27591,17 @@ IL_0495:
 		L_196->___padding = (10.0f);
 		NullCheck(L_186);
 		List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_inline(L_186, L_196, List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:691>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:692>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:693>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:694>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:695>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:696>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:697>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:698>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:699>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:700>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:701>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:704>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:705>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:706>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:707>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:708>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:709>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:710>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:711>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:712>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:713>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:714>
 		List_1_t8391D3E1D26CF9832A7E9A31E2ABE59933C5E2B8* L_197 = __this->___steps;
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_198 = (TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D*)il2cpp_codegen_object_new(TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D_il2cpp_TypeInfo_var);
 		TourStep__ctor_m4909E1489C2A61050216A2C292E432E1CCB81679(L_198, NULL);
@@ -27492,20 +27644,20 @@ IL_0495:
 		L_209->___padding = (8.0f);
 		NullCheck(L_197);
 		List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_inline(L_197, L_209, List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:702>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:703>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:704>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:705>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:706>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:707>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:708>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:709>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:710>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:711>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:712>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:713>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:714>
 		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:715>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:716>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:717>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:718>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:719>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:720>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:721>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:722>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:723>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:724>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:725>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:726>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:727>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:728>
 		List_1_t8391D3E1D26CF9832A7E9A31E2ABE59933C5E2B8* L_210 = __this->___steps;
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_211 = (TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D*)il2cpp_codegen_object_new(TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D_il2cpp_TypeInfo_var);
 		TourStep__ctor_m4909E1489C2A61050216A2C292E432E1CCB81679(L_211, NULL);
@@ -27556,16 +27708,16 @@ IL_0495:
 		L_224->___padding = (4.0f);
 		NullCheck(L_210);
 		List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_inline(L_210, L_224, List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:716>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:717>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:718>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:719>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:720>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:721>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:722>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:723>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:724>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:725>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:729>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:730>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:731>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:732>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:733>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:734>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:735>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:736>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:737>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:738>
 		List_1_t8391D3E1D26CF9832A7E9A31E2ABE59933C5E2B8* L_225 = __this->___steps;
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_226 = (TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D*)il2cpp_codegen_object_new(TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D_il2cpp_TypeInfo_var);
 		TourStep__ctor_m4909E1489C2A61050216A2C292E432E1CCB81679(L_226, NULL);
@@ -27607,7 +27759,7 @@ IL_0495:
 
 IL_090e:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:731>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:744>
 		PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* L_236 = __this->___playUI;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_237;
@@ -27618,7 +27770,7 @@ IL_090e:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:731>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:744>
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* L_238;
 		L_238 = Object_FindAnyObjectByType_TisPlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC_mE4EE74152874072EA4E88AA6B30E547D66707C87(Object_FindAnyObjectByType_TisPlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC_mE4EE74152874072EA4E88AA6B30E547D66707C87_RuntimeMethod_var);
@@ -27628,7 +27780,7 @@ IL_090e:
 
 IL_0927:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:733>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:746>
 		bool L_239 = V_0;
 		if (!L_239)
 		{
@@ -27639,7 +27791,7 @@ IL_0927:
 		U3CU3Ec__DisplayClass83_0_tAE6128F603B3FF32733FB2298AE505B8EEF838D1* L_240 = (U3CU3Ec__DisplayClass83_0_tAE6128F603B3FF32733FB2298AE505B8EEF838D1*)il2cpp_codegen_object_new(U3CU3Ec__DisplayClass83_0_tAE6128F603B3FF32733FB2298AE505B8EEF838D1_il2cpp_TypeInfo_var);
 		U3CU3Ec__DisplayClass83_0__ctor_m7DEEE755A130830559FB4E8EE4DB68F8E5AE486D(L_240, NULL);
 		V_1 = L_240;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:735>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:748>
 		U3CU3Ec__DisplayClass83_0_tAE6128F603B3FF32733FB2298AE505B8EEF838D1* L_241 = V_1;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		VirtualJoystick_t1D14598E2C21457ADB7C58C2794F9ECA189278E9* L_242;
@@ -27647,21 +27799,21 @@ IL_0927:
 		NullCheck(L_241);
 		L_241->___vj = L_242;
 		Il2CppCodeGenWriteBarrier((void**)(&L_241->___vj), (void*)L_242);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:736>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:737>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:738>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:739>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:740>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:741>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:742>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:743>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:744>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:745>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:746>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:747>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:748>
 		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:749>
 		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:750>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:751>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:752>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:753>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:754>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:755>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:756>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:757>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:758>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:759>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:760>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:761>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:762>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:763>
 		List_1_t8391D3E1D26CF9832A7E9A31E2ABE59933C5E2B8* L_243 = __this->___steps;
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_244 = (TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D*)il2cpp_codegen_object_new(TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D_il2cpp_TypeInfo_var);
 		TourStep__ctor_m4909E1489C2A61050216A2C292E432E1CCB81679(L_244, NULL);
@@ -27716,19 +27868,19 @@ IL_0927:
 		L_259->___padding = (8.0f);
 		NullCheck(L_243);
 		List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_inline(L_243, L_259, List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:751>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:752>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:753>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:754>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:755>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:756>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:757>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:758>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:759>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:760>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:761>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:762>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:763>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:764>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:765>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:766>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:767>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:768>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:769>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:770>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:771>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:772>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:773>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:774>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:775>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:776>
 		List_1_t8391D3E1D26CF9832A7E9A31E2ABE59933C5E2B8* L_260 = __this->___steps;
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_261 = (TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D*)il2cpp_codegen_object_new(TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D_il2cpp_TypeInfo_var);
 		TourStep__ctor_m4909E1489C2A61050216A2C292E432E1CCB81679(L_261, NULL);
@@ -27773,18 +27925,18 @@ IL_0927:
 		L_272->___padding = (4.0f);
 		NullCheck(L_260);
 		List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_inline(L_260, L_272, List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:764>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:765>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:766>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:767>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:768>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:769>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:770>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:771>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:772>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:773>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:774>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:775>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:777>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:778>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:779>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:780>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:781>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:782>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:783>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:784>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:785>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:786>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:787>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:788>
 		List_1_t8391D3E1D26CF9832A7E9A31E2ABE59933C5E2B8* L_273 = __this->___steps;
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_274 = (TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D*)il2cpp_codegen_object_new(TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D_il2cpp_TypeInfo_var);
 		TourStep__ctor_m4909E1489C2A61050216A2C292E432E1CCB81679(L_274, NULL);
@@ -27826,7 +27978,7 @@ IL_0927:
 		L_284->___padding = (4.0f);
 		NullCheck(L_273);
 		List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_inline(L_273, L_284, List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:776>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:789>
 		PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* L_285 = __this->___playUI;
 		bool L_286;
 		L_286 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_285, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
@@ -27848,15 +28000,15 @@ IL_0927:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:778>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:779>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:780>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:781>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:782>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:783>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:784>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:785>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:786>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:791>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:792>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:793>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:794>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:795>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:796>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:797>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:798>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:799>
 		List_1_t8391D3E1D26CF9832A7E9A31E2ABE59933C5E2B8* L_290 = __this->___steps;
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_291 = (TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D*)il2cpp_codegen_object_new(TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D_il2cpp_TypeInfo_var);
 		TourStep__ctor_m4909E1489C2A61050216A2C292E432E1CCB81679(L_291, NULL);
@@ -27891,7 +28043,7 @@ IL_0927:
 
 IL_0b68:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:788>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:801>
 		PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* L_299 = __this->___playUI;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_300;
@@ -27929,15 +28081,15 @@ IL_0b68:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:790>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:791>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:792>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:793>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:794>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:795>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:796>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:797>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:798>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:803>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:804>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:805>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:806>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:807>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:808>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:809>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:810>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:811>
 		List_1_t8391D3E1D26CF9832A7E9A31E2ABE59933C5E2B8* L_308 = __this->___steps;
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_309 = (TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D*)il2cpp_codegen_object_new(TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D_il2cpp_TypeInfo_var);
 		TourStep__ctor_m4909E1489C2A61050216A2C292E432E1CCB81679(L_309, NULL);
@@ -27972,7 +28124,7 @@ IL_0b68:
 
 IL_0bfc:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:800>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:813>
 		PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* L_317 = __this->___playUI;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_318;
@@ -28010,15 +28162,15 @@ IL_0bfc:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:802>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:803>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:804>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:805>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:806>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:807>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:808>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:809>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:810>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:815>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:816>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:817>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:818>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:819>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:820>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:821>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:822>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:823>
 		List_1_t8391D3E1D26CF9832A7E9A31E2ABE59933C5E2B8* L_326 = __this->___steps;
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_327 = (TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D*)il2cpp_codegen_object_new(TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D_il2cpp_TypeInfo_var);
 		TourStep__ctor_m4909E1489C2A61050216A2C292E432E1CCB81679(L_327, NULL);
@@ -28053,7 +28205,7 @@ IL_0bfc:
 
 IL_0c90:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:812>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:825>
 		PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* L_335 = __this->___playUI;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_336;
@@ -28076,15 +28228,15 @@ IL_0c90:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:814>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:815>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:816>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:817>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:818>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:819>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:820>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:821>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:822>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:827>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:828>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:829>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:830>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:831>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:832>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:833>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:834>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:835>
 		List_1_t8391D3E1D26CF9832A7E9A31E2ABE59933C5E2B8* L_340 = __this->___steps;
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_341 = (TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D*)il2cpp_codegen_object_new(TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D_il2cpp_TypeInfo_var);
 		TourStep__ctor_m4909E1489C2A61050216A2C292E432E1CCB81679(L_341, NULL);
@@ -28120,19 +28272,19 @@ IL_0c90:
 
 IL_0d11:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:827>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:828>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:829>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:830>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:831>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:832>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:833>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:834>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:835>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:836>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:837>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:838>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:839>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:840>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:841>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:842>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:843>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:844>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:845>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:846>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:847>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:848>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:849>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:850>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:851>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:852>
 		List_1_t8391D3E1D26CF9832A7E9A31E2ABE59933C5E2B8* L_349 = __this->___steps;
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_350 = (TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D*)il2cpp_codegen_object_new(TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D_il2cpp_TypeInfo_var);
 		TourStep__ctor_m4909E1489C2A61050216A2C292E432E1CCB81679(L_350, NULL);
@@ -28177,19 +28329,19 @@ IL_0d11:
 		L_361->___padding = (4.0f);
 		NullCheck(L_349);
 		List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_inline(L_349, L_361, List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:840>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:841>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:842>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:843>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:844>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:845>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:846>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:847>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:848>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:849>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:850>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:851>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:852>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:853>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:854>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:855>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:856>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:857>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:858>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:859>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:860>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:861>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:862>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:863>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:864>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:865>
 		List_1_t8391D3E1D26CF9832A7E9A31E2ABE59933C5E2B8* L_362 = __this->___steps;
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_363 = (TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D*)il2cpp_codegen_object_new(TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D_il2cpp_TypeInfo_var);
 		TourStep__ctor_m4909E1489C2A61050216A2C292E432E1CCB81679(L_363, NULL);
@@ -28234,18 +28386,18 @@ IL_0d11:
 		L_374->___padding = (4.0f);
 		NullCheck(L_362);
 		List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_inline(L_362, L_374, List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:853>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:854>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:855>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:856>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:857>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:858>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:859>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:860>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:861>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:862>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:863>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:864>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:866>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:867>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:868>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:869>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:870>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:871>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:872>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:873>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:874>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:875>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:876>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:877>
 		List_1_t8391D3E1D26CF9832A7E9A31E2ABE59933C5E2B8* L_375 = __this->___steps;
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_376 = (TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D*)il2cpp_codegen_object_new(TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D_il2cpp_TypeInfo_var);
 		TourStep__ctor_m4909E1489C2A61050216A2C292E432E1CCB81679(L_376, NULL);
@@ -28287,7 +28439,7 @@ IL_0d11:
 		L_386->___padding = (4.0f);
 		NullCheck(L_375);
 		List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_inline(L_375, L_386, List_1_Add_mE3F1760E7DF6E81CC5D394A5D0CFAD019163A947_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:865>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:878>
 		PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* L_387 = __this->___playUI;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_388;
@@ -28310,15 +28462,15 @@ IL_0d11:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:867>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:868>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:869>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:870>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:871>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:872>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:873>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:874>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:875>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:880>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:881>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:882>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:883>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:884>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:885>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:886>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:887>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:888>
 		List_1_t8391D3E1D26CF9832A7E9A31E2ABE59933C5E2B8* L_392 = __this->___steps;
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_393 = (TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D*)il2cpp_codegen_object_new(TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D_il2cpp_TypeInfo_var);
 		TourStep__ctor_m4909E1489C2A61050216A2C292E432E1CCB81679(L_393, NULL);
@@ -28353,7 +28505,7 @@ IL_0d11:
 
 IL_0f22:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:877>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:890>
 		PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* L_401 = __this->___playUI;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_402;
@@ -28391,15 +28543,15 @@ IL_0f22:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:879>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:880>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:881>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:882>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:883>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:884>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:885>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:886>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:887>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:892>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:893>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:894>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:895>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:896>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:897>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:898>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:899>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:900>
 		List_1_t8391D3E1D26CF9832A7E9A31E2ABE59933C5E2B8* L_410 = __this->___steps;
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_411 = (TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D*)il2cpp_codegen_object_new(TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D_il2cpp_TypeInfo_var);
 		TourStep__ctor_m4909E1489C2A61050216A2C292E432E1CCB81679(L_411, NULL);
@@ -28434,7 +28586,7 @@ IL_0f22:
 
 IL_0fb6:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:889>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:902>
 		PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* L_419 = __this->___playUI;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_420;
@@ -28472,15 +28624,15 @@ IL_0fb6:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:891>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:892>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:893>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:894>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:895>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:896>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:897>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:898>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:899>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:904>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:905>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:906>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:907>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:908>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:909>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:910>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:911>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:912>
 		List_1_t8391D3E1D26CF9832A7E9A31E2ABE59933C5E2B8* L_428 = __this->___steps;
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_429 = (TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D*)il2cpp_codegen_object_new(TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D_il2cpp_TypeInfo_var);
 		TourStep__ctor_m4909E1489C2A61050216A2C292E432E1CCB81679(L_429, NULL);
@@ -28515,7 +28667,7 @@ IL_0fb6:
 
 IL_104a:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:901>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:914>
 		PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* L_437 = __this->___playUI;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_438;
@@ -28538,15 +28690,15 @@ IL_104a:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:903>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:904>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:905>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:906>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:907>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:908>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:909>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:910>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:911>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:916>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:917>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:918>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:919>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:920>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:921>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:922>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:923>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:924>
 		List_1_t8391D3E1D26CF9832A7E9A31E2ABE59933C5E2B8* L_442 = __this->___steps;
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_443 = (TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D*)il2cpp_codegen_object_new(TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D_il2cpp_TypeInfo_var);
 		TourStep__ctor_m4909E1489C2A61050216A2C292E432E1CCB81679(L_443, NULL);
@@ -28581,7 +28733,7 @@ IL_104a:
 
 IL_10c4:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:915>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:928>
 		return;
 	}
 }
@@ -28611,7 +28763,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_RebuildStepDot
 	int32_t V_2 = 0;
 	Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* V_3 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:919>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:932>
 		List_1_tE6BB71ABF15905EFA2BE92C38A2716547AEADB19* L_0 = __this->___stepDots;
 		NullCheck(L_0);
 		Enumerator_t15AF13FA75565F9629796CC258747D11849767F6 L_1;
@@ -28636,11 +28788,11 @@ FINALLY_0035:
 
 IL_000e_1:
 			{
-				//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:919>
+				//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:932>
 				Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_2;
 				L_2 = Enumerator_get_Current_mC846CF3F39E06E087C213979336CCD0B7CEC2912_inline((&V_0), Enumerator_get_Current_mC846CF3F39E06E087C213979336CCD0B7CEC2912_RuntimeMethod_var);
 				V_1 = L_2;
-				//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:920>
+				//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:933>
 				Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_3 = V_1;
 				il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 				bool L_4;
@@ -28651,7 +28803,7 @@ IL_000e_1:
 				}
 			}
 			{
-				//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:920>
+				//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:933>
 				Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_5 = V_1;
 				NullCheck(L_5);
 				GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_6;
@@ -28662,7 +28814,7 @@ IL_000e_1:
 
 IL_002a_1:
 			{
-				//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:919>
+				//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:932>
 				bool L_7;
 				L_7 = Enumerator_MoveNext_mEBF1AD15094FDCFB5E08A44EA323DA7A924C782C((&V_0), Enumerator_MoveNext_mEBF1AD15094FDCFB5E08A44EA323DA7A924C782C_RuntimeMethod_var);
 				if (L_7)
@@ -28682,18 +28834,18 @@ IL_002a_1:
 
 IL_0043:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:921>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:934>
 		List_1_tE6BB71ABF15905EFA2BE92C38A2716547AEADB19* L_8 = __this->___stepDots;
 		NullCheck(L_8);
 		List_1_Clear_m14A218880BA483B4CA1462CB44A852582C1E953A_inline(L_8, List_1_Clear_m14A218880BA483B4CA1462CB44A852582C1E953A_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:923>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:936>
 		V_2 = 0;
 		goto IL_00cf;
 	}
 
 IL_0052:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:925>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:938>
 		String_t* L_9;
 		L_9 = Int32_ToString_m030E01C24E294D6762FB0B6F37CB541581F55CA5((&V_2), NULL);
 		String_t* L_10;
@@ -28711,7 +28863,7 @@ IL_0052:
 		il2cpp_codegen_runtime_class_init_inline(InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8_il2cpp_TypeInfo_var);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_16;
 		L_16 = InteractiveSpotlightGuide_CreateRect_mA00A20058C995ED109C1F8BC6F0A22774EB8DEFE(L_10, L_11, L_12, L_13, L_14, L_15, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:926>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:939>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_17 = L_16;
 		NullCheck(L_17);
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_18;
@@ -28721,33 +28873,33 @@ IL_0052:
 		Vector2__ctor_m9525B79969AFFE3254B303A40997A56DEEB6F548_inline((&L_19), (6.0f), (6.0f), NULL);
 		NullCheck(L_18);
 		RectTransform_set_sizeDelta_mC9A980EA6036E6725EF24CEDF3EE80A9B2B50EE5(L_18, L_19, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:927>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:940>
 		NullCheck(L_17);
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_20;
 		L_20 = GameObject_AddComponent_TisImage_tBC1D03F63BF71132E9A5E472B8742F172A011E7E_mA327C9E1CA12BC531D587E7567F2067B96E6B6A0(L_17, GameObject_AddComponent_TisImage_tBC1D03F63BF71132E9A5E472B8742F172A011E7E_mA327C9E1CA12BC531D587E7567F2067B96E6B6A0_RuntimeMethod_var);
 		V_3 = L_20;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:928>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:941>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_21 = V_3;
 		Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* L_22 = __this->___circleSprite;
 		NullCheck(L_21);
 		Image_set_sprite_mC0C248340BA27AAEE56855A3FAFA0D8CA12956DE(L_21, L_22, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:929>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:942>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_23 = V_3;
 		NullCheck(L_23);
 		VirtualActionInvoker1< bool >::Invoke(25, L_23, (bool)0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:930>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:943>
 		List_1_tE6BB71ABF15905EFA2BE92C38A2716547AEADB19* L_24 = __this->___stepDots;
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_25 = V_3;
 		NullCheck(L_24);
 		List_1_Add_m30797A03C735FCE9FC1DF0606BA53A04ED3E519A_inline(L_24, L_25, List_1_Add_m30797A03C735FCE9FC1DF0606BA53A04ED3E519A_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:923>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:936>
 		int32_t L_26 = V_2;
 		V_2 = ((int32_t)il2cpp_codegen_add(L_26, 1));
 	}
 
 IL_00cf:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:923>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:936>
 		int32_t L_27 = V_2;
 		List_1_t8391D3E1D26CF9832A7E9A31E2ABE59933C5E2B8* L_28 = __this->___steps;
 		NullCheck(L_28);
@@ -28759,7 +28911,7 @@ IL_00cf:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:932>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:945>
 		return;
 	}
 }
@@ -28814,7 +28966,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_ApplyStep_mED6
 	memset((&G_B21_0), 0, sizeof(G_B21_0));
 	Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* G_B21_1 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:936>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:949>
 		int32_t L_0 = ___0_index;
 		List_1_t8391D3E1D26CF9832A7E9A31E2ABE59933C5E2B8* L_1 = __this->___steps;
 		NullCheck(L_1);
@@ -28823,23 +28975,23 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_ApplyStep_mED6
 		int32_t L_3;
 		L_3 = Mathf_Clamp_m4DC36EEFDBE5F07C16249DA568023C5ECCFF0E7B_inline(L_0, 0, ((int32_t)il2cpp_codegen_subtract(L_2, 1)), NULL);
 		__this->___currentStepIndex = L_3;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:937>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:950>
 		List_1_t8391D3E1D26CF9832A7E9A31E2ABE59933C5E2B8* L_4 = __this->___steps;
 		int32_t L_5 = __this->___currentStepIndex;
 		NullCheck(L_4);
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_6;
 		L_6 = List_1_get_Item_m660904E2A9F90EFDFEBFC759C78B4F0735282F16(L_4, L_5, List_1_get_Item_m660904E2A9F90EFDFEBFC759C78B4F0735282F16_RuntimeMethod_var);
 		V_0 = L_6;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:938>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:951>
 		il2cpp_codegen_runtime_class_init_inline(NativeBridge_t136DD5FBDFE3F0B6A2120ACF6A46008BAC1971C2_il2cpp_TypeInfo_var);
 		bool L_7;
 		L_7 = NativeBridge_get_IsIndonesian_m66C8B847419687192826B0CDEAF3579AD4F4A248(NULL);
 		V_1 = L_7;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:939>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:952>
 		__this->___stepCompletedFeedback = (bool)0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:940>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:953>
 		__this->___autoAdvanceTimer = (0.0f);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:943>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:956>
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_8 = V_0;
 		NullCheck(L_8);
 		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_9 = L_8->___onEnter;
@@ -28863,17 +29015,17 @@ IL_0050:
 
 IL_0055:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:946>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:959>
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_11 = V_0;
 		NullCheck(L_11);
 		bool L_12 = L_11->___allowWorldInteraction;
 		((GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0_StaticFields*)il2cpp_codegen_static_fields_for(GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0_il2cpp_TypeInfo_var))->___ExternalCameraLock = (bool)((((int32_t)L_12) == ((int32_t)0))? 1 : 0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:947>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:960>
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_13 = V_0;
 		NullCheck(L_13);
 		bool L_14 = L_13->___allowWorldInteraction;
 		((PlayInput_t9C737200A759E48DE195FD1519C7FE5C55170C1B_StaticFields*)il2cpp_codegen_static_fields_for(PlayInput_t9C737200A759E48DE195FD1519C7FE5C55170C1B_il2cpp_TypeInfo_var))->___Blocked = (bool)((((int32_t)L_14) == ((int32_t)0))? 1 : 0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:949>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:962>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_15 = __this->___stepBadgeText;
 		int32_t L_16 = __this->___currentStepIndex;
 		int32_t L_17 = ((int32_t)il2cpp_codegen_add(L_16, 1));
@@ -28888,7 +29040,7 @@ IL_0055:
 		L_23 = String_Format_mFB7DA489BD99F4670881FF50EC017BFB0A5C0987(_stringLiteral7ACA34FD81900767B6FAD748BAAEF3F03C87EF79, L_18, L_22, NULL);
 		NullCheck(L_15);
 		VirtualActionInvoker1< String_t* >::Invoke(66, L_15, L_23);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:950>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:963>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_24 = __this->___titleText;
 		bool L_25 = V_1;
 		if (L_25)
@@ -28920,7 +29072,7 @@ IL_00ba:
 	{
 		NullCheck(G_B6_1);
 		VirtualActionInvoker1< String_t* >::Invoke(66, G_B6_1, G_B6_0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:951>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:964>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_30 = __this->___descText;
 		bool L_31 = V_1;
 		if (L_31)
@@ -28952,11 +29104,11 @@ IL_00d6:
 	{
 		NullCheck(G_B9_1);
 		VirtualActionInvoker1< String_t* >::Invoke(66, G_B9_1, G_B9_0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:954>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:967>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_36 = __this->___hintPillObj;
 		NullCheck(L_36);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_36, (bool)0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:956>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:969>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_37 = __this->___prevBtn;
 		NullCheck(L_37);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_38;
@@ -28964,16 +29116,16 @@ IL_00d6:
 		int32_t L_39 = __this->___currentStepIndex;
 		NullCheck(L_38);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_38, (bool)((((int32_t)L_39) > ((int32_t)0))? 1 : 0), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:957>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:970>
 		int32_t L_40 = __this->___currentStepIndex;
 		List_1_t8391D3E1D26CF9832A7E9A31E2ABE59933C5E2B8* L_41 = __this->___steps;
 		NullCheck(L_41);
 		int32_t L_42;
 		L_42 = List_1_get_Count_m47F959AC83B4A76114C08D4361291C72D01AB3CB_inline(L_41, List_1_get_Count_m47F959AC83B4A76114C08D4361291C72D01AB3CB_RuntimeMethod_var);
 		V_2 = (bool)((((int32_t)L_40) == ((int32_t)((int32_t)il2cpp_codegen_subtract(L_42, 1))))? 1 : 0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:958>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:959>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:960>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:971>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:972>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:973>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_43 = __this->___nextBtnLabel;
 		bool L_44 = V_2;
 		if (L_44)
@@ -29031,14 +29183,14 @@ IL_013f:
 	{
 		NullCheck(G_B16_1);
 		VirtualActionInvoker1< String_t* >::Invoke(66, G_B16_1, G_B16_0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:962>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:975>
 		V_3 = 0;
 		goto IL_0187;
 	}
 
 IL_0148:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:964>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:977>
 		List_1_tE6BB71ABF15905EFA2BE92C38A2716547AEADB19* L_47 = __this->___stepDots;
 		int32_t L_48 = V_3;
 		NullCheck(L_47);
@@ -29053,7 +29205,7 @@ IL_0148:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:965>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:978>
 		List_1_tE6BB71ABF15905EFA2BE92C38A2716547AEADB19* L_51 = __this->___stepDots;
 		int32_t L_52 = V_3;
 		NullCheck(L_51);
@@ -29091,14 +29243,14 @@ IL_017e:
 
 IL_0183:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:962>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:975>
 		int32_t L_58 = V_3;
 		V_3 = ((int32_t)il2cpp_codegen_add(L_58, 1));
 	}
 
 IL_0187:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:962>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:975>
 		int32_t L_59 = V_3;
 		List_1_tE6BB71ABF15905EFA2BE92C38A2716547AEADB19* L_60 = __this->___stepDots;
 		NullCheck(L_60);
@@ -29110,7 +29262,7 @@ IL_0187:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:968>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:981>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_62 = __this->___gestureDotRt;
 		NullCheck(L_62);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_63;
@@ -29120,12 +29272,12 @@ IL_0187:
 		int32_t L_65 = L_64->___gesture;
 		NullCheck(L_63);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_63, (bool)((!(((uint32_t)L_65) <= ((uint32_t)0)))? 1 : 0), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:970>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:983>
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_66 = V_0;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7* L_67 = (Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7*)(&__this->___targetSpotMin);
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7* L_68 = (Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7*)(&__this->___targetSpotMax);
 		InteractiveSpotlightGuide_ComputeTargetRectInCanvas_mF9D95DB56C9D5A3AB587EE54421DB000E9094C7A(__this, L_66, L_67, L_68, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:971>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:984>
 		bool L_69 = __this->___spotInitialized;
 		if (L_69)
 		{
@@ -29133,27 +29285,27 @@ IL_0187:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:973>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:986>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_70 = __this->___targetSpotMin;
 		__this->___curSpotMin = L_70;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:974>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:987>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_71 = __this->___targetSpotMax;
 		__this->___curSpotMax = L_71;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:975>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:988>
 		__this->___spotInitialized = (bool)1;
 	}
 
 IL_01e8:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:978>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:991>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_72 = __this->___tooltipRt;
 		il2cpp_codegen_runtime_class_init_inline(LayoutRebuilder_tD2269CCD93BD5A8C4A92188C66E212B976FA6564_il2cpp_TypeInfo_var);
 		LayoutRebuilder_ForceRebuildLayoutImmediate_mCCA094579654469919EFA4B5AA5D9AF93CD67B4A(L_72, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:979>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:992>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_73 = __this->___curSpotMin;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_74 = __this->___curSpotMax;
 		InteractiveSpotlightGuide_ApplyCutoutAndTooltip_m1CC97AF43CE3BD393EFCD811AE118C20D849CFA0(__this, L_73, L_74, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:980>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:993>
 		return;
 	}
 }
@@ -29181,7 +29333,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_Update_m8A1E77
 	String_t* G_B15_0 = NULL;
 	TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* G_B15_1 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:984>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:997>
 		bool L_0 = __this->___built;
 		if (L_0)
 		{
@@ -29189,19 +29341,19 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_Update_m8A1E77
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:984>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:997>
 		return;
 	}
 
 IL_0009:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:986>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:999>
 		int32_t L_1;
 		L_1 = Screen_get_width_mF608FF3252213E7EFA1F0D2F744C28110E9E5AC9(NULL);
 		int32_t L_2;
 		L_2 = Screen_get_height_m01A3102DE71EE1FBEA51D09D6B0261CF864FE8F9(NULL);
 		V_0 = (bool)((((int32_t)L_1) > ((int32_t)L_2))? 1 : 0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:987>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1000>
 		bool L_3 = V_0;
 		bool L_4 = __this->___lastLandscape;
 		if ((((int32_t)L_3) == ((int32_t)L_4)))
@@ -29210,10 +29362,10 @@ IL_0009:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:989>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1002>
 		bool L_5 = V_0;
 		__this->___lastLandscape = L_5;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:990>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1003>
 		bool L_6 = __this->___guideRunning;
 		if (!L_6)
 		{
@@ -29221,15 +29373,15 @@ IL_0009:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:992>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1005>
 		InteractiveSpotlightGuide_StartTour_m0EAB793418862D67F125217A96FEFF1B80ACC43E(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:993>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1006>
 		return;
 	}
 
 IL_0035:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:997>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1010>
 		bool L_7 = __this->___guideRunning;
 		if (L_7)
 		{
@@ -29237,13 +29389,13 @@ IL_0035:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:997>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1010>
 		return;
 	}
 
 IL_003e:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:999>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1012>
 		bool L_8;
 		L_8 = Input_GetKeyDown_mB237DEA6244132670D38990BAB77D813FBB028D2(((int32_t)27), NULL);
 		if (!L_8)
@@ -29252,22 +29404,22 @@ IL_003e:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1001>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1014>
 		InteractiveSpotlightGuide_StopTour_mB425D78E8D67C0D33C411A3E33275E65611344CC(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1002>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1015>
 		return;
 	}
 
 IL_004e:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1005>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1018>
 		List_1_t8391D3E1D26CF9832A7E9A31E2ABE59933C5E2B8* L_9 = __this->___steps;
 		int32_t L_10 = __this->___currentStepIndex;
 		NullCheck(L_9);
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_11;
 		L_11 = List_1_get_Item_m660904E2A9F90EFDFEBFC759C78B4F0735282F16(L_9, L_10, List_1_get_Item_m660904E2A9F90EFDFEBFC759C78B4F0735282F16_RuntimeMethod_var);
 		V_1 = L_11;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1008>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1021>
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_12 = V_1;
 		NullCheck(L_12);
 		bool L_13 = L_12->___autoAdvanceOnJoystick;
@@ -29295,20 +29447,20 @@ IL_004e:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1010>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1023>
 		__this->___stepCompletedFeedback = (bool)1;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1011>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1024>
 		__this->___autoAdvanceTimer = (0.649999976f);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1012>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1025>
 		il2cpp_codegen_runtime_class_init_inline(NativeBridge_t136DD5FBDFE3F0B6A2120ACF6A46008BAC1971C2_il2cpp_TypeInfo_var);
 		bool L_17;
 		L_17 = NativeBridge_get_IsIndonesian_m66C8B847419687192826B0CDEAF3579AD4F4A248(NULL);
 		V_4 = L_17;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1013>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1026>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_18 = __this->___hintPillObj;
 		NullCheck(L_18);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_18, (bool)1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1014>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1027>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_19 = __this->___hintText;
 		bool L_20 = V_4;
 		if (L_20)
@@ -29334,7 +29486,7 @@ IL_00bf:
 	{
 		NullCheck(G_B15_1);
 		VirtualActionInvoker1< String_t* >::Invoke(66, G_B15_1, G_B15_0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1015>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1028>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_21 = __this->___hintText;
 		il2cpp_codegen_runtime_class_init_inline(InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8_il2cpp_TypeInfo_var);
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_22 = ((InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8_StaticFields*)il2cpp_codegen_static_fields_for(InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8_il2cpp_TypeInfo_var))->___AccentGreen;
@@ -29344,7 +29496,7 @@ IL_00bf:
 
 IL_00d4:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1017>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1030>
 		bool L_23 = __this->___stepCompletedFeedback;
 		if (!L_23)
 		{
@@ -29352,12 +29504,12 @@ IL_00d4:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1019>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1032>
 		float L_24 = __this->___autoAdvanceTimer;
 		float L_25;
 		L_25 = Time_get_unscaledDeltaTime_mF057EECA857E5C0F90A3F910D26D3EE59F27C4B5(NULL);
 		__this->___autoAdvanceTimer = ((float)il2cpp_codegen_subtract(L_24, L_25));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1020>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1033>
 		float L_26 = __this->___autoAdvanceTimer;
 		if ((!(((float)L_26) <= ((float)(0.0f)))))
 		{
@@ -29365,47 +29517,47 @@ IL_00d4:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1022>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1035>
 		InteractiveSpotlightGuide_NextStep_m99F45BDC407A35F8F88187DC42A0B3A993D8CC75(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1023>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1036>
 		return;
 	}
 
 IL_0102:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1027>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1040>
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_27 = V_1;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7* L_28 = (Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7*)(&__this->___targetSpotMin);
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7* L_29 = (Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7*)(&__this->___targetSpotMax);
 		InteractiveSpotlightGuide_ComputeTargetRectInCanvas_mF9D95DB56C9D5A3AB587EE54421DB000E9094C7A(__this, L_27, L_28, L_29, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1028>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1041>
 		float L_30;
 		L_30 = Time_get_unscaledDeltaTime_mF057EECA857E5C0F90A3F910D26D3EE59F27C4B5(NULL);
 		float L_31;
 		L_31 = expf(((float)il2cpp_codegen_multiply((-12.0f), L_30)));
 		V_2 = ((float)il2cpp_codegen_subtract((1.0f), L_31));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1029>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1042>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_32 = __this->___curSpotMin;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_33 = __this->___targetSpotMin;
 		float L_34 = V_2;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_35;
 		L_35 = Vector2_Lerp_m1A36103F7967F653A929556E26E6D052C298C00C_inline(L_32, L_33, L_34, NULL);
 		__this->___curSpotMin = L_35;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1030>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1043>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_36 = __this->___curSpotMax;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_37 = __this->___targetSpotMax;
 		float L_38 = V_2;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_39;
 		L_39 = Vector2_Lerp_m1A36103F7967F653A929556E26E6D052C298C00C_inline(L_36, L_37, L_38, NULL);
 		__this->___curSpotMax = L_39;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1032>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1045>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_40 = __this->___curSpotMin;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_41 = __this->___curSpotMax;
 		InteractiveSpotlightGuide_ApplyCutoutAndTooltip_m1CC97AF43CE3BD393EFCD811AE118C20D849CFA0(__this, L_40, L_41, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1033>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1046>
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_42 = V_1;
 		InteractiveSpotlightGuide_AnimateSpotlightAndGesture_m6D994508DF2CCAEEC17AABBED216D8BCA63DD076(__this, L_42, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1034>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1047>
 		return;
 	}
 }
@@ -29439,7 +29591,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_ComputeTargetR
 	Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D G_B12_0;
 	memset((&G_B12_0), 0, sizeof(G_B12_0));
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1038>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1051>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_0 = __this->___canvasRt;
 		NullCheck(L_0);
 		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_1;
@@ -29451,7 +29603,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_ComputeTargetR
 		float L_3;
 		L_3 = Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline((1.0f), L_2, NULL);
 		V_0 = L_3;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1039>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1052>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_4 = __this->___canvasRt;
 		NullCheck(L_4);
 		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_5;
@@ -29462,7 +29614,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_ComputeTargetR
 		float L_7;
 		L_7 = Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline((1.0f), L_6, NULL);
 		V_1 = L_7;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1041>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1054>
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_8 = ___0_step;
 		NullCheck(L_8);
 		Func_1_t708286BE3AAC130286F76FF303780A49EB14AEDA* L_9 = L_8->___targetRectGetter;
@@ -29490,7 +29642,7 @@ IL_0047:
 IL_0052:
 	{
 		V_2 = G_B3_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1042>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1055>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_13 = V_2;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_14;
@@ -29514,30 +29666,30 @@ IL_0052:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1044>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1057>
 		Vector3U5BU5D_tFF1859CCE176131B909E2044F76443064254679C* L_18 = (Vector3U5BU5D_tFF1859CCE176131B909E2044F76443064254679C*)(Vector3U5BU5D_tFF1859CCE176131B909E2044F76443064254679C*)SZArrayNew(Vector3U5BU5D_tFF1859CCE176131B909E2044F76443064254679C_il2cpp_TypeInfo_var, (uint32_t)4);
 		V_4 = L_18;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1045>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1058>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_19 = V_2;
 		Vector3U5BU5D_tFF1859CCE176131B909E2044F76443064254679C* L_20 = V_4;
 		NullCheck(L_19);
 		RectTransform_GetWorldCorners_m6E15303C3B065B2F65E0A7F0E0217695564C2E09(L_19, L_20, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1046>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1059>
 		V_5 = ((std::numeric_limits<float>::max)());
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1046>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1059>
 		V_6 = ((std::numeric_limits<float>::max)());
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1047>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1060>
 		V_7 = (-(std::numeric_limits<float>::max)());
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1047>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1060>
 		V_8 = (-(std::numeric_limits<float>::max)());
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1048>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1061>
 		V_11 = 0;
 		goto IL_0102;
 	}
 
 IL_00a0:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1050>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1063>
 		float L_21 = V_5;
 		Vector3U5BU5D_tFF1859CCE176131B909E2044F76443064254679C* L_22 = V_4;
 		int32_t L_23 = V_11;
@@ -29546,7 +29698,7 @@ IL_00a0:
 		float L_25;
 		L_25 = Mathf_Min_m747CA71A9483CDB394B13BD0AD048EE17E48FFE4_inline(L_21, L_24, NULL);
 		V_5 = L_25;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1051>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1064>
 		float L_26 = V_6;
 		Vector3U5BU5D_tFF1859CCE176131B909E2044F76443064254679C* L_27 = V_4;
 		int32_t L_28 = V_11;
@@ -29555,7 +29707,7 @@ IL_00a0:
 		float L_30;
 		L_30 = Mathf_Min_m747CA71A9483CDB394B13BD0AD048EE17E48FFE4_inline(L_26, L_29, NULL);
 		V_6 = L_30;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1052>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1065>
 		float L_31 = V_7;
 		Vector3U5BU5D_tFF1859CCE176131B909E2044F76443064254679C* L_32 = V_4;
 		int32_t L_33 = V_11;
@@ -29564,7 +29716,7 @@ IL_00a0:
 		float L_35;
 		L_35 = Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline(L_31, L_34, NULL);
 		V_7 = L_35;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1053>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1066>
 		float L_36 = V_8;
 		Vector3U5BU5D_tFF1859CCE176131B909E2044F76443064254679C* L_37 = V_4;
 		int32_t L_38 = V_11;
@@ -29573,14 +29725,14 @@ IL_00a0:
 		float L_40;
 		L_40 = Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline(L_36, L_39, NULL);
 		V_8 = L_40;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1048>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1061>
 		int32_t L_41 = V_11;
 		V_11 = ((int32_t)il2cpp_codegen_add(L_41, 1));
 	}
 
 IL_0102:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1048>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1061>
 		int32_t L_42 = V_11;
 		if ((((int32_t)L_42) < ((int32_t)4)))
 		{
@@ -29588,19 +29740,19 @@ IL_0102:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1056>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1069>
 		int32_t L_43;
 		L_43 = Screen_get_width_mF608FF3252213E7EFA1F0D2F744C28110E9E5AC9(NULL);
 		float L_44;
 		L_44 = Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline((1.0f), ((float)L_43), NULL);
 		V_9 = L_44;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1057>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1070>
 		int32_t L_45;
 		L_45 = Screen_get_height_m01A3102DE71EE1FBEA51D09D6B0261CF864FE8F9(NULL);
 		float L_46;
 		L_46 = Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline((1.0f), ((float)L_45), NULL);
 		V_10 = L_46;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1058>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1071>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7* L_47 = ___1_minOut;
 		float L_48 = V_5;
 		float L_49 = V_9;
@@ -29618,7 +29770,7 @@ IL_0102:
 		memset((&L_58), 0, sizeof(L_58));
 		Vector2__ctor_m9525B79969AFFE3254B303A40997A56DEEB6F548_inline((&L_58), ((float)il2cpp_codegen_subtract(((float)il2cpp_codegen_multiply(((float)(L_48/L_49)), L_50)), L_52)), ((float)il2cpp_codegen_subtract(((float)il2cpp_codegen_multiply(((float)(L_53/L_54)), L_55)), L_57)), NULL);
 		*(Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7*)L_47 = L_58;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1059>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1072>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7* L_59 = ___2_maxOut;
 		float L_60 = V_7;
 		float L_61 = V_9;
@@ -29641,7 +29793,7 @@ IL_0102:
 
 IL_017b:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1063>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1076>
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_71 = ___0_step;
 		NullCheck(L_71);
 		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D* L_72 = (Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D*)(&L_71->___normalizedRect);
@@ -29672,7 +29824,7 @@ IL_01a8:
 IL_01ae:
 	{
 		V_12 = G_B12_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1064>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1077>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7* L_77 = ___1_minOut;
 		il2cpp_codegen_runtime_class_init_inline(Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D_il2cpp_TypeInfo_var);
 		float L_78;
@@ -29685,7 +29837,7 @@ IL_01ae:
 		memset((&L_82), 0, sizeof(L_82));
 		Vector2__ctor_m9525B79969AFFE3254B303A40997A56DEEB6F548_inline((&L_82), ((float)il2cpp_codegen_multiply(L_78, L_79)), ((float)il2cpp_codegen_multiply(L_80, L_81)), NULL);
 		*(Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7*)L_77 = L_82;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1065>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1078>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7* L_83 = ___2_maxOut;
 		float L_84;
 		L_84 = Rect_get_xMax_m2339C7D2FCDA98A9B007F815F6E2059BA6BE425F_inline((&V_12), NULL);
@@ -29701,7 +29853,7 @@ IL_01ae:
 
 IL_01ea:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1068>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1081>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7* L_89 = ___1_minOut;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7* L_90 = ___1_minOut;
 		float L_91 = L_90->___x;
@@ -29709,7 +29861,7 @@ IL_01ea:
 		float L_93;
 		L_93 = Mathf_Clamp_mEB9AEA827D27D20FCC787F7375156AF46BB12BBF_inline(L_91, (0.0f), L_92, NULL);
 		L_89->___x = L_93;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1069>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1082>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7* L_94 = ___1_minOut;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7* L_95 = ___1_minOut;
 		float L_96 = L_95->___y;
@@ -29717,7 +29869,7 @@ IL_01ea:
 		float L_98;
 		L_98 = Mathf_Clamp_mEB9AEA827D27D20FCC787F7375156AF46BB12BBF_inline(L_96, (0.0f), L_97, NULL);
 		L_94->___y = L_98;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1070>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1083>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7* L_99 = ___2_maxOut;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7* L_100 = ___2_maxOut;
 		float L_101 = L_100->___x;
@@ -29727,7 +29879,7 @@ IL_01ea:
 		float L_105;
 		L_105 = Mathf_Clamp_mEB9AEA827D27D20FCC787F7375156AF46BB12BBF_inline(L_101, ((float)il2cpp_codegen_add(L_103, (20.0f))), L_104, NULL);
 		L_99->___x = L_105;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1071>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1084>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7* L_106 = ___2_maxOut;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7* L_107 = ___2_maxOut;
 		float L_108 = L_107->___y;
@@ -29737,7 +29889,7 @@ IL_01ea:
 		float L_112;
 		L_112 = Mathf_Clamp_mEB9AEA827D27D20FCC787F7375156AF46BB12BBF_inline(L_108, ((float)il2cpp_codegen_add(L_110, (20.0f))), L_111, NULL);
 		L_106->___y = L_112;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1072>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1085>
 		return;
 	}
 }
@@ -29772,7 +29924,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_ApplyCutoutAnd
 	int32_t G_B3_1 = 0;
 	float G_B10_0 = 0.0f;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1076>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1089>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_0 = __this->___canvasRt;
 		NullCheck(L_0);
 		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_1;
@@ -29784,7 +29936,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_ApplyCutoutAnd
 		float L_3;
 		L_3 = Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline((1.0f), L_2, NULL);
 		V_0 = L_3;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1077>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1090>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_4 = __this->___canvasRt;
 		NullCheck(L_4);
 		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_5;
@@ -29795,7 +29947,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_ApplyCutoutAnd
 		float L_7;
 		L_7 = Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline((1.0f), L_6, NULL);
 		V_1 = L_7;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1079>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1092>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_8 = __this->___dimTop;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_9 = ___1_max;
 		float L_10 = L_9.___y;
@@ -29805,13 +29957,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_ApplyCutoutAnd
 		float L_14 = L_13.___y;
 		il2cpp_codegen_runtime_class_init_inline(InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8_il2cpp_TypeInfo_var);
 		InteractiveSpotlightGuide_SetRectBL_mD85B4D8011BEFBAF5B7294E4479907B20BC50CFA(L_8, (0.0f), L_10, L_11, ((float)il2cpp_codegen_subtract(L_12, L_14)), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1080>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1093>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_15 = __this->___dimBottom;
 		float L_16 = V_0;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_17 = ___0_min;
 		float L_18 = L_17.___y;
 		InteractiveSpotlightGuide_SetRectBL_mD85B4D8011BEFBAF5B7294E4479907B20BC50CFA(L_15, (0.0f), (0.0f), L_16, L_18, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1081>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1094>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_19 = __this->___dimLeft;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_20 = ___0_min;
 		float L_21 = L_20.___y;
@@ -29822,7 +29974,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_ApplyCutoutAnd
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_26 = ___0_min;
 		float L_27 = L_26.___y;
 		InteractiveSpotlightGuide_SetRectBL_mD85B4D8011BEFBAF5B7294E4479907B20BC50CFA(L_19, (0.0f), L_21, L_23, ((float)il2cpp_codegen_subtract(L_25, L_27)), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1082>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1095>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_28 = __this->___dimRight;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_29 = ___1_max;
 		float L_30 = L_29.___x;
@@ -29836,7 +29988,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_ApplyCutoutAnd
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_38 = ___0_min;
 		float L_39 = L_38.___y;
 		InteractiveSpotlightGuide_SetRectBL_mD85B4D8011BEFBAF5B7294E4479907B20BC50CFA(L_28, L_30, L_32, ((float)il2cpp_codegen_subtract(L_33, L_35)), ((float)il2cpp_codegen_subtract(L_37, L_39)), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1084>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1097>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_40 = ___0_min;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_41 = ___1_max;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_42;
@@ -29844,7 +29996,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_ApplyCutoutAnd
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_43;
 		L_43 = Vector2_op_Multiply_m2D984B613020089BF5165BA4CA10988E2DC771FE_inline(L_42, (0.5f), NULL);
 		V_2 = L_43;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1085>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1098>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_44 = ___1_max;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_45 = ___0_min;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_46;
@@ -29855,22 +30007,22 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_ApplyCutoutAnd
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_48;
 		L_48 = Vector2_op_Addition_m8136742CE6EE33BA4EB81C5F584678455917D2AE_inline(L_46, L_47, NULL);
 		V_3 = L_48;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1086>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1099>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_49 = __this->___spotlightRingRt;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_50 = V_2;
 		NullCheck(L_49);
 		RectTransform_set_anchoredPosition_mF903ACE04F6959B1CD67E2B94FABC0263068F965(L_49, L_50, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1087>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1100>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_51 = __this->___spotlightRingRt;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_52 = V_3;
 		NullCheck(L_51);
 		RectTransform_set_sizeDelta_mC9A980EA6036E6725EF24CEDF3EE80A9B2B50EE5(L_51, L_52, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1089>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1102>
 		float L_53 = V_0;
 		float L_54;
 		L_54 = Mathf_Min_m747CA71A9483CDB394B13BD0AD048EE17E48FFE4_inline((318.0f), ((float)il2cpp_codegen_subtract(L_53, (28.0f))), NULL);
 		V_4 = L_54;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1090>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1103>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_55 = __this->___tooltipRt;
 		float L_56 = V_4;
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_57 = __this->___tooltipRt;
@@ -29883,7 +30035,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_ApplyCutoutAnd
 		Vector2__ctor_m9525B79969AFFE3254B303A40997A56DEEB6F548_inline((&L_60), L_56, L_59, NULL);
 		NullCheck(L_55);
 		RectTransform_set_sizeDelta_mC9A980EA6036E6725EF24CEDF3EE80A9B2B50EE5(L_55, L_60, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1091>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1104>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_61 = __this->___tooltipRt;
 		NullCheck(L_61);
 		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_62;
@@ -29894,12 +30046,12 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_ApplyCutoutAnd
 		float L_64;
 		L_64 = Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline((155.0f), L_63, NULL);
 		V_5 = L_64;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1096>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1109>
 		int32_t L_65;
 		L_65 = Screen_get_width_mF608FF3252213E7EFA1F0D2F744C28110E9E5AC9(NULL);
 		int32_t L_66;
 		L_66 = Screen_get_height_m01A3102DE71EE1FBEA51D09D6B0261CF864FE8F9(NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1097>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1110>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_67 = ___1_max;
 		float L_68 = L_67.___x;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_69 = ___0_min;
@@ -29930,7 +30082,7 @@ IL_019c:
 IL_019d:
 	{
 		V_8 = (bool)G_B3_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1099>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1112>
 		if (!G_B3_1)
 		{
 			goto IL_0236;
@@ -29964,9 +30116,9 @@ IL_019d:
 
 IL_01c9:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1101>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1102>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1103>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1114>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1115>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1116>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_82 = V_2;
 		float L_83 = L_82.___x;
 		float L_84 = V_0;
@@ -29994,7 +30146,7 @@ IL_01ef:
 IL_0204:
 	{
 		V_6 = G_B10_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1104>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1117>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_91 = V_2;
 		float L_92 = L_91.___y;
 		float L_93 = V_5;
@@ -30008,7 +30160,7 @@ IL_0204:
 
 IL_0236:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1108>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1121>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_97 = V_2;
 		float L_98 = L_97.___x;
 		float L_99 = V_4;
@@ -30017,18 +30169,18 @@ IL_0236:
 		float L_102;
 		L_102 = Mathf_Clamp_mEB9AEA827D27D20FCC787F7375156AF46BB12BBF_inline(L_98, ((float)il2cpp_codegen_add((14.0f), ((float)il2cpp_codegen_multiply(L_99, (0.5f))))), ((float)il2cpp_codegen_subtract(((float)il2cpp_codegen_subtract(L_100, (14.0f))), ((float)il2cpp_codegen_multiply(L_101, (0.5f))))), NULL);
 		V_6 = L_102;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1109>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1122>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_103 = ___0_min;
 		float L_104 = L_103.___y;
 		float L_105 = V_5;
 		V_10 = (bool)((((int32_t)((!(((float)((float)il2cpp_codegen_subtract(((float)il2cpp_codegen_subtract(L_104, (14.0f))), L_105))) >= ((float)(14.0f))))? 1 : 0)) == ((int32_t)0))? 1 : 0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1110>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1123>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_106 = ___1_max;
 		float L_107 = L_106.___y;
 		float L_108 = V_5;
 		float L_109 = V_1;
 		V_11 = (bool)((((int32_t)((!(((float)((float)il2cpp_codegen_add(((float)il2cpp_codegen_add(L_107, (14.0f))), L_108))) <= ((float)((float)il2cpp_codegen_subtract(L_109, (14.0f))))))? 1 : 0)) == ((int32_t)0))? 1 : 0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1112>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1125>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_110 = V_2;
 		float L_111 = L_110.___y;
 		float L_112 = V_1;
@@ -30039,7 +30191,7 @@ IL_0236:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1113>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1126>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_114 = ___0_min;
 		float L_115 = L_114.___y;
 		float L_116 = V_5;
@@ -30049,7 +30201,7 @@ IL_0236:
 
 IL_02c6:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1114>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1127>
 		bool L_117 = V_11;
 		if (!L_117)
 		{
@@ -30057,7 +30209,7 @@ IL_02c6:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1115>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1128>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_118 = ___1_max;
 		float L_119 = L_118.___y;
 		float L_120 = V_5;
@@ -30067,7 +30219,7 @@ IL_02c6:
 
 IL_02e3:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1116>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1129>
 		bool L_121 = V_10;
 		if (!L_121)
 		{
@@ -30075,7 +30227,7 @@ IL_02e3:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1117>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1130>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_122 = ___0_min;
 		float L_123 = L_122.___y;
 		float L_124 = V_5;
@@ -30085,14 +30237,14 @@ IL_02e3:
 
 IL_0300:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1119>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1132>
 		float L_125 = V_1;
 		V_7 = ((float)il2cpp_codegen_multiply(L_125, (0.5f)));
 	}
 
 IL_0309:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1122>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1135>
 		float L_126 = V_6;
 		float L_127 = V_4;
 		float L_128 = V_0;
@@ -30100,7 +30252,7 @@ IL_0309:
 		float L_130;
 		L_130 = Mathf_Clamp_mEB9AEA827D27D20FCC787F7375156AF46BB12BBF_inline(L_126, ((float)il2cpp_codegen_add((14.0f), ((float)il2cpp_codegen_multiply(L_127, (0.5f))))), ((float)il2cpp_codegen_subtract(((float)il2cpp_codegen_subtract(L_128, (14.0f))), ((float)il2cpp_codegen_multiply(L_129, (0.5f))))), NULL);
 		V_6 = L_130;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1123>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1136>
 		float L_131 = V_7;
 		float L_132 = V_5;
 		float L_133 = V_1;
@@ -30108,7 +30260,7 @@ IL_0309:
 		float L_135;
 		L_135 = Mathf_Clamp_mEB9AEA827D27D20FCC787F7375156AF46BB12BBF_inline(L_131, ((float)il2cpp_codegen_add((14.0f), ((float)il2cpp_codegen_multiply(L_132, (0.5f))))), ((float)il2cpp_codegen_subtract(((float)il2cpp_codegen_subtract(L_133, (14.0f))), ((float)il2cpp_codegen_multiply(L_134, (0.5f))))), NULL);
 		V_7 = L_135;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1124>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1137>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_136 = __this->___tooltipRt;
 		float L_137 = V_6;
 		float L_138 = V_7;
@@ -30117,7 +30269,7 @@ IL_0309:
 		Vector2__ctor_m9525B79969AFFE3254B303A40997A56DEEB6F548_inline((&L_139), L_137, L_138, NULL);
 		NullCheck(L_136);
 		RectTransform_set_anchoredPosition_mF903ACE04F6959B1CD67E2B94FABC0263068F965(L_136, L_139, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1125>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1138>
 		return;
 	}
 }
@@ -30150,13 +30302,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_AnimateSpotlig
 	memset((&G_B3_0), 0, sizeof(G_B3_0));
 	float G_B14_0 = 0.0f;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1129>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1142>
 		float L_0;
 		L_0 = Time_get_unscaledTime_mAF4040B858903E1325D1C65B8BF1AC61460B2503(NULL);
 		float L_1;
 		L_1 = sinf(((float)il2cpp_codegen_multiply(L_0, (5.19999981f))));
 		V_0 = ((float)il2cpp_codegen_add((1.0f), ((float)il2cpp_codegen_multiply(L_1, (0.0350000001f)))));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1130>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1143>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_2 = __this->___spotlightRingRt;
 		float L_3 = V_0;
 		float L_4 = V_0;
@@ -30165,7 +30317,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_AnimateSpotlig
 		Vector3__ctor_m376936E6B999EF1ECBE57D990A386303E2283DE0_inline((&L_5), L_3, L_4, (1.0f), NULL);
 		NullCheck(L_2);
 		Transform_set_localScale_mBA79E811BAF6C47B80FF76414C12B47B3CD03633(L_2, L_5, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1131>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1144>
 		bool L_6 = __this->___stepCompletedFeedback;
 		if (L_6)
 		{
@@ -30189,18 +30341,18 @@ IL_0043:
 IL_0048:
 	{
 		V_1 = G_B3_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1132>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1145>
 		float L_9;
 		L_9 = Time_get_unscaledTime_mAF4040B858903E1325D1C65B8BF1AC61460B2503(NULL);
 		float L_10;
 		L_10 = sinf(((float)il2cpp_codegen_multiply(L_9, (5.19999981f))));
 		(&V_1)->___a = ((float)il2cpp_codegen_add((0.779999971f), ((float)il2cpp_codegen_multiply(L_10, (0.219999999f)))));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1133>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1146>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_11 = __this->___spotlightRingImg;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_12 = V_1;
 		NullCheck(L_11);
 		VirtualActionInvoker1< Color_tD001788D726C3A7F1379BEED0260B9591F440C1F >::Invoke(23, L_11, L_12);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1135>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1148>
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_13 = ___0_step;
 		NullCheck(L_13);
 		int32_t L_14 = L_13->___gesture;
@@ -30225,13 +30377,13 @@ IL_0048:
 
 IL_0092:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1135>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1148>
 		return;
 	}
 
 IL_0093:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1137>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1150>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_18 = __this->___curSpotMin;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_19 = __this->___curSpotMax;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_20;
@@ -30239,13 +30391,13 @@ IL_0093:
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_21;
 		L_21 = Vector2_op_Multiply_m2D984B613020089BF5165BA4CA10988E2DC771FE_inline(L_20, (0.5f), NULL);
 		V_2 = L_21;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1138>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1151>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_22 = __this->___curSpotMax;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_23 = __this->___curSpotMin;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_24;
 		L_24 = Vector2_op_Subtraction_m44475FCDAD2DA2F98D78A6625EC2DCDFE8803837_inline(L_22, L_23, NULL);
 		V_3 = L_24;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1140>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1153>
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_25 = ___0_step;
 		NullCheck(L_25);
 		int32_t L_26 = L_25->___gesture;
@@ -30255,17 +30407,17 @@ IL_0093:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1142>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1155>
 		float L_27;
 		L_27 = Time_get_unscaledTime_mAF4040B858903E1325D1C65B8BF1AC61460B2503(NULL);
 		V_4 = ((float)il2cpp_codegen_multiply(L_27, (2.20000005f)));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1143>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1156>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_28 = V_3;
 		float L_29 = L_28.___x;
 		float L_30;
 		L_30 = Mathf_Min_m747CA71A9483CDB394B13BD0AD048EE17E48FFE4_inline((36.0f), ((float)il2cpp_codegen_multiply(L_29, (0.280000001f))), NULL);
 		V_5 = L_30;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1144>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1157>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_31 = __this->___gestureDotRt;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_32 = V_2;
 		float L_33 = V_4;
@@ -30282,13 +30434,13 @@ IL_0093:
 		L_39 = Vector2_op_Addition_m8136742CE6EE33BA4EB81C5F584678455917D2AE_inline(L_32, L_38, NULL);
 		NullCheck(L_31);
 		RectTransform_set_anchoredPosition_mF903ACE04F6959B1CD67E2B94FABC0263068F965(L_31, L_39, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1145>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1158>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_40 = __this->___gestureDotRt;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_41;
 		L_41 = Vector3_get_one_mC9B289F1E15C42C597180C9FE6FB492495B51D02_inline(NULL);
 		NullCheck(L_40);
 		Transform_set_localScale_mBA79E811BAF6C47B80FF76414C12B47B3CD03633(L_40, L_41, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1146>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1159>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_42 = __this->___gestureDotImg;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_43;
 		memset((&L_43), 0, sizeof(L_43));
@@ -30300,7 +30452,7 @@ IL_0093:
 
 IL_015a:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1148>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1161>
 		TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* L_44 = ___0_step;
 		NullCheck(L_44);
 		int32_t L_45 = L_44->___gesture;
@@ -30310,28 +30462,28 @@ IL_015a:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1151>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1164>
 		float L_46;
 		L_46 = Time_get_unscaledTime_mAF4040B858903E1325D1C65B8BF1AC61460B2503(NULL);
 		float L_47;
 		L_47 = Mathf_Repeat_m6F1560A163481BB311D685294E1B463C3E4EB3BA_inline(((float)il2cpp_codegen_multiply(L_46, (0.899999976f))), (1.0f), NULL);
 		V_6 = L_47;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1152>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1165>
 		float L_48 = V_6;
 		float L_49 = V_6;
 		float L_50 = V_6;
 		V_7 = ((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_multiply(L_48, L_49)), ((float)il2cpp_codegen_subtract((3.0f), ((float)il2cpp_codegen_multiply((2.0f), L_50))))));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1153>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1166>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7* L_51 = (Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7*)(&__this->___curSpotMin);
 		float L_52 = L_51->___y;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_53 = V_3;
 		float L_54 = L_53.___y;
 		V_8 = ((float)il2cpp_codegen_add(L_52, ((float)il2cpp_codegen_multiply(L_54, (0.349999994f)))));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1154>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1167>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7* L_55 = (Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7*)(&__this->___curSpotMax);
 		float L_56 = L_55->___y;
 		V_9 = ((float)il2cpp_codegen_add(L_56, (72.0f)));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1155>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1168>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_57 = __this->___gestureDotRt;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_58 = V_2;
 		float L_59 = L_58.___x;
@@ -30345,7 +30497,7 @@ IL_015a:
 		Vector2__ctor_m9525B79969AFFE3254B303A40997A56DEEB6F548_inline((&L_64), L_59, L_63, NULL);
 		NullCheck(L_57);
 		RectTransform_set_anchoredPosition_mF903ACE04F6959B1CD67E2B94FABC0263068F965(L_57, L_64, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1156>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1169>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_65 = __this->___gestureDotRt;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_66;
 		L_66 = Vector3_get_one_mC9B289F1E15C42C597180C9FE6FB492495B51D02_inline(NULL);
@@ -30356,7 +30508,7 @@ IL_015a:
 		L_69 = Vector3_op_Multiply_m87BA7C578F96C8E49BB07088DAAC4649F83B0353_inline(L_66, L_68, NULL);
 		NullCheck(L_65);
 		Transform_set_localScale_mBA79E811BAF6C47B80FF76414C12B47B3CD03633(L_65, L_69, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1157>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1170>
 		float L_70 = V_6;
 		if ((((float)L_70) < ((float)(0.150000006f))))
 		{
@@ -30391,7 +30543,7 @@ IL_0230:
 IL_0238:
 	{
 		V_10 = G_B14_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1158>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1171>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_74 = __this->___gestureDotImg;
 		il2cpp_codegen_runtime_class_init_inline(InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8_il2cpp_TypeInfo_var);
 		float L_75 = (&((InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8_StaticFields*)il2cpp_codegen_static_fields_for(InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8_il2cpp_TypeInfo_var))->___AccentPurple)->___r;
@@ -30408,23 +30560,23 @@ IL_0238:
 
 IL_0271:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1162>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1175>
 		float L_80;
 		L_80 = Time_get_unscaledTime_mAF4040B858903E1325D1C65B8BF1AC61460B2503(NULL);
 		float L_81;
 		L_81 = Mathf_Repeat_m6F1560A163481BB311D685294E1B463C3E4EB3BA_inline(((float)il2cpp_codegen_multiply(L_80, (1.29999995f))), (1.0f), NULL);
 		V_11 = L_81;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1163>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1176>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_82 = __this->___gestureDotRt;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_83 = V_2;
 		NullCheck(L_82);
 		RectTransform_set_anchoredPosition_mF903ACE04F6959B1CD67E2B94FABC0263068F965(L_82, L_83, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1164>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1177>
 		float L_84 = V_11;
 		float L_85;
 		L_85 = Mathf_Lerp_m47EF2FFB7647BD0A1FDC26DC03E28B19812139B5_inline((0.75f), (1.45000005f), L_84, NULL);
 		V_12 = L_85;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1165>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1178>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_86 = __this->___gestureDotRt;
 		float L_87 = V_12;
 		float L_88 = V_12;
@@ -30433,7 +30585,7 @@ IL_0271:
 		Vector3__ctor_m376936E6B999EF1ECBE57D990A386303E2283DE0_inline((&L_89), L_87, L_88, (1.0f), NULL);
 		NullCheck(L_86);
 		Transform_set_localScale_mBA79E811BAF6C47B80FF76414C12B47B3CD03633(L_86, L_89, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1166>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1179>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_90 = __this->___gestureDotImg;
 		float L_91 = V_11;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_92;
@@ -30441,7 +30593,7 @@ IL_0271:
 		Color__ctor_m3786F0D6E510D9CFA544523A955870BD2A514C8C_inline((&L_92), (1.0f), (1.0f), (1.0f), ((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_subtract((1.0f), L_91)), (0.850000024f))), NULL);
 		NullCheck(L_90);
 		VirtualActionInvoker1< Color_tD001788D726C3A7F1379BEED0260B9591F440C1F >::Invoke(23, L_90, L_92);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1168>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1181>
 		return;
 	}
 }
@@ -30449,7 +30601,7 @@ IL_0271:
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_SetRectBL_mD85B4D8011BEFBAF5B7294E4479907B20BC50CFA (RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* ___0_rt, float ___1_x, float ___2_y, float ___3_w, float ___4_h, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1172>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1185>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_0 = ___0_rt;
 		float L_1 = ___1_x;
 		float L_2 = ___2_y;
@@ -30458,7 +30610,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_SetRectBL_mD85
 		Vector2__ctor_m9525B79969AFFE3254B303A40997A56DEEB6F548_inline((&L_3), L_1, L_2, NULL);
 		NullCheck(L_0);
 		RectTransform_set_anchoredPosition_mF903ACE04F6959B1CD67E2B94FABC0263068F965(L_0, L_3, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1173>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1186>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_4 = ___0_rt;
 		float L_5 = ___3_w;
 		float L_6;
@@ -30471,7 +30623,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_SetRectBL_mD85
 		Vector2__ctor_m9525B79969AFFE3254B303A40997A56DEEB6F548_inline((&L_9), L_6, L_8, NULL);
 		NullCheck(L_4);
 		RectTransform_set_sizeDelta_mC9A980EA6036E6725EF24CEDF3EE80A9B2B50EE5(L_4, L_9, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1174>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1187>
 		return;
 	}
 }
@@ -30488,7 +30640,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR GameObject_t76FEDD663AB33C991A9C9A23129337651
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1180>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1193>
 		String_t* L_0 = ___0_name;
 		TypeU5BU5D_t97234E1129B564EB38B8D85CAC2AD8B5B9522FFB* L_1 = (TypeU5BU5D_t97234E1129B564EB38B8D85CAC2AD8B5B9522FFB*)(TypeU5BU5D_t97234E1129B564EB38B8D85CAC2AD8B5B9522FFB*)SZArrayNew(TypeU5BU5D_t97234E1129B564EB38B8D85CAC2AD8B5B9522FFB_il2cpp_TypeInfo_var, (uint32_t)1);
 		TypeU5BU5D_t97234E1129B564EB38B8D85CAC2AD8B5B9522FFB* L_2 = L_1;
@@ -30501,7 +30653,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR GameObject_t76FEDD663AB33C991A9C9A23129337651
 		(L_2)->SetAt(static_cast<il2cpp_array_size_t>(0), (Type_t*)L_4);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_5 = (GameObject_t76FEDD663AB33C991A9C9A23129337651094216F*)il2cpp_codegen_object_new(GameObject_t76FEDD663AB33C991A9C9A23129337651094216F_il2cpp_TypeInfo_var);
 		GameObject__ctor_m721D643351E55308EA4F5F41B67D5446D11C61F0(L_5, L_0, L_2, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1181>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1194>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_6 = L_5;
 		NullCheck(L_6);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_7;
@@ -30509,37 +30661,37 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR GameObject_t76FEDD663AB33C991A9C9A23129337651
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_8 = ___1_parent;
 		NullCheck(L_7);
 		Transform_SetParent_m9BDD7B7476714B2D7919B10BDC22CE75C0A0A195(L_7, L_8, (bool)0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1182>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1195>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_9 = L_6;
 		NullCheck(L_9);
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_10;
 		L_10 = GameObject_GetComponent_TisRectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5_m1592DCB5AA07291F73A76006F0913A64DFB8A9C4(L_9, GameObject_GetComponent_TisRectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5_m1592DCB5AA07291F73A76006F0913A64DFB8A9C4_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1183>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1196>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_11 = L_10;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_12 = ___2_anchorMin;
 		NullCheck(L_11);
 		RectTransform_set_anchorMin_m931442ABE3368D6D4309F43DF1D64AB64B0F52E3(L_11, L_12, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1184>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1197>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_13 = L_11;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_14 = ___3_anchorMax;
 		NullCheck(L_13);
 		RectTransform_set_anchorMax_m52829ABEDD229ABD3DA20BCA676FA1DCA4A39B7D(L_13, L_14, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1185>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1198>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_15 = L_13;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_16 = ___4_pivot;
 		NullCheck(L_15);
 		RectTransform_set_pivot_m79D0177D383D432A93C2615F1932B739B1C6E146(L_15, L_16, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1186>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1199>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_17 = L_15;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_18;
 		L_18 = Vector2_get_zero_m32506C40EC2EE7D5D4410BF40D3EE683A3D5F32C_inline(NULL);
 		NullCheck(L_17);
 		RectTransform_set_sizeDelta_mC9A980EA6036E6725EF24CEDF3EE80A9B2B50EE5(L_17, L_18, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1187>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1200>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_19 = ___5_anchoredPos;
 		NullCheck(L_17);
 		RectTransform_set_anchoredPosition_mF903ACE04F6959B1CD67E2B94FABC0263068F965(L_17, L_19, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1188>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1201>
 		return L_9;
 	}
 }
@@ -30557,7 +30709,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEA
 	}
 	TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* V_0 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1193>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1206>
 		String_t* L_0 = ___0_name;
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_1 = ___1_parent;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_2;
@@ -30572,28 +30724,28 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEA
 		il2cpp_codegen_runtime_class_init_inline(InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8_il2cpp_TypeInfo_var);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_6;
 		L_6 = InteractiveSpotlightGuide_CreateRect_mA00A20058C995ED109C1F8BC6F0A22774EB8DEFE(L_0, L_1, L_2, L_3, L_4, L_5, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1194>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1207>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_7 = L_6;
 		NullCheck(L_7);
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_8;
 		L_8 = GameObject_GetComponent_TisRectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5_m1592DCB5AA07291F73A76006F0913A64DFB8A9C4(L_7, GameObject_GetComponent_TisRectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5_m1592DCB5AA07291F73A76006F0913A64DFB8A9C4_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1195>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1208>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_9 = L_8;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_10;
 		L_10 = Vector2_get_zero_m32506C40EC2EE7D5D4410BF40D3EE683A3D5F32C_inline(NULL);
 		NullCheck(L_9);
 		RectTransform_set_offsetMin_m07F38B4105C7CA9CC9FBDC9ED0DB008602880AB9(L_9, L_10, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1196>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1209>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_11;
 		L_11 = Vector2_get_zero_m32506C40EC2EE7D5D4410BF40D3EE683A3D5F32C_inline(NULL);
 		NullCheck(L_9);
 		RectTransform_set_offsetMax_m5514D09D86516F2C0E25FA6D11A3A4274D3D002D(L_9, L_11, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1197>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1210>
 		NullCheck(L_7);
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_12;
 		L_12 = GameObject_AddComponent_TisTextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957_m15E50057DA76710B136ADF4E7CA55A463D9DA3EB(L_7, GameObject_AddComponent_TisTextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957_m15E50057DA76710B136ADF4E7CA55A463D9DA3EB_RuntimeMethod_var);
 		V_0 = L_12;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1198>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1211>
 		TMP_FontAsset_t923BF2F78D7C5AC36376E168A1193B7CB4855160* L_13 = __this->___cachedFont;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_14;
@@ -30604,7 +30756,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEA
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1198>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1211>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_15 = V_0;
 		TMP_FontAsset_t923BF2F78D7C5AC36376E168A1193B7CB4855160* L_16 = __this->___cachedFont;
 		NullCheck(L_15);
@@ -30613,35 +30765,35 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEA
 
 IL_0060:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1199>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1212>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_17 = V_0;
 		String_t* L_18 = ___2_text;
 		NullCheck(L_17);
 		VirtualActionInvoker1< String_t* >::Invoke(66, L_17, L_18);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1200>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1213>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_19 = V_0;
 		float L_20 = ___3_fontSize;
 		NullCheck(L_19);
 		TMP_Text_set_fontSize_m1C3A3BA2BC88E5E1D89375FD35A0AA91E75D3AAD(L_19, L_20, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1201>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1214>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_21 = V_0;
 		int32_t L_22 = ___4_style;
 		NullCheck(L_21);
 		TMP_Text_set_fontStyle_m61931944B2E922D50087312D80F8685A2F29EBF8(L_21, L_22, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1202>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1215>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_23 = V_0;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_24 = ___5_color;
 		NullCheck(L_23);
 		VirtualActionInvoker1< Color_tD001788D726C3A7F1379BEED0260B9591F440C1F >::Invoke(23, L_23, L_24);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1203>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1216>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_25 = V_0;
 		NullCheck(L_25);
 		TMP_Text_set_alignment_mE5216A28797987CC19927ED3CB8DFAC438C6B95A(L_25, ((int32_t)514), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1204>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1217>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_26 = V_0;
 		NullCheck(L_26);
 		VirtualActionInvoker1< bool >::Invoke(25, L_26, (bool)0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1205>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1218>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_27 = V_0;
 		return L_27;
 	}
@@ -30662,7 +30814,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_SetLayerRecurs
 	RuntimeObject* V_0 = NULL;
 	RuntimeObject* V_1 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1210>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1223>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_0 = ___0_go;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -30673,18 +30825,18 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_SetLayerRecurs
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1210>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1223>
 		return;
 	}
 
 IL_000a:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1211>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1224>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_2 = ___0_go;
 		int32_t L_3 = ___1_layer;
 		NullCheck(L_2);
 		GameObject_set_layer_m6E1AF478A2CC86BD222B96317BEB78B7D89B18D0(L_2, L_3, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1212>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1225>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_4 = ___0_go;
 		NullCheck(L_4);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_5;
@@ -30729,12 +30881,12 @@ IL_004f:
 
 IL_001f_1:
 			{
-				//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1212>
+				//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1225>
 				RuntimeObject* L_10 = V_0;
 				NullCheck(L_10);
 				RuntimeObject* L_11;
 				L_11 = InterfaceFuncInvoker0< RuntimeObject* >::Invoke(1, IEnumerator_t7B609C2FFA6EB5167D9C62A0C32A21DE2F666DAA_il2cpp_TypeInfo_var, L_10);
-				//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1213>
+				//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1226>
 				NullCheck(((Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1*)CastclassClass((RuntimeObject*)L_11, Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1_il2cpp_TypeInfo_var)));
 				GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_12;
 				L_12 = Component_get_gameObject_m57AEFBB14DB39EC476F740BA000E170355DE691B(((Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1*)CastclassClass((RuntimeObject*)L_11, Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1_il2cpp_TypeInfo_var)), NULL);
@@ -30745,7 +30897,7 @@ IL_001f_1:
 
 IL_0035_1:
 			{
-				//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1212>
+				//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1225>
 				RuntimeObject* L_14 = V_0;
 				NullCheck(L_14);
 				bool L_15;
@@ -30767,7 +30919,7 @@ IL_0035_1:
 
 IL_0050:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1214>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1227>
 		return;
 	}
 }
@@ -30790,42 +30942,42 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CA
 	float V_6 = 0.0f;
 	float V_7 = 0.0f;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1218>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1231>
 		int32_t L_0 = ___0_size;
 		int32_t L_1 = ___0_size;
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_2 = (Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4*)il2cpp_codegen_object_new(Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4_il2cpp_TypeInfo_var);
 		Texture2D__ctor_mECF60A9EC0638EC353C02C8E99B6B465D23BE917(L_2, L_0, L_1, 4, (bool)0, NULL);
 		V_0 = L_2;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1219>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1232>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_3 = V_0;
 		NullCheck(L_3);
 		Texture_set_filterMode_mE423E58C0C16D059EA62BA87AD70F44AEA50CCC9(L_3, 1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1220>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1233>
 		int32_t L_4 = ___0_size;
 		int32_t L_5 = ___0_size;
 		ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389* L_6 = (ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389*)(ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389*)SZArrayNew(ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389_il2cpp_TypeInfo_var, (uint32_t)((int32_t)il2cpp_codegen_multiply(L_4, L_5)));
 		V_1 = L_6;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1221>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1234>
 		int32_t L_7 = ___0_size;
 		V_2 = ((float)il2cpp_codegen_multiply(((float)((int32_t)il2cpp_codegen_subtract(L_7, 1))), (0.5f)));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1222>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1235>
 		int32_t L_8 = ___0_size;
 		V_3 = ((float)il2cpp_codegen_subtract(((float)il2cpp_codegen_multiply(((float)L_8), (0.5f))), (1.5f)));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1223>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1236>
 		V_4 = 0;
 		goto IL_009c;
 	}
 
 IL_0039:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1224>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1237>
 		V_5 = 0;
 		goto IL_0091;
 	}
 
 IL_003e:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1226>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1239>
 		int32_t L_9 = V_5;
 		int32_t L_10 = V_4;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_11;
@@ -30839,13 +30991,13 @@ IL_003e:
 		float L_15;
 		L_15 = Vector2_Distance_mBACBB1609E1894D68F882D86A93519E311810C89_inline(L_11, L_14, NULL);
 		V_6 = L_15;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1227>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1240>
 		float L_16 = V_3;
 		float L_17 = V_6;
 		float L_18;
 		L_18 = Mathf_Clamp01_mA7E048DBDA832D399A581BE4D6DED9FA44CE0F14_inline(((float)il2cpp_codegen_add(((float)il2cpp_codegen_subtract(L_16, L_17)), (0.5f))), NULL);
 		V_7 = L_18;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1228>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1241>
 		ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389* L_19 = V_1;
 		int32_t L_20 = V_4;
 		int32_t L_21 = ___0_size;
@@ -30856,14 +31008,14 @@ IL_003e:
 		Color__ctor_m3786F0D6E510D9CFA544523A955870BD2A514C8C_inline((&L_24), (1.0f), (1.0f), (1.0f), L_23, NULL);
 		NullCheck(L_19);
 		(L_19)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)il2cpp_codegen_add(((int32_t)il2cpp_codegen_multiply(L_20, L_21)), L_22))), (Color_tD001788D726C3A7F1379BEED0260B9591F440C1F)L_24);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1224>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1237>
 		int32_t L_25 = V_5;
 		V_5 = ((int32_t)il2cpp_codegen_add(L_25, 1));
 	}
 
 IL_0091:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1224>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1237>
 		int32_t L_26 = V_5;
 		int32_t L_27 = ___0_size;
 		if ((((int32_t)L_26) < ((int32_t)L_27)))
@@ -30872,14 +31024,14 @@ IL_0091:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1223>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1236>
 		int32_t L_28 = V_4;
 		V_4 = ((int32_t)il2cpp_codegen_add(L_28, 1));
 	}
 
 IL_009c:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1223>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1236>
 		int32_t L_29 = V_4;
 		int32_t L_30 = ___0_size;
 		if ((((int32_t)L_29) < ((int32_t)L_30)))
@@ -30888,16 +31040,16 @@ IL_009c:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1230>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1243>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_31 = V_0;
 		ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389* L_32 = V_1;
 		NullCheck(L_31);
 		Texture2D_SetPixels_mAE0CDFA15FA96F840D7FFADC31405D8AF20D9073(L_31, L_32, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1231>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1244>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_33 = V_0;
 		NullCheck(L_33);
 		Texture2D_Apply_mA014182C9EE0BBF6EEE3B286854F29E50EB972DC(L_33, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1232>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1245>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_34 = V_0;
 		int32_t L_35 = ___0_size;
 		int32_t L_36 = ___0_size;
@@ -30932,42 +31084,42 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CA
 	float V_7 = 0.0f;
 	float V_8 = 0.0f;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1237>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1250>
 		int32_t L_0 = ___0_size;
 		int32_t L_1 = ___0_size;
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_2 = (Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4*)il2cpp_codegen_object_new(Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4_il2cpp_TypeInfo_var);
 		Texture2D__ctor_mECF60A9EC0638EC353C02C8E99B6B465D23BE917(L_2, L_0, L_1, 4, (bool)0, NULL);
 		V_0 = L_2;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1238>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1251>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_3 = V_0;
 		NullCheck(L_3);
 		Texture_set_filterMode_mE423E58C0C16D059EA62BA87AD70F44AEA50CCC9(L_3, 1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1239>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1252>
 		int32_t L_4 = ___0_size;
 		int32_t L_5 = ___0_size;
 		ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389* L_6 = (ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389*)(ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389*)SZArrayNew(ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389_il2cpp_TypeInfo_var, (uint32_t)((int32_t)il2cpp_codegen_multiply(L_4, L_5)));
 		V_1 = L_6;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1240>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1253>
 		int32_t L_7 = ___1_radius;
 		int32_t L_8 = ___0_size;
 		float L_9;
 		L_9 = Mathf_Min_m747CA71A9483CDB394B13BD0AD048EE17E48FFE4_inline(((float)L_7), ((float)il2cpp_codegen_subtract(((float)il2cpp_codegen_multiply(((float)L_8), (0.5f))), (1.0f))), NULL);
 		V_2 = L_9;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1241>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1254>
 		V_4 = 0;
 		goto IL_00ee;
 	}
 
 IL_0038:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1242>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1255>
 		V_5 = 0;
 		goto IL_00e0;
 	}
 
 IL_0040:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1244>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1257>
 		int32_t L_10 = V_5;
 		int32_t L_11 = ___0_size;
 		float L_12;
@@ -30977,7 +31129,7 @@ IL_0040:
 		float L_15;
 		L_15 = Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline((0.0f), ((float)il2cpp_codegen_subtract(L_12, ((float)il2cpp_codegen_subtract(((float)il2cpp_codegen_multiply(((float)((int32_t)il2cpp_codegen_subtract(L_13, 1))), (0.5f))), L_14)))), NULL);
 		V_6 = L_15;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1245>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1258>
 		int32_t L_16 = V_4;
 		int32_t L_17 = ___0_size;
 		float L_18;
@@ -30987,7 +31139,7 @@ IL_0040:
 		float L_21;
 		L_21 = Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline((0.0f), ((float)il2cpp_codegen_subtract(L_18, ((float)il2cpp_codegen_subtract(((float)il2cpp_codegen_multiply(((float)((int32_t)il2cpp_codegen_subtract(L_19, 1))), (0.5f))), L_20)))), NULL);
 		V_7 = L_21;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1246>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1259>
 		float L_22 = V_2;
 		float L_23 = V_6;
 		float L_24 = V_6;
@@ -30998,7 +31150,7 @@ IL_0040:
 		float L_28;
 		L_28 = Mathf_Clamp01_mA7E048DBDA832D399A581BE4D6DED9FA44CE0F14_inline(((float)il2cpp_codegen_add(((float)il2cpp_codegen_subtract(L_22, L_27)), (0.5f))), NULL);
 		V_8 = L_28;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1247>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1260>
 		ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389* L_29 = V_1;
 		int32_t L_30 = V_4;
 		int32_t L_31 = ___0_size;
@@ -31009,14 +31161,14 @@ IL_0040:
 		Color__ctor_m3786F0D6E510D9CFA544523A955870BD2A514C8C_inline((&L_34), (1.0f), (1.0f), (1.0f), L_33, NULL);
 		NullCheck(L_29);
 		(L_29)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)il2cpp_codegen_add(((int32_t)il2cpp_codegen_multiply(L_30, L_31)), L_32))), (Color_tD001788D726C3A7F1379BEED0260B9591F440C1F)L_34);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1242>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1255>
 		int32_t L_35 = V_5;
 		V_5 = ((int32_t)il2cpp_codegen_add(L_35, 1));
 	}
 
 IL_00e0:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1242>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1255>
 		int32_t L_36 = V_5;
 		int32_t L_37 = ___0_size;
 		if ((((int32_t)L_36) < ((int32_t)L_37)))
@@ -31025,14 +31177,14 @@ IL_00e0:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1241>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1254>
 		int32_t L_38 = V_4;
 		V_4 = ((int32_t)il2cpp_codegen_add(L_38, 1));
 	}
 
 IL_00ee:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1241>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1254>
 		int32_t L_39 = V_4;
 		int32_t L_40 = ___0_size;
 		if ((((int32_t)L_39) < ((int32_t)L_40)))
@@ -31041,22 +31193,22 @@ IL_00ee:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1249>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1262>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_41 = V_0;
 		ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389* L_42 = V_1;
 		NullCheck(L_41);
 		Texture2D_SetPixels_mAE0CDFA15FA96F840D7FFADC31405D8AF20D9073(L_41, L_42, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1250>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1263>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_43 = V_0;
 		NullCheck(L_43);
 		Texture2D_Apply_mA014182C9EE0BBF6EEE3B286854F29E50EB972DC(L_43, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1251>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1264>
 		int32_t L_44 = ___1_radius;
 		int32_t L_45 = ___0_size;
 		int32_t L_46;
 		L_46 = Mathf_Min_m888083F74FF5655778F0403BB5E9608BEFDEA8CB_inline(((int32_t)il2cpp_codegen_add(L_44, 2)), ((int32_t)il2cpp_codegen_subtract(((int32_t)(L_45/2)), 1)), NULL);
 		V_3 = L_46;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1252>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1265>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_47 = V_0;
 		int32_t L_48 = ___0_size;
 		int32_t L_49 = ___0_size;
@@ -31105,76 +31257,76 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CA
 	float V_14 = 0.0f;
 	float V_15 = 0.0f;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1257>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1270>
 		int32_t L_0 = ___0_size;
 		int32_t L_1 = ___0_size;
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_2 = (Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4*)il2cpp_codegen_object_new(Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4_il2cpp_TypeInfo_var);
 		Texture2D__ctor_mECF60A9EC0638EC353C02C8E99B6B465D23BE917(L_2, L_0, L_1, 4, (bool)0, NULL);
 		V_0 = L_2;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1258>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1271>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_3 = V_0;
 		NullCheck(L_3);
 		Texture_set_filterMode_mE423E58C0C16D059EA62BA87AD70F44AEA50CCC9(L_3, 1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1259>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1272>
 		int32_t L_4 = ___0_size;
 		int32_t L_5 = ___0_size;
 		ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389* L_6 = (ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389*)(ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389*)SZArrayNew(ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389_il2cpp_TypeInfo_var, (uint32_t)((int32_t)il2cpp_codegen_multiply(L_4, L_5)));
 		V_1 = L_6;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1260>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1273>
 		int32_t L_7 = ___0_size;
 		V_2 = ((float)il2cpp_codegen_multiply(((float)((int32_t)il2cpp_codegen_subtract(L_7, 1))), (0.5f)));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1261>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1274>
 		int32_t L_8 = ___1_radius;
 		float L_9 = V_2;
 		float L_10;
 		L_10 = Mathf_Min_m747CA71A9483CDB394B13BD0AD048EE17E48FFE4_inline(((float)L_8), ((float)il2cpp_codegen_subtract(L_9, (1.0f))), NULL);
 		V_3 = L_10;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1262>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1275>
 		float L_11 = V_3;
 		int32_t L_12 = ___2_thickness;
 		float L_13;
 		L_13 = Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline((1.0f), ((float)il2cpp_codegen_subtract(L_11, ((float)L_12))), NULL);
 		V_4 = L_13;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1263>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1276>
 		V_6 = 0;
 		goto IL_0131;
 	}
 
 IL_004c:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1264>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1277>
 		V_7 = 0;
 		goto IL_0123;
 	}
 
 IL_0054:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1266>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1279>
 		int32_t L_14 = V_7;
 		float L_15 = V_2;
 		float L_16;
 		L_16 = fabsf(((float)il2cpp_codegen_subtract(((float)L_14), L_15)));
 		V_8 = L_16;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1267>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1280>
 		int32_t L_17 = V_6;
 		float L_18 = V_2;
 		float L_19;
 		L_19 = fabsf(((float)il2cpp_codegen_subtract(((float)L_17), L_18)));
 		V_9 = L_19;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1268>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1281>
 		float L_20 = V_8;
 		float L_21 = V_2;
 		float L_22 = V_3;
 		float L_23;
 		L_23 = Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline((0.0f), ((float)il2cpp_codegen_subtract(L_20, ((float)il2cpp_codegen_subtract(L_21, L_22)))), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1269>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1282>
 		float L_24 = V_9;
 		float L_25 = V_2;
 		float L_26 = V_3;
 		float L_27;
 		L_27 = Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline((0.0f), ((float)il2cpp_codegen_subtract(L_24, ((float)il2cpp_codegen_subtract(L_25, L_26)))), NULL);
 		V_10 = L_27;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1270>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1283>
 		float L_28 = L_23;
 		float L_29 = V_10;
 		float L_30 = V_10;
@@ -31182,40 +31334,40 @@ IL_0054:
 		L_31 = sqrtf(((float)il2cpp_codegen_add(((float)il2cpp_codegen_multiply(L_28, L_28)), ((float)il2cpp_codegen_multiply(L_29, L_30)))));
 		float L_32 = V_3;
 		V_11 = ((float)il2cpp_codegen_subtract(L_31, L_32));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1272>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1285>
 		float L_33 = V_2;
 		int32_t L_34 = ___2_thickness;
 		V_12 = ((float)il2cpp_codegen_subtract(L_33, ((float)L_34)));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1273>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1286>
 		float L_35 = V_8;
 		float L_36 = V_12;
 		float L_37 = V_4;
 		float L_38;
 		L_38 = Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline((0.0f), ((float)il2cpp_codegen_subtract(L_35, ((float)il2cpp_codegen_subtract(L_36, L_37)))), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1274>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1287>
 		float L_39 = V_9;
 		float L_40 = V_12;
 		float L_41 = V_4;
 		float L_42;
 		L_42 = Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline((0.0f), ((float)il2cpp_codegen_subtract(L_39, ((float)il2cpp_codegen_subtract(L_40, L_41)))), NULL);
 		V_13 = L_42;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1275>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1288>
 		float L_43 = L_38;
 		float L_44 = V_13;
 		float L_45 = V_13;
 		float L_46;
 		L_46 = sqrtf(((float)il2cpp_codegen_add(((float)il2cpp_codegen_multiply(L_43, L_43)), ((float)il2cpp_codegen_multiply(L_44, L_45)))));
 		float L_47 = V_4;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1277>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1290>
 		float L_48 = V_11;
 		float L_49;
 		L_49 = Mathf_Clamp01_mA7E048DBDA832D399A581BE4D6DED9FA44CE0F14_inline(((float)il2cpp_codegen_subtract((0.5f), L_48)), NULL);
 		V_14 = L_49;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1278>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1291>
 		float L_50;
 		L_50 = Mathf_Clamp01_mA7E048DBDA832D399A581BE4D6DED9FA44CE0F14_inline(((float)il2cpp_codegen_add(((float)il2cpp_codegen_subtract(L_46, L_47)), (0.5f))), NULL);
 		V_15 = L_50;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1279>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1292>
 		ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389* L_51 = V_1;
 		int32_t L_52 = V_6;
 		int32_t L_53 = ___0_size;
@@ -31227,14 +31379,14 @@ IL_0054:
 		Color__ctor_m3786F0D6E510D9CFA544523A955870BD2A514C8C_inline((&L_57), (1.0f), (1.0f), (1.0f), ((float)il2cpp_codegen_multiply(L_55, L_56)), NULL);
 		NullCheck(L_51);
 		(L_51)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)il2cpp_codegen_add(((int32_t)il2cpp_codegen_multiply(L_52, L_53)), L_54))), (Color_tD001788D726C3A7F1379BEED0260B9591F440C1F)L_57);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1264>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1277>
 		int32_t L_58 = V_7;
 		V_7 = ((int32_t)il2cpp_codegen_add(L_58, 1));
 	}
 
 IL_0123:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1264>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1277>
 		int32_t L_59 = V_7;
 		int32_t L_60 = ___0_size;
 		if ((((int32_t)L_59) < ((int32_t)L_60)))
@@ -31243,14 +31395,14 @@ IL_0123:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1263>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1276>
 		int32_t L_61 = V_6;
 		V_6 = ((int32_t)il2cpp_codegen_add(L_61, 1));
 	}
 
 IL_0131:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1263>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1276>
 		int32_t L_62 = V_6;
 		int32_t L_63 = ___0_size;
 		if ((((int32_t)L_62) < ((int32_t)L_63)))
@@ -31259,22 +31411,22 @@ IL_0131:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1281>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1294>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_64 = V_0;
 		ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389* L_65 = V_1;
 		NullCheck(L_64);
 		Texture2D_SetPixels_mAE0CDFA15FA96F840D7FFADC31405D8AF20D9073(L_64, L_65, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1282>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1295>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_66 = V_0;
 		NullCheck(L_66);
 		Texture2D_Apply_mA014182C9EE0BBF6EEE3B286854F29E50EB972DC(L_66, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1283>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1296>
 		int32_t L_67 = ___1_radius;
 		int32_t L_68 = ___0_size;
 		int32_t L_69;
 		L_69 = Mathf_Min_m888083F74FF5655778F0403BB5E9608BEFDEA8CB_inline(((int32_t)il2cpp_codegen_add(L_67, 2)), ((int32_t)il2cpp_codegen_subtract(((int32_t)(L_68/2)), 1)), NULL);
 		V_5 = L_69;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1284>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:1297>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_70 = V_0;
 		int32_t L_71 = ___0_size;
 		int32_t L_72 = ___0_size;
@@ -31369,7 +31521,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide__cctor_m251D3E
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__83_0_m10E616D0C7D534DFB6D44945218267CD82C2BA6A (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:528>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:541>
 		EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* L_0 = __this->___landscapeHud;
 		NullCheck(L_0);
 		EditorLandscapeHUD_PublicSetTray_m71A6CD05C397514BACD80C99747CBE73A51A2662(L_0, 0, NULL);
@@ -31380,7 +31532,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsF
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__83_1_m576930FB8404AEA642261B52CF7A6671436E9D56 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:529>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:542>
 		EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* L_0 = __this->___landscapeHud;
 		NullCheck(L_0);
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_1;
@@ -31392,7 +31544,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__83_2_m07F44E1674B2BEF68EAC830128E900A48936EE07 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:541>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:554>
 		EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* L_0 = __this->___landscapeHud;
 		NullCheck(L_0);
 		EditorLandscapeHUD_PublicSetTray_m71A6CD05C397514BACD80C99747CBE73A51A2662(L_0, 0, NULL);
@@ -31403,7 +31555,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsF
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__83_3_m7B4CF6D7A7586DEBD66D6794CE547F3F664CE26C (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:542>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:555>
 		EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* L_0 = __this->___landscapeHud;
 		NullCheck(L_0);
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_1;
@@ -31415,7 +31567,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__83_4_mF068BF190E5ACD6639A6BBF6D1683F9DCE0B6C68 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:553>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:566>
 		EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* L_0 = __this->___landscapeHud;
 		NullCheck(L_0);
 		EditorLandscapeHUD_PublicSetTray_m71A6CD05C397514BACD80C99747CBE73A51A2662(L_0, 1, NULL);
@@ -31426,7 +31578,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsF
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__83_5_m01C4FC844C85CDA5EE06DC6B400125827409EFEA (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:554>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:567>
 		EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* L_0 = __this->___landscapeHud;
 		NullCheck(L_0);
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_1;
@@ -31438,7 +31590,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__83_6_m060CB09EEA5C3B31F2CB2C3ED26CB66194F60588 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:564>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:577>
 		EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* L_0 = __this->___landscapeHud;
 		NullCheck(L_0);
 		EditorLandscapeHUD_PublicSetTray_m71A6CD05C397514BACD80C99747CBE73A51A2662(L_0, 0, NULL);
@@ -31449,7 +31601,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsF
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__83_7_m233A8CCBF9223F7D553C3D2508117DC1D8DE7457 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:565>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:578>
 		EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* L_0 = __this->___landscapeHud;
 		NullCheck(L_0);
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_1;
@@ -31461,7 +31613,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__83_8_mA0D56D7FF982B5F47F5E1ED4D9D64F739D3B4E94 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:576>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:589>
 		EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* L_0 = __this->___landscapeHud;
 		NullCheck(L_0);
 		EditorLandscapeHUD_PublicSetTray_m71A6CD05C397514BACD80C99747CBE73A51A2662(L_0, 2, NULL);
@@ -31472,7 +31624,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsF
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__83_9_m86183915B9ECCC0D793D550A488F13914A1DB60C (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:577>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:590>
 		EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* L_0 = __this->___landscapeHud;
 		NullCheck(L_0);
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_1;
@@ -31484,7 +31636,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__83_10_m9C5611D07495D7AC756A3134B44A2882DEFCE6DF (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:587>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:600>
 		EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* L_0 = __this->___landscapeHud;
 		NullCheck(L_0);
 		EditorLandscapeHUD_PublicSetTray_m71A6CD05C397514BACD80C99747CBE73A51A2662(L_0, 0, NULL);
@@ -31495,7 +31647,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsF
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__83_11_mB7BE5D228847769B0C7D10E9F0FB5CFED988399B (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:588>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:601>
 		EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* L_0 = __this->___landscapeHud;
 		NullCheck(L_0);
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_1;
@@ -31507,7 +31659,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__83_12_m21DA8A1361A02D6E82B451E3BFA071220B55D92E (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:597>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:610>
 		EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* L_0 = __this->___landscapeHud;
 		NullCheck(L_0);
 		EditorLandscapeHUD_PublicSetTray_m71A6CD05C397514BACD80C99747CBE73A51A2662(L_0, 3, NULL);
@@ -31518,7 +31670,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsF
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__83_13_mEDB182250A3946CC9CDE277B165C9A85286C20F4 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:598>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:611>
 		EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* L_0 = __this->___landscapeHud;
 		NullCheck(L_0);
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_1;
@@ -31530,7 +31682,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__83_14_m1C32E14C4BBD8BADBC88C25062760B20C5432E01 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:607>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:620>
 		EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* L_0 = __this->___landscapeHud;
 		NullCheck(L_0);
 		EditorLandscapeHUD_PublicSetTray_m71A6CD05C397514BACD80C99747CBE73A51A2662(L_0, 0, NULL);
@@ -31541,7 +31693,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsF
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__83_15_mD748B744370E6C9C91FF70509D3F0A5800010D7D (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:608>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:621>
 		EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* L_0 = __this->___landscapeHud;
 		NullCheck(L_0);
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_1;
@@ -31553,7 +31705,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__83_16_m27E647C4A2EFD341F59C913D6D7C12EEFC10AD12 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:617>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:630>
 		EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* L_0 = __this->___landscapeHud;
 		NullCheck(L_0);
 		EditorLandscapeHUD_PublicSetTray_m71A6CD05C397514BACD80C99747CBE73A51A2662(L_0, 0, NULL);
@@ -31564,7 +31716,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsF
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__83_17_m71C078A04FB462565395160C2E011814AF0F348F (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:618>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:631>
 		EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* L_0 = __this->___landscapeHud;
 		NullCheck(L_0);
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_1;
@@ -31576,7 +31728,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__83_18_m74728C0BC9C41B6FEFDA5B529168606A312CCF83 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:631>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:644>
 		ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* L_0 = __this->___editorUI;
 		NullCheck(L_0);
 		ExhibitionEditorUI_PublicShowMain_m06E313E798041C834D413CF651FF2AFBD03876B8(L_0, NULL);
@@ -31594,7 +31746,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:632>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:645>
 		ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* L_0 = __this->___editorUI;
 		NullCheck(L_0);
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_1 = L_0->___detailsButton;
@@ -31625,7 +31777,7 @@ IL_0015:
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__83_20_mEDF098131C0FCF598AFAB8A5CDE2B0E20D3BCF6D (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:641>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:654>
 		ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* L_0 = __this->___editorUI;
 		NullCheck(L_0);
 		ExhibitionEditorUI_PublicShowMain_m06E313E798041C834D413CF651FF2AFBD03876B8(L_0, NULL);
@@ -31643,7 +31795,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:642>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:655>
 		ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* L_0 = __this->___editorUI;
 		NullCheck(L_0);
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_1 = L_0->___panelsButton;
@@ -31674,7 +31826,7 @@ IL_0015:
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__83_22_m885EF030FF2D26334731CF367C7AD2C1FC904531 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:653>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:666>
 		ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* L_0 = __this->___editorUI;
 		NullCheck(L_0);
 		ExhibitionEditorUI_PublicShowPanels_m0FEB32A4345835FD75D46A0ED30FACD619A95914(L_0, NULL);
@@ -31685,7 +31837,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsF
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__83_23_mE2A7A9E38C4F366D49CA8D4907AE23C16B982EE0 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:664>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:677>
 		ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* L_0 = __this->___editorUI;
 		NullCheck(L_0);
 		ExhibitionEditorUI_PublicShowMain_m06E313E798041C834D413CF651FF2AFBD03876B8(L_0, NULL);
@@ -31703,7 +31855,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:665>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:678>
 		ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* L_0 = __this->___editorUI;
 		NullCheck(L_0);
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_1 = L_0->___objectsButton;
@@ -31734,7 +31886,7 @@ IL_0015:
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__83_25_m6EE5502619D3FBE7645F28A1007123A5AC1FDA49 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:676>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:689>
 		ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* L_0 = __this->___editorUI;
 		NullCheck(L_0);
 		ExhibitionEditorUI_PublicShowObjects_mE2936A6510349C6BA553B05D87FB09D6F9E25BB8(L_0, NULL);
@@ -31745,7 +31897,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsF
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__83_26_m75F7C4B9C5DFE3554F2E4BCD39CBDA0701E88E8C (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:687>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:700>
 		ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* L_0 = __this->___editorUI;
 		NullCheck(L_0);
 		ExhibitionEditorUI_PublicShowMain_m06E313E798041C834D413CF651FF2AFBD03876B8(L_0, NULL);
@@ -31763,7 +31915,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:688>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:701>
 		ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* L_0 = __this->___editorUI;
 		NullCheck(L_0);
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_1 = L_0->___colorButton;
@@ -31794,7 +31946,7 @@ IL_0015:
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__83_28_m5DA6B1BE5AA3D9CFE599DED84275B919ED1B616A (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:697>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:710>
 		ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* L_0 = __this->___editorUI;
 		NullCheck(L_0);
 		ExhibitionEditorUI_PublicShowColors_m0CDFEAF633F1905C28E1E29675A21A74AF699DA8(L_0, NULL);
@@ -31805,7 +31957,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsF
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__83_29_m872A36F57D37E7888B84980BFE2EE0470AC2AA40 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:698>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:711>
 		ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* L_0 = __this->___editorUI;
 		NullCheck(L_0);
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_1 = L_0->___swatchContainer;
@@ -31816,7 +31968,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__83_30_mBC77B06265A7CD57AEFD9A1B7CF2A5B61D5C3E1D (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:710>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:723>
 		ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* L_0 = __this->___editorUI;
 		NullCheck(L_0);
 		ExhibitionEditorUI_PublicShowMain_m06E313E798041C834D413CF651FF2AFBD03876B8(L_0, NULL);
@@ -31827,7 +31979,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsF
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__83_31_mC2297FF945D573143BA84D2DF69CB6A9A53EB734 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:722>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:735>
 		ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* L_0 = __this->___editorUI;
 		NullCheck(L_0);
 		ExhibitionEditorUI_PublicShowMain_m06E313E798041C834D413CF651FF2AFBD03876B8(L_0, NULL);
@@ -31845,7 +31997,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:723>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:736>
 		ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* L_0 = __this->___editorUI;
 		NullCheck(L_0);
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_1 = L_0->___publishButton;
@@ -31882,7 +32034,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:784>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:797>
 		PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* L_0 = __this->___playUI;
 		NullCheck(L_0);
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_1 = L_0->___landscapeCameraButton;
@@ -31902,7 +32054,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:796>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:809>
 		PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* L_0 = __this->___playUI;
 		NullCheck(L_0);
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_1 = L_0->___landscapeMicButton;
@@ -31922,7 +32074,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:808>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:821>
 		PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* L_0 = __this->___playUI;
 		NullCheck(L_0);
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_1 = L_0->___landscapeScheduleButton;
@@ -31942,7 +32094,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:820>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:833>
 		PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* L_0 = __this->___playUI;
 		NullCheck(L_0);
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_1 = L_0->___landscapeExitButton;
@@ -31962,7 +32114,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:873>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:886>
 		PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* L_0 = __this->___playUI;
 		NullCheck(L_0);
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_1 = L_0->___portraitCameraButton;
@@ -31982,7 +32134,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:885>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:898>
 		PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* L_0 = __this->___playUI;
 		NullCheck(L_0);
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_1 = L_0->___portraitMicButton;
@@ -32002,7 +32154,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:897>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:910>
 		PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* L_0 = __this->___playUI;
 		NullCheck(L_0);
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_1 = L_0->___portraitScheduleButton;
@@ -32022,7 +32174,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:909>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/InteractiveSpotlightGuide.cs:922>
 		PlayScreenUI_tB410BF82582BCE77370A4D37B7268C471B50ABBC* L_0 = __this->___playUI;
 		NullCheck(L_0);
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_1 = L_0->___portraitExitButton;

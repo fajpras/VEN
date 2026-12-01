@@ -64,7 +64,6 @@ fun EventDetailSheet(
 ) {
     val colors = VexTheme.colors
     val canJoin = event.isApproved && !event.isExpired && event.bisaMasuk
-    val statusVisual = VenStatusIconMapper.forEvent(event, colors)
 
     VexBottomSheet(
         onDismissRequest = onDismissRequest,
@@ -100,33 +99,6 @@ fun EventDetailSheet(
                         modifier = Modifier.fillMaxSize(),
                         contentScale = ContentScale.Crop,
                     )
-                }
-
-                // Status pill di pojok kiri atas banner (via VenStatusIconMapper)
-                Surface(
-                    color = statusVisual.bgColor.copy(alpha = 0.92f),
-                    shape = RoundedCornerShape(999.dp),
-                    modifier = Modifier
-                        .align(Alignment.TopStart)
-                        .padding(10.dp),
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Icon(
-                            painter = painterResource(id = statusVisual.iconRes),
-                            contentDescription = statusVisual.label,
-                            tint = statusVisual.fgColor,
-                            modifier = Modifier.size(14.dp),
-                        )
-                        Spacer(modifier = Modifier.width(5.dp))
-                        Text(
-                            text = statusVisual.label,
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = statusVisual.fgColor,
-                        )
-                    }
                 }
             }
 
@@ -206,11 +178,6 @@ fun EventDetailSheet(
             }
 
             Spacer(modifier = Modifier.height(VexSpace.s4))
-
-            if (canJoin && event.roomId != null) {
-                VoiceChatPanel(status = voiceStatus)
-                Spacer(modifier = Modifier.height(VexSpace.s4))
-            }
 
             val primaryButtonText = when {
                 event.isExpired -> stringResource(R.string.schedule_session_expired)

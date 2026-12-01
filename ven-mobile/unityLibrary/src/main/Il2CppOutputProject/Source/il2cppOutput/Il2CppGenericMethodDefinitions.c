@@ -7,7 +7,7 @@
 
 
 IL2CPP_EXTERN_C const Il2CppMethodSpec g_Il2CppMethodSpecTable[];
-const Il2CppMethodSpec g_Il2CppMethodSpecTable[166559] = 
+const Il2CppMethodSpec g_Il2CppMethodSpecTable[166560] = 
 {
 { 98955, 816, -1 },
 { 98953, 816, -1 },
@@ -165695,6 +165695,7 @@ const Il2CppMethodSpec g_Il2CppMethodSpecTable[166559] =
 { 64784, -1, 5667 },
 { 64787, -1, 3826 },
 { 64787, -1, 11161 },
+{ 64785, -1, 3821 },
 { 64785, -1, 3826 },
 { 64785, -1, 11161 },
 { 64788, -1, 5659 },
