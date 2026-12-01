@@ -1,6 +1,5 @@
 package com.ven.app.ui.screens.auth
 
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -9,9 +8,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -32,10 +29,10 @@ import com.ven.app.ui.components.ui.VexButton
 import com.ven.app.ui.components.ui.VexButtonShape
 import com.ven.app.ui.components.ui.VexButtonVariant
 import com.ven.app.ui.components.ui.VexPasswordField
+import com.ven.app.ui.components.ui.VexPopupContainer
 import com.ven.app.ui.components.ui.VexTextField
 import com.ven.app.ui.components.ui.VexTextFieldVariant
 import com.ven.app.ui.theme.ThemeMode
-import com.ven.app.ui.theme.VexRadius
 import com.ven.app.ui.theme.VexSize
 import com.ven.app.ui.theme.VexSpace
 import com.ven.app.ui.theme.VexTheme
@@ -59,105 +56,104 @@ fun RegisterScreen(
     val colors = VexTheme.colors
 
     if (state.isOtpDialogOpen) {
-        val dialogShape = RoundedCornerShape(VexRadius.xl)
-        AlertDialog(
+        VexPopupContainer(
             onDismissRequest = onDismissOtpDialog,
-            modifier = Modifier.border(
-                width = 1.dp,
-                color = colors.border,
-                shape = dialogShape,
-            ),
-            shape = dialogShape,
-            containerColor = colors.surface,
-            tonalElevation = 0.dp,
-            title = {
+            dismissOnBackPress = !state.isLoading,
+            dismissOnClickOutside = !state.isLoading,
+        ) {
+            Text(
+                text = stringResource(R.string.verify_otp_title),
+                style = MaterialTheme.typography.titleLarge,
+                color = colors.text,
+                textAlign = TextAlign.Center,
+            )
+
+            Spacer(Modifier.height(VexSpace.s3))
+
+            Text(
+                text = stringResource(R.string.verify_otp_subtitle, state.email),
+                style = MaterialTheme.typography.bodyMedium,
+                color = colors.textSecondary,
+                textAlign = TextAlign.Center,
+            )
+
+            Spacer(Modifier.height(VexSpace.s4))
+
+            OtpInput(
+                value = state.otp,
+                onValueChange = onOtpChange,
+                digitCount = 6,
+                isError = state.errorMessage != null,
+                onOtpComplete = { onSubmitOtpClick() },
+            )
+
+            state.errorMessage?.let {
+                Spacer(Modifier.height(VexSpace.s2))
                 Text(
-                    text = stringResource(R.string.verify_otp_title),
-                    style = MaterialTheme.typography.titleLarge,
-                    color = colors.text,
-                )
-            },
-            text = {
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
+                    text = it,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.danger,
+                    textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Text(
-                        text = stringResource(R.string.verify_otp_subtitle, state.email),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = colors.textSecondary,
-                        textAlign = TextAlign.Center,
-                    )
+                )
+            }
 
-                    Spacer(Modifier.height(VexSpace.s4))
+            state.infoMessage?.let {
+                Spacer(Modifier.height(VexSpace.s2))
+                Text(
+                    text = it,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.success,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
 
-                    OtpInput(
-                        value = state.otp,
-                        onValueChange = onOtpChange,
-                        digitCount = 6,
-                        isError = state.errorMessage != null,
-                        onOtpComplete = { onSubmitOtpClick() },
-                    )
+            Spacer(Modifier.height(VexSpace.s4))
 
-                    state.errorMessage?.let {
-                        Spacer(Modifier.height(VexSpace.s2))
-                        Text(
-                            text = it,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = colors.danger,
-                            modifier = Modifier.fillMaxWidth(),
-                        )
-                    }
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(
+                    text = stringResource(R.string.verify_otp_didnt_receive),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.textSecondary,
+                )
+                Spacer(Modifier.width(4.dp))
+                VexButton(
+                    text = stringResource(R.string.verify_otp_resend),
+                    onClick = onResendOtpClick,
+                    variant = VexButtonVariant.TextLink,
+                    enabled = !state.isSendingOtp,
+                )
+            }
 
-                    state.infoMessage?.let {
-                        Spacer(Modifier.height(VexSpace.s2))
-                        Text(
-                            text = it,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = colors.success,
-                            modifier = Modifier.fillMaxWidth(),
-                        )
-                    }
+            Spacer(Modifier.height(VexSpace.s6))
 
-                    Spacer(Modifier.height(VexSpace.s4))
-
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.Center,
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Text(
-                            text = stringResource(R.string.verify_otp_didnt_receive),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = colors.textSecondary,
-                        )
-                        Spacer(Modifier.width(4.dp))
-                        VexButton(
-                            text = stringResource(R.string.verify_otp_resend),
-                            onClick = onResendOtpClick,
-                            variant = VexButtonVariant.TextLink,
-                            enabled = !state.isSendingOtp,
-                        )
-                    }
-                }
-            },
-            confirmButton = {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(VexSpace.s2),
+            ) {
                 VexButton(
                     text = stringResource(R.string.verify_otp_button),
                     onClick = onSubmitOtpClick,
                     variant = VexButtonVariant.Primary,
+                    shape = VexButtonShape.Boxed,
                     loading = state.isLoading,
                     enabled = state.otp.trim().length >= 6,
                 )
-            },
-            dismissButton = {
+
                 VexButton(
                     text = stringResource(R.string.common_cancel),
                     onClick = onDismissOtpDialog,
                     variant = VexButtonVariant.Outline,
+                    shape = VexButtonShape.Boxed,
+                    enabled = !state.isLoading,
                 )
-            },
-        )
+            }
+        }
     }
 
     AuthLayout(

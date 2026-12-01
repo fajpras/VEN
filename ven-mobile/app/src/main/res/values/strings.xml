@@ -538,4 +538,11 @@
     <string name="unity_artwork_detail_desc_label">Description</string>
     <string name="unity_artwork_detail_empty_desc">No description.</string>
     <string name="unity_artwork_detail_close">Close</string>
+
+    <!-- Popup Success & Common Actions -->
+    <string name="common_done">Done</string>
+    <string name="settings_email_changed_title">Email changed successfully</string>
+    <string name="settings_email_changed_msg">Your email address has been updated.\nYou can now use it to log in.</string>
+    <string name="settings_password_changed_title">Password changed successfully</string>
+    <string name="settings_password_changed_msg">Your password has been updated.\nUse your new password the next time you log in.</string>
 </resources>

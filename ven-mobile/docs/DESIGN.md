@@ -179,6 +179,7 @@ ven-mobile/app/src/main/
 │   │   │   │   ├── Skeleton.kt
 │   │   │   │   ├── Avatar.kt
 │   │   │   │   ├── VexBottomSheet.kt
+│   │   │   │   ├── VexPopup.kt
 │   │   │   │   ├── VexListRow.kt
 │   │   │   │   ├── VexSectionLabel.kt
 │   │   │   │   ├── VexRadioRow.kt
@@ -399,6 +400,9 @@ object VexSize {
     val fab = 48.dp               // tombol bulat melayang (editor exhibit)
     val drawerWidth = 300.dp      // OBSERVED ≈ 301dp (73% layar)
     val contentMaxWidth = 480.dp  // pusatkan konten jika layar lebih lebar
+    val popupMaxWidth = 360.dp    // lebar maks card pop-up modal
+    val popupIconBadge = 64.dp    // diameter lencana ikon lingkaran di atas judul pop-up
+    val popupIconStroke = 1.5.dp  // ketebalan garis lingkaran lencana ikon pop-up
 }
 object VexRadius {
     val xs = 4.dp      // thumbnail di list
@@ -518,6 +522,7 @@ object VexTheme {
 | **VexChip** | `Selectable`, `Tag`, `Counter` ("+2"), `Skill` (`VexSkillChip`) | Pill. Selectable default: fill `surfaceInput`; **selected: fill `primary`, teks putih** `[ASSUMPTION]`. Tag: fill warna kategori (§4.3). Skill: clickable berlatar warna kategori |
 | **Avatar** | `sm` 24, `md` 40, `lg` 96, bulat `[TERIMPLEMENTASI]` | `ContentScale.Crop`, fallback inisial |
 | **VexBottomSheet** | konten bebas `[TERIMPLEMENTASI]` | Bungkus `ModalBottomSheet`: radius atas 28dp, handle abu 40×4dp, container `surface` (dark) / putih (light), scrim `scrim` |
+| **VexPopup / VexPopupContainer** | `Neutral`, `Primary`, `Success`, `Warning`, `Danger`; layout tombol `Horizontal` (50:50) / `Vertical` `[TERIMPLEMENTASI]` | Pop-up modal terpusat di atas scrim: card radius `VexRadius.lg` (16dp), latar `surface`, border 1dp `border`, maks lebar `popupMaxWidth` (360dp). Ikon lingkaran ber-outline `popupIconBadge` (64dp, garis `1.5dp`) berwarna sesuai tone (`success`, `danger`, `accentWarning`, `primary`, `text`) dengan latar tint 10%. Judul (`titleLarge`) dan deskripsi (`bodyMedium` warna `textSecondary`) rata tengah. Seluruh tombol aksi wajib memakai `VexButtonShape.Boxed` (radius 8dp, 1 tombol penuh atau 2 tombol sejajar/bertumpuk); `isLoading` menampilkan spinner dan mengunci dismiss. `VexPopupContainer` menyediakan kerangka card seragam untuk konten kustom (mis. verifikasi OTP). Wajib punya `@Preview` Dark & Light |
 | **VexDrawer** | – | Bungkus `ModalNavigationDrawer`, lebar 300dp, container `bg` |
 | **VexListRow** | ikon + label + chevron; varian `Danger` `[TERIMPLEMENTASI]` | Baris item menu Settings. Tinggi min 56dp, ikon 24dp, jarak ikon-label 16dp, chevron kanan (Normal), merah danger tanpa chevron (Logout) |
 | **VexSectionLabel** | label kategori seksi `[TERIMPLEMENTASI]` | `bodyMedium` Medium 500 warna `textMuted`, padding horizontal 24dp, atas 12dp, bawah 8dp |
@@ -1200,7 +1205,8 @@ Ditampilkan saat pengguna mengetik/menjalankan kueri (contoh wireframe: `"vex"`)
      - `ic_settings_help` → Help (§8.10.1)
   4. **Login:**
      - `ic_settings_logout` → Logout: item baris Danger (`isDanger = true`, teks & ikon warna `colors.danger`, tanpa chevron).
-     - Menekan Logout memicu `AlertDialog` konfirmasi: Judul "Log Out", Pesan "Are you sure you want to log out of your account?", tombol "Cancel" (`colors.text`) dan "Log Out" (`colors.danger`). Jika dikonfirmasi, `SessionManager.clearSession()` dipanggil dan navigasi mereset tumpukan kembali ke Screen Login (`popUpTo(0)`).
+     - Menekan Logout memicu `VexPopup` konfirmasi (`VexPopupTone.Danger`, ikon `VexIcons.SettingsLogout`): Judul "Log Out", Pesan "Are you sure you want to log out of your account?", tombol boxed "Cancel" (`Outline`) dan "Log Out" (`Danger`). Jika dikonfirmasi, `SessionManager.clearSession()` dipanggil dan navigasi mereset tumpukan kembali ke Screen Login (`popUpTo(0)`).
+     - Setelah verifikasi ganti email (§8.9) atau simpan ganti kata sandi (§8.10) berhasil, pengguna kembali ke halaman Settings dan melihat `VexPopup` sukses (`VexPopupTone.Success`, ikon `VexIcons.Check` hijau berlingkaran, tombol tunggal `VexButtonShape.Boxed` `"Done"`).
 
 #### 8.8.1 Profile Settings & Edit Profile `[OBSERVED: Wireframe Setting Profile]`
 - **Mode Tampilan (View Mode):**
@@ -2018,6 +2024,11 @@ Untuk mengoptimalkan ergonomi dan estetika desktop admin panel, ditetapkan atura
 ---
 
 ## Changelog
+- **0.7.2**: **Komponen pop-up terpusat reusable (`VexPopup` & `VexPopupContainer`) + migrasi dialog aplikasi.**
+  - Menambahkan token dimensi `popupMaxWidth` (`360.dp`), `popupIconBadge` (`64.dp`), dan `popupIconStroke` (`1.5.dp`) di `Dimens.kt`.
+  - Membangun `ui/components/ui/VexPopup.kt` berlandaskan `Dialog` kustom (card `VexRadius.lg`, latar `surface`, border 1dp `border`, ikon lingkaran ber-outline 64dp dengan warna nada semantik `Neutral`/`Primary`/`Success`/`Warning`/`Danger`, judul & pesan rata tengah, serta tombol aksi `VexButtonShape.Boxed` 1-tombol atau 2-tombol horizontal/vertikal lengkap dengan penguncian `isLoading` serta `@Preview` Dark & Light).
+  - Menghubungkan pop-up sukses berwarna (`VexPopupTone.Success`) setelah ganti email dan ganti kata sandi di atas `SettingsScreen` via `SavedStateHandle` (string EN/ID: `common_done`, `settings_email_changed_*`, `settings_password_changed_*`).
+  - Memigrasikan seluruh 6 pemakaian `AlertDialog` Material 3 ke `VexPopup` / `VexPopupContainer`: `SettingsScreen` (Logout), `AccountStatusScreen` (Deaktivasi Akun, sekaligus memperbaiki tombol konfirmasi ke varian `Danger`), `ChatHistoryDrawer` (Hapus Chat AI), `PostsFeedScreen` (Hapus Karya), `ProfileScreen` (Hapus Pameran), dan `RegisterScreen` (Verifikasi OTP via `VexPopupContainer` + tombol boxed).
 - **0.7.1**: **Standardisasi input form.** Default `VexTextField` dan `VexPasswordField` diubah dari `Pill` ke `Boxed` (radius 8dp, `surfaceInput` + border) sehingga field judul pada Create Exhibit Info dan editor exhibit ikut boxed dan konsisten dengan `VexTextArea`/`VexDropdown`. Varian `Pill` tidak lagi dipakai layar aplikasi.
 - **0.7.0**: **Splash native + Intro pra-login (3 slide)**:
   - **Splash native Android 12+** via `androidx.core:core-splashscreen:1.0.1`: `Theme.VEN.Splash` (background `#1F1F1F`, ikon `ic_splash_logo.xml` 288dp, `postSplashScreenTheme`), `installSplashScreen()` di `MainActivity`, dan penyelarasan `ndkVersion` modul app ke 27.2 agar tahap strip native tidak gagal.

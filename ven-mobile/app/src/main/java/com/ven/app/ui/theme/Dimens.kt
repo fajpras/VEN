@@ -34,6 +34,9 @@ object VexSize {
     val contentMaxWidth = 480.dp
     val authContentWidth = 304.dp
     val interestContentWidth = 364.dp
+    val popupMaxWidth = 360.dp
+    val popupIconBadge = 64.dp
+    val popupIconStroke = 1.5.dp
 }
 
 object VexAspect {

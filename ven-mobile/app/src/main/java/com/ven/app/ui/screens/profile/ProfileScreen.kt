@@ -25,14 +25,12 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
@@ -61,6 +59,8 @@ import com.ven.app.ui.components.ui.AvatarSize
 import com.ven.app.ui.components.ui.VexBottomSheet
 import com.ven.app.ui.components.ui.VexCounterChip
 import com.ven.app.ui.components.ui.VexIconTabs
+import com.ven.app.ui.components.ui.VexPopup
+import com.ven.app.ui.components.ui.VexPopupTone
 import com.ven.app.ui.components.ui.VexSkillChip
 import com.ven.app.ui.icons.VexIcon
 import com.ven.app.ui.icons.VexIcons
@@ -543,45 +543,18 @@ fun ProfileScreen(
 
         deleteConfirmExhibit?.let { exhibit ->
             val exhibitId = exhibit.id.takeIf { it.isNotBlank() }
-            AlertDialog(
+            VexPopup(
                 onDismissRequest = { deleteConfirmExhibit = null },
-                containerColor = colors.surface,
-                title = {
-                    Text(
-                        text = stringResource(R.string.exhibit_delete_confirm_title),
-                        color = colors.text,
-                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    )
-                },
-                text = {
-                    Text(
-                        text = stringResource(R.string.exhibit_delete_confirm_body),
-                        color = colors.textSecondary,
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                },
-                confirmButton = {
-                    TextButton(
-                        onClick = {
-                            deleteConfirmExhibit = null
-                            if (exhibitId != null) {
-                                onDeleteExhibitClick?.invoke(exhibitId)
-                            }
-                        },
-                    ) {
-                        Text(
-                            text = stringResource(R.string.exhibit_action_delete),
-                            color = colors.danger,
-                            fontWeight = FontWeight.SemiBold,
-                        )
-                    }
-                },
-                dismissButton = {
-                    TextButton(onClick = { deleteConfirmExhibit = null }) {
-                        Text(
-                            text = stringResource(R.string.common_cancel),
-                            color = colors.textMuted,
-                        )
+                icon = VexIcons.Close,
+                tone = VexPopupTone.Danger,
+                title = stringResource(R.string.exhibit_delete_confirm_title),
+                message = stringResource(R.string.exhibit_delete_confirm_body),
+                confirmText = stringResource(R.string.exhibit_action_delete),
+                dismissText = stringResource(R.string.common_cancel),
+                onConfirm = {
+                    deleteConfirmExhibit = null
+                    if (exhibitId != null) {
+                        onDeleteExhibitClick?.invoke(exhibitId)
                     }
                 },
             )
