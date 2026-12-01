@@ -36,6 +36,7 @@ object VexTopBar {
     @Composable
     fun Home(
         onCreateClick: () -> Unit,
+        onSettingsClick: () -> Unit,
         modifier: Modifier = Modifier,
     ) {
         val colors = VexTheme.colors
@@ -70,6 +71,18 @@ object VexTopBar {
                     modifier = Modifier.height(28.dp),
                     contentDescription = stringResource(R.string.app_name),
                 )
+
+                IconButton(
+                    onClick = onSettingsClick,
+                    modifier = Modifier.padding(end = 0.dp),
+                ) {
+                    VexIcon(
+                        id = VexIcons.Settings,
+                        contentDescription = stringResource(R.string.settings_title),
+                        size = VexSize.icon,
+                        tint = colors.text,
+                    )
+                }
             }
         }
     }
@@ -326,7 +339,10 @@ private fun ProfileTopBarLightPreview() {
 @Composable
 private fun HomeTopBarDarkPreview() {
     VexTheme(mode = ThemeMode.Dark) {
-        VexTopBar.Home(onCreateClick = {})
+        VexTopBar.Home(
+            onCreateClick = {},
+            onSettingsClick = {},
+        )
     }
 }
 
@@ -334,7 +350,10 @@ private fun HomeTopBarDarkPreview() {
 @Composable
 private fun HomeTopBarLightPreview() {
     VexTheme(mode = ThemeMode.Light) {
-        VexTopBar.Home(onCreateClick = {})
+        VexTopBar.Home(
+            onCreateClick = {},
+            onSettingsClick = {},
+        )
     }
 }
 

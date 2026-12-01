@@ -959,6 +959,7 @@ fun MainHomeScreen(
                     },
                     onRefresh = { homeViewModel.muatUlang(filterSeen = true) },
                     onCreateClick = handleCreateClick,
+                    onSettingsClick = onNavigateToSettings,
                     onRequestMeetingClick = onRequestMeetingClick,
                     onView3dClick = { pameranId -> pameranId?.let { onNavigateToExhibitViewer(it, null) } ?: onNavigateToExhibitViewer("tpl_small", null) },
                     onBannerClick = { eventId -> onNavigateToExhibitViewer(eventId, null) },
