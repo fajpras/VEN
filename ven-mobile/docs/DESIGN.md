@@ -1,6 +1,6 @@
 # design.md: VEN / VEX (Virtual Exhibition), Android (Kotlin + Jetpack Compose) & Admin Web Panel
 
-> **Versi:** 0.6.9 (Penyelarasan Total Tampilan & Alur Create Exhibition Editor 3D sesuai Wireframe Resmi Figma: Main Screen Checklist, Details View, Panels, Furniture, dan Color Docked Bottom Panels)
+> **Versi:** 0.7.3 (Sinkronisasi Desain Halaman Profil Pribadi & Detail Profil Pengguna via Komponen Bersama `ProfileHeader`, Komponen Reusable `VexPopup`, serta Penyelarasan Create Exhibition Editor 3D)
 > **Pembaca utama:** AI/developer yang mengimplementasikan UI.
 > **Penanda:**
 > - `[OBSERVED]` = diambil langsung dari wireframe/Figma.
@@ -1149,41 +1149,30 @@ Ditampilkan saat pengguna mengetik/menjalankan kueri (contoh wireframe: `"vex"`)
   - Saat "Send Request" ditekan dan berhasil, permintaan masuk status *Waiting* di Schedule pengirim dan status *Request* di Schedule pemilik karya (§8.4).
   - **Ruangan pertemuan (room) dan tautan virtual baru diterima oleh pemohon setelah permintaan disetujui (Approved)** oleh penyelenggara pameran. Tautan dan ruangan ini nantinya diakses melalui tombol "Join Room" pada kartu event Schedule berstatus Approved (§8.4).
 
-### 8.7 Profile (Dark & Light Mode) `[OBSERVED: Wireframe profile.png, profile-1.png, profile-2.png]`
-- **Cakupan Pengguna:** Mengimplementasikan varian **own profile `gra._.aph`** (profil pemilik akun yang sedang login). Varian other-user (`shaf.one`) tidak diimplementasikan.
-- **Kerangka Halaman:** `AppScaffold` dengan Bottom Navigation Bar tetap diam di bawah (Tab 5 `Profile` aktif, avatar berlingkar border teks). Latar belakang kanvas mengikuti `VexTheme.colors.bg` (Dark `#1F1F1F`, Light `#FFFFFF`).
-- **TopBar (`VexTopBar.Profile`):**
-  - Tinggi 56 dp (`contentAlignment = Alignment.Center`) + status bar inset, latar menyatu dengan kanvas `colors.bg`, margin horizontal `VexSpace.s6` (`24.dp`) konsisten dengan `VexTopBar.Home`. Tanpa garis pembatas bawah di Dark Mode `[OBSERVED]`.
-  - Sisi Kiri: Ikon "+" (`ic_action_add` / `VexIcons.Add`, 24 dp, warna `colors.text`) → membuka alur Create Flow (New Post / New Exhibit §8.13/§8.14).
-  - Sisi Tengah: Teks username `@username` / `gra._.aph`, `titleMedium` (18sp SemiBold 600, warna `colors.text`), rata tengah dengan `weight(1f)`, `maxLines = 1`, dan `TextOverflow.Ellipsis` agar aman dari tabrakan ikon.
-  - Sisi Kanan: Ikon Roda Gigi Settings (`ic_action_settings` / `VexIcons.Settings`, 24 dp, warna `colors.text`) → membuka halaman Settings (§8.8).
-- **Struktur Konten Utama (Single Vertical Scroll via LazyVerticalGrid):**
-  Seluruh konten atas dirangkai menggunakan `LazyVerticalGrid(columns = 3)` dengan item span penuh (`GridItemSpan(maxLineSpan)`) untuk header, sehingga scroll vertikal menyatu tanpa konflik (nested-scroll free) dengan grid poster di bawahnya.
+### 8.7 Profile & User Profile Detail (Dark & Light Mode) `[OBSERVED: Wireframe profile.png, profile-1.png, profile-2.png]`
+- **Cakupan Pengguna:** Mengimplementasikan **Profil Pribadi (`ProfileScreen`)** dan **Detail Profil Pengguna Publik (`UserProfileDetailScreen`)** dengan komponen header bersama `ui/components/feature/ProfileHeader.kt` agar tata letak keduanya identik 100%.
+- **Kerangka Halaman:**
+  - **Profil Pribadi (`ProfileScreen`)**: `AppScaffold` dengan Bottom Navigation Bar tetap diam di bawah (Tab 5 `Profile` aktif) + `VexTopBar.Profile` (simetris `[+ Create] —— [@username] —— [⚙️ Settings]` dengan `ic_action_settings` / `VexIcons.Settings` dan `margin horizontal VexSpace.s6`).
+  - **Profil Publik (`UserProfileDetailScreen`)**: `Scaffold` tanpa Bottom Navigation Bar + `VexTopBar.Back` (tombol Back di kiri + judul `@username`, tanpa tombol Settings/`+`).
+- **Struktur Konten Utama (Single Vertical Scroll via `PullToRefreshBox` + `LazyVerticalGrid`):**
+  Seluruh konten atas dirangkai menggunakan `LazyVerticalGrid(columns = 3)` dengan item span penuh (`GridItemSpan(maxLineSpan)`) untuk `ProfileHeader`:
   1. **Header Profil & Statistik (`ProfileHeader`):**
-     - Sisi Kiri: `Avatar` bulat 96 dp (`AvatarSize.Lg` / `VexSize.avatarLg`), menampilkan inisial huruf kapital nama pengguna (fallback "G") berlatar `surfaceInput` bila belum ada foto karya pengguna.
-     - Sisi Kanan: Nama lengkap pengguna (mis. "Terra Faqih Satria Madjid", `titleMedium` SemiBold, warna `colors.text`, mendukung hingga 2 baris).
-     - Di bawah nama: Baris statistik karya (`StatBlock`):
-       - Blok Posts: Angka tebal (`titleMedium` Bold 700, warna `colors.text`) + label `posts` (`bodyMedium`, warna `colors.textMuted`).
-       - Blok Exhibits: Angka tebal (`titleMedium` Bold 700, warna `colors.text`) + label `exhibits` (`bodyMedium`, warna `colors.textMuted`).
+     - Sisi Kiri: `Avatar` bulat 96 dp (`AvatarSize.Lg`), mendukung `avatarUrl` ter-cache (`ImageCacheManager`) dan fallback inisial huruf kapital berlatar `surfaceInput`.
+     - Sisi Kanan (`Column` dengan `padding(start = VexSpace.s5)`):
+       - Nama lengkap pengguna (`titleMedium` SemiBold, warna `colors.text`, maks 2 baris).
+       - `Spacer(VexSpace.s3)` lalu baris statistik karya (`Row` dengan `spacedBy(VexSpace.s8)`): angka tebal (`titleMedium` Bold, `colors.text`) di atas + label `posts` / `exhibits` (`bodyMedium`, `colors.textMuted`) di bawah.
   2. **Baris Tag Keahlian (Skills):**
-     - Menampilkan maksimal 4 chip keahlian pertama yang terlihat (`VexSkillChip`) dengan latar belakang warna kategori masing-masing (§4.3 `CategoryColorMap`), teks kontras dinamis via `onCategoryColor()`.
-     - Chip sisa: Jika terdapat lebih dari 4 keahlian, tampil chip penghitung `+N` (`VexCounterChip`, mis. "+2") berlatar `surfaceInput`.
-     - **Interaktivitas Bottom Sheet:** Seluruh chip keahlian dan chip `+N` dapat diklik (`clickable`) untuk memunculkan `VexBottomSheet` berisi judul "Skills" (`titleLarge` SemiBold) dan `FlowRow` seluruh daftar keahlian lengkap pengguna.
+     - Menampilkan maksimal 4 chip keahlian pertama (`VexSkillChip`) dengan warna kategori masing-masing (§4.3 `CategoryColorMap`) dan ikon bintang default (`ic_category_star`).
+     - Chip sisa: Jika terdapat lebih dari 4 keahlian, tampil chip penghitung `+N` (`VexCounterChip`) berlatar `surfaceInput`.
+     - **Interaktivitas Bottom Sheet (`ProfileSkillsBottomSheet`):** Seluruh chip keahlian dan chip `+N` dapat diklik untuk memunculkan `VexBottomSheet` berisi judul "Skills" dan `FlowRow` seluruh daftar keahlian lengkap pengguna dengan warna `CategoryColorMap`.
   3. **Bio Pengguna:**
-     - Deskripsi bebas pengguna (`bodyMedium`, warna `colors.text`), padding horizontal 24 dp.
-  4. **Informasi Kontak:**
-     - Email: Label "Email" (`bodyMedium`, warna `colors.textMuted`) + nilai alamat email pengguna (`bodyLarge`, warna `colors.text`).
-     - Phone: Label "Phone" (`bodyMedium`, warna `colors.textMuted`) + nilai nomor telepon (`bodyLarge`, warna `colors.text`).
-  5. **Tab Switcher Ikon (`VexIconTabs`):**
-     - Terdiri dari 2 tab selebar layar (masing-masing weight 1f):
-       - Tab 1 (Kiri): **Posts** (ikon galeri foto `ic_tab_posts_outline`/`filled`) — **default terpilih**.
-       - Tab 2 (Kanan): **Exhibits** (ikon kubus 3D `ic_tab_exhibits_outline`/`filled`).
-     - Tab Aktif: Ikon varian `_filled` warna `colors.text` + garis indikator bawah 1 dp warna `colors.text`.
-     - Tab Nonaktif: Ikon varian `_outline` warna `colors.textMuted` + garis indikator bawah 1 dp warna `colors.border`.
-  6. **Grid Karya / Poster (`MediaGrid` 3 Kolom):**
-     - Menampilkan item karya pengguna sesuai tab yang aktif (karya post atau karya exhibit).
-     - Format: **3 Kolom** dengan celah antar poster **2 dp** (`spacedBy(2.dp)` vertikal dan horizontal), tanpa sudut melengkung (radius 0 dp), rasio poster $\approx 0.7071$ (`VexAspect.poster`).
-     - State Kosong (Empty State): Jika tidak ada karya pada tab aktif, menampilkan teks keterangan netral di tengah ("No posts yet" atau "No exhibits yet", `bodyMedium`, warna `colors.textMuted`).
+     - Deskripsi bebas pengguna (`bodyMedium`, warna `colors.text`) tepat di bawah baris tag keahlian. Kartu kontak (Email & Phone) tidak ditampilkan di halaman utama profil (tersedia pada menu *Settings → Profile*).
+  4. **Tab Switcher Ikon (`VexIconTabs`):**
+     - Terdiri dari 2 tab selebar layar (**Posts** & **Exhibits**) tepat di atas grid karya/pameran.
+  5. **Grid Karya & Pameran:**
+     - Tab **Posts**: Grid 3 kolom (`spacedBy(2.dp)`), rasio poster (`VexAspect.poster`).
+     - Tab **Exhibits**: Kartu lebar penuh (`GridItemSpan(maxLineSpan)`), rasio 16:9; pada `ProfileScreen` membuka *Bottom Sheet* aksi kelola pameran (*Masuk, Edit Info, Edit 3D, Hapus*), sedangkan pada `UserProfileDetailScreen` langsung masuk ruang pameran 3D.
+- **Konsistensi Navigasi Postingan Milik Sendiri:** Klik avatar/username pada postingan milik sendiri di Home, Explore, atau Posts Feed otomatis mengarah ke tab `Profile` pribadi (`ProfileScreen`), bukan membuka `UserProfileDetailScreen`.
 - **Dukungan Dark & Light Mode:**
   Seluruh elemen UI mematuhi token semantik `VexTheme.colors` (latar, teks, border, surface). Warna chip keahlian konsisten bersumber dari `CategoryColorMap`.
 - **Lokalisasi Bahasa:**
@@ -2025,11 +2014,13 @@ Untuk mengoptimalkan ergonomi dan estetika desktop admin panel, ditetapkan atura
 ---
 
 ## Changelog
+- **0.7.6**: **Sinkronisasi Desain Halaman Profil Pribadi (`ProfileScreen`) dengan Detail Profil Pengguna (`UserProfileDetailScreen`) (§8.7).**
+  - Mengekstrak komponen header bersama `ui/components/feature/ProfileHeader.kt` (`ProfileHeader` & `ProfileSkillsBottomSheet`) yang dipakai oleh `ProfileScreen` dan `UserProfileDetailScreen` (susunan nama di atas statistik, chip keahlian berwarna per kategori `CategoryColorMap` dengan ikon bintang default + chip `+N` & bottom sheet, teks Bio di bawah chip keahlian, tanpa kartu kontak di bawah tab switcher).
+  - Menyatukan pemuatan foto profil di `ProfileViewModel` lewat URL ter-normalisasi ke `ImageCacheManager` (`Avatar(imageUrl = ...)`), menambahkan `PullToRefreshBox` pada `UserProfileDetailScreen`, serta mengarahkan klik profil sendiri di postingan Home/Explore/PostsFeed langsung ke tab `Profile` pribadi.
 - **0.7.5**: **Penyelarasan `VexTopBar.Profile` agar konsisten dengan `VexTopBar.Home`.**
-  - Mengubah susunan `VexTopBar.Profile` menjadi simetris `[+ Create] —— [username] —— [⚙️ Settings]` dengan margin horizontal `VexSpace.s6` (`24.dp`), `Text(username)` terproteksi `weight(1f)` + `maxLines = 1` + `TextOverflow.Ellipsis`, serta perataan vertikal `contentAlignment = Alignment.Center` pada `Box` `56.dp` di `VexTopBar.Home` dan `VexTopBar.Profile` agar posisi tombol `+` dan `⚙️` identik saat berpindah tab.
-- **0.7.4**: **Penataan ulang `VexTopBar.Home` dengan logo tengah & tombol Settings di kanan.**
-  - Mengubah susunan `VexTopBar.Home` menjadi `[+ Create] —— [VEN Logo] —— [⚙️ Settings]` dengan tetap mempertahankan padding horizontal eksisting `VexSpace.s6` (`24.dp`).
-  - Menyambungkan callback `onSettingsClick` dari `VexTopBar.Home` → `HomeScreen` → `AppNavigation` (`onNavigateToSettings` menuju `Screen.Settings`).
+  - Mengubah susunan `VexTopBar.Profile` menjadi simetris `[+ Create] —— [username] —— [⚙️ Settings]` dengan margin horizontal `VexSpace.s6` (`24.dp`), `Text(username)` terproteksi `weight(1f)` + `maxLines = 1` + `TextOverflow.Ellipsis`, serta perataan vertikal `contentAlignment = Alignment.Center` pada `Box` `56.dp` di `VexTopBar.Home` dan `VexTopBar.Profile` agar posisi tombol `+` identik saat berpindah tab.
+- **0.7.4**: **Penataan ulang `VexTopBar.Home` dengan logo tengah.**
+  - Memindahkan `VexLogo` ke tengah pada `VexTopBar.Home` (`[+ Create] —— [VEN Logo]`) dengan tetap mempertahankan padding horizontal eksisting `VexSpace.s6` (`24.dp`).
 - **0.7.3**: **Ikon roda gigi Settings (`ic_action_settings.xml`) pada `VexTopBar.Profile`.**
   - Menambahkan aset `VectorDrawable` `ic_action_settings.xml` (24dp, gear 6 lekuk halus + lingkaran tengah ber-stroke 2dp) dan mendaftarkannya sebagai `VexIcons.Settings`.
   - Mengganti ikon tombol navigasi Settings di `VexTopBar.Profile` dari `VexIcons.SettingsProfile` (ikon profil yang khusus dipakai di daftar menu `SettingsScreen`) ke `VexIcons.Settings`, serta menyelaraskan `contentDescription` (`settings_title` & `profile_add`).
