@@ -25,7 +25,7 @@ class NotifikasiPrivatTest extends TestCase
 
     private function buatPameranDanRuanganPrivat(Pengguna $kreator): array
     {
-        $model = Model3D::first() ?? Model3D::create(['nama' => 'Hall Notif', 'jenis' => 'hall', 'file' => 'template01', 'kapasitas' => 10, 'gambar' => 'model/template01.png']);
+        $model = Model3D::first() ?? Model3D::create(['nama' => 'Hall Notif', 'jenis' => 'hall', 'file' => 'template01', 'kapasitas' => 10]);
         $pameran = Pameran::create([
             'id_pengguna' => $kreator->id_pengguna,
             'id_model'    => $model->id_model,
