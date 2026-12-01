@@ -1,4 +1,4 @@
-﻿package com.ven.app.ui.components.layout
+package com.ven.app.ui.components.layout
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
