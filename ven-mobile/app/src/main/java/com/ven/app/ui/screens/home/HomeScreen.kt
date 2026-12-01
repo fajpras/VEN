@@ -97,6 +97,7 @@ fun HomeScreen(
         currentTab = BottomNavTab.Home,
         onTabSelected = onTabSelected,
         onTabReselected = onTabReselected,
+        hideBarsOnScroll = true,
         modifier = modifier,
         topBar = {
             VexTopBar.Home(

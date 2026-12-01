@@ -262,8 +262,13 @@
     <string name="explore_empty_results">No results for \"%1$s\"</string>
     <string name="explore_empty_history">No recent searches</string>
     <string name="explore_empty_discovery">No content to explore yet</string>
-    <string name="explore_error_search">Failed to load results. Please try again.</string>
-    <string name="explore_error_discovery">Failed to load content. Please try again.</string>
+    <string name="explore_error_search">Unable to load search results right now. Check your connection and try again.</string>
+    <string name="explore_error_discovery">Unable to load explore content right now. Check your connection and try again.</string>
+    <string name="explore_error_title">Connection Interrupted</string>
+    <string name="explore_retry_action">Try Again</string>
+    <string name="explore_empty_results_hint">Try a different keyword or adjust your category filter.</string>
+    <string name="explore_empty_history_hint">Your recent searches will appear here.</string>
+    <string name="explore_empty_discovery_hint">Pull down to refresh or check back soon for new artworks.</string>
     <string name="explore_posts_title">Posts</string>
 
     <!-- AI Chat Strings (§8.12) -->

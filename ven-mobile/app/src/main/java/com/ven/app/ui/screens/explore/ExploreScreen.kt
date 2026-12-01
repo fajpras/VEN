@@ -12,14 +12,19 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -35,9 +40,11 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ven.app.R
@@ -45,6 +52,8 @@ import com.ven.app.ui.components.feature.MediaGrid
 import com.ven.app.ui.components.feature.MediaGridItem
 import com.ven.app.ui.components.layout.AppScaffold
 import com.ven.app.ui.components.ui.SearchBar
+import com.ven.app.ui.components.ui.VexButton
+import com.ven.app.ui.components.ui.VexButtonVariant
 import com.ven.app.ui.components.ui.VexSectionLabel
 import com.ven.app.ui.components.ui.VexTextTabs
 import com.ven.app.ui.icons.VexIcon
@@ -89,6 +98,7 @@ fun ExploreScreen(
         currentTab = BottomNavTab.Explore,
         onTabSelected = onTabSelected,
         onTabReselected = onTabReselected,
+        hideBarsOnScroll = !uiState.isSearchActive,
         modifier = modifier,
     ) { innerPadding ->
         ExploreContent(
@@ -245,6 +255,7 @@ fun ExploreContent(
                         onMediaClick = onMediaClick,
                         onExhibitClick = onExhibitClick,
                         onLoadMore = onLoadMore,
+                        onRetry = onRefresh,
                         modifier = Modifier.fillMaxSize(),
                     )
                 }
@@ -263,6 +274,7 @@ fun ExploreContent(
                         items = uiState.discoveryMedia,
                         onMediaClick = onMediaClick,
                         onLoadMore = onLoadMore,
+                        onRetry = onRefresh,
                         isLoadingMore = uiState.isLoadingMorePosts,
                         isLoading = uiState.isLoadingDiscovery,
                         hasError = uiState.hasDiscoveryError,
@@ -370,6 +382,7 @@ private fun ExploreDiscovery(
     onMediaClick: (MediaGridItem) -> Unit,
     modifier: Modifier = Modifier,
     onLoadMore: () -> Unit = {},
+    onRetry: () -> Unit = {},
     isLoadingMore: Boolean = false,
     isLoading: Boolean = false,
     hasError: Boolean = false,
@@ -379,11 +392,15 @@ private fun ExploreDiscovery(
         when {
             isLoading -> LoadingExploreView(modifier = modifier)
             hasError -> EmptyExploreView(
+                title = stringResource(R.string.explore_error_title),
                 message = stringResource(R.string.explore_error_discovery),
+                isError = true,
+                onRetry = onRetry,
                 modifier = modifier,
             )
             else -> EmptyExploreView(
-                message = stringResource(R.string.explore_empty_discovery),
+                title = stringResource(R.string.explore_empty_discovery),
+                message = stringResource(R.string.explore_empty_discovery_hint),
                 modifier = modifier,
             )
         }
@@ -428,7 +445,8 @@ private fun ExploreSearchHistory(
 
         if (items.isEmpty()) {
             EmptyExploreView(
-                message = stringResource(R.string.explore_empty_history),
+                title = stringResource(R.string.explore_empty_history),
+                message = stringResource(R.string.explore_empty_history_hint),
                 modifier = Modifier.weight(1f),
             )
         } else {
@@ -460,6 +478,7 @@ private fun ExploreResults(
     onExhibitClick: (ExhibitItem) -> Unit,
     modifier: Modifier = Modifier,
     onLoadMore: () -> Unit = {},
+    onRetry: () -> Unit = {},
 ) {
     val colors = VexTheme.colors
 
@@ -490,7 +509,10 @@ private fun ExploreResults(
 
             uiState.hasSearchError -> {
                 EmptyExploreView(
+                    title = stringResource(R.string.explore_error_title),
                     message = stringResource(R.string.explore_error_search),
+                    isError = true,
+                    onRetry = onRetry,
                     modifier = Modifier.fillMaxSize(),
                 )
             }
@@ -643,26 +665,82 @@ private fun LoadingExploreView(modifier: Modifier = Modifier) {
 }
 
 /**
- * Tampilan kosong (Empty state) untuk Explore.
+ * Tampilan kosong / error (Empty & Error fallback state) untuk Explore.
+ * Scrollable agar gesture Pull-to-Refresh tetap berjalan mulus dan menyediakan tombol Coba Lagi saat error.
  */
 @Composable
 private fun EmptyExploreView(
     message: String,
     modifier: Modifier = Modifier,
+    title: String? = null,
+    isError: Boolean = false,
+    onRetry: (() -> Unit)? = null,
 ) {
     val colors = VexTheme.colors
+    val displayTitle = title ?: message
+    val displaySubtitle = if (title != null) {
+        message
+    } else {
+        stringResource(R.string.explore_empty_results_hint)
+    }
 
-    Box(
+    Column(
         modifier = modifier
-            .fillMaxWidth()
-            .padding(vertical = 48.dp, horizontal = 24.dp),
-        contentAlignment = Alignment.Center,
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = VexSpace.s6, vertical = 48.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
     ) {
+        Box(
+            modifier = Modifier
+                .size(56.dp)
+                .clip(CircleShape)
+                .background(
+                    if (isError) colors.danger.copy(alpha = 0.12f)
+                    else colors.surfaceInput,
+                ),
+            contentAlignment = Alignment.Center,
+        ) {
+            VexIcon(
+                id = if (isError) VexIcons.Nav.Explore.outline else VexIcons.Search,
+                contentDescription = null,
+                size = 26.dp,
+                tint = if (isError) colors.danger else colors.textMuted,
+            )
+        }
+
+        Spacer(modifier = Modifier.height(VexSpace.s4))
+
         Text(
-            text = message,
+            text = displayTitle,
+            style = MaterialTheme.typography.titleMedium.copy(
+                fontWeight = FontWeight.SemiBold,
+            ),
+            color = colors.text,
+            textAlign = TextAlign.Center,
+        )
+
+        Spacer(modifier = Modifier.height(VexSpace.s2))
+
+        Text(
+            text = displaySubtitle,
             style = MaterialTheme.typography.bodyMedium,
             color = colors.textMuted,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.widthIn(max = 280.dp),
         )
+
+        if (isError && onRetry != null) {
+            Spacer(modifier = Modifier.height(VexSpace.s5))
+
+            VexButton(
+                text = stringResource(R.string.explore_retry_action),
+                onClick = onRetry,
+                variant = VexButtonVariant.Primary,
+                modifier = Modifier.widthIn(min = 160.dp),
+            )
+        }
     }
 }
 

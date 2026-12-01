@@ -253,8 +253,13 @@
     <string name="explore_empty_results">Tidak ada hasil untuk \"%1$s\"</string>
     <string name="explore_empty_history">Belum ada riwayat pencarian</string>
     <string name="explore_empty_discovery">Belum ada konten untuk dijelajahi</string>
-    <string name="explore_error_search">Gagal memuat hasil. Silakan coba lagi.</string>
-    <string name="explore_error_discovery">Gagal memuat konten. Silakan coba lagi.</string>
+    <string name="explore_error_search">Hasil pencarian belum dapat dimuat saat ini. Periksa koneksi internet Anda lalu coba lagi.</string>
+    <string name="explore_error_discovery">Konten jelajah belum dapat dimuat saat ini. Periksa koneksi internet Anda lalu coba lagi.</string>
+    <string name="explore_error_title">Koneksi Terganggu</string>
+    <string name="explore_retry_action">Coba Lagi</string>
+    <string name="explore_empty_results_hint">Coba kata kunci lain atau ubah filter kategori Anda.</string>
+    <string name="explore_empty_history_hint">Riwayat pencarian Anda akan muncul di sini.</string>
+    <string name="explore_empty_discovery_hint">Tarik ke bawah untuk menyegarkan atau kembali lagi nanti.</string>
     <string name="explore_posts_title">Postingan</string>
 
     <!-- Create Content Strings (§8.13 Create Post) -->
