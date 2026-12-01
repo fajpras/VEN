@@ -542,7 +542,7 @@ object VexTheme {
 | **AppScaffold** | `Scaffold` + `BottomNav` + penanganan inset |
 | **BottomNav** | 5 tab (§7), dibuat **custom** (bukan `NavigationBar` M3), container warna `navBar` |
 | **VexBottomActionBar** | Slot CTA tetap di bawah (layar tanpa BottomNav): container lebar penuh, latar `navBar` (`#252525`), garis atas 1dp `border`, padding horizontal 20dp, atas 12dp, bawah 24dp + `navigationBarsPadding()` + `imePadding()`. Anak utama = `VexButton`. Dipakai di §8.6.1 |
-| **VexTopBar** | varian: `Home` (kiri: `+` `ic_action_add` -> Create, tengah: logo VEN `VexLogo`, kanan: ikon roda gigi `ic_action_settings` -> Settings; margin horizontal 24dp `VexSpace.s6`), `Profile` (username tengah, kanan: ikon roda gigi `ic_action_settings` -> Settings + ikon `+` `ic_action_add` -> Create), `Ai` (ikon menu/drawer kiri, logo kanan, tanpa garis bawah), `Back` (panah + judul + opsional `trailingContent` aksi teks/ikon kanan), `Create` (X/panah + judul kiri, aksi teks kanan), `Search` (SearchBar penuh) |
+| **VexTopBar** | varian: `Home` (kiri: `+` `ic_action_add` -> Create, tengah: logo VEN `VexLogo`, kanan: ikon roda gigi `ic_action_settings` -> Settings; margin horizontal 24dp `VexSpace.s6`), `Profile` (konsisten dengan `Home` — kiri: `+` `ic_action_add` -> Create, tengah: `username` ellipsis 1 baris, kanan: ikon roda gigi `ic_action_settings` -> Settings; margin horizontal 24dp `VexSpace.s6`), `Ai` (ikon menu/drawer kiri, logo kanan, tanpa garis bawah), `Back` (panah + judul + opsional `trailingContent` aksi teks/ikon kanan), `Create` (X/panah + judul kiri, aksi teks kanan), `Search` (SearchBar penuh) |
 | **AuthLayout** | judul besar tengah + slot form + blok bawah (teks + tombol) menempel di bawah |
 | **PageContainer** | padding horizontal + `widthIn(max = contentMaxWidth)` |
 
@@ -1153,11 +1153,10 @@ Ditampilkan saat pengguna mengetik/menjalankan kueri (contoh wireframe: `"vex"`)
 - **Cakupan Pengguna:** Mengimplementasikan varian **own profile `gra._.aph`** (profil pemilik akun yang sedang login). Varian other-user (`shaf.one`) tidak diimplementasikan.
 - **Kerangka Halaman:** `AppScaffold` dengan Bottom Navigation Bar tetap diam di bawah (Tab 5 `Profile` aktif, avatar berlingkar border teks). Latar belakang kanvas mengikuti `VexTheme.colors.bg` (Dark `#1F1F1F`, Light `#FFFFFF`).
 - **TopBar (`VexTopBar.Profile`):**
-  - Tinggi 56 dp + status bar inset, latar menyatu dengan kanvas `colors.bg`. Tanpa garis pembatas bawah di Dark Mode `[OBSERVED]`.
-  - Sisi Tengah: Teks username `@username` / `gra._.aph`, `titleMedium` (18sp SemiBold 600, warna `colors.text`), diposisikan tepat di tengah horizontal.
-  - Sisi Kanan: Dua tombol aksi berdampingan (warna `colors.text`, ukuran 24 dp):
-    1. Ikon Roda Gigi Settings (`ic_action_settings` / `VexIcons.Settings`) → membuka halaman Settings (§8.8).
-    2. Ikon "+" (`ic_action_add` / `VexIcons.Add`) → membuka alur Create Flow (New Post / New Exhibit §8.13/§8.14).
+  - Tinggi 56 dp (`contentAlignment = Alignment.Center`) + status bar inset, latar menyatu dengan kanvas `colors.bg`, margin horizontal `VexSpace.s6` (`24.dp`) konsisten dengan `VexTopBar.Home`. Tanpa garis pembatas bawah di Dark Mode `[OBSERVED]`.
+  - Sisi Kiri: Ikon "+" (`ic_action_add` / `VexIcons.Add`, 24 dp, warna `colors.text`) → membuka alur Create Flow (New Post / New Exhibit §8.13/§8.14).
+  - Sisi Tengah: Teks username `@username` / `gra._.aph`, `titleMedium` (18sp SemiBold 600, warna `colors.text`), rata tengah dengan `weight(1f)`, `maxLines = 1`, dan `TextOverflow.Ellipsis` agar aman dari tabrakan ikon.
+  - Sisi Kanan: Ikon Roda Gigi Settings (`ic_action_settings` / `VexIcons.Settings`, 24 dp, warna `colors.text`) → membuka halaman Settings (§8.8).
 - **Struktur Konten Utama (Single Vertical Scroll via LazyVerticalGrid):**
   Seluruh konten atas dirangkai menggunakan `LazyVerticalGrid(columns = 3)` dengan item span penuh (`GridItemSpan(maxLineSpan)`) untuk header, sehingga scroll vertikal menyatu tanpa konflik (nested-scroll free) dengan grid poster di bawahnya.
   1. **Header Profil & Statistik (`ProfileHeader`):**
@@ -2026,6 +2025,8 @@ Untuk mengoptimalkan ergonomi dan estetika desktop admin panel, ditetapkan atura
 ---
 
 ## Changelog
+- **0.7.5**: **Penyelarasan `VexTopBar.Profile` agar konsisten dengan `VexTopBar.Home`.**
+  - Mengubah susunan `VexTopBar.Profile` menjadi simetris `[+ Create] —— [username] —— [⚙️ Settings]` dengan margin horizontal `VexSpace.s6` (`24.dp`), `Text(username)` terproteksi `weight(1f)` + `maxLines = 1` + `TextOverflow.Ellipsis`, serta perataan vertikal `contentAlignment = Alignment.Center` pada `Box` `56.dp` di `VexTopBar.Home` dan `VexTopBar.Profile` agar posisi tombol `+` dan `⚙️` identik saat berpindah tab.
 - **0.7.4**: **Penataan ulang `VexTopBar.Home` dengan logo tengah & tombol Settings di kanan.**
   - Mengubah susunan `VexTopBar.Home` menjadi `[+ Create] —— [VEN Logo] —— [⚙️ Settings]` dengan tetap mempertahankan padding horizontal eksisting `VexSpace.s6` (`24.dp`).
   - Menyambungkan callback `onSettingsClick` dari `VexTopBar.Home` → `HomeScreen` → `AppNavigation` (`onNavigateToSettings` menuju `Screen.Settings`).

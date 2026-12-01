@@ -4,7 +4,13 @@
 >
 > **Branch aktif:** `feat/vex-topbarhome`
 >
-> **Commit terakhir:** commit ini (Penataan ulang `VexTopBar.Home` `[+ Create] —— [VEN Logo] —— [⚙️ Settings]` terhubung ke `Screen.Settings` dan update `DESIGN.md` v0.7.4); baseline sebelumnya `7850a5b`.
+> **Commit terakhir:** commit ini (Penyelarasan `VexTopBar.Profile` konsisten dengan `VexTopBar.Home` `[+ Create] —— [username] —— [⚙️ Settings]` dan update `DESIGN.md` v0.7.5); baseline sebelumnya `c65a26f`.
+>
+> **Perubahan 1 Desember 2026 (Penyelarasan VexTopBar.Profile Konsisten dengan VexTopBar.Home):**
+> - **Android (`ven-mobile`):**
+>   - Menyelaraskan tata letak `VexTopBar.Profile` (`VexTopBar.kt`) menjadi simetris `[+ Create] —— [username] —— [⚙️ Settings]` dengan padding horizontal `VexSpace.s6` (`24.dp`), `Text(username)` terproteksi `weight(1f)` + `maxLines = 1` + `TextOverflow.Ellipsis` agar tidak bertabrakan dengan ikon, serta `contentAlignment = Alignment.Center` pada `Box` `56.dp` di `VexTopBar.Home` maupun `VexTopBar.Profile` sehingga posisi tombol `+` dan `⚙️` identik saat berpindah tab.
+>   - Menyelaraskan dokumentasi `ven-mobile/docs/DESIGN.md` (v0.7.5: §6.2, §8.7, Changelog).
+> - **Verifikasi:** `.\gradlew.bat :app:compileDebugKotlin :app:testDebugUnitTest :app:assembleDebug --offline` sukses (`BUILD SUCCESSFUL`); unit test Android **115/115 lulus (0 failure, 0 error, 0 skipped)**; `git diff --check` bersih.
 >
 > **Perubahan 1 Desember 2026 (Penataan Ulang VexTopBar.Home: Logo Tengah & Navigasi Settings):**
 > - **Android (`ven-mobile`):**
@@ -19,13 +25,6 @@
 >   - Mengganti ikon tombol navigasi Settings pada `VexTopBar.Profile` (`VexTopBar.kt`) dari `VexIcons.SettingsProfile` (ikon profil lingkaran yang tetap dipertahankan khusus untuk item menu *Profile* di `SettingsScreen`) menjadi `VexIcons.Settings`, serta menyelaraskan `contentDescription` (`R.string.settings_title` & `R.string.profile_add`).
 >   - Menyelaraskan dokumentasi `ven-mobile/docs/DESIGN.md` (v0.7.3: §6.2, §7, §8.7, Changelog).
 > - **Verifikasi:** `.\gradlew.bat :app:compileDebugKotlin :app:testDebugUnitTest :app:assembleDebug --offline` sukses (`BUILD SUCCESSFUL`); unit test Android **115/115 lulus (0 failure, 0 error, 0 skipped)**; `git diff --check` bersih.
->
-> **Perubahan 30 November 2026 (Komponen Reusable VexPopup, Pop-up Sukses Settings & Migrasi Dialog):**
-> - **Android (`ven-mobile`):**
->   - **Design Tokens & Komponen Reusable:** Menambahkan `popupMaxWidth` (`360.dp`), `popupIconBadge` (`64.dp`), `popupIconStroke` (`1.5.dp`) di `Dimens.kt`; membuat `ui/components/ui/VexPopup.kt` (`VexPopup` & `VexPopupContainer`) berlandaskan `Dialog` kustom (card `VexRadius.lg`, `surface`, border 1dp `border`, ikon lingkaran ber-outline berwarna per `VexPopupTone`: `Neutral`/`Primary`/`Success`/`Warning`/`Danger`, tombol `VexButtonShape.Boxed` 1 atau 2 aksi horizontal/vertikal, penguncian `isLoading`, serta `@Preview` Dark & Light).
->   - **Pop-up Sukses Settings & Migrasi 6 `AlertDialog`:** Menambahkan pop-up sukses berwarna (`VexPopupTone.Success`, tombol `Boxed` `"Done"`/`"Selesai"`) pada `SettingsScreen` via `SavedStateHandle` setelah verifikasi ganti email (`VerifyEmailRoute`) dan ganti kata sandi (`ChangePasswordRoute`), plus `ChangeEmailViewModel.resetState()` dan string EN/ID (`strings.xml`). Memigrasikan seluruh 6 `AlertDialog` eksisting ke `VexPopup` / `VexPopupContainer` (`SettingsScreen`, `AccountStatusScreen` + perbaikan tombol ke `Danger`, `ChatHistoryDrawer`, `PostsFeedScreen`, `ProfileScreen`, `RegisterScreen`); tersisa 0 pemakaian `AlertDialog` di `ui/`.
->   - **Dokumentasi:** Menyelaraskan `ven-mobile/docs/DESIGN.md` (v0.7.2: §3.2, §4.4, §6.1, §8.8, Changelog).
-> - **Verifikasi:** `.\gradlew.bat :app:compileDebugKotlin :app:testDebugUnitTest :app:assembleDebug` sukses (`BUILD SUCCESSFUL`); unit test Android **115/115 lulus (0 failure, 0 error, 0 skipped)**; `AlertDialog` grep di `ui/` = **0**; `git diff --check` bersih.
 >
 > **Lingkungan:** Windows + Laragon, PHP 8.3.30, Laravel 13.34.0, MySQL, Android Gradle 9.6
 
@@ -93,7 +92,7 @@ Dokumentasi teknis: `backend-api/backend/docs/`.
 | 2 | Onboarding minat | `InterestViewModel` → `ApiProfil.kategori()` / `minat()` | ✅ |
 | 3 | Home feed & rekomendasi | `HomeViewModel` → `ApiHome` (`karya/rekomendasi`, `pameran/rekomendasi`), pull-to-refresh, double-tap tab, `VexTopBar.Home` (`+` Create kiri, `VexLogo` tengah, roda gigi `VexIcons.Settings` kanan → `Screen.Settings`) | ✅ |
 | 4 | Explore & pencarian | `ExploreViewModel` → `ApiPencarian`; Discovery hanya karya di luar minat (fallback semua), filter kategori, riwayat query persisten, grid 3 kolom | ✅ |
-| 5 | Profil & User Profile | `ProfileUiState` → `ApiProfil` (profil, jumlah karya/pameran, karya milik), `VexTopBar.Profile` dengan ikon roda gigi `VexIcons.Settings` (`ic_action_settings.xml`) | ✅ |
+| 5 | Profil & User Profile | `ProfileUiState` → `ApiProfil` (profil, jumlah karya/pameran, karya milik), `VexTopBar.Profile` simetris konsisten dengan `Home` (`+` Create kiri, `username` tengah ellipsis, roda gigi `VexIcons.Settings` kanan) | ✅ |
 | 6 | Settings akun | Ganti email (+ pop-up sukses `VexPopup`), ganti kata sandi (+ pop-up sukses `VexPopup`), status akun, tema gelap/terang | ✅ |
 | 7 | Buat pameran (template & info) | `CreateExhibitViewModel`, upload banner via `ApiPameran` | ✅ |
 | 8 | Viewer 3D Unity | `UnityLoadingScreen` + `UnityLauncher` + endpoint `room-dto`, fallback DTO anti black screen (room Template01 berjalan); editor 3D lewat `Screen.CreateExhibitEditor` → `UnityLoadingScreen` | ✅ kolom `objek.id_pameran` sudah ada di `ven`, `room-dto` live berjalan |
