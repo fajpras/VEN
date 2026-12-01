@@ -542,7 +542,7 @@ object VexTheme {
 | **AppScaffold** | `Scaffold` + `BottomNav` + penanganan inset |
 | **BottomNav** | 5 tab (§7), dibuat **custom** (bukan `NavigationBar` M3), container warna `navBar` |
 | **VexBottomActionBar** | Slot CTA tetap di bawah (layar tanpa BottomNav): container lebar penuh, latar `navBar` (`#252525`), garis atas 1dp `border`, padding horizontal 20dp, atas 12dp, bawah 24dp + `navigationBarsPadding()` + `imePadding()`. Anak utama = `VexButton`. Dipakai di §8.6.1 |
-| **VexTopBar** | varian: `Home` (+ kiri, logo VEX kanan), `Profile` (+ kiri `ic_action_add`, username tengah, ikon menu kanan `ic_action_menu` -> Settings), `Ai` (ikon menu/drawer kiri, logo kanan, tanpa garis bawah), `Back` (panah + judul + opsional `trailingContent` aksi teks/ikon kanan), `Create` (X/panah + judul kiri, aksi teks kanan), `Search` (SearchBar penuh) |
+| **VexTopBar** | varian: `Home` (+ kiri, logo VEX kanan), `Profile` (username tengah, kanan: ikon roda gigi `ic_action_settings` -> Settings + ikon `+` `ic_action_add` -> Create), `Ai` (ikon menu/drawer kiri, logo kanan, tanpa garis bawah), `Back` (panah + judul + opsional `trailingContent` aksi teks/ikon kanan), `Create` (X/panah + judul kiri, aksi teks kanan), `Search` (SearchBar penuh) |
 | **AuthLayout** | judul besar tengah + slot form + blok bawah (teks + tombol) menempel di bawah |
 | **PageContainer** | padding horizontal + `widthIn(max = contentMaxWidth)` |
 
@@ -623,7 +623,7 @@ Folder tambahan wajib tetap berisi subfolder tipe resource (`drawable/`), dan na
 |---|---|---|
 | `nav` | `ic_nav_home`, `ic_nav_schedule`, `ic_nav_ai`, `ic_nav_explore` (masing-masing `_outline` + `_filled`); `ic_nav_profile_*` hanya fallback bila belum ada foto | BottomNav (aktif = `_filled`). Ikon AI besar di state kosong chat memakai `ic_nav_ai_filled` |
 | `tab` | `ic_tab_posts`, `ic_tab_exhibits` (`_outline` + `_filled`) | Tab ikon di Profile (foto & kubus) |
-| `action` | `ic_action_add`, `_menu`, `_back`, `_close`, `_chevron_left`, `_chevron_right`, `_chevron_down`, `_search`, `_filter`, `_history`, `_calendar`, `_play`, `_new_chat`, `_visibility`, `_visibility_off`, `_edit`, `_check` | TopBar, SearchBar, PostCard, dropdown, field password, navigasi bulan kalender, mode edit profile (`_edit`), opsi bahasa (`_check`), tombol filter & riwayat pencarian Explore (`_filter`, `_history`) |
+| `action` | `ic_action_add`, `_menu`, `_settings`, `_back`, `_close`, `_chevron_left`, `_chevron_right`, `_chevron_down`, `_search`, `_filter`, `_history`, `_calendar`, `_play`, `_new_chat`, `_visibility`, `_visibility_off`, `_edit`, `_check` | TopBar (`_settings` untuk Settings di Profile), SearchBar, PostCard, dropdown, field password, navigasi bulan kalender, mode edit profile (`_edit`), opsi bahasa (`_check`), tombol filter & riwayat pencarian Explore (`_filter`, `_history`) |
 | `settings` | `ic_settings_profile`, `_email`, `_password`, `_account_status`, `_history`, `_theme`, `_language`, `_privacy`, `_help`, `_logout` | Halaman Settings |
 | `editor` | `ic_editor_text` (Aa), `ic_editor_panel`, `ic_editor_furniture` | Tool editor exhibit (§8.14); `ic_editor_panel` juga untuk penghitung "4/9 panels". Tombol warna = lingkaran swatch (bukan ikon) |
 | `status` | `ic_status_check_circle_filled`, `ic_status_circle_outline` | Checklist syarat Publish exhibit (§8.14) |
@@ -1153,9 +1153,10 @@ Ditampilkan saat pengguna mengetik/menjalankan kueri (contoh wireframe: `"vex"`)
 - **Kerangka Halaman:** `AppScaffold` dengan Bottom Navigation Bar tetap diam di bawah (Tab 5 `Profile` aktif, avatar berlingkar border teks). Latar belakang kanvas mengikuti `VexTheme.colors.bg` (Dark `#1F1F1F`, Light `#FFFFFF`).
 - **TopBar (`VexTopBar.Profile`):**
   - Tinggi 56 dp + status bar inset, latar menyatu dengan kanvas `colors.bg`. Tanpa garis pembatas bawah di Dark Mode `[OBSERVED]`.
-  - Sisi Kiri: Ikon "+" (`ic_action_add`, 24 dp, warna `colors.text`, margin kiri 16–24 dp) → membuka alur Create Flow (New Post / New Exhibit §8.13/§8.14).
   - Sisi Tengah: Teks username `@username` / `gra._.aph`, `titleMedium` (18sp SemiBold 600, warna `colors.text`), diposisikan tepat di tengah horizontal.
-  - Sisi Kanan: Ikon Menu Hamburger (`ic_action_menu`, 24 dp, warna `colors.text`, margin kanan 16–24 dp) → membuka halaman Settings (§8.8).
+  - Sisi Kanan: Dua tombol aksi berdampingan (warna `colors.text`, ukuran 24 dp):
+    1. Ikon Roda Gigi Settings (`ic_action_settings` / `VexIcons.Settings`) → membuka halaman Settings (§8.8).
+    2. Ikon "+" (`ic_action_add` / `VexIcons.Add`) → membuka alur Create Flow (New Post / New Exhibit §8.13/§8.14).
 - **Struktur Konten Utama (Single Vertical Scroll via LazyVerticalGrid):**
   Seluruh konten atas dirangkai menggunakan `LazyVerticalGrid(columns = 3)` dengan item span penuh (`GridItemSpan(maxLineSpan)`) untuk header, sehingga scroll vertikal menyatu tanpa konflik (nested-scroll free) dengan grid poster di bawahnya.
   1. **Header Profil & Statistik (`ProfileHeader`):**
@@ -2024,6 +2025,9 @@ Untuk mengoptimalkan ergonomi dan estetika desktop admin panel, ditetapkan atura
 ---
 
 ## Changelog
+- **0.7.3**: **Ikon roda gigi Settings (`ic_action_settings.xml`) pada `VexTopBar.Profile`.**
+  - Menambahkan aset `VectorDrawable` `ic_action_settings.xml` (24dp, gear 6 lekuk halus + lingkaran tengah ber-stroke 2dp) dan mendaftarkannya sebagai `VexIcons.Settings`.
+  - Mengganti ikon tombol navigasi Settings di `VexTopBar.Profile` dari `VexIcons.SettingsProfile` (ikon profil yang khusus dipakai di daftar menu `SettingsScreen`) ke `VexIcons.Settings`, serta menyelaraskan `contentDescription` (`settings_title` & `profile_add`).
 - **0.7.2**: **Komponen pop-up terpusat reusable (`VexPopup` & `VexPopupContainer`) + migrasi dialog aplikasi.**
   - Menambahkan token dimensi `popupMaxWidth` (`360.dp`), `popupIconBadge` (`64.dp`), dan `popupIconStroke` (`1.5.dp`) di `Dimens.kt`.
   - Membangun `ui/components/ui/VexPopup.kt` berlandaskan `Dialog` kustom (card `VexRadius.lg`, latar `surface`, border 1dp `border`, ikon lingkaran ber-outline 64dp dengan warna nada semantik `Neutral`/`Primary`/`Success`/`Warning`/`Danger`, judul & pesan rata tengah, serta tombol aksi `VexButtonShape.Boxed` 1-tombol atau 2-tombol horizontal/vertikal lengkap dengan penguncian `isLoading` serta `@Preview` Dark & Light).
