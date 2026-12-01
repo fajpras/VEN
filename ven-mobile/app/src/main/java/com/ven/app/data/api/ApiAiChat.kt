@@ -7,12 +7,25 @@ import retrofit2.http.Body
 import retrofit2.http.POST
 
 /**
+ * Satu entri riwayat percakapan multi-turn untuk dikirim ke POST /api/ai/tanya.
+ * peran: "user" atau "model".
+ */
+data class AiChatHistoryEntry(
+    @SerializedName("peran")
+    val peran: String,
+    @SerializedName("teks")
+    val teks: String,
+)
+
+/**
  * Model data request dan response untuk API AI Assistant (DESIGN.md §8.12.6).
  * Endpoint Laravel: POST /api/ai/tanya (throttled 10/min, Sanctum auth).
  */
 data class AiChatRequest(
     @SerializedName("pertanyaan")
     val pertanyaan: String,
+    @SerializedName("riwayat")
+    val riwayat: List<AiChatHistoryEntry> = emptyList(),
 )
 
 data class AiChatResponse(
@@ -32,9 +45,24 @@ object ApiAiChat {
         ApiClient.createService(ApiAiChatService::class.java)
     }
 
-    suspend fun tanya(pertanyaan: String): Result<String> {
+    suspend fun tanya(
+        pertanyaan: String,
+        riwayat: List<AiChatHistoryEntry> = emptyList(),
+    ): Result<String> {
         return try {
-            val response = service.tanyaAi(AiChatRequest(pertanyaan = pertanyaan.trim()))
+            val safeHistory = riwayat
+                .takeLast(6)
+                .mapNotNull { entry ->
+                    val cleaned = entry.teks.trim().take(1000)
+                    if (cleaned.isEmpty()) null else entry.copy(teks = cleaned)
+                }
+
+            val response = service.tanyaAi(
+                AiChatRequest(
+                    pertanyaan = pertanyaan.trim().take(1000),
+                    riwayat = safeHistory,
+                ),
+            )
             val jawaban = response.body()?.data?.jawaban
             if (response.isSuccessful && jawaban != null) {
                 Result.success(jawaban)

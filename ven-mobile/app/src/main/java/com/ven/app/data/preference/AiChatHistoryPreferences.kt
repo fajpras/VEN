@@ -32,7 +32,8 @@ class AiChatHistoryPreferences private constructor(context: Context) : AiChatHis
     override fun saveHistory(userId: String, history: List<ChatConversation>) {
         try {
             val key = "${KEY_CHAT_HISTORY}_$userId"
-            val json = gson.toJson(history, listType)
+            val pruned = pruneHistory(history)
+            val json = gson.toJson(pruned, listType)
             preferences.edit().putString(key, json).apply()
         } catch (_: Exception) {
         }
@@ -61,6 +62,24 @@ class AiChatHistoryPreferences private constructor(context: Context) : AiChatHis
     companion object {
         private const val PREF_NAME = "ven_ai_chat_pref"
         private const val KEY_CHAT_HISTORY = "key_ai_chat_history"
+        const val MAX_CONVERSATIONS = 30
+        const val MAX_MESSAGES_PER_CONVERSATION = 50
+
+        /**
+         * Batasi kapasitas riwayat lokal agar SharedPreferences tetap ringan:
+         * maks 30 percakapan terbaru & maks 50 pesan terakhir per percakapan.
+         */
+        fun pruneHistory(history: List<ChatConversation>): List<ChatConversation> {
+            return history
+                .take(MAX_CONVERSATIONS)
+                .map { conv ->
+                    if (conv.messages.size > MAX_MESSAGES_PER_CONVERSATION) {
+                        conv.copy(messages = conv.messages.takeLast(MAX_MESSAGES_PER_CONVERSATION))
+                    } else {
+                        conv
+                    }
+                }
+        }
 
         @Volatile
         private var INSTANCE: AiChatHistoryPreferences? = null

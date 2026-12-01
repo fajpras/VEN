@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.ven.app.R
 import com.ven.app.VenApplication
 import com.ven.app.core.localization.AppStrings
+import com.ven.app.data.api.AiChatHistoryEntry
 import com.ven.app.data.api.ApiAiChat
 import com.ven.app.data.api.SessionManager
 import com.ven.app.data.preference.AiChatHistoryPreferences
@@ -63,6 +64,15 @@ class AiChatViewModel(
             status = MessageStatus.Sent,
         )
 
+        val previousHistory = _uiState.value.messages
+            .takeLast(6)
+            .map { msg ->
+                AiChatHistoryEntry(
+                    peran = if (msg.sender == ChatSender.User) "user" else "model",
+                    teks = msg.text,
+                )
+            }
+
         val updatedMessages = _uiState.value.messages + userMessage
         val activeChatId = _uiState.value.currentChatId ?: UUID.randomUUID().toString()
 
@@ -77,7 +87,7 @@ class AiChatViewModel(
         }
 
         chatJob = viewModelScope.launch {
-            val result = ApiAiChat.tanya(currentInput)
+            val result = ApiAiChat.tanya(currentInput, previousHistory)
             val rawResponse = result.getOrNull()
 
             if (_uiState.value.currentChatId != activeChatId) return@launch
