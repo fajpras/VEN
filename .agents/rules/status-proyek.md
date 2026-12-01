@@ -19,7 +19,9 @@ Artinya, pekerjaan pada kode **belum dianggap selesai** sebelum `docs/STATUS-PRO
 Aturan ini berlaku untuk:
 
 - Endpoint, route, controller, service, command, atau job baru di backend.
+- Perubahan skema database/migrasi (`--database=mysql_dba`), grant di `SetupDatabase.php`, atau fixture test CI.
 - Screen, composable, ViewModel, UiState, atau alur navigasi baru di Android.
+- Sinkronisasi export Unity 3D (`D:\UNITY\VEN` → `ven-mobile/unityLibrary`), perubahan kontrak `UnityBridge` JSON v1, atau perbaikan scene/script Unity (Vivox, Spotlight Tour, katalog).
 - Integrasi API baru (mengubah fitur dari mock/simulasi menjadi data nyata).
 - Perubahan perilaku fitur yang sudah ada (misalnya validasi, alur publish, penyimpanan data).
 - Penghapusan atau penggantian fitur (*deprecation*).
@@ -35,7 +37,7 @@ Saat menambahkan atau mengubah fitur, AI Agent **wajib**:
 
 1. **Memperbarui baris modul terkait** di `docs/STATUS-PROYEK-VEN.md` dengan status yang sesuai.
 2. **Memindahkan modul** dari bagian "Masih Mock / Belum Tersambung" ke bagian "Sudah Selesai" jika fitur sudah benar-benar terhubung ke backend.
-3. **Memperbarui angka hasil verifikasi**: jumlah test backend, jumlah test Android, jumlah route, dan status build.
+3. **Memperbarui angka hasil verifikasi**: jumlah test backend, jumlah test Android, jumlah route, status build Android/Unity, serta hasil `php artisan ven:setup-db` bila skema/grant berubah.
 4. **Memperbarui metadata dokumen**: tanggal verifikasi, branch aktif, dan commit terakhir.
 5. **Menambah kendala baru** yang ditemukan, atau **menghapus kendala** yang sudah diperbaiki (tidak perlu menyimpan arsip tabel "Kendala yang Sudah Diperbaiki" karena riwayat perbaikan sudah tercatat di Git).
 6. **Menyertakan `docs/STATUS-PROYEK-VEN.md`** dalam perubahan/commit yang sama dengan perubahan kode fitur.
@@ -60,7 +62,7 @@ Saat menambahkan atau mengubah fitur, AI Agent **wajib**:
 - **Batas riwayat perubahan (maksimal 3 entri):** pada blok ringkasan `**Perubahan ...**` di bagian atas `docs/STATUS-PROYEK-VEN.md`, **hanya simpan maksimal 3 perubahan terakhir** (*rolling window*). Setiap kali menambahkan entri perubahan baru di paling atas, hapus entri yang ke-4 dan lebih lama agar dokumen tetap ringkas dan tidak menumpuk harian.
 - Gunakan path file + nomor baris saat mencatat lokasi mock, misalnya:
   `ven-mobile/.../ScheduleScreen.kt:47`.
-- Untuk kendala baru, gunakan tabel pada bagian "Kendala dan Rekomendasi Perbaikan" dengan kolom: **Kendala, Bukti, Dampak, Rekomendasi**.
+- Untuk kendala baru, gunakan tabel pada bagian "Kendala dan Rekomendasi Perbaikan" sesuai struktur prioritasnya: `No, Kendala, Dampak, Rekomendasi` (Prioritas Sedang) dan `No, Kendala, Rekomendasi` (Prioritas Rendah), dengan bukti file/baris dicantumkan di uraian kendala.
 - Cantumkan perintah verifikasi yang dijalankan pada bagian "Cara Verifikasi Ulang" bila ada perubahan cara menjalankan.
 
 ---
@@ -68,11 +70,13 @@ Saat menambahkan atau mengubah fitur, AI Agent **wajib**:
 ## 6. Checklist Wajib Sebelum Menyatakan Tugas Selesai
 
 - [ ] Fitur baru sudah diimplementasikan dan terhubung ke sumber data nyata.
-- [ ] Test terkait dijalankan (PHPUnit untuk backend, Gradle untuk Android) dan hasilnya dicatat.
-- [ ] Build aplikasi diverifikasi (minimal `assembleDebug` untuk perubahan Android).
-- [ ] `docs/STATUS-PROYEK-VEN.md` sudah diperbarui (status modul, angka test, tanggal, branch, commit).
+- [ ] Jika ada perubahan skema/grants DB: migrasi lokal memakai `--database=mysql_dba`, `SetupDatabase.php` & `SetupDatabaseGrantsTest.php` selaras, dan `php artisan ven:setup-db` lulus dengan **0 warning**.
+- [ ] Jika ada sinkronisasi `unityLibrary` (`robocopy /MIR`): `HapticFeedback.java` dan `AppUIGameActivity.java` sudah di-restore via `git checkout --`.
+- [ ] Test terkait dijalankan (PHPUnit untuk backend, `./gradlew ... --no-daemon` untuk Android bila Android Studio terbuka) dan hasilnya dicatat.
+- [ ] Build aplikasi diverifikasi (minimal `:app:assembleDebug --no-daemon` untuk perubahan Android).
+- [ ] `docs/STATUS-PROYEK-VEN.md` sudah diperbarui (maksimal 3 entri perubahan terbaru di blok ringkasan atas, status modul, angka test, tanggal, branch, commit).
 - [ ] Kendala baru/selesai sudah dicatat atau dihapus.
-- [ ] Dokumen status disertakan dalam commit lokal bersama perubahan kode.
+- [ ] Dokumen status disertakan dalam commit lokal bersama perubahan kode (tanpa `git push`).
 
 ---
 
