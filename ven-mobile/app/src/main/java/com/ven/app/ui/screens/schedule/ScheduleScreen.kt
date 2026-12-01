@@ -20,7 +20,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import com.ven.app.ui.icons.VenStatusIconMapper
+import com.ven.app.ui.icons.VenUiStateKind
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -291,7 +296,29 @@ fun ScheduleContent(
                     .fillMaxSize()
                     .padding(top = VexSpace.s2),
             ) {
-                when (uiState.selectedTab) {
+                if (uiState.isLoading && !isRefreshing) {
+                    item {
+                        val loadingVisual = VenStatusIconMapper.forUiState(VenUiStateKind.LOADING, colors)
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 48.dp, horizontal = 24.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(28.dp),
+                                color = loadingVisual.fgColor,
+                                strokeWidth = 2.5.dp,
+                            )
+                            Text(
+                                text = loadingVisual.label,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = colors.textMuted,
+                            )
+                        }
+                    }
+                } else when (uiState.selectedTab) {
                     ScheduleTab.Approved -> {
                         val items = uiState.filteredApprovedItems
                         if (items.isEmpty()) {
@@ -377,13 +404,21 @@ private fun EmptyScheduleView(
     modifier: Modifier = Modifier,
 ) {
     val colors = VexTheme.colors
+    val emptyVisual = VenStatusIconMapper.forUiState(VenUiStateKind.EMPTY, colors)
 
-    Box(
+    Column(
         modifier = modifier
             .fillMaxWidth()
             .padding(vertical = 48.dp, horizontal = 24.dp),
-        contentAlignment = Alignment.Center,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
+        Icon(
+            painter = painterResource(id = emptyVisual.iconRes),
+            contentDescription = emptyVisual.label,
+            tint = emptyVisual.fgColor,
+            modifier = Modifier.size(34.dp),
+        )
         Text(
             text = message,
             style = MaterialTheme.typography.bodyMedium,

@@ -18,9 +18,13 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import com.ven.app.ui.icons.VenStatusIconMapper
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -60,15 +64,7 @@ fun EventDetailSheet(
 ) {
     val colors = VexTheme.colors
     val canJoin = event.isApproved && !event.isExpired && event.bisaMasuk
-
-    val (badgeLabel, badgeBg, badgeFg) = when {
-        event.status == "dibatalkan" -> Triple("Dibatalkan", colors.danger.copy(alpha = 0.14f), colors.danger)
-        event.status == "ditolak" -> Triple("Ditolak", colors.danger.copy(alpha = 0.14f), colors.danger)
-        event.isExpired -> Triple("Sesi Berakhir", colors.border.copy(alpha = 0.5f), colors.textMuted)
-        canJoin -> Triple("Aktif Sekarang", Color(0xFF16A34A).copy(alpha = 0.14f), Color(0xFF16A34A))
-        event.isApproved -> Triple("Disetujui • Terjadwal", colors.primary.copy(alpha = 0.14f), colors.primary)
-        else -> Triple("Menunggu Persetujuan", Color(0xFFD97706).copy(alpha = 0.14f), Color(0xFFD97706))
-    }
+    val statusVisual = VenStatusIconMapper.forEvent(event, colors)
 
     VexBottomSheet(
         onDismissRequest = onDismissRequest,
@@ -106,20 +102,31 @@ fun EventDetailSheet(
                     )
                 }
 
-                // Status pill di pojok kiri atas banner
+                // Status pill di pojok kiri atas banner (via VenStatusIconMapper)
                 Surface(
-                    color = badgeBg.copy(alpha = 0.92f),
+                    color = statusVisual.bgColor.copy(alpha = 0.92f),
                     shape = RoundedCornerShape(999.dp),
                     modifier = Modifier
                         .align(Alignment.TopStart)
                         .padding(10.dp),
                 ) {
-                    Text(
-                        text = badgeLabel,
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = badgeFg,
+                    Row(
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-                    )
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(
+                            painter = painterResource(id = statusVisual.iconRes),
+                            contentDescription = statusVisual.label,
+                            tint = statusVisual.fgColor,
+                            modifier = Modifier.size(14.dp),
+                        )
+                        Spacer(modifier = Modifier.width(5.dp))
+                        Text(
+                            text = statusVisual.label,
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            color = statusVisual.fgColor,
+                        )
+                    }
                 }
             }
 

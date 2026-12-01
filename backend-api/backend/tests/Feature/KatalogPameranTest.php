@@ -93,4 +93,46 @@ class KatalogPameranTest extends TestCase
             ->assertJsonPath('data.total', 1)
             ->assertJsonPath('data.data.0.judul', 'Video Animasi Galeri');
     }
+
+    public function test_katalog_karya_bebas_n_plus_one_query(): void
+    {
+        $kreator = Pengguna::factory()->create(['status' => 'aktif']);
+        $pengunjung = Pengguna::factory()->create(['status' => 'aktif']);
+        $kategori = Kategori::first() ?? Kategori::create(['kategori' => 'Seni Digital']);
+        $model = Model3D::first() ?? Model3D::create(['nama' => 'Hall N1', 'jenis' => 'hall', 'file' => 'template01']);
+
+        $pameran = Pameran::create([
+            'id_pengguna' => $kreator->id_pengguna,
+            'id_model'    => $model->id_model,
+            'judul'       => 'Pameran Anti N+1',
+            'deskripsi'   => 'Uji performa query',
+            'banner'      => 'banner/n1.png',
+            'tipe'        => 'kecil',
+            'visibilitas' => 'publik',
+        ]);
+
+        for ($i = 1; $i <= 6; $i++) {
+            Karya::create([
+                'id_pengguna' => $kreator->id_pengguna,
+                'id_pameran'  => $pameran->id_pameran,
+                'id_kategori' => $kategori->id_kategori,
+                'judul'       => "Karya Uji #{$i}",
+                'jenis'       => 'poster',
+                'deskripsi'   => "Deskripsi #{$i}",
+                'file'        => "karya/uji-{$i}.png",
+            ]);
+        }
+
+        \Illuminate\Support\Facades\DB::flushQueryLog();
+        \Illuminate\Support\Facades\DB::enableQueryLog();
+
+        $res = $this->actingAs($pengunjung, 'sanctum')
+            ->getJson("/api/pameran/{$pameran->id_pameran}/karya");
+
+        $queries = \Illuminate\Support\Facades\DB::getQueryLog();
+        \Illuminate\Support\Facades\DB::disableQueryLog();
+
+        $res->assertOk()->assertJsonPath('data.total', 6);
+        $this->assertLessThanOrEqual(6, count($queries), 'Endpoint katalog tidak boleh memiliki N+1 query.');
+    }
 }

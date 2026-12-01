@@ -43,7 +43,7 @@ class HomeViewModel(
                     currentSeen.take(30).joinToString(",")
                 } else null
 
-                val (pameranRes, karyaRes, sesiAktifRes) = supervisorScope {
+                val (pameranRes, karyaRes) = supervisorScope {
                     val pameranDeferred = async { apiHome.getRekomendasiPameran(page = 1) }
                     val karyaDeferred = async {
                         apiHome.getRekomendasiKarya(
@@ -52,11 +52,16 @@ class HomeViewModel(
                             refresh = if (isRefresh) true else null,
                         )
                     }
-                    val sesiAktifDeferred = async { ApiUndangan.getSesiAktif() }
-                    Triple(pameranDeferred.await(), karyaDeferred.await(), sesiAktifDeferred.await())
+                    Pair(pameranDeferred.await(), karyaDeferred.await())
                 }
 
-                val activePrivateSessions = sesiAktifRes.getOrNull() ?: emptyList()
+                // Muat sesi privat aktif secara terpisah agar tidak memblokir feed utama saat offline/lambat
+                viewModelScope.launch(Dispatchers.IO) {
+                    val sesiAktif = ApiUndangan.getSesiAktif().getOrNull() ?: return@launch
+                    _uiState.update { it.copy(activePrivateSessions = sesiAktif) }
+                }
+
+                val activePrivateSessions = _uiState.value.activePrivateSessions
 
                 val events = if (pameranRes.isSuccessful) {
                     pameranRes.body()?.data?.data?.map { it.toComingSoonEvent() } ?: emptyList()

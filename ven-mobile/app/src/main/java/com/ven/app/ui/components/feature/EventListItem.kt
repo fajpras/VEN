@@ -17,8 +17,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import com.ven.app.ui.icons.VenStatusIconMapper
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -123,12 +127,42 @@ fun EventListItem(
                 )
             }
 
-            Text(
-                text = stringResource(R.string.schedule_see_details),
-                style = MaterialTheme.typography.bodySmall,
-                color = colors.textMuted,
-                modifier = Modifier.align(Alignment.End),
-            )
+            val statusVisual = VenStatusIconMapper.forEvent(entry, colors)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Surface(
+                    color = statusVisual.bgColor,
+                    shape = RoundedCornerShape(999.dp),
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        Icon(
+                            painter = painterResource(id = statusVisual.iconRes),
+                            contentDescription = statusVisual.label,
+                            tint = statusVisual.fgColor,
+                            modifier = Modifier.size(12.dp),
+                        )
+                        Text(
+                            text = statusVisual.label,
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                            color = statusVisual.fgColor,
+                            maxLines = 1,
+                        )
+                    }
+                }
+
+                Text(
+                    text = stringResource(R.string.schedule_see_details),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.textMuted,
+                )
+            }
         }
     }
 }

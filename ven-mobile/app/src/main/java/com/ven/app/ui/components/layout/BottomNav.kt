@@ -60,6 +60,7 @@ fun BottomNav(
     profilePainter: Painter? = null,
     profileInitials: String = "V",
     profileContent: (@Composable (isSelected: Boolean) -> Unit)? = null,
+    scheduleHasActiveSession: Boolean = false,
 ) {
     val colors = VexTheme.colors
     val isDark = colors.bg == DarkVexColors.bg
@@ -120,6 +121,7 @@ fun BottomNav(
                         profileBitmap = resolvedPhotoBitmap,
                         profileInitials = resolvedInitials,
                         profileContent = profileContent,
+                        showActiveDot = tab == BottomNavTab.Schedule && scheduleHasActiveSession,
                     )
                 }
             }
@@ -137,6 +139,7 @@ private fun BottomNavItem(
     profileBitmap: ImageBitmap? = null,
     profileInitials: String = "V",
     profileContent: (@Composable (isSelected: Boolean) -> Unit)? = null,
+    showActiveDot: Boolean = false,
 ) {
     val colors = VexTheme.colors
     val title = stringResource(tab.titleRes)
@@ -177,12 +180,23 @@ private fun BottomNavItem(
                 tab.iconPair?.outline ?: 0
             }
 
-            VexIcon(
-                id = iconRes,
-                contentDescription = title,
-                size = VexSize.iconLg,
-                tint = colors.text,
-            )
+            Box {
+                VexIcon(
+                    id = iconRes,
+                    contentDescription = title,
+                    size = VexSize.iconLg,
+                    tint = colors.text,
+                )
+                if (showActiveDot) {
+                    Box(
+                        modifier = Modifier
+                            .size(8.dp)
+                            .align(Alignment.TopEnd)
+                            .clip(CircleShape)
+                            .background(colors.success),
+                    )
+                }
+            }
         }
     }
 }
