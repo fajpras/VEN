@@ -43,6 +43,7 @@ fun HomeScreen(
     uiState: HomeUiState,
     onTabSelected: (BottomNavTab) -> Unit,
     onCreateClick: () -> Unit,
+    onSettingsClick: () -> Unit,
     onRequestMeetingClick: (postId: String) -> Unit,
     onView3dClick: (pameranId: String?) -> Unit,
     onBannerClick: (eventId: String) -> Unit,
@@ -95,6 +96,7 @@ fun HomeScreen(
         topBar = {
             VexTopBar.Home(
                 onCreateClick = onCreateClick,
+                onSettingsClick = onSettingsClick,
             )
         },
     ) { innerPadding ->
@@ -200,6 +202,7 @@ private fun HomeScreenDarkPreview() {
             uiState = SampleHomeUiState,
             onTabSelected = {},
             onCreateClick = {},
+            onSettingsClick = {},
             onRequestMeetingClick = {},
             onView3dClick = {},
             onBannerClick = {},
@@ -215,6 +218,7 @@ private fun HomeScreenLightPreview() {
             uiState = SampleHomeUiState,
             onTabSelected = {},
             onCreateClick = {},
+            onSettingsClick = {},
             onRequestMeetingClick = {},
             onView3dClick = {},
             onBannerClick = {},

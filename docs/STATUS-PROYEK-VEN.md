@@ -2,9 +2,16 @@
 
 > **Tanggal verifikasi:** 1 Desember 2026
 >
-> **Branch aktif:** `main`
+> **Branch aktif:** `feat/vex-topbarhome`
 >
-> **Commit terakhir:** commit ini (Ikon roda gigi Settings `ic_action_settings.xml` / `VexIcons.Settings` pada `VexTopBar.Profile` dan update `DESIGN.md` v0.7.3); baseline sebelumnya `58cc536`.
+> **Commit terakhir:** commit ini (Penataan ulang `VexTopBar.Home` `[+ Create] —— [VEN Logo] —— [⚙️ Settings]` terhubung ke `Screen.Settings` dan update `DESIGN.md` v0.7.4); baseline sebelumnya `7850a5b`.
+>
+> **Perubahan 1 Desember 2026 (Penataan Ulang VexTopBar.Home: Logo Tengah & Navigasi Settings):**
+> - **Android (`ven-mobile`):**
+>   - Memperbarui tata letak `VexTopBar.Home` (`VexTopBar.kt`) menjadi `[+ Create] —— [VEN Logo] —— [⚙️ Settings]` dengan memindahkan `VexLogo` ke tengah dan menambahkan tombol roda gigi `VexIcons.Settings` di sisi kanan, tanpa mengubah padding horizontal eksisting (`VexSpace.s6`).
+>   - Menyambungkan callback `onSettingsClick` secara *stateless* dari `VexTopBar.Home` → `HomeScreen` → `AppNavigation` (`onNavigateToSettings` menuju `Screen.Settings`), tanpa mengubah `AiChatTopBar`.
+>   - Menyelaraskan dokumentasi `ven-mobile/docs/DESIGN.md` (v0.7.4: §6.2, §8.6, Changelog).
+> - **Verifikasi:** `.\gradlew.bat :app:compileDebugKotlin :app:testDebugUnitTest :app:assembleDebug --offline` sukses (`BUILD SUCCESSFUL`); unit test Android **115/115 lulus (0 failure, 0 error, 0 skipped)**; `git diff --check` bersih.
 >
 > **Perubahan 1 Desember 2026 (Ikon Roda Gigi Settings pada TopBar Halaman Profile):**
 > - **Android (`ven-mobile`):**
@@ -19,11 +26,6 @@
 >   - **Pop-up Sukses Settings & Migrasi 6 `AlertDialog`:** Menambahkan pop-up sukses berwarna (`VexPopupTone.Success`, tombol `Boxed` `"Done"`/`"Selesai"`) pada `SettingsScreen` via `SavedStateHandle` setelah verifikasi ganti email (`VerifyEmailRoute`) dan ganti kata sandi (`ChangePasswordRoute`), plus `ChangeEmailViewModel.resetState()` dan string EN/ID (`strings.xml`). Memigrasikan seluruh 6 `AlertDialog` eksisting ke `VexPopup` / `VexPopupContainer` (`SettingsScreen`, `AccountStatusScreen` + perbaikan tombol ke `Danger`, `ChatHistoryDrawer`, `PostsFeedScreen`, `ProfileScreen`, `RegisterScreen`); tersisa 0 pemakaian `AlertDialog` di `ui/`.
 >   - **Dokumentasi:** Menyelaraskan `ven-mobile/docs/DESIGN.md` (v0.7.2: §3.2, §4.4, §6.1, §8.8, Changelog).
 > - **Verifikasi:** `.\gradlew.bat :app:compileDebugKotlin :app:testDebugUnitTest :app:assembleDebug` sukses (`BUILD SUCCESSFUL`); unit test Android **115/115 lulus (0 failure, 0 error, 0 skipped)**; `AlertDialog` grep di `ui/` = **0**; `git diff --check` bersih.
->
-> **Perubahan 28 November 2026 (Discovery Explore di Luar Minat + Filter Kategori):**
-> - **Backend (`backend-api/backend`):** `PencarianController` memvalidasi `kategori[]`, `exclude`, dan `refresh`; Discovery karya/pameran mendukung konten di luar kategori minat pengguna (fallback semua kategori bila kosong); tanpa filter keyword tetap lintas kategori, dengan filter hasil keyword dibatasi ke kategori terpilih; filter eksplisit mengalahkan aturan luar-minat; `tipe=pameran` mendukung filter kategori melalui karya. Respons pameran kini menyertakan `kategori` perwakilan dari karya pertama (bukan `tipe`).
-> - **Android (`ven-mobile`):** `ExploreViewModel` memuat kategori dari API (fallback 14 kategori), mengirim filter saat sheet ditutup, memuat karya Discovery, menyimpan riwayat query nyata (`ExploreHistoryPreferences`, maks 10), menghapus fallback hasil kosong ke Discovery, serta menampilkan state loading/error/empty. Discovery kembali berupa grid karya 3 kolom tanpa seksi pameran; badge kategori di kartu dihapus sehingga kartu hanya menampilkan gambar/judul; `ExploreScreen` menambahkan submit keyboard SearchBar dan tombol filter tetap tampil saat pencarian aktif. `selectedCategories` kini dikirim sebagai `kategori[]` (key ber-bracket agar diparse Laravel sebagai array) pada `searchSemua`, `searchKarya`, dan `searchPameran`; menutup sheet saat hasil aktif mengulang pencarian dengan filter terbaru.
-> - **Verifikasi:** PHPUnit `PencarianTest` + `PencarianDiscoveryTest` **19/19 lulus (83 assertions)**; suite penuh backend **146 test (136 lulus, 10 gagal non-Explore)**. Android `:app:testDebugUnitTest --offline` **115/115 lulus**; `:app:compileDebugKotlin` dan `:app:assembleDebug` sukses. Smoke emulator: Discovery/Home/Profil tanpa badge kategori (gambar/judul saja); filter `3D` + keyword `robot` berhasil menampilkan hasil tanpa error.
 >
 > **Lingkungan:** Windows + Laragon, PHP 8.3.30, Laravel 13.34.0, MySQL, Android Gradle 9.6
 
@@ -89,7 +91,7 @@ Dokumentasi teknis: `backend-api/backend/docs/`.
 |:--:|---|---|:--:|
 | 1 | Splash, Login, Register, OTP, Forgot/Reset Password | `ui/screens/auth/*`, `ApiLogin`, `ApiRegister` | ✅ |
 | 2 | Onboarding minat | `InterestViewModel` → `ApiProfil.kategori()` / `minat()` | ✅ |
-| 3 | Home feed & rekomendasi | `HomeViewModel` → `ApiHome` (`karya/rekomendasi`, `pameran/rekomendasi`), pull-to-refresh, double-tap tab | ✅ |
+| 3 | Home feed & rekomendasi | `HomeViewModel` → `ApiHome` (`karya/rekomendasi`, `pameran/rekomendasi`), pull-to-refresh, double-tap tab, `VexTopBar.Home` (`+` Create kiri, `VexLogo` tengah, roda gigi `VexIcons.Settings` kanan → `Screen.Settings`) | ✅ |
 | 4 | Explore & pencarian | `ExploreViewModel` → `ApiPencarian`; Discovery hanya karya di luar minat (fallback semua), filter kategori, riwayat query persisten, grid 3 kolom | ✅ |
 | 5 | Profil & User Profile | `ProfileUiState` → `ApiProfil` (profil, jumlah karya/pameran, karya milik), `VexTopBar.Profile` dengan ikon roda gigi `VexIcons.Settings` (`ic_action_settings.xml`) | ✅ |
 | 6 | Settings akun | Ganti email (+ pop-up sukses `VexPopup`), ganti kata sandi (+ pop-up sukses `VexPopup`), status akun, tema gelap/terang | ✅ |

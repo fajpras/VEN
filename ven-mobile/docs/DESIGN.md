@@ -542,7 +542,7 @@ object VexTheme {
 | **AppScaffold** | `Scaffold` + `BottomNav` + penanganan inset |
 | **BottomNav** | 5 tab (§7), dibuat **custom** (bukan `NavigationBar` M3), container warna `navBar` |
 | **VexBottomActionBar** | Slot CTA tetap di bawah (layar tanpa BottomNav): container lebar penuh, latar `navBar` (`#252525`), garis atas 1dp `border`, padding horizontal 20dp, atas 12dp, bawah 24dp + `navigationBarsPadding()` + `imePadding()`. Anak utama = `VexButton`. Dipakai di §8.6.1 |
-| **VexTopBar** | varian: `Home` (+ kiri, logo VEX kanan), `Profile` (username tengah, kanan: ikon roda gigi `ic_action_settings` -> Settings + ikon `+` `ic_action_add` -> Create), `Ai` (ikon menu/drawer kiri, logo kanan, tanpa garis bawah), `Back` (panah + judul + opsional `trailingContent` aksi teks/ikon kanan), `Create` (X/panah + judul kiri, aksi teks kanan), `Search` (SearchBar penuh) |
+| **VexTopBar** | varian: `Home` (kiri: `+` `ic_action_add` -> Create, tengah: logo VEN `VexLogo`, kanan: ikon roda gigi `ic_action_settings` -> Settings; margin horizontal 24dp `VexSpace.s6`), `Profile` (username tengah, kanan: ikon roda gigi `ic_action_settings` -> Settings + ikon `+` `ic_action_add` -> Create), `Ai` (ikon menu/drawer kiri, logo kanan, tanpa garis bawah), `Back` (panah + judul + opsional `trailingContent` aksi teks/ikon kanan), `Create` (X/panah + judul kiri, aksi teks kanan), `Search` (SearchBar penuh) |
 | **AuthLayout** | judul besar tengah + slot form + blok bawah (teks + tombol) menempel di bawah |
 | **PageContainer** | padding horizontal + `widthIn(max = contentMaxWidth)` |
 
@@ -1037,8 +1037,9 @@ Ditampilkan saat pengguna mengetik/menjalankan kueri (contoh wireframe: `"vex"`)
 ### 8.6 Home (Dark Mode) `[OBSERVED: Wireframe - Home.png]`
 - **TopBar (`VexTopBar.Home`):**
   - Tinggi 56 dp + status bar inset, latar belakang menyatu dengan kanvas (`#1F1F1F`). Tanpa garis pembatas bawah `[OBSERVED]`.
-  - Sisi Kiri: Ikon "+" (`ic_action_add`, 24 dp, putih `#FFFFFF`, margin kiri 24 dp) → membuka alur pembuatan konten (*Create Flow* §8.13 / §8.14).
-  - Sisi Kanan: Logo resmi VEX (`logo_vex`, putih `#FFFFFF`, margin kanan 24 dp).
+  - Sisi Kiri: Ikon "+" (`ic_action_add`, 24 dp, putih `#FFFFFF`, margin kiri 24 dp `VexSpace.s6`) → membuka alur pembuatan konten (*Create Flow* §8.13 / §8.14).
+  - Sisi Tengah: Logo resmi VEN (`logo_ven` / `VexLogo`, tinggi 28 dp, sejajar tengah horizontal & vertikal).
+  - Sisi Kanan: Ikon roda gigi Settings (`ic_action_settings`, 24 dp, putih `#FFFFFF`, margin kanan 24 dp `VexSpace.s6`) → mengarahkan ke halaman Settings (`Screen.Settings`, §8.8).
 - **Seksi "Coming Soon":**
   - Judul Seksi: **"Coming Soon"**, `titleLarge` (20sp SemiBold 600, putih `#FFFFFF`), padding horizontal 24 dp, margin bawah 12 dp.
   - Carousel Poster Pameran (`LazyRow` `EventBanner`):
@@ -2025,6 +2026,9 @@ Untuk mengoptimalkan ergonomi dan estetika desktop admin panel, ditetapkan atura
 ---
 
 ## Changelog
+- **0.7.4**: **Penataan ulang `VexTopBar.Home` dengan logo tengah & tombol Settings di kanan.**
+  - Mengubah susunan `VexTopBar.Home` menjadi `[+ Create] —— [VEN Logo] —— [⚙️ Settings]` dengan tetap mempertahankan padding horizontal eksisting `VexSpace.s6` (`24.dp`).
+  - Menyambungkan callback `onSettingsClick` dari `VexTopBar.Home` → `HomeScreen` → `AppNavigation` (`onNavigateToSettings` menuju `Screen.Settings`).
 - **0.7.3**: **Ikon roda gigi Settings (`ic_action_settings.xml`) pada `VexTopBar.Profile`.**
   - Menambahkan aset `VectorDrawable` `ic_action_settings.xml` (24dp, gear 6 lekuk halus + lingkaran tengah ber-stroke 2dp) dan mendaftarkannya sebagai `VexIcons.Settings`.
   - Mengganti ikon tombol navigasi Settings di `VexTopBar.Profile` dari `VexIcons.SettingsProfile` (ikon profil yang khusus dipakai di daftar menu `SettingsScreen`) ke `VexIcons.Settings`, serta menyelaraskan `contentDescription` (`settings_title` & `profile_add`).
