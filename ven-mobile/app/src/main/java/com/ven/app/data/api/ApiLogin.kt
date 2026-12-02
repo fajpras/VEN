@@ -88,7 +88,7 @@ object ApiLogin {
                 Result.success(data)
             } else {
                 val rawBody = response.errorBody()?.string()
-                val errorMsg = ApiClient.parseError(rawBody)
+                val errorMsg = ApiClient.parseError(rawBody, response.code())
                 if (response.code() == 403) {
                     parseSuspension(rawBody, errorMsg)?.let { info ->
                         return Result.failure(AccountSuspendedException(info, errorMsg))
@@ -97,7 +97,7 @@ object ApiLogin {
                 Result.failure(Exception(errorMsg))
             }
         } catch (e: Exception) {
-            Result.failure(Exception(e.localizedMessage ?: "Gagal terhubung ke server"))
+            Result.failure(Exception(ApiClient.formatNetworkError(e)))
         }
     }
 
@@ -113,7 +113,7 @@ object ApiLogin {
                 Result.success(data)
             } else {
                 val rawBody = response.errorBody()?.string()
-                val errorMsg = ApiClient.parseError(rawBody)
+                val errorMsg = ApiClient.parseError(rawBody, response.code())
                 if (response.code() == 403) {
                     parseSuspension(rawBody, errorMsg)?.let { info ->
                         return Result.failure(AccountSuspendedException(info, errorMsg))
@@ -122,7 +122,7 @@ object ApiLogin {
                 Result.failure(Exception(errorMsg))
             }
         } catch (e: Exception) {
-            Result.failure(Exception(e.localizedMessage ?: "Gagal terhubung ke server"))
+            Result.failure(Exception(ApiClient.formatNetworkError(e)))
         }
     }
 

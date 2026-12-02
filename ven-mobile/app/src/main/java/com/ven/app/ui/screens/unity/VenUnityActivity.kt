@@ -120,14 +120,18 @@ class VenUnityActivity : UnityPlayerGameActivity() {
     private var isCatalogSheetVisible by mutableStateOf(false)
     private var catalogState by mutableStateOf(ExhibitionCatalogState())
 
+    private var isExhibitDetailsSheetVisible by mutableStateOf(false)
+    private var exhibitDetailsState by mutableStateOf(UnityExhibitDetailsState())
+
     private lateinit var mediaPickerLauncher: ActivityResultLauncher<PickVisualMediaRequest>
+    private lateinit var exhibitBannerPickerLauncher: ActivityResultLauncher<PickVisualMediaRequest>
 
     private val fallbackDismissRunnable = Runnable {
         dismissOverlayInternal()
     }
 
     private val hideComposeOverlayRunnable = Runnable {
-        if (!isArtworkFormVisible && !isArtworkDetailVisible && !isPrivateMeetingSheetVisible && !isCatalogSheetVisible) {
+        if (!isArtworkFormVisible && !isArtworkDetailVisible && !isPrivateMeetingSheetVisible && !isCatalogSheetVisible && !isExhibitDetailsSheetVisible) {
             composeOverlayView?.visibility = View.GONE
         }
     }
@@ -140,6 +144,13 @@ class VenUnityActivity : UnityPlayerGameActivity() {
         ) { uri ->
             if (uri != null) {
                 handlePickedArtworkMedia(uri)
+            }
+        }
+        exhibitBannerPickerLauncher = registerForActivityResult(
+            ActivityResultContracts.PickVisualMedia(),
+        ) { uri ->
+            if (uri != null) {
+                handlePickedExhibitBanner(uri)
             }
         }
         syncThemeAndLanguageFromIntent(intent)
@@ -232,6 +243,11 @@ class VenUnityActivity : UnityPlayerGameActivity() {
         syncPrivateSessionFromIntent(intent)
         syncThemeAndLanguageFromIntent(intent)
         applySystemBarTheme()
+        if (intent.getStringExtra("mode").equals("viewer", ignoreCase = true)) {
+            runCatching {
+                UnityPlayer.UnitySendMessage("ExhibitionEditorUI", "SwitchToViewerFromNative", "")
+            }
+        }
     }
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
@@ -250,6 +266,10 @@ class VenUnityActivity : UnityPlayerGameActivity() {
             }
             if (isCatalogSheetVisible) {
                 dismissCatalogSheet()
+                return true
+            }
+            if (isExhibitDetailsSheetVisible) {
+                if (!exhibitDetailsState.isUploadingBanner) dismissExhibitDetailsSheet()
                 return true
             }
         }
@@ -327,7 +347,7 @@ class VenUnityActivity : UnityPlayerGameActivity() {
 
     private fun scheduleHideComposeOverlayIfIdle() {
         mainHandler.removeCallbacks(hideComposeOverlayRunnable)
-        if (!isArtworkFormVisible && !isArtworkDetailVisible && !isPrivateMeetingSheetVisible && !isCatalogSheetVisible) {
+        if (!isArtworkFormVisible && !isArtworkDetailVisible && !isPrivateMeetingSheetVisible && !isCatalogSheetVisible && !isExhibitDetailsSheetVisible) {
             mainHandler.postDelayed(hideComposeOverlayRunnable, 280L)
         }
     }
@@ -381,6 +401,25 @@ class VenUnityActivity : UnityPlayerGameActivity() {
                         },
                         onSaveClick = { submitArtworkFormToUnity() },
                         onDismiss = { cancelArtworkForm() },
+                    )
+
+                    UnityExhibitDetailsSheet(
+                        visible = isExhibitDetailsSheetVisible,
+                        state = exhibitDetailsState,
+                        isIndonesian = isIndonesian,
+                        onTitleChange = {
+                            exhibitDetailsState = exhibitDetailsState.copy(title = it, errorMessage = null)
+                        },
+                        onDescriptionChange = {
+                            exhibitDetailsState = exhibitDetailsState.copy(description = it, errorMessage = null)
+                        },
+                        onPickBannerClick = {
+                            exhibitBannerPickerLauncher.launch(
+                                PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
+                            )
+                        },
+                        onSaveClick = { submitExhibitDetailsToUnity() },
+                        onDismiss = { dismissExhibitDetailsSheet() },
                     )
 
                     UnityArtworkDetailDialog(
@@ -956,6 +995,134 @@ class VenUnityActivity : UnityPlayerGameActivity() {
         }.start()
     }
 
+    private fun openExhibitDetailsInternal(title: String, description: String, bannerUrl: String) {
+        val initialTitle = title.ifBlank { intent?.getStringExtra("title").orEmpty() }
+        val initialDesc = description.ifBlank { intent?.getStringExtra("description").orEmpty() }
+        val rawBanner = bannerUrl.ifBlank {
+            intent?.getStringExtra("bannerUrl")
+                ?: intent?.getStringExtra("banner")
+                ?: ""
+        }
+        val resolvedBanner = resolveMediaUrlForDisplay(rawBanner)
+        exhibitDetailsState = UnityExhibitDetailsState(
+            title = initialTitle,
+            description = initialDesc,
+            bannerUrl = resolvedBanner,
+        )
+        showComposeOverlayAndRun {
+            isExhibitDetailsSheetVisible = true
+        }
+    }
+
+    private fun resolveMediaUrlForDisplay(raw: String): String {
+        val trimmed = raw.trim()
+        if (trimmed.isEmpty() || trimmed.startsWith("http://") || trimmed.startsWith("https://")) return trimmed
+        val base = (intent?.getStringExtra("apiBaseUrl") ?: AppConfig.baseUrl)
+            .replace(Regex("/api/?$"), "")
+            .trimEnd('/')
+        return if (trimmed.startsWith("/")) "$base$trimmed" else "$base/storage/$trimmed"
+    }
+
+    private fun dismissExhibitDetailsSheet() {
+        isExhibitDetailsSheetVisible = false
+        scheduleHideComposeOverlayIfIdle()
+    }
+
+    private fun submitExhibitDetailsToUnity() {
+        val trimmedTitle = exhibitDetailsState.title.trim()
+        if (trimmedTitle.isEmpty()) {
+            exhibitDetailsState = exhibitDetailsState.copy(
+                errorMessage = if (isIndonesian) "Judul pameran wajib diisi." else "Exhibition title is required.",
+            )
+            return
+        }
+        val payload = JSONObject().apply {
+            put("title", trimmedTitle)
+            put("description", exhibitDetailsState.description.trim())
+            put("bannerUrl", exhibitDetailsState.bannerUrl)
+        }
+        intent?.putExtra("title", trimmedTitle)
+        intent?.putExtra("description", exhibitDetailsState.description.trim())
+        if (exhibitDetailsState.bannerUrl.isNotBlank()) {
+            intent?.putExtra("bannerUrl", exhibitDetailsState.bannerUrl)
+        }
+        runCatching {
+            UnityPlayer.UnitySendMessage("ExhibitionEditorUI", "OnNativeExhibitDetailsSaved", payload.toString())
+        }
+        dismissExhibitDetailsSheet()
+    }
+
+    private fun handlePickedExhibitBanner(uri: Uri) {
+        val preview = runCatching {
+            contentResolver.openInputStream(uri)?.use { stream ->
+                BitmapFactory.decodeStream(stream)?.asImageBitmap()
+            }
+        }.getOrNull()
+
+        exhibitDetailsState = exhibitDetailsState.copy(
+            localPreviewBitmap = preview,
+            isUploadingBanner = true,
+            errorMessage = null,
+        )
+
+        Thread {
+            try {
+                val baseApi = (intent?.getStringExtra("apiBaseUrl") ?: AppConfig.baseUrl).trimEnd('/')
+                val token = unityAuthToken.ifBlank { intent?.getStringExtra("authToken").orEmpty() }
+                val bytes = contentResolver.openInputStream(uri)?.use { it.readBytes() }
+                    ?: throw IllegalStateException("Cannot read image")
+                val boundary = "VenBannerBoundary${UUID.randomUUID()}"
+                val conn = (URL("$baseApi/pameran/banner").openConnection() as HttpURLConnection).apply {
+                    requestMethod = "POST"
+                    doOutput = true
+                    connectTimeout = 20000
+                    readTimeout = 30000
+                    setRequestProperty("Accept", "application/json")
+                    if (token.isNotBlank()) setRequestProperty("Authorization", "Bearer $token")
+                    setRequestProperty("Content-Type", "multipart/form-data; boundary=$boundary")
+                }
+                DataOutputStream(conn.outputStream).use { out ->
+                    out.writeBytes("--$boundary\r\n")
+                    out.writeBytes("Content-Disposition: form-data; name=\"banner\"; filename=\"banner.jpg\"\r\n")
+                    out.writeBytes("Content-Type: image/jpeg\r\n\r\n")
+                    out.write(bytes)
+                    out.writeBytes("\r\n--$boundary--\r\n")
+                    out.flush()
+                }
+                val code = conn.responseCode
+                val body = (if (code in 200..299) conn.inputStream else conn.errorStream)
+                    ?.bufferedReader()?.use { it.readText() }.orEmpty()
+                if (code in 200..299) {
+                    val data = JSONObject(body).optJSONObject("data")
+                    val uploadedUrl = data?.optString("banner_url")
+                        ?.takeIf { it.isNotBlank() }
+                        ?: data?.optString("banner").orEmpty()
+                    runOnUiThread {
+                        exhibitDetailsState = exhibitDetailsState.copy(
+                            bannerUrl = uploadedUrl.ifBlank { exhibitDetailsState.bannerUrl },
+                            isUploadingBanner = false,
+                        )
+                    }
+                } else {
+                    runOnUiThread {
+                        exhibitDetailsState = exhibitDetailsState.copy(
+                            isUploadingBanner = false,
+                            errorMessage = if (isIndonesian) "Gagal mengunggah banner ($code)." else "Failed to upload banner ($code).",
+                        )
+                    }
+                }
+            } catch (e: Exception) {
+                Log.w(TAG, "handlePickedExhibitBanner failed: ${e.message}")
+                runOnUiThread {
+                    exhibitDetailsState = exhibitDetailsState.copy(
+                        isUploadingBanner = false,
+                        errorMessage = if (isIndonesian) "Gagal mengunggah banner." else "Failed to upload banner.",
+                    )
+                }
+            }
+        }.start()
+    }
+
     private fun dp(value: Int): Int =
         TypedValue.applyDimension(
             TypedValue.COMPLEX_UNIT_DIP,
@@ -1011,6 +1178,14 @@ class VenUnityActivity : UnityPlayerGameActivity() {
             val activity = activeInstance?.get() ?: return
             activity.runOnUiThread {
                 activity.openCatalogSheetInternal(exhibitionId, exhibitionTitle)
+            }
+        }
+
+        @JvmStatic
+        fun openExhibitDetailsFromUnity(title: String, description: String, bannerUrl: String) {
+            val activity = activeInstance?.get() ?: return
+            activity.runOnUiThread {
+                activity.openExhibitDetailsInternal(title, description, bannerUrl)
             }
         }
     }

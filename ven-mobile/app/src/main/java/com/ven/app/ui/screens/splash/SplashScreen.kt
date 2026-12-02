@@ -61,7 +61,7 @@ fun SplashScreen(
             targetValue = 1f,
             animationSpec = tween(durationMillis = 600, easing = FastOutSlowInEasing),
         )
-        delay(250)
+        delay(850)
         onSplashFinished()
     }
 

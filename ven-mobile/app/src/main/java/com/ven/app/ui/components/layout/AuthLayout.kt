@@ -2,12 +2,13 @@ package com.ven.app.ui.components.layout
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -38,7 +39,7 @@ fun AuthLayout(
 ) {
     val colors = VexTheme.colors
 
-    Box(
+    BoxWithConstraints(
         modifier = modifier
             .fillMaxSize()
             .background(colors.bg)
@@ -48,38 +49,34 @@ fun AuthLayout(
             .padding(horizontal = 24.dp),
         contentAlignment = Alignment.TopCenter,
     ) {
+        val viewportHeight = maxHeight
         Column(
             modifier = Modifier
                 .widthIn(max = contentMaxWidth)
-                .fillMaxHeight(),
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .heightIn(min = viewportHeight),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f)
-                    .verticalScroll(rememberScrollState()),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Spacer(modifier = Modifier.height(VexSpace.s16))
+            Spacer(modifier = Modifier.height(VexSpace.s12))
 
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.displayMedium,
-                    color = colors.text,
-                    textAlign = TextAlign.Center,
-                )
+            Text(
+                text = title,
+                style = MaterialTheme.typography.displayMedium,
+                color = colors.text,
+                textAlign = TextAlign.Center,
+            )
 
-                Spacer(modifier = Modifier.height(VexSpace.s12))
+            Spacer(modifier = Modifier.height(VexSpace.s10))
 
-                formContent()
+            formContent()
 
-                Spacer(modifier = Modifier.height(VexSpace.s8))
-            }
+            Spacer(modifier = Modifier.height(VexSpace.s8))
+            Spacer(modifier = Modifier.weight(1f, fill = true))
 
             footerContent()
 
-            Spacer(modifier = Modifier.height(VexSpace.s10))
+            Spacer(modifier = Modifier.height(VexSpace.s8))
         }
     }
 }

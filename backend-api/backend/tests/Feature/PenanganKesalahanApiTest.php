@@ -93,7 +93,7 @@ class PenanganKesalahanApiTest extends TestCase
         $this->get('/404')
             ->assertStatus(404)
             ->assertSee('Halaman Tidak Ditemukan')
-            ->assertSee('Value Exhibition Network');
+            ->assertSee('Value Exchange Network');
     }
 
     public function test_api_dengan_accept_json_atau_wildcard_tetap_mendapat_json(): void

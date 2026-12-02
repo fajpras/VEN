@@ -124,30 +124,82 @@ object ApiClient {
         return retrofit.create(serviceClass)
     }
 
-    fun parseError(errorBody: String?): String {
-        val serverFallback = AppStrings.get(R.string.api_error_server).ifBlank { "Server error" }
-        val requestFallback = AppStrings.get(R.string.api_error_request).ifBlank { "Request error" }
-        val responseFallback = AppStrings.get(R.string.api_error_response).ifBlank { "Invalid server response" }
+    fun parseError(errorBody: String?, httpCode: Int? = null): String {
+        val isEn = AppStrings.locale().language.lowercase().startsWith("en")
+        val serverFallback = AppStrings.get(R.string.api_error_server).ifBlank {
+            if (isEn) "Server error. Please try again later." else "Terjadi kesalahan pada server. Silakan coba lagi."
+        }
+        val requestFallback = AppStrings.get(R.string.api_error_request).ifBlank {
+            if (isEn) "Request could not be processed." else "Permintaan tidak dapat diproses."
+        }
 
-        if (errorBody.isNullOrBlank()) return serverFallback
-        return try {
-            val json = gson.fromJson(errorBody, JsonObject::class.java)
-            when {
-                json.has("message") -> json.get("message").asString
-                json.has("error") -> json.get("error").asString
-                json.has("errors") -> json.getAsJsonObject("errors")
-                    ?.entrySet()
-                    ?.firstOrNull()
-                    ?.value
-                    ?.takeIf { it.isJsonArray }
-                    ?.asJsonArray
-                    ?.firstOrNull()
-                    ?.asString
-                    ?: requestFallback
-                else -> requestFallback
+        if (!errorBody.isNullOrBlank()) {
+            val trimmed = errorBody.trim()
+            if (trimmed.startsWith("{")) {
+                try {
+                    val json = gson.fromJson(trimmed, JsonObject::class.java)
+                    val parsed = when {
+                        json.has("errors") && json.get("errors").isJsonObject -> json.getAsJsonObject("errors")
+                            ?.entrySet()
+                            ?.firstOrNull()
+                            ?.value
+                            ?.takeIf { it.isJsonArray }
+                            ?.asJsonArray
+                            ?.firstOrNull()
+                            ?.asString
+                        json.has("message") && !json.get("message").isJsonNull -> json.get("message").asString
+                        json.has("error") && !json.get("error").isJsonNull -> json.get("error").asString
+                        else -> null
+                    }
+                    if (!parsed.isNullOrBlank()) return parsed
+                } catch (_: Exception) {
+                    // Lanjut ke pesan spesifik berdasarkan kode HTTP di bawah
+                }
             }
-        } catch (e: Exception) {
-            responseFallback
+        }
+
+        return when (httpCode) {
+            401 -> if (isEn) "Invalid credentials or session expired. Please sign in again."
+            else "Kredensial tidak valid atau sesi telah berakhir. Silakan masuk kembali."
+            403 -> if (isEn) "Access denied for this account."
+            else "Akses ditolak untuk akun ini."
+            404 -> if (isEn) "Requested service or data was not found (404)."
+            else "Layanan atau data tidak ditemukan (404)."
+            422 -> requestFallback
+            429 -> if (isEn) "Too many attempts. Please wait a moment and try again."
+            else "Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi."
+            502, 503, 504, 530 -> if (isEn) "Server is currently unreachable (HTTP $httpCode). Please try again shortly."
+            else "Server sedang tidak dapat dijangkau (HTTP $httpCode). Coba lagi beberapa saat lagi."
+            in 500..599 -> if (isEn) "Internal server error (HTTP $httpCode). Please try again later."
+            else "Terjadi gangguan pada server (HTTP $httpCode). Silakan coba lagi nanti."
+            else -> if (errorBody.isNullOrBlank()) {
+                serverFallback
+            } else {
+                AppStrings.get(R.string.api_error_response).ifBlank {
+                    if (isEn) "Unexpected server response. Please try again." else "Respons server tidak sesuai. Silakan coba lagi."
+                }
+            }
+        }
+    }
+
+    fun formatNetworkError(e: Throwable): String {
+        val isEn = AppStrings.locale().language.lowercase().startsWith("en")
+        return when (e) {
+            is java.net.SocketTimeoutException -> if (isEn) {
+                "Connection timed out. Please check your internet and try again."
+            } else {
+                "Koneksi ke server melebihi batas waktu. Periksa internet Anda lalu coba lagi."
+            }
+            is java.net.UnknownHostException, is java.net.ConnectException -> if (isEn) {
+                "Unable to reach server. Please check your internet connection."
+            } else {
+                "Tidak dapat terhubung ke server. Periksa koneksi internet Anda."
+            }
+            else -> e.localizedMessage?.takeIf { it.isNotBlank() } ?: if (isEn) {
+                "Connection error. Please try again."
+            } else {
+                "Terjadi gangguan koneksi. Silakan coba lagi."
+            }
         }
     }
 }

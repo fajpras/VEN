@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
@@ -136,8 +137,10 @@ fun AiChatScreenContent(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
+                    .background(colors.bg)
                     .padding(innerPadding)
-                    .background(colors.bg),
+                    .consumeWindowInsets(innerPadding)
+                    .imePadding(),
             ) {
                 when (uiState.screenState) {
                     AiScreenState.Empty -> {
@@ -145,15 +148,12 @@ fun AiChatScreenContent(
                             inputText = uiState.inputText,
                             onInputChange = onInputChange,
                             onSend = onSendMessage,
-                            modifier = Modifier.imePadding(),
                         )
                     }
 
                     AiScreenState.Conversation -> {
                         Column(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .imePadding(),
+                            modifier = Modifier.fillMaxSize(),
                         ) {
                             LazyColumn(
                                 state = listState,

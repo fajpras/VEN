@@ -13,7 +13,7 @@ class Halaman404Test extends TestCase
         $response->assertStatus(404)
             ->assertSee('Halaman Tidak Ditemukan')
             ->assertDontSee('Kembali ke Beranda')
-            ->assertSee('Value Exhibition Network')
+            ->assertSee('Value Exchange Network')
             ->assertDontSee('RouteNotFoundException');
 
         $this->assertStringStartsWith('text/html', (string) $response->headers->get('content-type'));

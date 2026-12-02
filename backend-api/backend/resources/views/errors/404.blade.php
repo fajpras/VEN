@@ -114,6 +114,6 @@
         </p>
     </main>
 
-    <footer>&copy; {{ date('Y') }} VEN &mdash; Value Exhibition Network</footer>
+    <footer>&copy; {{ date('Y') }} VEN &mdash; Value Exchange Network</footer>
 </body>
 </html>
