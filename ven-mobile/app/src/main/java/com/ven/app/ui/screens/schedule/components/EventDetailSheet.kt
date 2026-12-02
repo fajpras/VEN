@@ -3,6 +3,7 @@ package com.ven.app.ui.screens.schedule.components
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -76,12 +77,23 @@ fun EventDetailSheet(
                 .padding(bottom = VexSpace.s6)
                 .navigationBarsPadding(),
         ) {
-            // Banner ringkas (21:9 agar hemat ruang vertikal & langsung fokus ke detail + tombol aksi)
+            // Banner ringkas (21:9 dengan bingkai & latar kontras agar selalu tampak jelas)
+            val bannerShape = RoundedCornerShape(VexRadius.md)
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .aspectRatio(21f / 9f)
-                    .clip(RoundedCornerShape(VexRadius.md)),
+                    .clip(bannerShape)
+                    .background(
+                        androidx.compose.ui.graphics.Brush.linearGradient(
+                            colors = listOf(
+                                colors.primary.copy(alpha = 0.14f),
+                                colors.surfaceInput,
+                            ),
+                        ),
+                    )
+                    .border(1.dp, colors.border.copy(alpha = 0.8f), bannerShape),
+                contentAlignment = Alignment.Center,
             ) {
                 val bitmap = rememberAsyncImageBitmap(event.bannerUrl)
                 if (bitmap != null) {
@@ -92,11 +104,18 @@ fun EventDetailSheet(
                         contentScale = ContentScale.Crop,
                     )
                 } else {
+                    val isLogoFallback = event.bannerRes == R.drawable.logo_ven
                     Image(
                         painter = painterResource(id = event.bannerRes),
                         contentDescription = event.title,
-                        modifier = Modifier.fillMaxSize(),
-                        contentScale = ContentScale.Crop,
+                        modifier = if (isLogoFallback) {
+                            Modifier
+                                .fillMaxSize()
+                                .padding(horizontal = 48.dp, vertical = 22.dp)
+                        } else {
+                            Modifier.fillMaxSize()
+                        },
+                        contentScale = if (isLogoFallback) ContentScale.Fit else ContentScale.Crop,
                     )
                 }
             }

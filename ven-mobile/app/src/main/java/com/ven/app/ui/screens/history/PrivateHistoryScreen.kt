@@ -278,11 +278,15 @@ fun PrivateHistoryScreen(
                 else -> {
                     LazyColumn(
                         modifier = Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(VexSpace.s4),
-                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                        contentPadding = PaddingValues(vertical = VexSpace.s2),
                     ) {
                         items(items, key = { it.idUndangan }) { item ->
-                            PrivateHistoryCard(item = item)
+                            PrivateHistoryRow(item = item)
+                            HorizontalDivider(
+                                thickness = 0.5.dp,
+                                color = colors.border.copy(alpha = 0.7f),
+                                modifier = Modifier.padding(horizontal = VexSpace.s5),
+                            )
                         }
 
                         if (currentPage < lastPage) {
@@ -315,126 +319,99 @@ fun PrivateHistoryScreen(
 }
 
 @Composable
-private fun PrivateHistoryCard(item: RiwayatPengajuanItemModel) {
+private fun PrivateHistoryRow(item: RiwayatPengajuanItemModel) {
     val colors = VexTheme.colors
     val statusVisual = VenStatusIconMapper.forInvitationStatus(
         status = item.status,
         bisaMasuk = item.bisaMasuk,
         colors = colors,
     )
-    val roleVisual = VenStatusIconMapper.forRole(
-        role = if (item.peranSaya == "kreator") VenUserRoleKind.CREATOR else VenUserRoleKind.VISITOR,
-        colors = colors,
-    )
+    val isCreator = item.peranSaya == "kreator"
+    val roleLabel = if (isCreator) "Kreator" else "Pengunjung"
+    val counterpartName = item.pihakLain?.nama?.takeIf { it.isNotBlank() } ?: "Pengguna"
+    val scheduleRaw = item.waktuIso?.takeIf { it.isNotBlank() } ?: item.waktu?.takeIf { it.isNotBlank() }
+    val scheduleText = scheduleRaw?.let { DateFormatter.formatScheduleDateTime(it) }
 
-    Surface(
-        shape = RoundedCornerShape(VexRadius.md),
-        color = colors.surface,
-        border = BorderStroke(1.dp, colors.border),
-        modifier = Modifier.fillMaxWidth(),
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = VexSpace.s5, vertical = 14.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(VexSpace.s4),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Surface(
-                    color = statusVisual.bgColor,
-                    shape = RoundedCornerShape(999.dp),
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
-                    ) {
-                        Icon(
-                            painter = painterResource(id = statusVisual.iconRes),
-                            contentDescription = statusVisual.label,
-                            tint = statusVisual.fgColor,
-                            modifier = Modifier.size(12.dp),
-                        )
-                        Text(
-                            text = statusVisual.label,
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                            color = statusVisual.fgColor,
-                        )
-                    }
-                }
-
-                Surface(
-                    color = roleVisual.bgColor,
-                    shape = RoundedCornerShape(999.dp),
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
-                    ) {
-                        Icon(
-                            painter = painterResource(id = roleVisual.iconRes),
-                            contentDescription = roleVisual.label,
-                            tint = roleVisual.fgColor,
-                            modifier = Modifier.size(12.dp),
-                        )
-                        Text(
-                            text = roleVisual.label,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = roleVisual.fgColor,
-                        )
-                    }
-                }
-            }
-
             Text(
                 text = item.judulPameran,
                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                 color = colors.text,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(end = VexSpace.s3),
+            )
+
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(5.dp),
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(7.dp)
+                        .background(statusVisual.fgColor, shape = RoundedCornerShape(999.dp)),
+                )
+                Text(
+                    text = statusVisual.label,
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium),
+                    color = statusVisual.fgColor,
+                    maxLines = 1,
+                )
+            }
+        }
+
+        val metaParts = buildList {
+            add(roleLabel)
+            add(counterpartName)
+            add("${item.durasiMenit} min")
+        }.joinToString(" · ")
+
+        Text(
+            text = metaParts,
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.textSecondary,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+
+        if (scheduleText != null) {
+            Text(
+                text = scheduleText,
+                style = MaterialTheme.typography.labelSmall,
+                color = colors.textMuted,
+            )
+        }
+
+        if (!item.alasan.isNullOrBlank()) {
+            Text(
+                text = item.alasan,
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.danger,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(top = 2.dp),
             )
-
-            val pihakLabel = if (item.peranSaya == "kreator") "Pengaju" else "Kreator"
-            val durationText = stringResource(R.string.schedule_estimated_duration, item.durasiMenit)
+        } else if (!item.catatan.isNullOrBlank()) {
             Text(
-                text = "$pihakLabel: ${item.pihakLain?.nama ?: "Pengguna"} · $durationText",
+                text = item.catatan,
                 style = MaterialTheme.typography.bodySmall,
-                color = colors.textSecondary,
+                color = colors.textMuted,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(top = 2.dp),
             )
-
-            val scheduleRaw = item.waktuIso?.takeIf { it.isNotBlank() } ?: item.waktu?.takeIf { it.isNotBlank() }
-            if (scheduleRaw != null) {
-                Text(
-                    text = DateFormatter.formatScheduleDateTime(scheduleRaw),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = colors.textMuted,
-                )
-            }
-
-            if (!item.catatan.isNullOrBlank()) {
-                Text(
-                    text = "Catatan: ${item.catatan}",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = colors.textMuted,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-
-            if (!item.alasan.isNullOrBlank()) {
-                Text(
-                    text = "Alasan: ${item.alasan}",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = colors.danger,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
         }
     }
 }

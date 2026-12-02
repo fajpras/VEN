@@ -163,16 +163,26 @@ object UnityLauncher {
         description: String = "",
         bannerUrl: String = "",
     ) {
-        val intent = createEditorIntent(context, templateId, title, description, bannerUrl).apply {
-            flags = Intent.FLAG_ACTIVITY_NEW_TASK
-        }
-        context.startActivity(intent)
+        val intent = createEditorIntent(context, templateId, title, description, bannerUrl)
+        startWithSmoothTransition(context, intent)
     }
 
     fun launchViewer(context: Context, roomIdOrExhibitId: String, roomId: Int? = null) {
-        val intent = createViewerIntent(context, roomIdOrExhibitId, roomId).apply {
-            flags = Intent.FLAG_ACTIVITY_NEW_TASK
+        val intent = createViewerIntent(context, roomIdOrExhibitId, roomId)
+        startWithSmoothTransition(context, intent)
+    }
+
+    private fun startWithSmoothTransition(context: Context, intent: Intent) {
+        if (context is android.app.Activity) {
+            val options = android.app.ActivityOptions.makeCustomAnimation(
+                context,
+                android.R.anim.fade_in,
+                android.R.anim.fade_out,
+            )
+            context.startActivity(intent, options.toBundle())
+        } else {
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            context.startActivity(intent)
         }
-        context.startActivity(intent)
     }
 }

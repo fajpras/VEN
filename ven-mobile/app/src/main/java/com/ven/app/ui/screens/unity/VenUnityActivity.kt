@@ -77,6 +77,7 @@ class VenUnityActivity : UnityPlayerGameActivity() {
 
     private val mainHandler = Handler(Looper.getMainLooper())
     private var loadingOverlay: FrameLayout? = null
+    private var rootOverlayContainer: FrameLayout? = null
     private var composeOverlayView: ComposeView? = null
     private var progressFillView: View? = null
     private var progressAnimator: ValueAnimator? = null
@@ -259,8 +260,20 @@ class VenUnityActivity : UnityPlayerGameActivity() {
 
         val rootLayout = findViewById<FrameLayout>(contentViewId)
         if (rootLayout != null) {
-            attachComposeOverlay(rootLayout)
+            rootOverlayContainer = rootLayout
+            // Tunda inisialisasi ComposeView sampai overlay benar-benar dibutuhkan
+            // agar tidak memblokir main thread (Choreographer skipped frames) saat transisi masuk Unity 3D.
             attachMinimalLoadingOverlay(rootLayout)
+        }
+    }
+
+    override fun finish() {
+        super.finish()
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            overrideActivityTransition(OVERRIDE_TRANSITION_CLOSE, android.R.anim.fade_in, android.R.anim.fade_out)
+        } else {
+            @Suppress("DEPRECATION")
+            overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
         }
     }
 
@@ -290,6 +303,12 @@ class VenUnityActivity : UnityPlayerGameActivity() {
 
     private fun showComposeOverlayAndRun(action: () -> Unit) {
         mainHandler.removeCallbacks(hideComposeOverlayRunnable)
+        if (composeOverlayView == null) {
+            val root = rootOverlayContainer ?: findViewById<FrameLayout>(contentViewId)
+            if (root != null) {
+                attachComposeOverlay(root)
+            }
+        }
         val view = composeOverlayView
         if (view != null && view.visibility != View.VISIBLE) {
             view.visibility = View.VISIBLE

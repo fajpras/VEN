@@ -12080,11 +12080,16 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ExhibitionEditorUI_SetCheck_mD52E142401F
 	Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* G_B2_0 = NULL;
 	Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* G_B4_0 = NULL;
 	Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* G_B4_1 = NULL;
-	TMP_Text_tE8D677872D43AD4B2AAF0D6101692A17D0B251A9* G_B8_0 = NULL;
-	TMP_Text_tE8D677872D43AD4B2AAF0D6101692A17D0B251A9* G_B7_0 = NULL;
-	Color_tD001788D726C3A7F1379BEED0260B9591F440C1F G_B9_0;
-	memset((&G_B9_0), 0, sizeof(G_B9_0));
-	TMP_Text_tE8D677872D43AD4B2AAF0D6101692A17D0B251A9* G_B9_1 = NULL;
+	Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* G_B6_0 = NULL;
+	Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* G_B5_0 = NULL;
+	Color_tD001788D726C3A7F1379BEED0260B9591F440C1F G_B7_0;
+	memset((&G_B7_0), 0, sizeof(G_B7_0));
+	Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* G_B7_1 = NULL;
+	TMP_Text_tE8D677872D43AD4B2AAF0D6101692A17D0B251A9* G_B11_0 = NULL;
+	TMP_Text_tE8D677872D43AD4B2AAF0D6101692A17D0B251A9* G_B10_0 = NULL;
+	Color_tD001788D726C3A7F1379BEED0260B9591F440C1F G_B12_0;
+	memset((&G_B12_0), 0, sizeof(G_B12_0));
+	TMP_Text_tE8D677872D43AD4B2AAF0D6101692A17D0B251A9* G_B12_1 = NULL;
 	{
 		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:794>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_0 = ___0_icon;
@@ -12093,11 +12098,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ExhibitionEditorUI_SetCheck_mD52E142401F
 		L_1 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_0, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
 		if (!L_1)
 		{
-			goto IL_0020;
+			goto IL_0045;
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:794>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:796>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_2 = ___0_icon;
 		bool L_3 = ___2_ok;
 		if (L_3)
@@ -12125,54 +12130,88 @@ IL_001b:
 	{
 		NullCheck(G_B4_1);
 		Image_set_sprite_mC0C248340BA27AAEE56855A3FAFA0D8CA12956DE(G_B4_1, G_B4_0, NULL);
-	}
-
-IL_0020:
-	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:795>
-		TMP_Text_tE8D677872D43AD4B2AAF0D6101692A17D0B251A9* L_6 = ___1_label;
-		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
-		bool L_7;
-		L_7 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_6, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
-		if (!L_7)
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:797>
+		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_6 = ___0_icon;
+		bool L_7 = ___2_ok;
+		if (L_7)
 		{
-			goto IL_0040;
+			G_B6_0 = L_6;
+			goto IL_003a;
 		}
+		G_B5_0 = L_6;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:795>
-		TMP_Text_tE8D677872D43AD4B2AAF0D6101692A17D0B251A9* L_8 = ___1_label;
-		bool L_9 = ___2_ok;
-		if (L_9)
-		{
-			G_B8_0 = L_8;
-			goto IL_0035;
-		}
+		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_8;
+		memset((&L_8), 0, sizeof(L_8));
+		Color__ctor_mCD6889CDE39F18704CD6EA8E2EFBFA48BA3E13B0_inline((&L_8), (0.75999999f), (0.779999971f), (0.819999993f), NULL);
 		G_B7_0 = L_8;
-	}
-	{
-		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_10 = __this->___badColor;
-		G_B9_0 = L_10;
-		G_B9_1 = G_B7_0;
-		goto IL_003b;
+		G_B7_1 = G_B5_0;
+		goto IL_0040;
 	}
 
-IL_0035:
+IL_003a:
 	{
-		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_11 = __this->___okColor;
-		G_B9_0 = L_11;
-		G_B9_1 = G_B8_0;
-	}
-
-IL_003b:
-	{
-		NullCheck(G_B9_1);
-		VirtualActionInvoker1< Color_tD001788D726C3A7F1379BEED0260B9591F440C1F >::Invoke(23, G_B9_1, G_B9_0);
+		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_9 = __this->___okColor;
+		G_B7_0 = L_9;
+		G_B7_1 = G_B6_0;
 	}
 
 IL_0040:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:796>
+		NullCheck(G_B7_1);
+		VirtualActionInvoker1< Color_tD001788D726C3A7F1379BEED0260B9591F440C1F >::Invoke(23, G_B7_1, G_B7_0);
+	}
+
+IL_0045:
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:799>
+		TMP_Text_tE8D677872D43AD4B2AAF0D6101692A17D0B251A9* L_10 = ___1_label;
+		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		bool L_11;
+		L_11 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_10, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+		if (!L_11)
+		{
+			goto IL_0081;
+		}
+	}
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:802>
+		TMP_Text_tE8D677872D43AD4B2AAF0D6101692A17D0B251A9* L_12 = ___1_label;
+		bool L_13 = ___2_ok;
+		if (L_13)
+		{
+			G_B11_0 = L_12;
+			goto IL_0068;
+		}
+		G_B10_0 = L_12;
+	}
+	{
+		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_14;
+		memset((&L_14), 0, sizeof(L_14));
+		Color__ctor_mCD6889CDE39F18704CD6EA8E2EFBFA48BA3E13B0_inline((&L_14), (0.449999988f), (0.479999989f), (0.540000021f), NULL);
+		G_B12_0 = L_14;
+		G_B12_1 = G_B10_0;
+		goto IL_007c;
+	}
+
+IL_0068:
+	{
+		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_15;
+		memset((&L_15), 0, sizeof(L_15));
+		Color__ctor_mCD6889CDE39F18704CD6EA8E2EFBFA48BA3E13B0_inline((&L_15), (0.129999995f), (0.150000006f), (0.189999998f), NULL);
+		G_B12_0 = L_15;
+		G_B12_1 = G_B11_0;
+	}
+
+IL_007c:
+	{
+		NullCheck(G_B12_1);
+		VirtualActionInvoker1< Color_tD001788D726C3A7F1379BEED0260B9591F440C1F >::Invoke(23, G_B12_1, G_B12_0);
+	}
+
+IL_0081:
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:804>
 		return;
 	}
 }
@@ -12194,7 +12233,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ExhibitionEditorUI_BuildSwatches_m00E760
 	U3CU3Ec__DisplayClass116_0_tAB88642F96CD041BD04B2D33101D3C8325BB1F9E* V_1 = NULL;
 	Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* V_2 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:801>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:809>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_0 = __this->___swatchContainer;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -12217,20 +12256,20 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ExhibitionEditorUI_BuildSwatches_m00E760
 
 IL_001c:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:801>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:809>
 		return;
 	}
 
 IL_001d:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:802>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:810>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_4 = __this->___swatchPrefab;
 		NullCheck(L_4);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_5;
 		L_5 = Component_get_gameObject_m57AEFBB14DB39EC476F740BA000E170355DE691B(L_4, NULL);
 		NullCheck(L_5);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_5, (bool)0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:804>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:812>
 		V_0 = 0;
 		goto IL_00b0;
 	}
@@ -12244,21 +12283,21 @@ IL_0032:
 		NullCheck(L_7);
 		L_7->___U3CU3E4__this = __this;
 		Il2CppCodeGenWriteBarrier((void**)(&L_7->___U3CU3E4__this), (void*)__this);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:806>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:814>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_8 = __this->___swatchPrefab;
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_9 = __this->___swatchContainer;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_10;
 		L_10 = Object_Instantiate_TisButton_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098_m7E5DAB234B0F85862678D23D1FC7A22468711B06(L_8, L_9, Object_Instantiate_TisButton_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098_m7E5DAB234B0F85862678D23D1FC7A22468711B06_RuntimeMethod_var);
 		V_2 = L_10;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:807>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:815>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_11 = V_2;
 		NullCheck(L_11);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_12;
 		L_12 = Component_get_gameObject_m57AEFBB14DB39EC476F740BA000E170355DE691B(L_11, NULL);
 		NullCheck(L_12);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_12, (bool)1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:808>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:816>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_13 = V_2;
 		NullCheck(L_13);
 		Graphic_tCBFCA4585A19E2B75465AECFEAC43F4016BF7931* L_14;
@@ -12271,7 +12310,7 @@ IL_0032:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:808>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:816>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_16 = V_2;
 		NullCheck(L_16);
 		Graphic_tCBFCA4585A19E2B75465AECFEAC43F4016BF7931* L_17;
@@ -12287,12 +12326,12 @@ IL_0032:
 
 IL_0082:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:810>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:818>
 		U3CU3Ec__DisplayClass116_0_tAB88642F96CD041BD04B2D33101D3C8325BB1F9E* L_22 = V_1;
 		int32_t L_23 = V_0;
 		NullCheck(L_22);
 		L_22->___index = L_23;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:811>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:819>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_24 = V_2;
 		NullCheck(L_24);
 		ButtonClickedEvent_t8EA72E90B3BD1392FB3B3EF167D5121C23569E4C* L_25;
@@ -12302,19 +12341,19 @@ IL_0082:
 		UnityAction__ctor_mC53E20D6B66E0D5688CD81B88DBB34F5A58B7131(L_27, L_26, (intptr_t)((void*)U3CU3Ec__DisplayClass116_0_U3CBuildSwatchesU3Eb__0_m9420875B41EC6B3F069D7B72B4C01C8663F6983C_RuntimeMethod_var), NULL);
 		NullCheck(L_25);
 		UnityEvent_AddListener_m8AA4287C16628486B41DA41CA5E7A856A706D302(L_25, L_27, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:812>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:820>
 		List_1_tCB5B3B0C70F6DFB6B059BB2C65DC77B101849444* L_28 = __this->___swatches;
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_29 = V_2;
 		NullCheck(L_28);
 		List_1_Add_m4F809219B2B92D16365B4B27F60BA2DD8F5A5650_inline(L_28, L_29, List_1_Add_m4F809219B2B92D16365B4B27F60BA2DD8F5A5650_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:804>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:812>
 		int32_t L_30 = V_0;
 		V_0 = ((int32_t)il2cpp_codegen_add(L_30, 1));
 	}
 
 IL_00b0:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:804>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:812>
 		int32_t L_31 = V_0;
 		ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389* L_32 = __this->___palette;
 		NullCheck(L_32);
@@ -12324,14 +12363,14 @@ IL_00b0:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:814>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:822>
 		int32_t L_33 = __this->___startColorIndex;
 		ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389* L_34 = __this->___palette;
 		NullCheck(L_34);
 		int32_t L_35;
 		L_35 = Mathf_Clamp_m4DC36EEFDBE5F07C16249DA568023C5ECCFF0E7B_inline(L_33, 0, ((int32_t)il2cpp_codegen_subtract(((int32_t)(((RuntimeArray*)L_34)->max_length)), 1)), NULL);
 		ExhibitionEditorUI_SelectColor_m22BE075698C674293A081E86914910B3922DF385(__this, L_35, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:815>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:823>
 		return;
 	}
 }
@@ -12350,17 +12389,17 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ExhibitionEditorUI_SelectColor_m22BE0756
 	int32_t V_0 = 0;
 	Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* V_1 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:819>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:827>
 		int32_t L_0 = ___0_index;
 		__this->___colorIndex = L_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:820>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:828>
 		V_0 = 0;
 		goto IL_0043;
 	}
 
 IL_000b:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:822>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:830>
 		List_1_tCB5B3B0C70F6DFB6B059BB2C65DC77B101849444* L_1 = __this->___swatches;
 		int32_t L_2 = V_0;
 		NullCheck(L_1);
@@ -12373,7 +12412,7 @@ IL_000b:
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_5;
 		L_5 = Transform_Find_m3087032B0E1C5B96A2D2C27020BAEAE2DA08F932(L_4, _stringLiteral87B3F6E1AA5CDEBB5C0505DB4D4C8535C5A009B3, NULL);
 		V_1 = L_5;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:823>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:831>
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_6 = V_1;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_7;
@@ -12384,7 +12423,7 @@ IL_000b:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:823>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:831>
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_8 = V_1;
 		NullCheck(L_8);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_9;
@@ -12397,14 +12436,14 @@ IL_000b:
 
 IL_003f:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:820>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:828>
 		int32_t L_12 = V_0;
 		V_0 = ((int32_t)il2cpp_codegen_add(L_12, 1));
 	}
 
 IL_0043:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:820>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:828>
 		int32_t L_13 = V_0;
 		List_1_tCB5B3B0C70F6DFB6B059BB2C65DC77B101849444* L_14 = __this->___swatches;
 		NullCheck(L_14);
@@ -12416,7 +12455,7 @@ IL_0043:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:825>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:833>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_16 = __this->___colorButtonSwatch;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_17;
@@ -12427,7 +12466,7 @@ IL_0043:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:825>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:833>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_18 = __this->___colorButtonSwatch;
 		ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389* L_19 = __this->___palette;
 		int32_t L_20 = ___0_index;
@@ -12440,14 +12479,14 @@ IL_0043:
 
 IL_0076:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:826>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:834>
 		ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389* L_23 = __this->___palette;
 		int32_t L_24 = ___0_index;
 		NullCheck(L_23);
 		int32_t L_25 = L_24;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_26 = (L_23)->GetAt(static_cast<il2cpp_array_size_t>(L_25));
 		ExhibitionEditorUI_ApplyWallColor_mEF5A508D2D9F75B1A3D56ED3DC21026803453B41(__this, L_26, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:827>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:835>
 		return;
 	}
 }
@@ -12466,11 +12505,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ExhibitionEditorUI_ApplyWallColor_mEF5A5
 	int32_t V_2 = 0;
 	Renderer_t320575F223BCB177A982E5DDB5DB19FAA89E7FBF* V_3 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:832>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:840>
 		RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF* L_0;
 		L_0 = RoomTemplate_get_Current_m070E1D2485998DACBEFA64129E68CD8B9DF10AC0_inline(NULL);
 		V_0 = L_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:833>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:841>
 		RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF* L_1 = V_0;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_2;
@@ -12481,13 +12520,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ExhibitionEditorUI_ApplyWallColor_mEF5A5
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:833>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:841>
 		return;
 	}
 
 IL_0010:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:835>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:843>
 		RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF* L_3 = V_0;
 		NullCheck(L_3);
 		RendererU5BU5D_t32FDD782F67917B2291EA4FF242719877440A02A* L_4;
@@ -12499,14 +12538,14 @@ IL_0010:
 
 IL_001c:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:835>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:843>
 		RendererU5BU5D_t32FDD782F67917B2291EA4FF242719877440A02A* L_5 = V_1;
 		int32_t L_6 = V_2;
 		NullCheck(L_5);
 		int32_t L_7 = L_6;
 		Renderer_t320575F223BCB177A982E5DDB5DB19FAA89E7FBF* L_8 = (L_5)->GetAt(static_cast<il2cpp_array_size_t>(L_7));
 		V_3 = L_8;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:836>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:844>
 		GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* L_9 = __this->___placer;
 		NullCheck(L_9);
 		LayerMask_t97CB6BDADEDC3D6423C7BCFEA7F86DA2EC6241DB* L_10 = (LayerMask_t97CB6BDADEDC3D6423C7BCFEA7F86DA2EC6241DB*)(&L_9->___wallMask);
@@ -12525,7 +12564,7 @@ IL_001c:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:837>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:845>
 		Renderer_t320575F223BCB177A982E5DDB5DB19FAA89E7FBF* L_15 = V_3;
 		NullCheck(L_15);
 		Material_t18053F08F347D0DCA5E1140EC7EC4533DD8A14E3* L_16;
@@ -12543,7 +12582,7 @@ IL_004f:
 
 IL_0053:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:835>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:843>
 		int32_t L_19 = V_2;
 		RendererU5BU5D_t32FDD782F67917B2291EA4FF242719877440A02A* L_20 = V_1;
 		NullCheck(L_20);
@@ -12553,7 +12592,7 @@ IL_0053:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:838>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:846>
 		return;
 	}
 }
@@ -12573,7 +12612,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ExhibitionEditorUI_ApplyLoadedExhibition
 	int32_t V_3 = 0;
 	float V_4 = 0.0f;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:843>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:851>
 		RoomDto_t3BF0A14384D5A92ED2D96EBB26C646DD02B808AB* L_0 = ___0_dto;
 		if (L_0)
 		{
@@ -12581,13 +12620,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ExhibitionEditorUI_ApplyLoadedExhibition
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:843>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:851>
 		return;
 	}
 
 IL_0004:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:845>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:853>
 		TMP_InputField_t3488E0EE8C3DF56C6A328EC95D1BEEA2DF4A7D5F* L_1 = __this->___titleInput;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_2;
@@ -12609,7 +12648,7 @@ IL_0004:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:846>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:854>
 		TMP_InputField_t3488E0EE8C3DF56C6A328EC95D1BEEA2DF4A7D5F* L_6 = __this->___titleInput;
 		RoomDto_t3BF0A14384D5A92ED2D96EBB26C646DD02B808AB* L_7 = ___0_dto;
 		NullCheck(L_7);
@@ -12620,7 +12659,7 @@ IL_0004:
 
 IL_0030:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:848>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:856>
 		TMP_InputField_t3488E0EE8C3DF56C6A328EC95D1BEEA2DF4A7D5F* L_9 = __this->___descriptionInput;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_10;
@@ -12642,7 +12681,7 @@ IL_0030:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:849>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:857>
 		TMP_InputField_t3488E0EE8C3DF56C6A328EC95D1BEEA2DF4A7D5F* L_14 = __this->___descriptionInput;
 		RoomDto_t3BF0A14384D5A92ED2D96EBB26C646DD02B808AB* L_15 = ___0_dto;
 		NullCheck(L_15);
@@ -12653,7 +12692,7 @@ IL_0030:
 
 IL_005c:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:851>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:859>
 		RoomDto_t3BF0A14384D5A92ED2D96EBB26C646DD02B808AB* L_17 = ___0_dto;
 		NullCheck(L_17);
 		String_t* L_18 = L_17->___wallColor;
@@ -12676,20 +12715,20 @@ IL_005c:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:853>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:861>
 		V_1 = (-1);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:854>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:862>
 		V_2 = ((std::numeric_limits<float>::max)());
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:855>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:863>
 		V_3 = 0;
 		goto IL_00ee;
 	}
 
 IL_008a:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:857>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:858>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:859>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:865>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:866>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:867>
 		ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389* L_23 = __this->___palette;
 		int32_t L_24 = V_3;
 		NullCheck(L_23);
@@ -12717,7 +12756,7 @@ IL_008a:
 		float L_40;
 		L_40 = Vector3_Distance_m2314DB9B8BD01157E013DF87BEA557375C7F9FF9_inline(L_32, L_39, NULL);
 		V_4 = L_40;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:860>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:868>
 		float L_41 = V_4;
 		float L_42 = V_2;
 		if ((!(((float)L_41) < ((float)L_42))))
@@ -12726,24 +12765,24 @@ IL_008a:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:860>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:868>
 		float L_43 = V_4;
 		V_2 = L_43;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:860>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:868>
 		int32_t L_44 = V_3;
 		V_1 = L_44;
 	}
 
 IL_00ea:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:855>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:863>
 		int32_t L_45 = V_3;
 		V_3 = ((int32_t)il2cpp_codegen_add(L_45, 1));
 	}
 
 IL_00ee:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:855>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:863>
 		int32_t L_46 = V_3;
 		ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389* L_47 = __this->___palette;
 		NullCheck(L_47);
@@ -12753,7 +12792,7 @@ IL_00ee:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:862>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:870>
 		int32_t L_48 = V_1;
 		if ((((int32_t)L_48) < ((int32_t)0)))
 		{
@@ -12768,7 +12807,7 @@ IL_00ee:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:864>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:872>
 		int32_t L_50 = V_1;
 		ExhibitionEditorUI_SelectColor_m22BE075698C674293A081E86914910B3922DF385(__this, L_50, NULL);
 		goto IL_012f;
@@ -12776,7 +12815,7 @@ IL_00ee:
 
 IL_010e:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:868>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:876>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_51 = __this->___colorButtonSwatch;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_52;
@@ -12787,7 +12826,7 @@ IL_010e:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:868>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:876>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_53 = __this->___colorButtonSwatch;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_54 = V_0;
 		NullCheck(L_53);
@@ -12796,16 +12835,16 @@ IL_010e:
 
 IL_0128:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:869>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:877>
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_55 = V_0;
 		ExhibitionEditorUI_ApplyWallColor_mEF5A508D2D9F75B1A3D56ED3DC21026803453B41(__this, L_55, NULL);
 	}
 
 IL_012f:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:873>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:881>
 		ExhibitionEditorUI_RefreshStatus_m845D3E616253AEADC184D0676CDBD6BF2EBEC2E1(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:874>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:882>
 		return;
 	}
 }
@@ -12845,12 +12884,12 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ExhibitionEditorUI__ctor_m2BC85B53894B61
 		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:78>
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_5;
 		memset((&L_5), 0, sizeof(L_5));
-		Color__ctor_mCD6889CDE39F18704CD6EA8E2EFBFA48BA3E13B0_inline((&L_5), (0.0f), (0.899999976f), (0.460000008f), NULL);
+		Color__ctor_mCD6889CDE39F18704CD6EA8E2EFBFA48BA3E13B0_inline((&L_5), (0.109999999f), (0.620000005f), (0.379999995f), NULL);
 		__this->___okColor = L_5;
 		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:79>
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_6;
 		memset((&L_6), 0, sizeof(L_6));
-		Color__ctor_mCD6889CDE39F18704CD6EA8E2EFBFA48BA3E13B0_inline((&L_6), (1.0f), (0.100000001f), (0.100000001f), NULL);
+		Color__ctor_mCD6889CDE39F18704CD6EA8E2EFBFA48BA3E13B0_inline((&L_6), (0.839999974f), (0.219999999f), (0.25999999f), NULL);
 		__this->___badColor = L_6;
 		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:82>
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_7;
@@ -13278,7 +13317,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass116_0__ctor_m1AF702
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass116_0_U3CBuildSwatchesU3Eb__0_m9420875B41EC6B3F069D7B72B4C01C8663F6983C (U3CU3Ec__DisplayClass116_0_tAB88642F96CD041BD04B2D33101D3C8325BB1F9E* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:811>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/ExhibitionEditorUI.cs:819>
 		ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* L_0 = __this->___U3CU3E4__this;
 		int32_t L_1 = __this->___index;
 		NullCheck(L_0);
