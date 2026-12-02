@@ -144,6 +144,15 @@ class VenUnityActivity : UnityPlayerGameActivity() {
         }
         syncThemeAndLanguageFromIntent(intent)
         super.onCreate(savedInstanceState)
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            // Pada Android 14+, overrideActivityTransition harus dipanggil di onCreate agar WindowManagerShell
+            // tidak menjalankan animasi slide default yang menyebabkan stutter/shutter pada SurfaceView Unity.
+            overrideActivityTransition(OVERRIDE_TRANSITION_OPEN, 0, 0)
+            overrideActivityTransition(OVERRIDE_TRANSITION_CLOSE, 0, 0)
+        } else {
+            @Suppress("DEPRECATION")
+            overridePendingTransition(0, 0)
+        }
         applySystemBarTheme()
         configureVoiceAudioForViewer(intent)
         ContextCompat.registerReceiver(
@@ -269,11 +278,9 @@ class VenUnityActivity : UnityPlayerGameActivity() {
 
     override fun finish() {
         super.finish()
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            overrideActivityTransition(OVERRIDE_TRANSITION_CLOSE, android.R.anim.fade_in, android.R.anim.fade_out)
-        } else {
+        if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             @Suppress("DEPRECATION")
-            overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
+            overridePendingTransition(0, 0)
         }
     }
 
