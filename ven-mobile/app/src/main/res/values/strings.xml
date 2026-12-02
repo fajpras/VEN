@@ -59,8 +59,8 @@
 
     <!-- Request Meeting Strings -->
     <string name="request_meeting_title">Request meeting</string>
-    <string name="request_meeting_chose_date">Chose Date</string>
-    <string name="request_meeting_chose_time">Chose Time</string>
+    <string name="request_meeting_chose_date">Choose Date</string>
+    <string name="request_meeting_chose_time">Choose Time</string>
     <string name="request_meeting_message_hint">Message...</string>
     <string name="request_meeting_send_request">Send Request</string>
     <string name="request_meeting_am">AM</string>
@@ -459,7 +459,7 @@
 <string name="create_exhibit_title_error_empty">Title cannot be empty</string>
 <string name="create_exhibit_title_error_max">Title cannot exceed 100 characters</string>
 <string name="create_exhibit_banner_required">Please select a cover banner</string>
-<string name="create_exhibit_banner_uploading">Uploading bannerÔÇª</string>
+<string name="create_exhibit_banner_uploading">Uploading banner…</string>
 <string name="create_exhibit_room_preview_desc">%1$s exhibit room template preview</string>
 <string name="create_exhibit_editor_back">Back</string>
 <string name="create_exhibit_tool_details">Exhibit Details</string>
@@ -576,4 +576,23 @@
     <string name="settings_email_changed_msg">Your email address has been updated.\nYou can now use it to log in.</string>
     <string name="settings_password_changed_title">Password changed successfully</string>
     <string name="settings_password_changed_msg">Your password has been updated.\nUse your new password the next time you log in.</string>
+
+    <!-- Private History & Schedule Detail Strings -->
+    <string name="history_title">Private History</string>
+    <string name="history_role_all">All Roles</string>
+    <string name="history_role_creator">Creator</string>
+    <string name="history_role_visitor">Visitor</string>
+    <string name="history_status_all">All</string>
+    <string name="history_status_approved">Approved</string>
+    <string name="history_status_pending">Pending</string>
+    <string name="history_status_rejected">Rejected</string>
+    <string name="history_status_cancelled">Cancelled</string>
+    <string name="history_empty">No private room history yet.</string>
+    <string name="history_error_load">Failed to load request history.</string>
+    <string name="schedule_detail_session_label">Session Schedule</string>
+    <string name="schedule_detail_note_label">Notes</string>
+    <string name="schedule_not_time_yet">Not open yet</string>
+    <string name="schedule_cancel_session">Cancel Session</string>
+    <string name="schedule_error_enter_room">Failed to enter private room.</string>
+    <string name="notifications_error_load">Failed to load notifications.</string>
 </resources>

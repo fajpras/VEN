@@ -296,6 +296,8 @@ fun CreateExhibitInfoScreen(
                     onNavigateToPost()
                 }
             },
+            postLabel = stringResource(R.string.create_post_tab_post),
+            exhibitLabel = stringResource(R.string.create_post_tab_exhibit),
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .navigationBarsPadding()

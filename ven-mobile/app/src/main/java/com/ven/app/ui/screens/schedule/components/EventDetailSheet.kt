@@ -151,7 +151,7 @@ fun EventDetailSheet(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
-                            text = "Jadwal Sesi",
+                            text = stringResource(R.string.schedule_detail_session_label),
                             style = MaterialTheme.typography.labelMedium,
                             color = colors.textMuted,
                         )
@@ -176,7 +176,7 @@ fun EventDetailSheet(
                                 .background(colors.border.copy(alpha = 0.6f)),
                         )
                         Text(
-                            text = "Catatan",
+                            text = stringResource(R.string.schedule_detail_note_label),
                             style = MaterialTheme.typography.labelMedium,
                             color = colors.textMuted,
                         )
@@ -193,8 +193,8 @@ fun EventDetailSheet(
 
             val primaryButtonText = when {
                 event.isExpired -> stringResource(R.string.schedule_session_expired)
-                event.isApproved && event.bisaMasuk -> "Masuk Ruang Privat"
-                event.isApproved -> "Belum Waktunya Masuk"
+                event.isApproved && event.bisaMasuk -> stringResource(R.string.schedule_join_room)
+                event.isApproved -> stringResource(R.string.schedule_not_time_yet)
                 else -> stringResource(R.string.schedule_waiting_approval)
             }
 
@@ -211,7 +211,7 @@ fun EventDetailSheet(
             if (showCancel) {
                 Spacer(modifier = Modifier.height(VexSpace.s3))
                 VexButton(
-                    text = "Batalkan Sesi",
+                    text = stringResource(R.string.schedule_cancel_session),
                     onClick = { onCancelSession?.invoke() },
                     variant = VexButtonVariant.Danger,
                     modifier = Modifier.fillMaxWidth(),

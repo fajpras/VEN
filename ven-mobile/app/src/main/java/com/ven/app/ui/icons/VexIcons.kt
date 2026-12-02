@@ -111,7 +111,7 @@ fun VexIcon(
 }
 
 /**
- * Logo resmi VEN (Virtual Exhibition).
+ * Logo resmi VEN (Value Exchange Network).
  * Otomatis menampilkan logo ungu di Light Mode dan logo putih di Dark Mode
  * melalui konfigurasi resource drawable & drawable-night.
  */

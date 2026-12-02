@@ -497,11 +497,6 @@ private fun ExploreResults(
             },
         )
 
-        HorizontalDivider(
-            thickness = 1.dp,
-            color = colors.border,
-        )
-
         when {
             uiState.isLoading -> {
                 LoadingExploreView(modifier = Modifier.fillMaxSize())

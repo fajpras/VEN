@@ -89,7 +89,7 @@ fun ScheduleScreen(
             res.onFailure { err ->
                 Toast.makeText(
                     context,
-                    err.message ?: "Gagal masuk ke ruang privat.",
+                    err.message ?: context.getString(R.string.schedule_error_enter_room),
                     Toast.LENGTH_LONG,
                 ).show()
             }
@@ -264,11 +264,6 @@ fun ScheduleContent(
                     ScheduleTab.Waiting -> stringResource(R.string.schedule_tab_waiting)
                 }
             },
-        )
-
-        HorizontalDivider(
-            thickness = 1.dp,
-            color = colors.border,
         )
 
         if (uiState.selectedTab == ScheduleTab.Approved && uiState.hasUpcomingReminder) {

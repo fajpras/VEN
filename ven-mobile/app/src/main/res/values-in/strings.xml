@@ -308,9 +308,11 @@
 
     <!-- Create Exhibit Strings (§8.14 Create Exhibit) -->
     <string name="create_exhibit_title">Pameran Baru</string>
+    <string name="create_exhibit_info_title">Informasi Pameran</string>
     <string name="create_exhibit_hall_label">Hall Pameran</string>
     <string name="create_exhibit_hall_value">Hall %1$s</string>
     <string name="create_exhibit_hall_capacity">%1$d Panel</string>
+    <string name="create_exhibit_next_step">Buka Editor 3D</string>
     <string name="create_exhibit_template_small">Kecil</string>
     <string name="create_exhibit_template_medium">Sedang</string>
     <string name="create_exhibit_template_big">Besar</string>
@@ -450,6 +452,10 @@
     <string name="ai_chat_suggestion_artworks">Cari karya seni 3D terbaik</string>
     <string name="ai_chat_suggestion_create">Cara membuat pameran virtual</string>
     <string name="ai_chat_service_unavailable">Layanan AI sedang tidak dapat dijangkau. Mohon periksa koneksi internet Anda atau coba beberapa saat lagi.</string>
+<string name="create_exhibit_title_error_empty">Judul tidak boleh kosong</string>
+<string name="create_exhibit_title_error_max">Judul maksimal 100 karakter</string>
+<string name="create_exhibit_banner_required">Pilih banner sampul terlebih dahulu</string>
+<string name="create_exhibit_banner_uploading">Mengunggah banner…</string>
 <string name="create_exhibit_room_preview_desc">Pratinjau template ruang pameran %1$s</string>
 <string name="create_exhibit_editor_back">Kembali</string>
 <string name="create_exhibit_tool_details">Detail Pameran</string>
@@ -566,4 +572,23 @@
     <string name="settings_email_changed_msg">Alamat email Anda telah diperbarui.\nSekarang Anda dapat menggunakannya untuk masuk.</string>
     <string name="settings_password_changed_title">Kata sandi berhasil diubah</string>
     <string name="settings_password_changed_msg">Kata sandi Anda telah diperbarui.\nGunakan kata sandi baru Anda saat masuk berikutnya.</string>
+
+    <!-- Riwayat Pengajuan Privat & Detail Jadwal -->
+    <string name="history_title">Riwayat Pengajuan Privat</string>
+    <string name="history_role_all">Semua Peran</string>
+    <string name="history_role_creator">Kreator</string>
+    <string name="history_role_visitor">Pengunjung</string>
+    <string name="history_status_all">Semua</string>
+    <string name="history_status_approved">Disetujui</string>
+    <string name="history_status_pending">Menunggu</string>
+    <string name="history_status_rejected">Ditolak</string>
+    <string name="history_status_cancelled">Dibatalkan</string>
+    <string name="history_empty">Belum ada riwayat pengajuan ruang privat.</string>
+    <string name="history_error_load">Gagal memuat riwayat pengajuan.</string>
+    <string name="schedule_detail_session_label">Jadwal Sesi</string>
+    <string name="schedule_detail_note_label">Catatan</string>
+    <string name="schedule_not_time_yet">Belum Waktunya Masuk</string>
+    <string name="schedule_cancel_session">Batalkan Sesi</string>
+    <string name="schedule_error_enter_room">Gagal masuk ke ruang privat.</string>
+    <string name="notifications_error_load">Gagal memuat notifikasi.</string>
 </resources>

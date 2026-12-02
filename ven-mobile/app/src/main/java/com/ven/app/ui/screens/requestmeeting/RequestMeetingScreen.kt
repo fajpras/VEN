@@ -186,31 +186,38 @@ fun RequestMeetingScreen(
                                 modifier = Modifier.size(VexSize.iconLg),
                             )
                         } else {
-                            Column(
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                                verticalArrangement = Arrangement.Center,
-                                modifier = Modifier.padding(VexSpace.s4),
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .background(Color.Black.copy(alpha = 0.28f)),
+                                contentAlignment = Alignment.Center,
                             ) {
-                                Text(
-                                    text = state.pameranTitle,
-                                    style = MaterialTheme.typography.titleLarge.copy(
-                                        fontWeight = FontWeight.Bold,
-                                        fontSize = 22.sp,
-                                    ),
-                                    color = Color.White,
-                                    textAlign = TextAlign.Center,
-                                    maxLines = 2,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                                Spacer(modifier = Modifier.height(VexSpace.s1))
-                                Text(
-                                    text = stringResource(R.string.request_meeting_banner_subtitle),
-                                    style = MaterialTheme.typography.bodySmall.copy(
-                                        fontWeight = FontWeight.Medium,
-                                        letterSpacing = 1.sp,
-                                    ),
-                                    color = Color.White.copy(alpha = 0.9f),
-                                )
+                                Column(
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.Center,
+                                    modifier = Modifier.padding(VexSpace.s4),
+                                ) {
+                                    Text(
+                                        text = state.pameranTitle,
+                                        style = MaterialTheme.typography.titleLarge.copy(
+                                            fontWeight = FontWeight.Bold,
+                                            fontSize = 22.sp,
+                                        ),
+                                        color = Color.White,
+                                        textAlign = TextAlign.Center,
+                                        maxLines = 2,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                    Spacer(modifier = Modifier.height(VexSpace.s1))
+                                    Text(
+                                        text = stringResource(R.string.request_meeting_banner_subtitle),
+                                        style = MaterialTheme.typography.bodySmall.copy(
+                                            fontWeight = FontWeight.Medium,
+                                            letterSpacing = 1.sp,
+                                        ),
+                                        color = Color.White.copy(alpha = 0.9f),
+                                    )
+                                }
                             }
                         }
                     }

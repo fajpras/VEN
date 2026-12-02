@@ -757,10 +757,10 @@ private fun ExhibitionSelectCard(
     val bannerBitmap = rememberAsyncImageBitmap(exhibit.banner)
     val shape = RoundedCornerShape(VexRadius.md)
     val capacityInfo = when (exhibit.tipe?.trim()?.lowercase()) {
-        "sedang", "medium" -> "${stringResource(R.string.create_exhibit_template_medium)} • 14 panels"
-        "besar", "big" -> "${stringResource(R.string.create_exhibit_template_big)} • 21 panels"
-        "acara", "event" -> "${stringResource(R.string.create_exhibit_template_event)} • 60 panels"
-        else -> "${stringResource(R.string.create_exhibit_template_small)} • 9 panels"
+        "sedang", "medium" -> "${stringResource(R.string.create_exhibit_template_medium)} · ${stringResource(R.string.create_exhibit_hall_capacity, 14)}"
+        "besar", "big" -> "${stringResource(R.string.create_exhibit_template_big)} · ${stringResource(R.string.create_exhibit_hall_capacity, 21)}"
+        "acara", "event" -> "${stringResource(R.string.create_exhibit_template_event)} · ${stringResource(R.string.create_exhibit_hall_capacity, 60)}"
+        else -> "${stringResource(R.string.create_exhibit_template_small)} · ${stringResource(R.string.create_exhibit_hall_capacity, 9)}"
     }
 
     Row(

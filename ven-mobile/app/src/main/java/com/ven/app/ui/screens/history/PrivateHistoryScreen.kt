@@ -1,7 +1,7 @@
 package com.ven.app.ui.screens.history
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -14,21 +14,15 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
@@ -42,37 +36,43 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.ven.app.R
 import com.ven.app.data.api.ApiUndangan
 import com.ven.app.data.api.models.RiwayatPengajuanItemModel
+import com.ven.app.ui.components.layout.VexTopBar
 import com.ven.app.ui.components.ui.VexButton
 import com.ven.app.ui.components.ui.VexButtonVariant
+import com.ven.app.ui.components.ui.VexTextTabs
 import com.ven.app.ui.icons.VenStatusIconMapper
 import com.ven.app.ui.icons.VenUiStateKind
-import com.ven.app.ui.icons.VenUserRoleKind
 import com.ven.app.ui.theme.VexRadius
 import com.ven.app.ui.theme.VexSpace
 import com.ven.app.ui.theme.VexTheme
 import com.ven.app.util.DateFormatter
 import kotlinx.coroutines.launch
 
-private val RoleFilters = listOf(
-    null to "Semua Peran",
-    "kreator" to "Kreator",
-    "pengunjung" to "Pengunjung",
-)
+private enum class HistoryRoleFilter(val apiKey: String?, val labelRes: Int) {
+    All(null, R.string.history_role_all),
+    Creator("kreator", R.string.history_role_creator),
+    Visitor("pengunjung", R.string.history_role_visitor),
+}
+
+private data class HistoryStatusFilter(val apiKey: String?, val labelRes: Int)
 
 private val StatusFilters = listOf(
-    null to "Semua Status",
-    "disetujui" to "Disetujui",
-    "diproses" to "Menunggu",
-    "ditolak" to "Ditolak",
-    "dibatalkan" to "Dibatalkan",
+    HistoryStatusFilter(null, R.string.history_status_all),
+    HistoryStatusFilter("disetujui", R.string.history_status_approved),
+    HistoryStatusFilter("diproses", R.string.history_status_pending),
+    HistoryStatusFilter("ditolak", R.string.history_status_rejected),
+    HistoryStatusFilter("dibatalkan", R.string.history_status_cancelled),
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -82,9 +82,10 @@ fun PrivateHistoryScreen(
     modifier: Modifier = Modifier,
 ) {
     val colors = VexTheme.colors
+    val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
-    var selectedRole by remember { mutableStateOf<String?>(null) }
+    var selectedRole by remember { mutableStateOf(HistoryRoleFilter.All) }
     var selectedStatus by remember { mutableStateOf<String?>(null) }
 
     var items by remember { mutableStateOf<List<RiwayatPengajuanItemModel>>(emptyList()) }
@@ -104,14 +105,14 @@ fun PrivateHistoryScreen(
 
             ApiUndangan.getRiwayat(
                 status = selectedStatus,
-                peran = selectedRole,
+                peran = selectedRole.apiKey,
                 page = page,
             ).onSuccess { res ->
                 items = if (page == 1) res.data else (items + res.data).distinctBy { it.idUndangan }
                 currentPage = res.currentPage
                 lastPage = res.lastPage
             }.onFailure { err ->
-                errorMessage = err.message ?: "Gagal memuat riwayat pengajuan."
+                errorMessage = err.message ?: context.getString(R.string.history_error_load)
             }
 
             isLoading = false
@@ -127,74 +128,50 @@ fun PrivateHistoryScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(colors.bg)
-            .statusBarsPadding(),
+            .background(colors.bg),
     ) {
-        // Header
+        VexTopBar.Back(
+            title = stringResource(R.string.history_title),
+            onBackClick = onBackClick,
+            showDivider = false,
+        )
+
+        VexTextTabs(
+            tabs = HistoryRoleFilter.entries,
+            selectedTab = selectedRole,
+            onTabSelected = { selectedRole = it },
+            labelFor = { tab -> stringResource(tab.labelRes) },
+        )
+
+        // Filter Status minimalis tanpa border/checkmark FilterChip berlapis
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = VexSpace.s3, vertical = VexSpace.s3),
+                .horizontalScroll(rememberScrollState())
+                .padding(horizontal = VexSpace.s5, vertical = VexSpace.s3),
+            horizontalArrangement = Arrangement.spacedBy(VexSpace.s2),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            IconButton(onClick = onBackClick) {
-                Icon(
-                    painter = painterResource(id = R.drawable.ic_action_back),
-                    contentDescription = "Kembali",
-                    tint = colors.text,
-                    modifier = Modifier.size(22.dp),
-                )
-            }
-            Spacer(modifier = Modifier.width(4.dp))
-            Text(
-                text = "Riwayat Pengajuan Privat",
-                style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold),
-                color = colors.text,
-            )
-        }
-
-        // Filter Peran
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .horizontalScroll(rememberScrollState())
-                .padding(horizontal = VexSpace.s4),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            RoleFilters.forEach { (key, label) ->
-                val selected = selectedRole == key
-                FilterChip(
-                    selected = selected,
-                    onClick = { selectedRole = key },
-                    label = { Text(label, style = MaterialTheme.typography.labelMedium) },
-                    colors = FilterChipDefaults.filterChipColors(
-                        selectedContainerColor = colors.primary.copy(alpha = 0.16f),
-                        selectedLabelColor = colors.primaryText,
-                    ),
-                )
-            }
-        }
-
-        // Filter Status
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .horizontalScroll(rememberScrollState())
-                .padding(horizontal = VexSpace.s4)
-                .padding(bottom = VexSpace.s2),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            StatusFilters.forEach { (key, label) ->
-                val selected = selectedStatus == key
-                FilterChip(
-                    selected = selected,
-                    onClick = { selectedStatus = key },
-                    label = { Text(label, style = MaterialTheme.typography.labelMedium) },
-                    colors = FilterChipDefaults.filterChipColors(
-                        selectedContainerColor = colors.primary.copy(alpha = 0.16f),
-                        selectedLabelColor = colors.primaryText,
-                    ),
-                )
+            StatusFilters.forEach { filter ->
+                val selected = selectedStatus == filter.apiKey
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(VexRadius.full))
+                        .background(
+                            if (selected) colors.primary.copy(alpha = 0.14f) else colors.surfaceInput,
+                        )
+                        .clickable(role = Role.Tab) { selectedStatus = filter.apiKey }
+                        .padding(horizontal = VexSpace.s3, vertical = 6.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        text = stringResource(filter.labelRes),
+                        style = MaterialTheme.typography.labelMedium.copy(
+                            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                        ),
+                        color = if (selected) colors.primaryText else colors.textSecondary,
+                    )
+                }
             }
         }
 
@@ -244,7 +221,7 @@ fun PrivateHistoryScreen(
                         Text(errorMessage ?: visual.label, style = MaterialTheme.typography.bodyMedium, color = colors.textSecondary)
                         Spacer(modifier = Modifier.height(16.dp))
                         VexButton(
-                            text = "Coba Lagi",
+                            text = stringResource(R.string.schedule_retry),
                             onClick = { fetchPage(page = 1) },
                             variant = VexButtonVariant.Outline,
                         )
@@ -268,7 +245,7 @@ fun PrivateHistoryScreen(
                         )
                         Spacer(modifier = Modifier.height(10.dp))
                         Text(
-                            text = "Belum ada riwayat pengajuan ruang privat.",
+                            text = stringResource(R.string.history_empty),
                             style = MaterialTheme.typography.bodyMedium,
                             color = colors.textMuted,
                         )
@@ -305,7 +282,7 @@ fun PrivateHistoryScreen(
                                         )
                                     } else {
                                         TextButton(onClick = { fetchPage(page = currentPage + 1) }) {
-                                            Text("Muat lebih banyak", color = colors.primaryText)
+                                            Text(stringResource(R.string.schedule_load_more), color = colors.primaryText)
                                         }
                                     }
                                 }
@@ -327,8 +304,9 @@ private fun PrivateHistoryRow(item: RiwayatPengajuanItemModel) {
         colors = colors,
     )
     val isCreator = item.peranSaya == "kreator"
-    val roleLabel = if (isCreator) "Kreator" else "Pengunjung"
-    val counterpartName = item.pihakLain?.nama?.takeIf { it.isNotBlank() } ?: "Pengguna"
+    val roleLabel = stringResource(if (isCreator) R.string.history_role_creator else R.string.history_role_visitor)
+    val counterpartName = item.pihakLain?.nama?.takeIf { it.isNotBlank() } ?: stringResource(R.string.common_user)
+    val durationLabel = stringResource(R.string.schedule_duration_minutes, item.durasiMenit)
     val scheduleRaw = item.waktuIso?.takeIf { it.isNotBlank() } ?: item.waktu?.takeIf { it.isNotBlank() }
     val scheduleText = scheduleRaw?.let { DateFormatter.formatScheduleDateTime(it) }
 
@@ -375,7 +353,7 @@ private fun PrivateHistoryRow(item: RiwayatPengajuanItemModel) {
         val metaParts = buildList {
             add(roleLabel)
             add(counterpartName)
-            add("${item.durasiMenit} min")
+            add(durationLabel)
         }.joinToString(" · ")
 
         Text(

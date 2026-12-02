@@ -40,6 +40,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -74,6 +75,7 @@ fun NotificationListScreen(
     modifier: Modifier = Modifier,
 ) {
     val colors = VexTheme.colors
+    val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
     var items by remember { mutableStateOf<List<NotifikasiItemModel>>(emptyList()) }
@@ -101,7 +103,7 @@ fun NotificationListScreen(
                     lastPage = payload.lastPage
                 }
                 .onFailure { err ->
-                    errorMessage = err.message ?: "Gagal memuat notifikasi."
+                    errorMessage = err.message ?: context.getString(R.string.notifications_error_load)
                 }
 
             isLoading = false
@@ -179,8 +181,6 @@ fun NotificationListScreen(
                 }
             },
         )
-
-        HorizontalDivider(thickness = 1.dp, color = colors.border)
 
         PullToRefreshBox(
             isRefreshing = isRefreshing,
