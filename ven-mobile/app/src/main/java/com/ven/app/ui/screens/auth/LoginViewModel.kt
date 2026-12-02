@@ -11,6 +11,7 @@ import com.ven.app.data.api.AccountSuspensionInfo
 import com.ven.app.data.api.ApiLogin
 import com.ven.app.data.api.ApiRegister
 import com.ven.app.data.api.SessionManager
+import com.ven.app.util.FcmTokenManager
 import com.ven.app.util.GoogleAuthHelper
 import kotlinx.coroutines.launch
 
@@ -28,6 +29,13 @@ class LoginViewModel : ViewModel() {
 
     fun onIdentifierChange(value: String) {
         state = state.copy(identifier = value, errorMessage = null)
+    }
+
+    fun prefillIdentifierIfEmpty(value: String?) {
+        val trimmed = value?.trim().orEmpty()
+        if (trimmed.isNotBlank() && state.identifier.isBlank()) {
+            state = state.copy(identifier = trimmed, errorMessage = null)
+        }
     }
 
     fun onPasswordChange(value: String) {
@@ -54,8 +62,8 @@ class LoginViewModel : ViewModel() {
 
             result.onSuccess { authData ->
                 val sessionManager = SessionManager.getInstance(context)
-                sessionManager.saveToken(authData.token)
-                sessionManager.saveUser(authData.pengguna)
+                sessionManager.saveAuthSession(authData)
+                FcmTokenManager.syncIfLoggedIn(context)
 
                 state = state.copy(isLoading = false)
                 onSuccess(authData.pengguna?.needsOnboarding == true)
@@ -87,8 +95,8 @@ class LoginViewModel : ViewModel() {
 
                 loginResult.onSuccess { authData ->
                     val sessionManager = SessionManager.getInstance(context)
-                    sessionManager.saveToken(authData.token)
-                    sessionManager.saveUser(authData.pengguna)
+                    sessionManager.saveAuthSession(authData)
+                    FcmTokenManager.syncIfLoggedIn(context)
 
                     state = state.copy(isLoading = false)
                     onSuccess(authData.pengguna?.needsOnboarding == true)
@@ -105,8 +113,8 @@ class LoginViewModel : ViewModel() {
                     val registerResult = ApiRegister.registerGoogle(idToken = idToken)
                     registerResult.onSuccess { authData ->
                         val sessionManager = SessionManager.getInstance(context)
-                        sessionManager.saveToken(authData.token)
-                        sessionManager.saveUser(authData.pengguna)
+                        sessionManager.saveAuthSession(authData)
+                        FcmTokenManager.syncIfLoggedIn(context)
 
                         state = state.copy(isLoading = false)
                         onSuccess(authData.pengguna?.needsOnboarding == true)

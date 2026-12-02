@@ -51,6 +51,7 @@ struct InterfaceFuncInvoker0
 struct Action_1_tE8693FF0E67CDBA52BAFB211BFF1844D076ABAFB;
 struct Action_1_tD69A6DC9FBE94131E52F5A73B2A9D4AB51EEC404;
 struct Action_1_tBB299ABBBB243382829D16231667D20DFB3A9E6E;
+struct Action_1_t3CB5D1A819C3ED3F99E9E39F890F18633253949A;
 struct Action_1_tB93AB717F9D419A1BEC832FF76E74EAA32184CC1;
 struct Action_2_tD7438462601D3939500ED67463331FE00CFFBDB8;
 struct Comparison_1_t9FCAC8C8CE160A96C5AAD2DE1D353DCE8A2FEEFC;
@@ -413,6 +414,7 @@ IL2CPP_EXTERN_C String_t* _stringLiteral3CC467A802D81D30CFCC13435F3C9EF52A777208
 IL2CPP_EXTERN_C String_t* _stringLiteral3D7903EFDC0CF63637DBF19EBE158A654EFC202C;
 IL2CPP_EXTERN_C String_t* _stringLiteral3DD8951DA84B68D5B2FE0879AA1C22DF22738BFE;
 IL2CPP_EXTERN_C String_t* _stringLiteral3E96C9BB1B953A85290371E8CE7BB3F3ABB307CC;
+IL2CPP_EXTERN_C String_t* _stringLiteral3FD4BD845D16BBF24A509402482ADF2D7629B00D;
 IL2CPP_EXTERN_C String_t* _stringLiteral40FBAA195D7B5D732EA49A9339CD374992580E4D;
 IL2CPP_EXTERN_C String_t* _stringLiteral410E5346BCA8EE150FFD507311DD85789F2E171E;
 IL2CPP_EXTERN_C String_t* _stringLiteral4373F797C4DF142FA06EAB5ABD202248376CA4E1;
@@ -439,6 +441,7 @@ IL2CPP_EXTERN_C String_t* _stringLiteral601B058E61AF248C46D139EFF09615FD2281404B
 IL2CPP_EXTERN_C String_t* _stringLiteral62D485105DA3BDB7538E866E44FA87F51AD11B2D;
 IL2CPP_EXTERN_C String_t* _stringLiteral64058CC688A96A90239811EF06C9D20DB0499C3E;
 IL2CPP_EXTERN_C String_t* _stringLiteral641255E7CDC790311725CCB47DB63D989117D244;
+IL2CPP_EXTERN_C String_t* _stringLiteral65389CF651633F3496E7985452AC6126E59F4796;
 IL2CPP_EXTERN_C String_t* _stringLiteral658B44EE2F6BBAA925C2E7E6F8374328A96A49FC;
 IL2CPP_EXTERN_C String_t* _stringLiteral671F4187AE0AD6FA54166A76E87411C05C11F4BD;
 IL2CPP_EXTERN_C String_t* _stringLiteral6759FA5F111D1DC4A539DCDCF4F4CFC6C5100E8E;
@@ -453,6 +456,7 @@ IL2CPP_EXTERN_C String_t* _stringLiteral785CFB1850E1EBD70E5F091EF5F06D37829B17F3
 IL2CPP_EXTERN_C String_t* _stringLiteral785E155A0B7322F63598E162A4789623209CF075;
 IL2CPP_EXTERN_C String_t* _stringLiteral79BEFB3966302E5F5419DDA09D977390A926A661;
 IL2CPP_EXTERN_C String_t* _stringLiteral7D2F6A98CD19EC8B9304253F1F9C51085537197B;
+IL2CPP_EXTERN_C String_t* _stringLiteral80BC39587EF134C062D79845C921C0717363EAA8;
 IL2CPP_EXTERN_C String_t* _stringLiteral8136C01E240D4E44F14CF31C3C04A6B9C5DC6901;
 IL2CPP_EXTERN_C String_t* _stringLiteral824E903B1E7FC13229B28EFC49EE5B6F62A6225E;
 IL2CPP_EXTERN_C String_t* _stringLiteral8256580EE633DAC56DFCFDA81047A02BC620628F;
@@ -469,6 +473,7 @@ IL2CPP_EXTERN_C String_t* _stringLiteral8E41FC6087AC1D9AE68C9A8E7328643C147EFC0B
 IL2CPP_EXTERN_C String_t* _stringLiteral8E9910177C38CEAB298EC70B53924C85CD8A5CFC;
 IL2CPP_EXTERN_C String_t* _stringLiteral8F067EE2D85B57756111A4FDEB4992DD245ED476;
 IL2CPP_EXTERN_C String_t* _stringLiteral8FD0A6BBC85963CC6F15A166669D4EF7F53CECE9;
+IL2CPP_EXTERN_C String_t* _stringLiteral900B72028E6C39AC50CA2B5660AAD8B4108D4012;
 IL2CPP_EXTERN_C String_t* _stringLiteral902DD2A0F8421C30CC11BFD3F89ADF7613262BCA;
 IL2CPP_EXTERN_C String_t* _stringLiteral903D3DD79567E6176459D0EBDFE9CBFF0F49552E;
 IL2CPP_EXTERN_C String_t* _stringLiteral918B9371170B996F25784E83C9CD8777FFF9D87D;
@@ -492,6 +497,7 @@ IL2CPP_EXTERN_C String_t* _stringLiteralA6957C3BAD39327CE9CEC9F08A6D36980F905523
 IL2CPP_EXTERN_C String_t* _stringLiteralA6E374EDDF40E1376F34B02032AF93100B566545;
 IL2CPP_EXTERN_C String_t* _stringLiteralA8015047DDEB3A8F5E9D31EC2BF7BE1AA29D2CD8;
 IL2CPP_EXTERN_C String_t* _stringLiteralAA8377C0E73B7693B2561A3D923BAA006D1A5E37;
+IL2CPP_EXTERN_C String_t* _stringLiteralAC930F219AE40AB8C3D9E39A781AAB7BF4CED49B;
 IL2CPP_EXTERN_C String_t* _stringLiteralAFF8E4900AC713F42AB8F194735E93CBE12EB41A;
 IL2CPP_EXTERN_C String_t* _stringLiteralB1E0A1AF890D5BA8E8F52EFDD32E1E141C721493;
 IL2CPP_EXTERN_C String_t* _stringLiteralB42FFC7804445C69B638FD94CA6AD3854CC3DF0E;
@@ -507,6 +513,7 @@ IL2CPP_EXTERN_C String_t* _stringLiteralBE1D635296A78BD00AEF9BBD45A0B7030AC179FA
 IL2CPP_EXTERN_C String_t* _stringLiteralBEDC809DD0CF9BC1783487464123D3E9C259B7B0;
 IL2CPP_EXTERN_C String_t* _stringLiteralC05DD95A56B355AAD74E9CE147B236E03FF8905E;
 IL2CPP_EXTERN_C String_t* _stringLiteralC1F5B45FFEC381EF73C9794B70D236FEF9C95DB0;
+IL2CPP_EXTERN_C String_t* _stringLiteralC2D284A883118689A499AA60B653D75613DDEB3A;
 IL2CPP_EXTERN_C String_t* _stringLiteralC2DA60AE96E2C9EF3EAF20897A5AA957AFDF64EC;
 IL2CPP_EXTERN_C String_t* _stringLiteralC4A2C88D78C4375E1C2901F66668E80AA4328728;
 IL2CPP_EXTERN_C String_t* _stringLiteralC55A7F7D1D04E9D3FB9A4A283BD46BF93FD8A9A4;
@@ -2771,6 +2778,11 @@ struct ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88  : public Mo
 	bool ___publishing;
 	bool ___wasLandscape;
 	CameraViewportFitter_t3CCAA6877FEC2F89EEAB2DEFF0A61A400CE6DE65* ___viewportFitter;
+	GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* ___dynamicStatusBanner;
+	Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* ___dynamicStatusBg;
+	TMP_Text_tE8D677872D43AD4B2AAF0D6101692A17D0B251A9* ___dynamicStatusText;
+	float ___dynamicBannerHideTime;
+	bool ___lastOverCapacityWarned;
 };
 struct GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0  : public MonoBehaviour_t532A11E69716D348D8AA7F854AFCBFCB8AD17F71
 {
@@ -3626,6 +3638,7 @@ struct GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0_StaticFields
 	Action_1_tBB299ABBBB243382829D16231667D20DFB3A9E6E* ___ObjectSelected;
 	Action_1_tBB299ABBBB243382829D16231667D20DFB3A9E6E* ___ObjectPickedUp;
 	Action_1_tBB299ABBBB243382829D16231667D20DFB3A9E6E* ___ObjectPlaced;
+	Action_1_t3CB5D1A819C3ED3F99E9E39F890F18633253949A* ___PlacementRejected;
 };
 struct RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF_StaticFields
 {
@@ -4709,7 +4722,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool ExhibitionEditorUI_get_IsReadyToPublish_m9D7484D3E8E54E0AE1E48091EB7263294BB3D4A9 (ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ExhibitionEditorUI_GetCounts_m40166E4119CEA6CC6E01CBAA19B2B87C52367649 (ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* __this, int32_t* ___0_panels, int32_t* ___1_maxPanels, int32_t* ___2_objects, int32_t* ___3_maxObjects, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* ExhibitionEditorUI_get_ExhibitionTitle_mABF75416A125E8D25B365B590AD97D632E630CC9 (ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* __this, const RuntimeMethod* method) ;
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_ShowToast_m81A1EE47E07AAC8A5B1758CD5216EA43A4647AC1 (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, String_t* ___0_msg, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_ShowToast_m8B604D3C7C6CC50374CF2B67149A3BAA10EDC57A (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, String_t* ___0_msg, float ___1_duration, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool NativeBridge_get_IsEditMode_mEF7D5AE4858F57BA26E5DB91AB5FB58BE00B131A (const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* ExhibitionEditorUI_get_ExhibitionDescription_mC361418C1736AF00E5A90B241F0A31CC700ECBDB (ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* String_Format_mA0534D6E2AE4D67A6BD8D45B3321323930EB930C (String_t* ___0_format, RuntimeObject* ___1_arg0, RuntimeObject* ___2_arg1, RuntimeObject* ___3_arg2, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* ExhibitionEditorUI_GetPublishValidationError_mBD2619B8F48B148FC358C726A4B9011FBA2BAC5B (ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ExhibitionEditorUI_PublicPublish_mC90C6C2AD6702FBF49A3AF04A119C4C46309FCFC (ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool GridPlacer_get_IsAimPlacing_m2342B8A7EC988CA5FE6631E54AB4A9FB5547DA43 (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_CancelPlacement_m05B8B5AEF380BB8E8724AAF12E3D0AA55F3A6587 (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, const RuntimeMethod* method) ;
@@ -4825,7 +4842,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Vector2_Dot_mD510FC4765B9CF
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 105923
+// Method Definition Index: 103954
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* ArtworkDialog_get_Instance_m756678F8601806CCAA20F00277C0011C1B966709 (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -4841,7 +4858,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR ArtworkDialog_t4EE32195227CA1DC395E086701B0C9
 		return L_0;
 	}
 }
-// Method Definition Index: 105924
+// Method Definition Index: 103955
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_set_Instance_m9171CDCD5EA85339DAC4E68F883688DA1522516B (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* ___0_value, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -4859,7 +4876,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_set_Instance_m9171CDCD5EA8
 		return;
 	}
 }
-// Method Definition Index: 105925
+// Method Definition Index: 103956
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool ArtworkDialog_get_IsOpen_m5683EC4345E3516E37EACFEE07A7CE1B47878DF3 (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, const RuntimeMethod* method) 
 {
 	{
@@ -4868,7 +4885,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool ArtworkDialog_get_IsOpen_m5683EC4345E351
 		return L_0;
 	}
 }
-// Method Definition Index: 105926
+// Method Definition Index: 103957
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_set_IsOpen_mFBDB70F5A25AD222B97C6F9B5A7472D845F46D54 (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, bool ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -4878,7 +4895,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_set_IsOpen_mFBDB70F5A25AD2
 		return;
 	}
 }
-// Method Definition Index: 105927
+// Method Definition Index: 103958
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_ApplyThemePalette_m6975517B479BF1C85BD36BDB368629CE705EB7F7 (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, bool ___0_dark, const RuntimeMethod* method) 
 {
 	{
@@ -5032,7 +5049,7 @@ IL_01df:
 		return;
 	}
 }
-// Method Definition Index: 105928
+// Method Definition Index: 103959
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_Awake_m61AFEDE495D30574578D92145C6475A7A6C8C89A (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -5055,7 +5072,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_Awake_m61AFEDE495D30574578
 		return;
 	}
 }
-// Method Definition Index: 105929
+// Method Definition Index: 103960
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_Start_m6384C8CF7DBA88AB5D4A90BED15843F31AE9E1F6 (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, const RuntimeMethod* method) 
 {
 	{
@@ -5063,7 +5080,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_Start_m6384C8CF7DBA88AB5D4
 		return;
 	}
 }
-// Method Definition Index: 105930
+// Method Definition Index: 103961
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_Open_mCBB3AC2A60F6F7C93F93AABB2204EDA6B7EB4E10 (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* ___0_panel, Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* ___1_onSaved, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -5867,7 +5884,7 @@ IL_03aa:
 		return;
 	}
 }
-// Method Definition Index: 105931
+// Method Definition Index: 103962
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_RebuildRuntimeUI_mAF41EDC0789967E9B6CA95198221BDC2FE2BAE47 (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -5980,7 +5997,7 @@ IL_003e:
 		return;
 	}
 }
-// Method Definition Index: 105932
+// Method Definition Index: 103963
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* ArtworkDialog_AnimateOpen_m94D984F72158E4BE5A308172E4EF6C0875B9A151 (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -6000,7 +6017,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* ArtworkDialog_AnimateOpen_m94D
 		return L_1;
 	}
 }
-// Method Definition Index: 105933
+// Method Definition Index: 103964
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_OnNativeArtworkFormSaved_mDDB7CB28ECF6C495BB14E66DC245F377A071B83D (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, String_t* ___0_json, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -6255,7 +6272,7 @@ IL_00e9:
 		return;
 	}
 }
-// Method Definition Index: 105934
+// Method Definition Index: 103965
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_OnNativeArtworkFormCancelled_mCE3FBAB3AF15B41CE6BCF1D0FF78C7C12D5B57D7 (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, String_t* ___0__, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -6273,7 +6290,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_OnNativeArtworkFormCancell
 		return;
 	}
 }
-// Method Definition Index: 105935
+// Method Definition Index: 103966
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_Close_m1BFA970AD5BCCBA6A01DA60C47461F859AAE4FDD (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -6316,7 +6333,7 @@ IL_0027:
 		return;
 	}
 }
-// Method Definition Index: 105936
+// Method Definition Index: 103967
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_Save_m5F32AE549F2102DDEA2DCCE3DE95F5CDCFC4ED87 (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -6601,7 +6618,7 @@ IL_01aa:
 		return;
 	}
 }
-// Method Definition Index: 105937
+// Method Definition Index: 103968
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_UpdateTitleCounter_m0FAACFEFC53B14D7DA1B7656279556990483537D (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, String_t* ___0_text, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -6701,7 +6718,7 @@ IL_0059:
 		return;
 	}
 }
-// Method Definition Index: 105938
+// Method Definition Index: 103969
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_SetBorderColor_mE141CE69116CB283AB744EAF168DF9BAD9C86327 (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* ___0_borderImg, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___1_c, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -6735,7 +6752,7 @@ IL_0010:
 		return;
 	}
 }
-// Method Definition Index: 105939
+// Method Definition Index: 103970
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_SetThumbPreview_m3E2D10B012964380958B40D610D58EFE17E2A1D5 (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, Texture_t791CBB51219779964E0E8A2ED7C1AA5F92A4A700* ___0_tex, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -6803,7 +6820,7 @@ IL_0051:
 		return;
 	}
 }
-// Method Definition Index: 105940
+// Method Definition Index: 103971
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_UpdateCategoryDisplay_m60867EAF951B43574D625F3DC97FEAB907127076 (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -6860,7 +6877,7 @@ IL_003d:
 		return;
 	}
 }
-// Method Definition Index: 105941
+// Method Definition Index: 103972
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_OpenCategoryPicker_m256EE199FE31F5CFDA9AA31A78280C9372CF35DA (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -7041,7 +7058,7 @@ IL_0110:
 		return;
 	}
 }
-// Method Definition Index: 105942
+// Method Definition Index: 103973
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_CloseCategoryPicker_mBE6B29A5117D57E590BA680908CDB4236D9610D4 (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -7095,7 +7112,7 @@ IL_0038:
 		return;
 	}
 }
-// Method Definition Index: 105943
+// Method Definition Index: 103974
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_SelectCategory_mF2DCD7A4BEC0E21E84C1EC69A06F60B94AF309AB (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, int32_t ___0_index, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -7121,7 +7138,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_SelectCategory_mF2DCD7A4BE
 		return;
 	}
 }
-// Method Definition Index: 105944
+// Method Definition Index: 103975
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_PopulateCategoryList_mD21A1FD30FDBC724287FAD23058A40A80147306C (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -7696,7 +7713,7 @@ IL_02f0:
 		return;
 	}
 }
-// Method Definition Index: 105945
+// Method Definition Index: 103976
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_UpdateUploadStatus_mB0D3D47809EEF5CEBF8F1E4BEF760AC9095FD30F (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, String_t* ___0_message, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___1_color, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -7735,7 +7752,7 @@ IL_0026:
 		return;
 	}
 }
-// Method Definition Index: 105946
+// Method Definition Index: 103977
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_PickPhoto_m10DF1506F54CB665FD5EA1E5106392C714B7A163 (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -7759,7 +7776,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_PickPhoto_m10DF1506F54CB66
 		return;
 	}
 }
-// Method Definition Index: 105947
+// Method Definition Index: 103978
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_PickVideo_mC30BC1EE3A76710F8196591D66CDB7D8CFD75B1F (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -7783,7 +7800,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_PickVideo_mC30BC1EE3A76710
 		return;
 	}
 }
-// Method Definition Index: 105948
+// Method Definition Index: 103979
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool ArtworkDialog_IsImageFile_m9A22FDE375F16C5346D905CCBE0BD34A678B8891 (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, String_t* ___0_path, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -7862,7 +7879,7 @@ IL_0049:
 		return (bool)1;
 	}
 }
-// Method Definition Index: 105949
+// Method Definition Index: 103980
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* ArtworkDialog_UploadMediaCoroutine_m15B868F964A39D94DB680CC1B97BE60BF9A386D1 (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, String_t* ___0_path, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -7887,7 +7904,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* ArtworkDialog_UploadMediaCorou
 		return L_2;
 	}
 }
-// Method Definition Index: 105950
+// Method Definition Index: 103981
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* ArtworkDialog_ParseUrlFromJson_m655B54FD0C08CAD1450B6A7B6D73B2416DEC452C (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, String_t* ___0_json, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -7994,7 +8011,7 @@ IL_004d:
 		return L_16;
 	}
 }
-// Method Definition Index: 105951
+// Method Definition Index: 103982
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* ArtworkDialog_GetMimeType_m60131DFB144C34C8AAC367691E993CC8B514035C (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, String_t* ___0_fileName, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -8119,7 +8136,7 @@ IL_007a:
 		return _stringLiteral641255E7CDC790311725CCB47DB63D989117D244;
 	}
 }
-// Method Definition Index: 105952
+// Method Definition Index: 103983
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_EnsureSprites_m8D7BD66C8EEDB237527B05B9F12D4391D0B17E49 (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -8281,7 +8298,7 @@ IL_00c9:
 		return;
 	}
 }
-// Method Definition Index: 105953
+// Method Definition Index: 103984
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* ArtworkDialog_CreateRoundedSprite_m2BB6D358E0E7268B2979F95CD8DC1CD2CE49CD6A (int32_t ___0_size, int32_t ___1_radius, bool ___2_outlineOnly, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -8477,7 +8494,7 @@ IL_0115:
 		return L_65;
 	}
 }
-// Method Definition Index: 105954
+// Method Definition Index: 103985
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float ArtworkDialog_DistToSegment_mE115729AE167CB1F4EF25CF7CD319F91D659BA0C (Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_p, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___1_a, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___2_b, const RuntimeMethod* method) 
 {
 	Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 V_0;
@@ -8524,7 +8541,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float ArtworkDialog_DistToSegment_mE115729AE1
 		return L_18;
 	}
 }
-// Method Definition Index: 105955
+// Method Definition Index: 103986
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* ArtworkDialog_CreateVectorIcon_m7518DF9846A8B747751355CBF92CC922210166B2 (int32_t ___0_size, Func_2_t768E45AC224B8B0A2FF0AF51561075C9EA671111* ___1_sdf, float ___2_thickness, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -8654,7 +8671,7 @@ IL_007d:
 		return L_35;
 	}
 }
-// Method Definition Index: 105956
+// Method Definition Index: 103987
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* ArtworkDialog_CreateCloseIconSprite_m241385DE36C1DEE1AF84EFEC894C66CC7E7C5469 (int32_t ___0_s, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -8726,7 +8743,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CA
 		return L_25;
 	}
 }
-// Method Definition Index: 105957
+// Method Definition Index: 103988
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* ArtworkDialog_CreateChevronDownSprite_mCF1EA959469470C18DE56A6E48289E4F90C1F410 (int32_t ___0_s, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -8781,7 +8798,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CA
 		return L_16;
 	}
 }
-// Method Definition Index: 105958
+// Method Definition Index: 103989
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* ArtworkDialog_CreateCheckIconSprite_m2CC450A8D1AE111367753BCAB5FB1699413E3094 (int32_t ___0_s, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -8836,7 +8853,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CA
 		return L_16;
 	}
 }
-// Method Definition Index: 105959
+// Method Definition Index: 103990
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_ApplySprite_m287F02ED5F5D4EA08A67DC41AC1FD479EBD43E5C (Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* ___0_img, Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* ___1_sprite, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___2_color, const RuntimeMethod* method) 
 {
 	{
@@ -8858,7 +8875,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_ApplySprite_m287F02ED5F5D4
 		return;
 	}
 }
-// Method Definition Index: 105960
+// Method Definition Index: 103991
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_ConfigureButtonTransition_mF63EE40DAD8D8CE3AE023A1A35FAC10EB8874F47 (Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* ___0_btn, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -8915,7 +8932,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_ConfigureButtonTransition_
 		return;
 	}
 }
-// Method Definition Index: 105961
+// Method Definition Index: 103992
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_BuildRuntimeUI_mCB60145D18A6A62915CD067645ED801BA52CF33B (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -10012,7 +10029,7 @@ IL_00fe:
 		return;
 	}
 }
-// Method Definition Index: 105962
+// Method Definition Index: 103993
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_CreateMediaUploadSection_m78B1E475AB8E4DFD584F728CFE8E0387EF230FF6 (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* ___0_parent, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -10675,7 +10692,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_CreateMediaUploadSection_m
 		return;
 	}
 }
-// Method Definition Index: 105963
+// Method Definition Index: 103994
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_CreateLabel_mBD13652D8B9198A32A904EA835B751B84562D9DB (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* ___0_parent, String_t* ___1_text, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -10760,7 +10777,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_CreateLabel_mBD13652D8B919
 		return;
 	}
 }
-// Method Definition Index: 105964
+// Method Definition Index: 103995
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_CreateLabelWithCounter_m95E9677DCC1CA40F91E5AA70BE5EACFE67BF8EC8 (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* ___0_parent, String_t* ___1_text, TMP_Text_tE8D677872D43AD4B2AAF0D6101692A17D0B251A9** ___2_counterOut, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -10991,7 +11008,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_CreateLabelWithCounter_m95
 		return;
 	}
 }
-// Method Definition Index: 105965
+// Method Definition Index: 103996
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR TMP_InputField_t3488E0EE8C3DF56C6A328EC95D1BEEA2DF4A7D5F* ArtworkDialog_CreateBoxedInputField_m0A98C8AFCD66FF97A5C17C61B81B7F6BC620B432 (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* ___0_parent, String_t* ___1_placeholderText, float ___2_height, bool ___3_multiline, Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E** ___4_borderImageOut, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -11477,7 +11494,7 @@ IL_02c9:
 		return L_132;
 	}
 }
-// Method Definition Index: 105966
+// Method Definition Index: 103997
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_CreateCategoryDropdownButton_mA0C7F40A8470A810D9F699460301370FA18E5486 (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* ___0_parent, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -11835,7 +11852,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_CreateCategoryDropdownButt
 		return;
 	}
 }
-// Method Definition Index: 105967
+// Method Definition Index: 103998
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_BuildCategoryPickerModal_m1A43AC1BB575EACAA27F2EF379A3F5D4DE41656F (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -12335,7 +12352,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_BuildCategoryPickerModal_m
 		return;
 	}
 }
-// Method Definition Index: 105968
+// Method Definition Index: 103999
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* ArtworkDialog_CreateSmallRoundedButton_mF9AEC27A35E8985372951438B60BBE5A0B8859F7 (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* ___0_parent, String_t* ___1_labelText, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___2_bgColor, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___3_textColor, UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7* ___4_onClick, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -12512,7 +12529,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE
 		return L_54;
 	}
 }
-// Method Definition Index: 105969
+// Method Definition Index: 104000
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* ArtworkDialog_CreateRoundedButton_mEAA8B3021E85FB74D6F99580A5340B115CE50121 (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* ___0_parent, String_t* ___1_labelText, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___2_bgColor, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___3_textColor, UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7* ___4_onClick, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -12697,7 +12714,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE
 		return L_57;
 	}
 }
-// Method Definition Index: 105970
+// Method Definition Index: 104001
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog__ctor_m40DE88F2A49A3430B46E98E8BAB101F3CA5A2EA2 (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -12714,7 +12731,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog__ctor_m40DE88F2A49A3430B46
 		return;
 	}
 }
-// Method Definition Index: 105971
+// Method Definition Index: 104002
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog__cctor_m0A560EC6EFF59A6D499649C0F6C4E55ACD30BCDA (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -12804,7 +12821,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog__cctor_m0A560EC6EFF59A6D49
 		return;
 	}
 }
-// Method Definition Index: 105972
+// Method Definition Index: 104003
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_U3CPickPhotoU3Eb__80_0_mC8BEFC106DB1ECFB46FD57475124CB9B9B7CD26D (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, String_t* ___0_path, const RuntimeMethod* method) 
 {
 	{
@@ -12832,7 +12849,7 @@ IL_0016:
 		return;
 	}
 }
-// Method Definition Index: 105973
+// Method Definition Index: 104004
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_U3CPickVideoU3Eb__81_0_m348F41AA1C15BBCB13A6937F625EF7D1AFC4A331 (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, String_t* ___0_path, const RuntimeMethod* method) 
 {
 	{
@@ -12860,7 +12877,7 @@ IL_0016:
 		return;
 	}
 }
-// Method Definition Index: 105974
+// Method Definition Index: 104005
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArtworkDialog_U3CBuildRuntimeUIU3Eb__95_0_m92526B8EB407B1EC5EA71997CDA043817D6DCC1E (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, String_t* ___0_val, const RuntimeMethod* method) 
 {
 	{
@@ -12897,7 +12914,7 @@ IL_0021:
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 105975
+// Method Definition Index: 104006
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void NativeArtworkFormDto__ctor_m181502BB27E496A54FE06E72A9416814BEA93444 (NativeArtworkFormDto_t067F52EC366E1E17B4055862A6B2F82C93404266* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -12914,7 +12931,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void NativeArtworkFormDto__ctor_m181502BB27E4
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 105976
+// Method Definition Index: 104007
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass78_0__ctor_m1AE7E4BC4F8D77B03768939A397D266B7E51D5CD (U3CU3Ec__DisplayClass78_0_tE138CC6D395D2AA288D73CEB28C80A25207E11C0* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -12923,7 +12940,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass78_0__ctor_m1AE7E4B
 		return;
 	}
 }
-// Method Definition Index: 105977
+// Method Definition Index: 104008
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass78_0_U3CPopulateCategoryListU3Eb__0_m8F67E04B1510250E1807A45050A71B15E9F4135E (U3CU3Ec__DisplayClass78_0_tE138CC6D395D2AA288D73CEB28C80A25207E11C0* __this, const RuntimeMethod* method) 
 {
 	{
@@ -12943,7 +12960,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass78_0_U3CPopulateCat
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 105978
+// Method Definition Index: 104009
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass90_0__ctor_m6C916AD1511CBC6FF52983D8F1B45D921B67A328 (U3CU3Ec__DisplayClass90_0_tD5BD90E4582E7793BBBFF7CA966F7EC8948AB833* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -12952,7 +12969,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass90_0__ctor_m6C916AD
 		return;
 	}
 }
-// Method Definition Index: 105979
+// Method Definition Index: 104010
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass90_0_U3CCreateCloseIconSpriteU3Eb__0_m9CB5A2CF9CECB9D9ED032AC29A8ED46DEDDD65A2 (U3CU3Ec__DisplayClass90_0_tD5BD90E4582E7793BBBFF7CA966F7EC8948AB833* __this, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_p, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -12987,7 +13004,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass90_0_U3CCreateClos
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 105980
+// Method Definition Index: 104011
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass91_0__ctor_mE5A9A1168EF41D0ECBCB8C2DBD39A0F76694D322 (U3CU3Ec__DisplayClass91_0_t9797BFED29B0B258A2B2295AA8120BB78985783A* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -12996,7 +13013,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass91_0__ctor_mE5A9A11
 		return;
 	}
 }
-// Method Definition Index: 105981
+// Method Definition Index: 104012
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass91_0_U3CCreateChevronDownSpriteU3Eb__0_mB2E8CD092384F215C45BCFD9B0CC3313F8BFF2F9 (U3CU3Ec__DisplayClass91_0_t9797BFED29B0B258A2B2295AA8120BB78985783A* __this, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_p, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -13031,7 +13048,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass91_0_U3CCreateChev
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 105982
+// Method Definition Index: 104013
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass92_0__ctor_m38FF16589738F1446269589E17E340EB923E477F (U3CU3Ec__DisplayClass92_0_t346EFE4DE84A5C673B8EEE2E4F695C010FAACCC8* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -13040,7 +13057,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass92_0__ctor_m38FF165
 		return;
 	}
 }
-// Method Definition Index: 105983
+// Method Definition Index: 104014
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass92_0_U3CCreateCheckIconSpriteU3Eb__0_m7D3C7CDAA9FC91EE40180B9357504636161EB9B4 (U3CU3Ec__DisplayClass92_0_t346EFE4DE84A5C673B8EEE2E4F695C010FAACCC8* __this, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_p, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -13075,7 +13092,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass92_0_U3CCreateChec
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 105984
+// Method Definition Index: 104015
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass99_0__ctor_m8BB1F6D386ED57C38FB5DB6FCB9D962A97238A70 (U3CU3Ec__DisplayClass99_0_tBD5F7E1E641B7B18312F82B64B08704EC41DDCDA* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -13084,7 +13101,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass99_0__ctor_m8BB1F6D
 		return;
 	}
 }
-// Method Definition Index: 105985
+// Method Definition Index: 104016
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass99_0_U3CCreateBoxedInputFieldU3Eb__0_m08B930F84BE36D908325BE7004B5AC174B522569 (U3CU3Ec__DisplayClass99_0_tBD5F7E1E641B7B18312F82B64B08704EC41DDCDA* __this, String_t* ___0__, const RuntimeMethod* method) 
 {
 	{
@@ -13099,7 +13116,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass99_0_U3CCreateBoxed
 		return;
 	}
 }
-// Method Definition Index: 105986
+// Method Definition Index: 104017
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass99_0_U3CCreateBoxedInputFieldU3Eb__1_mA6734329C1E0BAFE6CABD83CFC214A7D250E4220 (U3CU3Ec__DisplayClass99_0_tBD5F7E1E641B7B18312F82B64B08704EC41DDCDA* __this, String_t* ___0__, const RuntimeMethod* method) 
 {
 	{
@@ -13122,7 +13139,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass99_0_U3CCreateBoxed
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 105987
+// Method Definition Index: 104018
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CAnimateOpenU3Ed__66__ctor_m3AD923283FE5F7D28008896CC0273749E324C868 (U3CAnimateOpenU3Ed__66_tF8A9AE9AA6F357630A610F17EA54C99F5F0AEB27* __this, int32_t ___0_U3CU3E1__state, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -13133,7 +13150,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CAnimateOpenU3Ed__66__ctor_m3AD923283F
 		return;
 	}
 }
-// Method Definition Index: 105988
+// Method Definition Index: 104019
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CAnimateOpenU3Ed__66_System_IDisposable_Dispose_m277790CBF90563066D7D88FD9BA2808E444CCFD0 (U3CAnimateOpenU3Ed__66_tF8A9AE9AA6F357630A610F17EA54C99F5F0AEB27* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -13141,7 +13158,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CAnimateOpenU3Ed__66_System_IDisposabl
 		return;
 	}
 }
-// Method Definition Index: 105989
+// Method Definition Index: 104020
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CAnimateOpenU3Ed__66_MoveNext_m40EFFF8EA0114C1760E122A7B291729F8FC75221 (U3CAnimateOpenU3Ed__66_tF8A9AE9AA6F357630A610F17EA54C99F5F0AEB27* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -13312,7 +13329,7 @@ IL_00fd:
 		return (bool)0;
 	}
 }
-// Method Definition Index: 105990
+// Method Definition Index: 104021
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CAnimateOpenU3Ed__66_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_mD6758E5AB2B0D43AC36B37680AAACB21C60BFF7B (U3CAnimateOpenU3Ed__66_tF8A9AE9AA6F357630A610F17EA54C99F5F0AEB27* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -13321,7 +13338,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CAnimateOpenU3Ed__66_System_
 		return L_0;
 	}
 }
-// Method Definition Index: 105991
+// Method Definition Index: 104022
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CAnimateOpenU3Ed__66_System_Collections_IEnumerator_Reset_m435B7E9DC70D43EA6501CFF3F178E2050C48E3F9 (U3CAnimateOpenU3Ed__66_tF8A9AE9AA6F357630A610F17EA54C99F5F0AEB27* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -13331,7 +13348,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CAnimateOpenU3Ed__66_System_Collection
 		IL2CPP_RAISE_MANAGED_EXCEPTION(L_0, ((RuntimeMethod*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&U3CAnimateOpenU3Ed__66_System_Collections_IEnumerator_Reset_m435B7E9DC70D43EA6501CFF3F178E2050C48E3F9_RuntimeMethod_var)));
 	}
 }
-// Method Definition Index: 105992
+// Method Definition Index: 104023
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CAnimateOpenU3Ed__66_System_Collections_IEnumerator_get_Current_m3C66D3AB645FC901228873E45F110CF23E14150B (U3CAnimateOpenU3Ed__66_tF8A9AE9AA6F357630A610F17EA54C99F5F0AEB27* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -13348,7 +13365,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CAnimateOpenU3Ed__66_System_
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 105993
+// Method Definition Index: 104024
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CUploadMediaCoroutineU3Ed__83__ctor_m4F1BCED9F4B6B3991D62AA0D61470381F22E0F75 (U3CUploadMediaCoroutineU3Ed__83_tA9132AABB6C26442A827F9A6E987B0399C058F66* __this, int32_t ___0_U3CU3E1__state, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -13359,7 +13376,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CUploadMediaCoroutineU3Ed__83__ctor_m4
 		return;
 	}
 }
-// Method Definition Index: 105994
+// Method Definition Index: 104025
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CUploadMediaCoroutineU3Ed__83_System_IDisposable_Dispose_m6C84996715A3A1BEACC4F63106602049E3325E93 (U3CUploadMediaCoroutineU3Ed__83_tA9132AABB6C26442A827F9A6E987B0399C058F66* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -13409,7 +13426,7 @@ IL_001a:
 		return;
 	}
 }
-// Method Definition Index: 105995
+// Method Definition Index: 104026
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CUploadMediaCoroutineU3Ed__83_MoveNext_m5ACDCA9D55B42FBE69CA365884F1237234939B2A (U3CUploadMediaCoroutineU3Ed__83_tA9132AABB6C26442A827F9A6E987B0399C058F66* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -14193,7 +14210,7 @@ IL_0467:
 		return L_189;
 	}
 }
-// Method Definition Index: 105996
+// Method Definition Index: 104027
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CUploadMediaCoroutineU3Ed__83_U3CU3Em__Finally1_mEEAB8019E079D786470F63324FCCC3A2532FB28B (U3CUploadMediaCoroutineU3Ed__83_tA9132AABB6C26442A827F9A6E987B0399C058F66* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -14222,7 +14239,7 @@ IL_001a:
 		return;
 	}
 }
-// Method Definition Index: 105997
+// Method Definition Index: 104028
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CUploadMediaCoroutineU3Ed__83_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_m68B6708B0709E50A74D5DC87BB573ABC62D38706 (U3CUploadMediaCoroutineU3Ed__83_tA9132AABB6C26442A827F9A6E987B0399C058F66* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -14231,7 +14248,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CUploadMediaCoroutineU3Ed__8
 		return L_0;
 	}
 }
-// Method Definition Index: 105998
+// Method Definition Index: 104029
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CUploadMediaCoroutineU3Ed__83_System_Collections_IEnumerator_Reset_m6BCDBE74419AF8ABCC7595C9BCF09AF2A0D5F827 (U3CUploadMediaCoroutineU3Ed__83_tA9132AABB6C26442A827F9A6E987B0399C058F66* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -14241,7 +14258,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CUploadMediaCoroutineU3Ed__83_System_C
 		IL2CPP_RAISE_MANAGED_EXCEPTION(L_0, ((RuntimeMethod*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&U3CUploadMediaCoroutineU3Ed__83_System_Collections_IEnumerator_Reset_m6BCDBE74419AF8ABCC7595C9BCF09AF2A0D5F827_RuntimeMethod_var)));
 	}
 }
-// Method Definition Index: 105999
+// Method Definition Index: 104030
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CUploadMediaCoroutineU3Ed__83_System_Collections_IEnumerator_get_Current_m20E3D79CDBD2CF2989B9522E20C6D18D77031AE3 (U3CUploadMediaCoroutineU3Ed__83_tA9132AABB6C26442A827F9A6E987B0399C058F66* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -14258,7 +14275,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CUploadMediaCoroutineU3Ed__8
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 106000
+// Method Definition Index: 104031
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void BlocksWorldInput__ctor_mC3C23120D14A8C981C88271439D130110868146C (BlocksWorldInput_t6B56BA186916324C8066C3645779B6E002FA5F98* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -14275,7 +14292,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void BlocksWorldInput__ctor_mC3C23120D14A8C98
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 106001
+// Method Definition Index: 104032
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool CameraController_get_IsFirstPerson_m11561287E3EB26C09198371B1BDC4573C7BED060 (CameraController_tDC4FF0FA10418272A26E5E7539156F4F4A98E8C5* __this, const RuntimeMethod* method) 
 {
 	{
@@ -14284,7 +14301,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool CameraController_get_IsFirstPerson_m1156
 		return L_0;
 	}
 }
-// Method Definition Index: 106002
+// Method Definition Index: 104033
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CameraController_set_IsFirstPerson_m7E1CC9D691BE6E957913CC4264E1591538C41568 (CameraController_tDC4FF0FA10418272A26E5E7539156F4F4A98E8C5* __this, bool ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -14294,7 +14311,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CameraController_set_IsFirstPerson_m7E1C
 		return;
 	}
 }
-// Method Definition Index: 106003
+// Method Definition Index: 104034
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF* CameraController_get_ActiveRoom_mEC4A73CC23E76B1942FDFDC3D1626EE95EE4C85F (CameraController_tDC4FF0FA10418272A26E5E7539156F4F4A98E8C5* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -14326,7 +14343,7 @@ IL_0014:
 		return L_3;
 	}
 }
-// Method Definition Index: 106004
+// Method Definition Index: 104035
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CameraController_Start_m8EAAC188934ECCBD009EC00751280DCFF4D96C71 (CameraController_tDC4FF0FA10418272A26E5E7539156F4F4A98E8C5* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -14543,7 +14560,7 @@ IL_014d:
 		return;
 	}
 }
-// Method Definition Index: 106005
+// Method Definition Index: 104036
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CameraController_InitFloorClickMasks_mBBD5AABA41A7F0DBF4BED5E475CC5A4C872B3C3F (CameraController_tDC4FF0FA10418272A26E5E7539156F4F4A98E8C5* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -14642,7 +14659,7 @@ IL_009c:
 		return;
 	}
 }
-// Method Definition Index: 106006
+// Method Definition Index: 104037
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CameraController_Update_mBCB871B23DBA60444D43AB56D780478BA3D355E6 (CameraController_tDC4FF0FA10418272A26E5E7539156F4F4A98E8C5* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -15207,7 +15224,7 @@ IL_034d:
 		return;
 	}
 }
-// Method Definition Index: 106007
+// Method Definition Index: 104038
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CameraController_HandleTouch_m58D3A5B4C2EA51AD23F5FEFF6CF360947D48AFBA (CameraController_tDC4FF0FA10418272A26E5E7539156F4F4A98E8C5* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -15850,7 +15867,7 @@ IL_03b5:
 		return;
 	}
 }
-// Method Definition Index: 106008
+// Method Definition Index: 104039
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CameraController_HandleMouse_mCBECFF9C59982C6B4290B12D70F02F429D66CBA1 (CameraController_tDC4FF0FA10418272A26E5E7539156F4F4A98E8C5* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -16360,7 +16377,7 @@ IL_029a:
 		return;
 	}
 }
-// Method Definition Index: 106009
+// Method Definition Index: 104040
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CameraController_SnapToRoom_m46B58D2E7B77B495C5FC9083332761C36CFB6323 (CameraController_tDC4FF0FA10418272A26E5E7539156F4F4A98E8C5* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -16448,7 +16465,7 @@ IL_005d:
 		return;
 	}
 }
-// Method Definition Index: 106010
+// Method Definition Index: 104041
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CameraController_TryTapFloor_m9C32F025D9757F620FD426835D30560BB9F992EE (CameraController_tDC4FF0FA10418272A26E5E7539156F4F4A98E8C5* __this, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_screenPos, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -16613,7 +16630,7 @@ IL_00af:
 		return;
 	}
 }
-// Method Definition Index: 106011
+// Method Definition Index: 104042
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CameraController_EnterLandscapeWalkMode_m2EB06122094BDCB7E735803F27D1438D511D6759 (CameraController_tDC4FF0FA10418272A26E5E7539156F4F4A98E8C5* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -16752,7 +16769,7 @@ IL_008b:
 		return;
 	}
 }
-// Method Definition Index: 106012
+// Method Definition Index: 104043
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CameraController_ToggleViewMode_m580E35CD5F9DB35F3F4AD501D7D3B9579E3E3DFE (CameraController_tDC4FF0FA10418272A26E5E7539156F4F4A98E8C5* __this, const RuntimeMethod* method) 
 {
 	{
@@ -16778,7 +16795,7 @@ IL_000f:
 		return;
 	}
 }
-// Method Definition Index: 106013
+// Method Definition Index: 104044
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 CameraController_StepWithWallSlide_m7887556ABC3CB670AA7663F3EC8B57839A7BCF94 (CameraController_tDC4FF0FA10418272A26E5E7539156F4F4A98E8C5* __this, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___0_currentFocus, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___1_moveDelta, float ___2_fallbackY, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -17019,7 +17036,7 @@ IL_0123:
 		return L_68;
 	}
 }
-// Method Definition Index: 106014
+// Method Definition Index: 104045
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool CameraController_TryProjectOnFloor_mB0DA140A1C7AF31522C49F8198FDA761FFA32FC3 (CameraController_tDC4FF0FA10418272A26E5E7539156F4F4A98E8C5* __this, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___0_candidate, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2* ___1_projected, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -17178,7 +17195,7 @@ IL_0148:
 		return (bool)0;
 	}
 }
-// Method Definition Index: 106015
+// Method Definition Index: 104046
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CameraController_EnterFirstPersonAt_m00A97FCDD5BC0BDF404B814CC70635A97A06772F (CameraController_tDC4FF0FA10418272A26E5E7539156F4F4A98E8C5* __this, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___0_floorPoint, const RuntimeMethod* method) 
 {
 	CameraController_tDC4FF0FA10418272A26E5E7539156F4F4A98E8C5* G_B4_0 = NULL;
@@ -17274,7 +17291,7 @@ IL_00a4:
 		return;
 	}
 }
-// Method Definition Index: 106016
+// Method Definition Index: 104047
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CameraController_ExitFirstPerson_m6DAEB0DFF60E5B178B42C738074B7DD1648D9E9A (CameraController_tDC4FF0FA10418272A26E5E7539156F4F4A98E8C5* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -17407,7 +17424,7 @@ IL_007c:
 		return;
 	}
 }
-// Method Definition Index: 106017
+// Method Definition Index: 104048
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CameraController_LookFirstPerson_mEE2370F8C9DF5C685F0FC26EC4776A536C6DA779 (CameraController_tDC4FF0FA10418272A26E5E7539156F4F4A98E8C5* __this, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_deltaPixels, const RuntimeMethod* method) 
 {
 	float V_0 = 0.0f;
@@ -17435,7 +17452,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CameraController_LookFirstPerson_mEE2370
 		return;
 	}
 }
-// Method Definition Index: 106018
+// Method Definition Index: 104049
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CameraController_SetupClipping_mC2F1E68858BD2BD4D9DA5894393A7BF62A663CCA (CameraController_tDC4FF0FA10418272A26E5E7539156F4F4A98E8C5* __this, const RuntimeMethod* method) 
 {
 	{
@@ -17491,7 +17508,7 @@ IL_0041:
 		return;
 	}
 }
-// Method Definition Index: 106019
+// Method Definition Index: 104050
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CameraController_FitToRoom_m962900422CDE4B0578F2CF25C2F6766046439357 (CameraController_tDC4FF0FA10418272A26E5E7539156F4F4A98E8C5* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -17621,7 +17638,7 @@ IL_0073:
 		return;
 	}
 }
-// Method Definition Index: 106020
+// Method Definition Index: 104051
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CameraController_Orbit_m64384C19D8F0CC76A11C2C38631336B1CE6F31EF (CameraController_tDC4FF0FA10418272A26E5E7539156F4F4A98E8C5* __this, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_deltaPixels, const RuntimeMethod* method) 
 {
 	{
@@ -17641,7 +17658,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CameraController_Orbit_m64384C19D8F0CC76
 		return;
 	}
 }
-// Method Definition Index: 106021
+// Method Definition Index: 104052
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CameraController_ApplyOrbit_mD5217C43D7F4A4DD8E1296E5B51AB6C117D047DB (CameraController_tDC4FF0FA10418272A26E5E7539156F4F4A98E8C5* __this, const RuntimeMethod* method) 
 {
 	Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974 V_0;
@@ -17764,7 +17781,7 @@ IL_0098:
 		return;
 	}
 }
-// Method Definition Index: 106022
+// Method Definition Index: 104053
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CameraController_MoveRoom_m6F23BBEC9927691BB84102F301A77BAD571F8179 (CameraController_tDC4FF0FA10418272A26E5E7539156F4F4A98E8C5* __this, RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF* ___0_r, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___1_prevScreen, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___2_currScreen, const RuntimeMethod* method) 
 {
 	Plane_tB7D8CC6F7AACF5F3AA483AF005C1102A8577BC0C V_0;
@@ -17840,7 +17857,7 @@ IL_0031:
 		return;
 	}
 }
-// Method Definition Index: 106023
+// Method Definition Index: 104054
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CameraController_RotateRoom_m068E859B4A94D2DBCFBD9E640663E721FE13C632 (CameraController_tDC4FF0FA10418272A26E5E7539156F4F4A98E8C5* __this, RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF* ___0_r, float ___1_degrees, const RuntimeMethod* method) 
 {
 	{
@@ -17862,7 +17879,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CameraController_RotateRoom_m068E859B4A9
 		return;
 	}
 }
-// Method Definition Index: 106024
+// Method Definition Index: 104055
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float CameraController_get_ZoomMin_m6A27FEE3C897C2220B45A869F7C26587BC7B4456 (CameraController_tDC4FF0FA10418272A26E5E7539156F4F4A98E8C5* __this, const RuntimeMethod* method) 
 {
 	float G_B2_0 = 0.0f;
@@ -17913,7 +17930,7 @@ IL_002f:
 		return L_5;
 	}
 }
-// Method Definition Index: 106025
+// Method Definition Index: 104056
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float CameraController_get_ZoomMax_m53832F6E7DD301A56618058ED6C20822F7AEAA4D (CameraController_tDC4FF0FA10418272A26E5E7539156F4F4A98E8C5* __this, const RuntimeMethod* method) 
 {
 	{
@@ -17945,7 +17962,7 @@ IL_001c:
 		return ((float)il2cpp_codegen_multiply(L_3, L_4));
 	}
 }
-// Method Definition Index: 106026
+// Method Definition Index: 104057
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CameraController_ZoomIn_m03594CFA4057BD118BE6423B0807E87E45364BB5 (CameraController_tDC4FF0FA10418272A26E5E7539156F4F4A98E8C5* __this, const RuntimeMethod* method) 
 {
 	{
@@ -17955,7 +17972,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CameraController_ZoomIn_m03594CFA4057BD1
 		return;
 	}
 }
-// Method Definition Index: 106027
+// Method Definition Index: 104058
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CameraController_ZoomOut_m5118452187BD8FCFDF99B2162E4C4C84046DD021 (CameraController_tDC4FF0FA10418272A26E5E7539156F4F4A98E8C5* __this, const RuntimeMethod* method) 
 {
 	{
@@ -17965,7 +17982,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CameraController_ZoomOut_m5118452187BD8F
 		return;
 	}
 }
-// Method Definition Index: 106028
+// Method Definition Index: 104059
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CameraController_ZoomBy_m77615F4D87744896C582BFA96B5D73A6727C2729 (CameraController_tDC4FF0FA10418272A26E5E7539156F4F4A98E8C5* __this, float ___0_ratio, const RuntimeMethod* method) 
 {
 	{
@@ -18019,7 +18036,7 @@ IL_0044:
 		return;
 	}
 }
-// Method Definition Index: 106029
+// Method Definition Index: 104060
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool CameraController_PlanePoint_m2E231AA61C6BAED47D89E9AA2493B373CB9FE115 (CameraController_tDC4FF0FA10418272A26E5E7539156F4F4A98E8C5* __this, Plane_tB7D8CC6F7AACF5F3AA483AF005C1102A8577BC0C ___0_plane, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___1_screenPos, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2* ___2_point, const RuntimeMethod* method) 
 {
 	Ray_t2B1742D7958DC05BDC3EFC7461D3593E1430DC00 V_0;
@@ -18066,7 +18083,7 @@ IL_002e:
 		return (bool)0;
 	}
 }
-// Method Definition Index: 106030
+// Method Definition Index: 104061
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool CameraController_IsOverUI_m93CB821A97B1AE33A8B99A719F948780D59C7449 (int32_t ___0_fingerId, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -18126,7 +18143,7 @@ IL_001e:
 		return L_7;
 	}
 }
-// Method Definition Index: 106031
+// Method Definition Index: 104062
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CameraController__ctor_mE196A6332BDDED632D6F9DB6260E424594598950 (CameraController_tDC4FF0FA10418272A26E5E7539156F4F4A98E8C5* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -18201,7 +18218,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CameraController__ctor_mE196A6332BDDED63
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 106032
+// Method Definition Index: 104063
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CameraViewportFitter_Awake_mA3BC5635F87F16021F2E791BA1CC74D7084338BD (CameraViewportFitter_t3CCAA6877FEC2F89EEAB2DEFF0A61A400CE6DE65* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -18259,7 +18276,7 @@ IL_003e:
 		return;
 	}
 }
-// Method Definition Index: 106033
+// Method Definition Index: 104064
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CameraViewportFitter_LateUpdate_m46E3C24B0A0CEAA25A12ED6D7F7212AD00A19CA2 (CameraViewportFitter_t3CCAA6877FEC2F89EEAB2DEFF0A61A400CE6DE65* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -18369,7 +18386,7 @@ IL_007c:
 		return;
 	}
 }
-// Method Definition Index: 106034
+// Method Definition Index: 104065
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CameraViewportFitter__ctor_m91EF6BE3905FA9005600B95225087FDB92B5127B (CameraViewportFitter_t3CCAA6877FEC2F89EEAB2DEFF0A61A400CE6DE65* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -18395,7 +18412,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CameraViewportFitter__ctor_m91EF6BE3905F
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 106035
+// Method Definition Index: 104066
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void DragItem_Awake_m499C26AF122D2011B8E38602C9D535C5CBAA1E15 (DragItem_tD11EF686109372F5CE2A273218D293FE8E337412* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -18437,7 +18454,7 @@ IL_0025:
 		return;
 	}
 }
-// Method Definition Index: 106036
+// Method Definition Index: 104067
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void DragItem_OnBeginDrag_m622FEDEA83ED95E16E5B18CE8382012070E294BB (DragItem_tD11EF686109372F5CE2A273218D293FE8E337412* __this, PointerEventData_t9670F3C7D823CCB738A1604C72A1EB90292396FB* ___0_e, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -18594,7 +18611,7 @@ IL_00cf:
 		return;
 	}
 }
-// Method Definition Index: 106037
+// Method Definition Index: 104068
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void DragItem_OnDrag_mCACF4C2382223932A096458B7BFE33F9D330D243 (DragItem_tD11EF686109372F5CE2A273218D293FE8E337412* __this, PointerEventData_t9670F3C7D823CCB738A1604C72A1EB90292396FB* ___0_e, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -18666,7 +18683,7 @@ IL_004a:
 		return;
 	}
 }
-// Method Definition Index: 106038
+// Method Definition Index: 104069
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void DragItem_OnEndDrag_m216C5FB28B45DB0CF9D47FF1113840B6C30E6D3B (DragItem_tD11EF686109372F5CE2A273218D293FE8E337412* __this, PointerEventData_t9670F3C7D823CCB738A1604C72A1EB90292396FB* ___0_e, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -18740,7 +18757,7 @@ IL_004b:
 		return;
 	}
 }
-// Method Definition Index: 106039
+// Method Definition Index: 104070
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void DragItem__ctor_mD6B86552F3B6A782632EC0046C685D32222B85F5 (DragItem_tD11EF686109372F5CE2A273218D293FE8E337412* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -18757,7 +18774,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void DragItem__ctor_mD6B86552F3B6A782632EC004
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 106040
+// Method Definition Index: 104071
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* EditorLandscapeHUD_get_JoystickRect_m02645489F5C391CFBC413E3079E4109CEA48F9C1 (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, const RuntimeMethod* method) 
 {
 	{
@@ -18766,7 +18783,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 		return L_0;
 	}
 }
-// Method Definition Index: 106041
+// Method Definition Index: 104072
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_set_JoystickRect_m55CF0D05F4EB5EFB40014EA2F030161811348D5D (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -18777,7 +18794,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_set_JoystickRect_m55C
 		return;
 	}
 }
-// Method Definition Index: 106042
+// Method Definition Index: 104073
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* EditorLandscapeHUD_get_PanelsBtnRect_mD5F9317D0009638DAC716BDA719F5BE336CDC3A7 (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, const RuntimeMethod* method) 
 {
 	{
@@ -18786,7 +18803,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 		return L_0;
 	}
 }
-// Method Definition Index: 106043
+// Method Definition Index: 104074
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_set_PanelsBtnRect_mBD1018F71462E452F9038E11979E70110A6EC66B (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -18797,7 +18814,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_set_PanelsBtnRect_mBD
 		return;
 	}
 }
-// Method Definition Index: 106044
+// Method Definition Index: 104075
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* EditorLandscapeHUD_get_ObjectsBtnRect_m8C09FB9199C07DB5C193A1AC45EA15420DBC1780 (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, const RuntimeMethod* method) 
 {
 	{
@@ -18806,7 +18823,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 		return L_0;
 	}
 }
-// Method Definition Index: 106045
+// Method Definition Index: 104076
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_set_ObjectsBtnRect_mD8E95FE0BDFD8154B84F01D0952821303B4E3517 (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -18817,7 +18834,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_set_ObjectsBtnRect_mD
 		return;
 	}
 }
-// Method Definition Index: 106046
+// Method Definition Index: 104077
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* EditorLandscapeHUD_get_ColorBtnRect_mF56DC6B07C9E5DA157B6751878AC3E0490D4FA9D (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, const RuntimeMethod* method) 
 {
 	{
@@ -18826,7 +18843,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 		return L_0;
 	}
 }
-// Method Definition Index: 106047
+// Method Definition Index: 104078
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_set_ColorBtnRect_m030DF4F5D42B39F9B7664E627DD5A1F301917C0D (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -18837,7 +18854,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_set_ColorBtnRect_m030
 		return;
 	}
 }
-// Method Definition Index: 106048
+// Method Definition Index: 104079
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* EditorLandscapeHUD_get_CameraBtnRect_m7AE4BA856CB272CBAF514C9253BD5AAA8533EE40 (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, const RuntimeMethod* method) 
 {
 	{
@@ -18846,7 +18863,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 		return L_0;
 	}
 }
-// Method Definition Index: 106049
+// Method Definition Index: 104080
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_set_CameraBtnRect_m2A04A677174FD3E91C1E7452BDF1F48E0A960E2F (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -18857,7 +18874,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_set_CameraBtnRect_m2A
 		return;
 	}
 }
-// Method Definition Index: 106050
+// Method Definition Index: 104081
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* EditorLandscapeHUD_get_PublishBtnRect_m7C1D964C9EEF9920F7C5BA94B97188E01B6D8586 (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, const RuntimeMethod* method) 
 {
 	{
@@ -18866,7 +18883,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 		return L_0;
 	}
 }
-// Method Definition Index: 106051
+// Method Definition Index: 104082
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_set_PublishBtnRect_mCA4A164E31DCE4E8DBD2D4FE86CB1B494A8C93C1 (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -18877,7 +18894,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_set_PublishBtnRect_mC
 		return;
 	}
 }
-// Method Definition Index: 106052
+// Method Definition Index: 104083
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* EditorLandscapeHUD_get_TrayRect_m22C9E068C4D223B2ED691553178F9A18ADFDF6A1 (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -18911,7 +18928,7 @@ IL_0010:
 		return L_3;
 	}
 }
-// Method Definition Index: 106053
+// Method Definition Index: 104084
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_PublicSetTray_m71A6CD05C397514BACD80C99747CBE73A51A2662 (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, int32_t ___0_mode, const RuntimeMethod* method) 
 {
 	{
@@ -18938,7 +18955,7 @@ IL_0009:
 		return;
 	}
 }
-// Method Definition Index: 106054
+// Method Definition Index: 104085
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_Start_mA5750553DDBF9F56BE19FDD462FE8B7AFD9577CA (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -19050,7 +19067,7 @@ IL_0059:
 		return;
 	}
 }
-// Method Definition Index: 106055
+// Method Definition Index: 104086
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_OnDestroy_mA227C1E6859CCB3EE08159EE14E72CA112386FEA (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -19102,7 +19119,7 @@ IL_0032:
 		return;
 	}
 }
-// Method Definition Index: 106056
+// Method Definition Index: 104087
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_Update_mF54DD328671E56345174C266E4F97FA1A4DFD9A2 (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, const RuntimeMethod* method) 
 {
 	{
@@ -19126,7 +19143,7 @@ IL_0009:
 		return;
 	}
 }
-// Method Definition Index: 106057
+// Method Definition Index: 104088
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_CacheFontAndThumbnails_m0D7DC9B0BDFF7FB64A3816D8691AC0D537A9AC0A (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -19504,7 +19521,7 @@ IL_019e:
 		return;
 	}
 }
-// Method Definition Index: 106058
+// Method Definition Index: 104089
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* EditorLandscapeHUD_ExtractButtonIcon_mB1B2280497D1FE9C24461E6C7D2485638F3665B4 (Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* ___0_srcBtn, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -19653,7 +19670,7 @@ IL_0068:
 		return L_28;
 	}
 }
-// Method Definition Index: 106059
+// Method Definition Index: 104090
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_BuildHUD_m3FD1272641D1843B5D985A56D7E0A89A190AC7A8 (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -19927,7 +19944,7 @@ IL_0157:
 		return;
 	}
 }
-// Method Definition Index: 106060
+// Method Definition Index: 104091
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_SetLayerRecursive_mD7A76A752F72F95E62A16B068E916D1E20354651 (GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* ___0_go, int32_t ___1_layer, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -20052,7 +20069,7 @@ IL_0050:
 		return;
 	}
 }
-// Method Definition Index: 106061
+// Method Definition Index: 104092
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_BuildTopBar_m36936CBDD0AAAA30FDD514F9DF225DDBE0048167 (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -20511,7 +20528,7 @@ IL_02aa:
 		return;
 	}
 }
-// Method Definition Index: 106062
+// Method Definition Index: 104093
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_BuildVirtualJoystick_m6D943958E8D67095C4E22AF9C19D8CADB5D22F34 (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -20706,7 +20723,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_BuildVirtualJoystick_
 		return;
 	}
 }
-// Method Definition Index: 106063
+// Method Definition Index: 104094
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_BuildRightDock_mB3883CCB824AB8EC8D939221B60F29D8066C7B1E (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -21292,7 +21309,7 @@ IL_01d2:
 		return;
 	}
 }
-// Method Definition Index: 106064
+// Method Definition Index: 104095
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_BuildFloatingTray_m92038C0E37C8E0CB8A49533740B8F60949E8A4E1 (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -21691,7 +21708,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_BuildFloatingTray_m92
 		return;
 	}
 }
-// Method Definition Index: 106065
+// Method Definition Index: 104096
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_BuildCrosshairAndActionBar_mEA85EBB27AC92987930EA3F154E82B0A15F306F2 (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -22314,7 +22331,7 @@ IL_03a9:
 		return;
 	}
 }
-// Method Definition Index: 106066
+// Method Definition Index: 104097
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_BuildToastPill_m6EE5DE676AB3EF8682968B4B8184BF2B31BB9E54 (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -22350,7 +22367,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_BuildToastPill_m6EE5D
 		Vector2__ctor_m9525B79969AFFE3254B303A40997A56DEEB6F548_inline((&L_5), (0.0f), (-18.0f), NULL);
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_6;
 		memset((&L_6), 0, sizeof(L_6));
-		Vector2__ctor_m9525B79969AFFE3254B303A40997A56DEEB6F548_inline((&L_6), (310.0f), (36.0f), NULL);
+		Vector2__ctor_m9525B79969AFFE3254B303A40997A56DEEB6F548_inline((&L_6), (360.0f), (44.0f), NULL);
 		Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* L_7 = __this->___pillSprite;
 		il2cpp_codegen_runtime_class_init_inline(EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A_il2cpp_TypeInfo_var);
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_8 = ((EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A_StaticFields*)il2cpp_codegen_static_fields_for(EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A_il2cpp_TypeInfo_var))->___GlassDarkStrong;
@@ -22370,31 +22387,60 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_BuildToastPill_m6EE5D
 		__this->___toastText = L_13;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___toastText), (void*)L_13);
 		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:571>
-		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_14 = __this->___toastPill;
+		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_14 = __this->___toastText;
 		NullCheck(L_14);
-		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_14, (bool)0, NULL);
+		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_15;
+		L_15 = TMP_Text_get_rectTransform_m22DC10116809BEB2C66047A55337A588ED023EBF(L_14, NULL);
+		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_16;
+		memset((&L_16), 0, sizeof(L_16));
+		Vector2__ctor_m9525B79969AFFE3254B303A40997A56DEEB6F548_inline((&L_16), (14.0f), (4.0f), NULL);
+		NullCheck(L_15);
+		RectTransform_set_offsetMin_m07F38B4105C7CA9CC9FBDC9ED0DB008602880AB9(L_15, L_16, NULL);
 		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:572>
+		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_17 = __this->___toastText;
+		NullCheck(L_17);
+		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_18;
+		L_18 = TMP_Text_get_rectTransform_m22DC10116809BEB2C66047A55337A588ED023EBF(L_17, NULL);
+		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_19;
+		memset((&L_19), 0, sizeof(L_19));
+		Vector2__ctor_m9525B79969AFFE3254B303A40997A56DEEB6F548_inline((&L_19), (-14.0f), (-4.0f), NULL);
+		NullCheck(L_18);
+		RectTransform_set_offsetMax_m5514D09D86516F2C0E25FA6D11A3A4274D3D002D(L_18, L_19, NULL);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:573>
+		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_20 = __this->___toastText;
+		NullCheck(L_20);
+		TMP_Text_set_textWrappingMode_mBD3A313CC85C9BB85F924D589A33A500E21DCA3D(L_20, 1, NULL);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:574>
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_21 = __this->___toastPill;
+		NullCheck(L_21);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_21, (bool)0, NULL);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:575>
 		return;
 	}
 }
-// Method Definition Index: 106067
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_ShowToast_m81A1EE47E07AAC8A5B1758CD5216EA43A4647AC1 (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, String_t* ___0_msg, const RuntimeMethod* method) 
+// Method Definition Index: 104098
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_ShowToast_m8B604D3C7C6CC50374CF2B67149A3BAA10EDC57A (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, String_t* ___0_msg, float ___1_duration, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
 	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&GameObject_GetComponent_TisRectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5_m1592DCB5AA07291F73A76006F0913A64DFB8A9C4_RuntimeMethod_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		s_Il2CppMethodInitialized = true;
 	}
+	RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* V_0 = NULL;
+	float V_1 = 0.0f;
+	float V_2 = 0.0f;
+	float G_B8_0 = 0.0f;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:576>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:579>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_0 = __this->___toastPill;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
 		L_1 = Object_op_Equality_mB6120F782D83091EF56A198FCEBCF066DB4A9605(L_0, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
 		if (L_1)
 		{
-			goto IL_001c;
+			goto IL_0024;
 		}
 	}
 	{
@@ -22402,38 +22448,116 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_ShowToast_m81A1EE47E0
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_3;
 		L_3 = Object_op_Equality_mB6120F782D83091EF56A198FCEBCF066DB4A9605(L_2, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
-		if (!L_3)
+		if (L_3)
 		{
-			goto IL_001d;
+			goto IL_0024;
+		}
+	}
+	{
+		String_t* L_4 = ___0_msg;
+		bool L_5;
+		L_5 = String_IsNullOrEmpty_mEA9E3FB005AC28FE02E69FCF95A7B8456192B478(L_4, NULL);
+		if (!L_5)
+		{
+			goto IL_0025;
 		}
 	}
 
-IL_001c:
+IL_0024:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:576>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:579>
 		return;
 	}
 
-IL_001d:
+IL_0025:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:577>
-		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_4 = __this->___toastText;
-		String_t* L_5 = ___0_msg;
-		NullCheck(L_4);
-		VirtualActionInvoker1< String_t* >::Invoke(66, L_4, L_5);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:578>
-		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_6 = __this->___toastPill;
-		NullCheck(L_6);
-		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_6, (bool)1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:579>
-		float L_7;
-		L_7 = Time_get_unscaledTime_mAF4040B858903E1325D1C65B8BF1AC61460B2503(NULL);
-		__this->___toastHideTime = ((float)il2cpp_codegen_add(L_7, (2.4000001f)));
 		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:580>
+		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_6 = __this->___toastText;
+		String_t* L_7 = ___0_msg;
+		NullCheck(L_6);
+		VirtualActionInvoker1< String_t* >::Invoke(66, L_6, L_7);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:581>
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_8 = __this->___toastPill;
+		NullCheck(L_8);
+		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_9;
+		L_9 = GameObject_GetComponent_TisRectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5_m1592DCB5AA07291F73A76006F0913A64DFB8A9C4(L_8, GameObject_GetComponent_TisRectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5_m1592DCB5AA07291F73A76006F0913A64DFB8A9C4_RuntimeMethod_var);
+		V_0 = L_9;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:582>
+		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_10 = V_0;
+		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		bool L_11;
+		L_11 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_10, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+		if (!L_11)
+		{
+			goto IL_008d;
+		}
+	}
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:584>
+		String_t* L_12 = ___0_msg;
+		NullCheck(L_12);
+		int32_t L_13;
+		L_13 = String_get_Length_m42625D67623FA5CC7A44D47425CE86FB946542D2_inline(L_12, NULL);
+		float L_14;
+		L_14 = Mathf_Clamp_mEB9AEA827D27D20FCC787F7375156AF46BB12BBF_inline(((float)il2cpp_codegen_add(((float)il2cpp_codegen_multiply(((float)L_13), (7.19999981f))), (36.0f))), (280.0f), (480.0f), NULL);
+		V_1 = L_14;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:585>
+		String_t* L_15 = ___0_msg;
+		NullCheck(L_15);
+		int32_t L_16;
+		L_16 = String_get_Length_m42625D67623FA5CC7A44D47425CE86FB946542D2_inline(L_15, NULL);
+		if ((((int32_t)L_16) > ((int32_t)((int32_t)48))))
+		{
+			goto IL_007a;
+		}
+	}
+	{
+		G_B8_0 = (40.0f);
+		goto IL_007f;
+	}
+
+IL_007a:
+	{
+		G_B8_0 = (54.0f);
+	}
+
+IL_007f:
+	{
+		V_2 = G_B8_0;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:586>
+		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_17 = V_0;
+		float L_18 = V_1;
+		float L_19 = V_2;
+		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_20;
+		memset((&L_20), 0, sizeof(L_20));
+		Vector2__ctor_m9525B79969AFFE3254B303A40997A56DEEB6F548_inline((&L_20), L_18, L_19, NULL);
+		NullCheck(L_17);
+		RectTransform_set_sizeDelta_mC9A980EA6036E6725EF24CEDF3EE80A9B2B50EE5(L_17, L_20, NULL);
+	}
+
+IL_008d:
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:588>
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_21 = __this->___toastPill;
+		NullCheck(L_21);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_21, (bool)1, NULL);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:589>
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_22 = __this->___toastPill;
+		NullCheck(L_22);
+		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_23;
+		L_23 = GameObject_get_transform_m0BC10ADFA1632166AE5544BDF9038A2650C2AE56(L_22, NULL);
+		NullCheck(L_23);
+		Transform_SetAsLastSibling_m848AF1A0B4C7912FE88D8CBCF92B83D57B2B917E(L_23, NULL);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:590>
+		float L_24;
+		L_24 = Time_get_unscaledTime_mAF4040B858903E1325D1C65B8BF1AC61460B2503(NULL);
+		float L_25 = ___1_duration;
+		__this->___toastHideTime = ((float)il2cpp_codegen_add(L_24, L_25));
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:591>
 		return;
 	}
 }
-// Method Definition Index: 106068
+// Method Definition Index: 104099
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_OnLandscapePublishClicked_m1617B3D93B4BF7033204AF80D568B956C3631B33 (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -22443,8 +22567,14 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_OnLandscapePublishCli
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral178E5D2C3AEFB60AC194352C966BE997D52FC301);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral39AA226A24811F02F64BFC80BC1C0404F29E49B5);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral3FD4BD845D16BBF24A509402482ADF2D7629B00D);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral40FBAA195D7B5D732EA49A9339CD374992580E4D);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral5FE393A021CC847FFA45E97805902FA20A91CFC4);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral65389CF651633F3496E7985452AC6126E59F4796);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral80BC39587EF134C062D79845C921C0717363EAA8);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral900B72028E6C39AC50CA2B5660AAD8B4108D4012);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteralAC930F219AE40AB8C3D9E39A781AAB7BF4CED49B);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteralC2D284A883118689A499AA60B653D75613DDEB3A);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteralED1C3AC5DD4DDE59A67DB6FBDC099DC19461E984);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteralEFC3728D6E3D7697773216CB4FDAA5F3B0449732);
 		s_Il2CppMethodInitialized = true;
@@ -22454,20 +22584,35 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_OnLandscapePublishCli
 	int32_t V_2 = 0;
 	int32_t V_3 = 0;
 	int32_t V_4 = 0;
+	String_t* V_5 = NULL;
 	EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* G_B6_0 = NULL;
 	EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* G_B5_0 = NULL;
 	String_t* G_B7_0 = NULL;
 	EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* G_B7_1 = NULL;
+	EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* G_B12_0 = NULL;
 	EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* G_B11_0 = NULL;
-	EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* G_B10_0 = NULL;
-	String_t* G_B12_0 = NULL;
-	EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* G_B12_1 = NULL;
-	EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* G_B15_0 = NULL;
-	EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* G_B14_0 = NULL;
-	String_t* G_B16_0 = NULL;
-	EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* G_B16_1 = NULL;
+	String_t* G_B13_0 = NULL;
+	EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* G_B13_1 = NULL;
+	EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* G_B17_0 = NULL;
+	EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* G_B16_0 = NULL;
+	String_t* G_B18_0 = NULL;
+	EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* G_B18_1 = NULL;
+	EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* G_B23_0 = NULL;
+	EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* G_B22_0 = NULL;
+	String_t* G_B24_0 = NULL;
+	EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* G_B24_1 = NULL;
+	EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* G_B29_0 = NULL;
+	EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* G_B28_0 = NULL;
+	String_t* G_B30_0 = NULL;
+	EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* G_B30_1 = NULL;
+	EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* G_B35_0 = NULL;
+	EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* G_B32_0 = NULL;
+	EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* G_B34_0 = NULL;
+	EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* G_B33_0 = NULL;
+	String_t* G_B36_0 = NULL;
+	EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* G_B36_1 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:584>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:595>
 		ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* L_0 = __this->___editorUI;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -22478,33 +22623,33 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_OnLandscapePublishCli
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:584>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:595>
 		return;
 	}
 
 IL_000f:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:585>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:596>
 		il2cpp_codegen_runtime_class_init_inline(NativeBridge_t136DD5FBDFE3F0B6A2120ACF6A46008BAC1971C2_il2cpp_TypeInfo_var);
 		bool L_2;
 		L_2 = NativeBridge_get_IsIndonesian_m66C8B847419687192826B0CDEAF3579AD4F4A248(NULL);
 		V_0 = L_2;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:587>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:598>
 		ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* L_3 = __this->___editorUI;
 		NullCheck(L_3);
 		bool L_4;
 		L_4 = ExhibitionEditorUI_get_IsReadyToPublish_m9D7484D3E8E54E0AE1E48091EB7263294BB3D4A9(L_3, NULL);
 		if (L_4)
 		{
-			goto IL_008d;
+			goto IL_019d;
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:589>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:600>
 		ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* L_5 = __this->___editorUI;
 		NullCheck(L_5);
 		ExhibitionEditorUI_GetCounts_m40166E4119CEA6CC6E01CBAA19B2B87C52367649(L_5, (&V_1), (&V_2), (&V_3), (&V_4), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:590>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:601>
 		ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* L_6 = __this->___editorUI;
 		NullCheck(L_6);
 		String_t* L_7;
@@ -22513,118 +22658,341 @@ IL_000f:
 		L_8 = String_IsNullOrWhiteSpace_m42E1F3B2C358068D645E46F01CF1834DC77A5A10(L_7, NULL);
 		if (!L_8)
 		{
-			goto IL_005d;
+			goto IL_0065;
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:591>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:602>
 		bool L_9 = V_0;
 		if (L_9)
 		{
 			G_B6_0 = __this;
-			goto IL_0052;
+			goto IL_0055;
 		}
 		G_B5_0 = __this;
 	}
 	{
 		G_B7_0 = _stringLiteralEFC3728D6E3D7697773216CB4FDAA5F3B0449732;
 		G_B7_1 = G_B5_0;
-		goto IL_0057;
+		goto IL_005a;
 	}
 
-IL_0052:
+IL_0055:
 	{
 		G_B7_0 = _stringLiteral178E5D2C3AEFB60AC194352C966BE997D52FC301;
 		G_B7_1 = G_B6_0;
 	}
 
-IL_0057:
+IL_005a:
 	{
 		NullCheck(G_B7_1);
-		EditorLandscapeHUD_ShowToast_m81A1EE47E07AAC8A5B1758CD5216EA43A4647AC1(G_B7_1, G_B7_0, NULL);
+		EditorLandscapeHUD_ShowToast_m8B604D3C7C6CC50374CF2B67149A3BAA10EDC57A(G_B7_1, G_B7_0, (2.5999999f), NULL);
 		return;
 	}
 
-IL_005d:
+IL_0065:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:592>
-		int32_t L_10 = V_1;
-		if ((((int32_t)L_10) >= ((int32_t)1)))
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:603>
+		il2cpp_codegen_runtime_class_init_inline(NativeBridge_t136DD5FBDFE3F0B6A2120ACF6A46008BAC1971C2_il2cpp_TypeInfo_var);
+		bool L_10;
+		L_10 = NativeBridge_get_IsEditMode_mEF7D5AE4858F57BA26E5DB91AB5FB58BE00B131A(NULL);
+		if (L_10)
 		{
-			goto IL_0077;
+			goto IL_0099;
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:593>
-		bool L_11 = V_0;
-		if (L_11)
+		ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* L_11 = __this->___editorUI;
+		NullCheck(L_11);
+		String_t* L_12;
+		L_12 = ExhibitionEditorUI_get_ExhibitionDescription_mC361418C1736AF00E5A90B241F0A31CC700ECBDB(L_11, NULL);
+		bool L_13;
+		L_13 = String_IsNullOrWhiteSpace_m42E1F3B2C358068D645E46F01CF1834DC77A5A10(L_12, NULL);
+		if (!L_13)
 		{
-			G_B11_0 = __this;
-			goto IL_006c;
+			goto IL_0099;
 		}
-		G_B10_0 = __this;
 	}
 	{
-		G_B12_0 = _stringLiteralED1C3AC5DD4DDE59A67DB6FBDC099DC19461E984;
-		G_B12_1 = G_B10_0;
-		goto IL_0071;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:604>
+		bool L_14 = V_0;
+		if (L_14)
+		{
+			G_B12_0 = __this;
+			goto IL_0089;
+		}
+		G_B11_0 = __this;
+	}
+	{
+		G_B13_0 = _stringLiteral3FD4BD845D16BBF24A509402482ADF2D7629B00D;
+		G_B13_1 = G_B11_0;
+		goto IL_008e;
 	}
 
-IL_006c:
+IL_0089:
 	{
-		G_B12_0 = _stringLiteral40FBAA195D7B5D732EA49A9339CD374992580E4D;
-		G_B12_1 = G_B11_0;
+		G_B13_0 = _stringLiteral80BC39587EF134C062D79845C921C0717363EAA8;
+		G_B13_1 = G_B12_0;
 	}
 
-IL_0071:
+IL_008e:
 	{
-		NullCheck(G_B12_1);
-		EditorLandscapeHUD_ShowToast_m81A1EE47E07AAC8A5B1758CD5216EA43A4647AC1(G_B12_1, G_B12_0, NULL);
+		NullCheck(G_B13_1);
+		EditorLandscapeHUD_ShowToast_m8B604D3C7C6CC50374CF2B67149A3BAA10EDC57A(G_B13_1, G_B13_0, (2.5999999f), NULL);
 		return;
 	}
 
-IL_0077:
+IL_0099:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:595>
-		bool L_12 = V_0;
-		if (L_12)
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:605>
+		int32_t L_15 = V_1;
+		if ((((int32_t)L_15) >= ((int32_t)1)))
 		{
-			G_B15_0 = __this;
-			goto IL_0082;
+			goto IL_00b8;
 		}
-		G_B14_0 = __this;
 	}
 	{
-		G_B16_0 = _stringLiteral39AA226A24811F02F64BFC80BC1C0404F29E49B5;
-		G_B16_1 = G_B14_0;
-		goto IL_0087;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:606>
+		bool L_16 = V_0;
+		if (L_16)
+		{
+			G_B17_0 = __this;
+			goto IL_00a8;
+		}
+		G_B16_0 = __this;
+	}
+	{
+		G_B18_0 = _stringLiteralED1C3AC5DD4DDE59A67DB6FBDC099DC19461E984;
+		G_B18_1 = G_B16_0;
+		goto IL_00ad;
 	}
 
-IL_0082:
+IL_00a8:
 	{
-		G_B16_0 = _stringLiteral5FE393A021CC847FFA45E97805902FA20A91CFC4;
-		G_B16_1 = G_B15_0;
+		G_B18_0 = _stringLiteral40FBAA195D7B5D732EA49A9339CD374992580E4D;
+		G_B18_1 = G_B17_0;
 	}
 
-IL_0087:
+IL_00ad:
 	{
-		NullCheck(G_B16_1);
-		EditorLandscapeHUD_ShowToast_m81A1EE47E07AAC8A5B1758CD5216EA43A4647AC1(G_B16_1, G_B16_0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:596>
+		NullCheck(G_B18_1);
+		EditorLandscapeHUD_ShowToast_m8B604D3C7C6CC50374CF2B67149A3BAA10EDC57A(G_B18_1, G_B18_0, (2.5999999f), NULL);
 		return;
 	}
 
-IL_008d:
+IL_00b8:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:598>
-		ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* L_13 = __this->___editorUI;
-		NullCheck(L_13);
-		ExhibitionEditorUI_PublicPublish_mC90C6C2AD6702FBF49A3AF04A119C4C46309FCFC(L_13, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:599>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:607>
+		int32_t L_17 = V_2;
+		if ((((int32_t)L_17) <= ((int32_t)0)))
+		{
+			goto IL_010d;
+		}
+	}
+	{
+		int32_t L_18 = V_1;
+		int32_t L_19 = V_2;
+		if ((((int32_t)L_18) <= ((int32_t)L_19)))
+		{
+			goto IL_010d;
+		}
+	}
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:608>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:609>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:610>
+		bool L_20 = V_0;
+		if (L_20)
+		{
+			G_B23_0 = __this;
+			goto IL_00e4;
+		}
+		G_B22_0 = __this;
+	}
+	{
+		int32_t L_21 = V_1;
+		int32_t L_22 = L_21;
+		RuntimeObject* L_23 = Box(il2cpp_defaults.int32_class, &L_22);
+		int32_t L_24 = V_2;
+		int32_t L_25 = L_24;
+		RuntimeObject* L_26 = Box(il2cpp_defaults.int32_class, &L_25);
+		int32_t L_27 = V_1;
+		int32_t L_28 = V_2;
+		int32_t L_29 = ((int32_t)il2cpp_codegen_subtract(L_27, L_28));
+		RuntimeObject* L_30 = Box(il2cpp_defaults.int32_class, &L_29);
+		String_t* L_31;
+		L_31 = String_Format_mA0534D6E2AE4D67A6BD8D45B3321323930EB930C(_stringLiteral65389CF651633F3496E7985452AC6126E59F4796, L_23, L_26, L_30, NULL);
+		G_B24_0 = L_31;
+		G_B24_1 = G_B22_0;
+		goto IL_0102;
+	}
+
+IL_00e4:
+	{
+		int32_t L_32 = V_1;
+		int32_t L_33 = L_32;
+		RuntimeObject* L_34 = Box(il2cpp_defaults.int32_class, &L_33);
+		int32_t L_35 = V_2;
+		int32_t L_36 = L_35;
+		RuntimeObject* L_37 = Box(il2cpp_defaults.int32_class, &L_36);
+		int32_t L_38 = V_1;
+		int32_t L_39 = V_2;
+		int32_t L_40 = ((int32_t)il2cpp_codegen_subtract(L_38, L_39));
+		RuntimeObject* L_41 = Box(il2cpp_defaults.int32_class, &L_40);
+		String_t* L_42;
+		L_42 = String_Format_mA0534D6E2AE4D67A6BD8D45B3321323930EB930C(_stringLiteral900B72028E6C39AC50CA2B5660AAD8B4108D4012, L_34, L_37, L_41, NULL);
+		G_B24_0 = L_42;
+		G_B24_1 = G_B23_0;
+	}
+
+IL_0102:
+	{
+		NullCheck(G_B24_1);
+		EditorLandscapeHUD_ShowToast_m8B604D3C7C6CC50374CF2B67149A3BAA10EDC57A(G_B24_1, G_B24_0, (3.5999999f), NULL);
+		return;
+	}
+
+IL_010d:
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:611>
+		int32_t L_43 = V_4;
+		if ((((int32_t)L_43) <= ((int32_t)0)))
+		{
+			goto IL_0168;
+		}
+	}
+	{
+		int32_t L_44 = V_3;
+		int32_t L_45 = V_4;
+		if ((((int32_t)L_44) <= ((int32_t)L_45)))
+		{
+			goto IL_0168;
+		}
+	}
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:612>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:613>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:614>
+		bool L_46 = V_0;
+		if (L_46)
+		{
+			G_B29_0 = __this;
+			goto IL_013d;
+		}
+		G_B28_0 = __this;
+	}
+	{
+		int32_t L_47 = V_3;
+		int32_t L_48 = L_47;
+		RuntimeObject* L_49 = Box(il2cpp_defaults.int32_class, &L_48);
+		int32_t L_50 = V_4;
+		int32_t L_51 = L_50;
+		RuntimeObject* L_52 = Box(il2cpp_defaults.int32_class, &L_51);
+		int32_t L_53 = V_3;
+		int32_t L_54 = V_4;
+		int32_t L_55 = ((int32_t)il2cpp_codegen_subtract(L_53, L_54));
+		RuntimeObject* L_56 = Box(il2cpp_defaults.int32_class, &L_55);
+		String_t* L_57;
+		L_57 = String_Format_mA0534D6E2AE4D67A6BD8D45B3321323930EB930C(_stringLiteralAC930F219AE40AB8C3D9E39A781AAB7BF4CED49B, L_49, L_52, L_56, NULL);
+		G_B30_0 = L_57;
+		G_B30_1 = G_B28_0;
+		goto IL_015d;
+	}
+
+IL_013d:
+	{
+		int32_t L_58 = V_3;
+		int32_t L_59 = L_58;
+		RuntimeObject* L_60 = Box(il2cpp_defaults.int32_class, &L_59);
+		int32_t L_61 = V_4;
+		int32_t L_62 = L_61;
+		RuntimeObject* L_63 = Box(il2cpp_defaults.int32_class, &L_62);
+		int32_t L_64 = V_3;
+		int32_t L_65 = V_4;
+		int32_t L_66 = ((int32_t)il2cpp_codegen_subtract(L_64, L_65));
+		RuntimeObject* L_67 = Box(il2cpp_defaults.int32_class, &L_66);
+		String_t* L_68;
+		L_68 = String_Format_mA0534D6E2AE4D67A6BD8D45B3321323930EB930C(_stringLiteralC2D284A883118689A499AA60B653D75613DDEB3A, L_60, L_63, L_67, NULL);
+		G_B30_0 = L_68;
+		G_B30_1 = G_B29_0;
+	}
+
+IL_015d:
+	{
+		NullCheck(G_B30_1);
+		EditorLandscapeHUD_ShowToast_m8B604D3C7C6CC50374CF2B67149A3BAA10EDC57A(G_B30_1, G_B30_0, (3.5999999f), NULL);
+		return;
+	}
+
+IL_0168:
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:617>
+		ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* L_69 = __this->___editorUI;
+		NullCheck(L_69);
+		String_t* L_70;
+		L_70 = ExhibitionEditorUI_GetPublishValidationError_mBD2619B8F48B148FC358C726A4B9011FBA2BAC5B(L_69, NULL);
+		V_5 = L_70;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:618>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:619>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:620>
+		String_t* L_71 = V_5;
+		bool L_72;
+		L_72 = String_IsNullOrEmpty_mEA9E3FB005AC28FE02E69FCF95A7B8456192B478(L_71, NULL);
+		if (!L_72)
+		{
+			G_B35_0 = __this;
+			goto IL_0190;
+		}
+		G_B32_0 = __this;
+	}
+	{
+		bool L_73 = V_0;
+		if (L_73)
+		{
+			G_B34_0 = G_B32_0;
+			goto IL_0189;
+		}
+		G_B33_0 = G_B32_0;
+	}
+	{
+		G_B36_0 = _stringLiteral39AA226A24811F02F64BFC80BC1C0404F29E49B5;
+		G_B36_1 = G_B33_0;
+		goto IL_0192;
+	}
+
+IL_0189:
+	{
+		G_B36_0 = _stringLiteral5FE393A021CC847FFA45E97805902FA20A91CFC4;
+		G_B36_1 = G_B34_0;
+		goto IL_0192;
+	}
+
+IL_0190:
+	{
+		String_t* L_74 = V_5;
+		G_B36_0 = L_74;
+		G_B36_1 = G_B35_0;
+	}
+
+IL_0192:
+	{
+		NullCheck(G_B36_1);
+		EditorLandscapeHUD_ShowToast_m8B604D3C7C6CC50374CF2B67149A3BAA10EDC57A(G_B36_1, G_B36_0, (3.4000001f), NULL);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:622>
+		return;
+	}
+
+IL_019d:
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:624>
+		ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* L_75 = __this->___editorUI;
+		NullCheck(L_75);
+		ExhibitionEditorUI_PublicPublish_mC90C6C2AD6702FBF49A3AF04A119C4C46309FCFC(L_75, NULL);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:625>
 		return;
 	}
 }
-// Method Definition Index: 106069
+// Method Definition Index: 104100
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_ToggleTray_m0E7F8FF02A085098057C1D561CB3BABFB3751D7F (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, int32_t ___0_mode, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -22634,7 +23002,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_ToggleTray_m0E7F8FF02
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:603>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:629>
 		int32_t L_0 = __this->___activeTray;
 		int32_t L_1 = ___0_mode;
 		if ((!(((uint32_t)L_0) == ((uint32_t)L_1))))
@@ -22643,15 +23011,15 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_ToggleTray_m0E7F8FF02
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:605>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:631>
 		EditorLandscapeHUD_SetTray_mFDB6C68CE07275AEC5D21E3A18A1DEB0F8AFF0B2(__this, 0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:606>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:632>
 		return;
 	}
 
 IL_0011:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:608>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:634>
 		GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* L_2 = __this->___placer;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_3;
@@ -22672,7 +23040,7 @@ IL_0011:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:608>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:634>
 		GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* L_6 = __this->___placer;
 		NullCheck(L_6);
 		GridPlacer_CancelPlacement_m05B8B5AEF380BB8E8724AAF12E3D0AA55F3A6587(L_6, NULL);
@@ -22680,7 +23048,7 @@ IL_0011:
 
 IL_0037:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:609>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:635>
 		GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* L_7 = __this->___placer;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_8;
@@ -22701,7 +23069,7 @@ IL_0037:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:609>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:635>
 		GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* L_11 = __this->___placer;
 		NullCheck(L_11);
 		GridPlacer_Deselect_m76AE379B6B1B2B3BF96B08FBE9D158F0D5FD7AE2(L_11, NULL);
@@ -22709,14 +23077,14 @@ IL_0037:
 
 IL_005d:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:610>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:636>
 		int32_t L_12 = ___0_mode;
 		EditorLandscapeHUD_SetTray_mFDB6C68CE07275AEC5D21E3A18A1DEB0F8AFF0B2(__this, L_12, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:611>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:637>
 		return;
 	}
 }
-// Method Definition Index: 106070
+// Method Definition Index: 104101
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_SetTray_mFDB6C68CE07275AEC5D21E3A18A1DEB0F8AFF0B2 (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, int32_t ___0_mode, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -22809,10 +23177,10 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_SetTray_mFDB6C68CE072
 		NullCheck(L_1);
 		L_1->___U3CU3E4__this = __this;
 		Il2CppCodeGenWriteBarrier((void**)(&L_1->___U3CU3E4__this), (void*)__this);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:615>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:641>
 		int32_t L_2 = ___0_mode;
 		__this->___activeTray = L_2;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:616>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:642>
 		List_1_tB951CE80B58D1BF9650862451D8DAD8C231F207B* L_3 = __this->___spawnedTrayCards;
 		NullCheck(L_3);
 		Enumerator_t88BD1282EF117E59AACFC9EC55B89F0B9EDACE60 L_4;
@@ -22837,11 +23205,11 @@ FINALLY_0044:
 
 IL_0022_1:
 			{
-				//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:616>
+				//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:642>
 				GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_5;
 				L_5 = Enumerator_get_Current_m7236EBE1CFCB6533F96E030500D322B13D0CA5A4_inline((&V_2), Enumerator_get_Current_m7236EBE1CFCB6533F96E030500D322B13D0CA5A4_RuntimeMethod_var);
 				V_3 = L_5;
-				//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:617>
+				//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:643>
 				GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_6 = V_3;
 				il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 				bool L_7;
@@ -22852,7 +23220,7 @@ IL_0022_1:
 				}
 			}
 			{
-				//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:617>
+				//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:643>
 				GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_8 = V_3;
 				il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 				Object_Destroy_mE97D0A766419A81296E8D4E5C23D01D3FE91ACBB(L_8, NULL);
@@ -22860,7 +23228,7 @@ IL_0022_1:
 
 IL_0039_1:
 			{
-				//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:616>
+				//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:642>
 				bool L_9;
 				L_9 = Enumerator_MoveNext_m96F4B0BD0A5485C8E8CC57D961DF6F1FA256AF27((&V_2), Enumerator_MoveNext_m96F4B0BD0A5485C8E8CC57D961DF6F1FA256AF27_RuntimeMethod_var);
 				if (L_9)
@@ -22880,11 +23248,11 @@ IL_0039_1:
 
 IL_0052:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:618>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:644>
 		List_1_tB951CE80B58D1BF9650862451D8DAD8C231F207B* L_10 = __this->___spawnedTrayCards;
 		NullCheck(L_10);
 		List_1_Clear_m32D399BDD753B5BD6CE27560249096418F3F0867_inline(L_10, List_1_Clear_m32D399BDD753B5BD6CE27560249096418F3F0867_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:620>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:646>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_11 = __this->___trayContainer;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_12;
@@ -22895,13 +23263,13 @@ IL_0052:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:620>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:646>
 		return;
 	}
 
 IL_006c:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:621>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:647>
 		int32_t L_13 = ___0_mode;
 		if (L_13)
 		{
@@ -22909,28 +23277,28 @@ IL_006c:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:623>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:649>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_14 = __this->___trayContainer;
 		NullCheck(L_14);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_14, (bool)0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:624>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:650>
 		return;
 	}
 
 IL_007c:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:627>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:653>
 		U3CU3Ec__DisplayClass93_0_t51D2BEDE56C2BA5F5C844E94AF1853BD4810250B* L_15 = V_0;
 		il2cpp_codegen_runtime_class_init_inline(NativeBridge_t136DD5FBDFE3F0B6A2120ACF6A46008BAC1971C2_il2cpp_TypeInfo_var);
 		bool L_16;
 		L_16 = NativeBridge_get_IsIndonesian_m66C8B847419687192826B0CDEAF3579AD4F4A248(NULL);
 		NullCheck(L_15);
 		L_15->___isId = L_16;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:628>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:654>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_17 = __this->___trayContainer;
 		NullCheck(L_17);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_17, (bool)1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:630>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:656>
 		int32_t L_18 = ___0_mode;
 		if ((!(((uint32_t)L_18) == ((uint32_t)3))))
 		{
@@ -22938,7 +23306,7 @@ IL_007c:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:632>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:658>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_19 = __this->___trayTitleText;
 		U3CU3Ec__DisplayClass93_0_t51D2BEDE56C2BA5F5C844E94AF1853BD4810250B* L_20 = V_0;
 		NullCheck(L_20);
@@ -22966,7 +23334,7 @@ IL_00b4:
 	{
 		NullCheck(G_B15_1);
 		VirtualActionInvoker1< String_t* >::Invoke(66, G_B15_1, G_B15_0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:633>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:659>
 		ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* L_22 = __this->___editorUI;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_23;
@@ -22986,7 +23354,7 @@ IL_00b4:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:635>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:661>
 		V_4 = 0;
 		goto IL_01d5;
 	}
@@ -23001,12 +23369,12 @@ IL_00e2:
 		NullCheck(L_27);
 		L_27->___CSU24U3CU3E8__locals1 = L_28;
 		Il2CppCodeGenWriteBarrier((void**)(&L_27->___CSU24U3CU3E8__locals1), (void*)L_28);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:637>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:663>
 		U3CU3Ec__DisplayClass93_1_tBD0CE3897E5E2C0E25C4BDD5193A985A3F39B565* L_29 = V_5;
 		int32_t L_30 = V_4;
 		NullCheck(L_29);
 		L_29->___idx = L_30;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:638>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:664>
 		String_t* L_31;
 		L_31 = Int32_ToString_m030E01C24E294D6762FB0B6F37CB541581F55CA5((&V_4), NULL);
 		String_t* L_32;
@@ -23027,7 +23395,7 @@ IL_00e2:
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_38;
 		L_38 = EditorLandscapeHUD_CreateRect_m2958E20D50F56F8E6C721E76CE0D9DAB014A4F9D(L_32, L_33, L_34, L_35, L_36, L_37, NULL);
 		V_6 = L_38;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:639>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:665>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_39 = V_6;
 		NullCheck(L_39);
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_40;
@@ -23037,22 +23405,22 @@ IL_00e2:
 		Vector2__ctor_m9525B79969AFFE3254B303A40997A56DEEB6F548_inline((&L_41), (52.0f), (52.0f), NULL);
 		NullCheck(L_40);
 		RectTransform_set_sizeDelta_mC9A980EA6036E6725EF24CEDF3EE80A9B2B50EE5(L_40, L_41, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:640>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:666>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_42 = V_6;
 		NullCheck(L_42);
 		GameObject_set_layer_m6E1AF478A2CC86BD222B96317BEB78B7D89B18D0(L_42, 5, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:641>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:667>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_43 = V_6;
 		NullCheck(L_43);
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_44;
 		L_44 = GameObject_AddComponent_TisImage_tBC1D03F63BF71132E9A5E472B8742F172A011E7E_mA327C9E1CA12BC531D587E7567F2067B96E6B6A0(L_43, GameObject_AddComponent_TisImage_tBC1D03F63BF71132E9A5E472B8742F172A011E7E_mA327C9E1CA12BC531D587E7567F2067B96E6B6A0_RuntimeMethod_var);
 		V_7 = L_44;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:642>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:668>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_45 = V_7;
 		Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* L_46 = __this->___circleSprite;
 		NullCheck(L_45);
 		Image_set_sprite_mC0C248340BA27AAEE56855A3FAFA0D8CA12956DE(L_45, L_46, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:643>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:669>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_47 = V_7;
 		ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* L_48 = __this->___editorUI;
 		NullCheck(L_48);
@@ -23063,17 +23431,17 @@ IL_00e2:
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_52 = (L_49)->GetAt(static_cast<il2cpp_array_size_t>(L_51));
 		NullCheck(L_47);
 		VirtualActionInvoker1< Color_tD001788D726C3A7F1379BEED0260B9591F440C1F >::Invoke(23, L_47, L_52);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:644>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:670>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_53 = V_6;
 		NullCheck(L_53);
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_54;
 		L_54 = GameObject_AddComponent_TisButton_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098_m60FA17F75591FF93A15D1D1FE5969B8CB9E5FAAC(L_53, GameObject_AddComponent_TisButton_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098_m60FA17F75591FF93A15D1D1FE5969B8CB9E5FAAC_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:645>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:671>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_55 = L_54;
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_56 = V_7;
 		NullCheck(L_55);
 		Selectable_set_targetGraphic_m23DB0DF4E5F2DABD50C662C708B4555162171FB9(L_55, L_56, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:646>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:672>
 		NullCheck(L_55);
 		ButtonClickedEvent_t8EA72E90B3BD1392FB3B3EF167D5121C23569E4C* L_57;
 		L_57 = Button_get_onClick_m701712A7F7F000CC80D517C4510697E15722C35C_inline(L_55, NULL);
@@ -23082,19 +23450,19 @@ IL_00e2:
 		UnityAction__ctor_mC53E20D6B66E0D5688CD81B88DBB34F5A58B7131(L_59, L_58, (intptr_t)((void*)U3CU3Ec__DisplayClass93_1_U3CSetTrayU3Eb__0_m751461E884521D9F5725EBB2134CBE8DE36B11D9_RuntimeMethod_var), NULL);
 		NullCheck(L_57);
 		UnityEvent_AddListener_m8AA4287C16628486B41DA41CA5E7A856A706D302(L_57, L_59, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:647>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:673>
 		List_1_tB951CE80B58D1BF9650862451D8DAD8C231F207B* L_60 = __this->___spawnedTrayCards;
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_61 = V_6;
 		NullCheck(L_60);
 		List_1_Add_m43FBF207375C6E06B8C45ECE614F9B8008FB686E_inline(L_60, L_61, List_1_Add_m43FBF207375C6E06B8C45ECE614F9B8008FB686E_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:635>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:661>
 		int32_t L_62 = V_4;
 		V_4 = ((int32_t)il2cpp_codegen_add(L_62, 1));
 	}
 
 IL_01d5:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:635>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:661>
 		int32_t L_63 = V_4;
 		ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* L_64 = __this->___editorUI;
 		NullCheck(L_64);
@@ -23108,18 +23476,18 @@ IL_01d5:
 
 IL_01e9:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:650>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:676>
 		return;
 	}
 
 IL_01ea:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:653>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:679>
 		int32_t L_66 = ___0_mode;
 		V_1 = (bool)((((int32_t)L_66) == ((int32_t)1))? 1 : 0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:654>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:655>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:656>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:680>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:681>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:682>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_67 = __this->___trayTitleText;
 		bool L_68 = V_1;
 		if (L_68)
@@ -23181,7 +23549,7 @@ IL_0222:
 	{
 		NullCheck(G_B28_1);
 		VirtualActionInvoker1< String_t* >::Invoke(66, G_B28_1, G_B28_0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:658>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:684>
 		GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* L_73 = __this->___placer;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_74;
@@ -23203,13 +23571,13 @@ IL_0222:
 
 IL_0242:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:658>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:684>
 		return;
 	}
 
 IL_0243:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:660>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:686>
 		V_8 = 0;
 		goto IL_05d1;
 	}
@@ -23224,7 +23592,7 @@ IL_024b:
 		NullCheck(L_78);
 		L_78->___CSU24U3CU3E8__locals2 = L_79;
 		Il2CppCodeGenWriteBarrier((void**)(&L_78->___CSU24U3CU3E8__locals2), (void*)L_79);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:662>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:688>
 		GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* L_80 = __this->___placer;
 		NullCheck(L_80);
 		PlaceableObjectU5BU5D_tE950452DC563DC6A150442D2CE67A94C33FB1753* L_81 = L_80->___prefabs;
@@ -23233,7 +23601,7 @@ IL_024b:
 		int32_t L_83 = L_82;
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_84 = (L_81)->GetAt(static_cast<il2cpp_array_size_t>(L_83));
 		V_10 = L_84;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:663>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:689>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_85 = V_10;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_86;
@@ -23244,7 +23612,7 @@ IL_024b:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:664>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:690>
 		ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* L_87 = __this->___editorUI;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_88;
@@ -23274,7 +23642,7 @@ IL_0291:
 
 IL_029e:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:665>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:691>
 		bool L_94 = V_1;
 		if ((!(((uint32_t)G_B36_0) == ((uint32_t)L_94))))
 		{
@@ -23282,16 +23650,16 @@ IL_029e:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:667>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:693>
 		U3CU3Ec__DisplayClass93_2_t2D328F4F5B333C5531E760FDBC9E932316216741* L_95 = V_9;
 		int32_t L_96 = V_8;
 		NullCheck(L_95);
 		L_95->___prefabIdx = L_96;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:668>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:669>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:670>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:671>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:672>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:694>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:695>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:696>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:697>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:698>
 		String_t* L_97;
 		L_97 = Int32_ToString_m030E01C24E294D6762FB0B6F37CB541581F55CA5((&V_8), NULL);
 		String_t* L_98;
@@ -23319,7 +23687,7 @@ IL_029e:
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_107;
 		L_107 = EditorLandscapeHUD_CreateSlicedPanel_m1EC5AAB7600341378BB79D77F83EBA10F72B123A(L_98, L_99, L_100, L_101, L_102, L_103, L_104, L_105, L_106, (bool)1, NULL);
 		V_11 = L_107;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:675>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:701>
 		Dictionary_2_tD001156821253ED04A22112577C96EFE869F40F0* L_108 = __this->___dragItemSprites;
 		U3CU3Ec__DisplayClass93_2_t2D328F4F5B333C5531E760FDBC9E932316216741* L_109 = V_9;
 		NullCheck(L_109);
@@ -23343,7 +23711,7 @@ IL_029e:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:677>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:703>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_114 = V_11;
 		NullCheck(L_114);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_115;
@@ -23363,7 +23731,7 @@ IL_029e:
 		il2cpp_codegen_runtime_class_init_inline(EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A_il2cpp_TypeInfo_var);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_120;
 		L_120 = EditorLandscapeHUD_CreateRect_m2958E20D50F56F8E6C721E76CE0D9DAB014A4F9D(_stringLiteral85854D21F273A756078468B1F896F112B0E08118, L_115, L_116, L_117, L_118, L_119, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:678>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:704>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_121 = L_120;
 		NullCheck(L_121);
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_122;
@@ -23373,20 +23741,20 @@ IL_029e:
 		Vector2__ctor_m9525B79969AFFE3254B303A40997A56DEEB6F548_inline((&L_123), (42.0f), (38.0f), NULL);
 		NullCheck(L_122);
 		RectTransform_set_sizeDelta_mC9A980EA6036E6725EF24CEDF3EE80A9B2B50EE5(L_122, L_123, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:679>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:705>
 		NullCheck(L_121);
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_124;
 		L_124 = GameObject_AddComponent_TisImage_tBC1D03F63BF71132E9A5E472B8742F172A011E7E_mA327C9E1CA12BC531D587E7567F2067B96E6B6A0(L_121, GameObject_AddComponent_TisImage_tBC1D03F63BF71132E9A5E472B8742F172A011E7E_mA327C9E1CA12BC531D587E7567F2067B96E6B6A0_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:680>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:706>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_125 = L_124;
 		Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* L_126 = V_12;
 		NullCheck(L_125);
 		Image_set_sprite_mC0C248340BA27AAEE56855A3FAFA0D8CA12956DE(L_125, L_126, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:681>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:707>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_127 = L_125;
 		NullCheck(L_127);
 		Image_set_preserveAspect_mF465AFD1313C0F002B37C8B86C75F98CB72A4098(L_127, (bool)1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:682>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:708>
 		NullCheck(L_127);
 		VirtualActionInvoker1< bool >::Invoke(25, L_127, (bool)0);
 		goto IL_04cc;
@@ -23394,7 +23762,7 @@ IL_029e:
 
 IL_03d8:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:684>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:710>
 		Dictionary_2_t283991CCB065AEAD2BC9E59DE2E35FDE1FA4B464* L_128 = __this->___dragItemTextures;
 		U3CU3Ec__DisplayClass93_2_t2D328F4F5B333C5531E760FDBC9E932316216741* L_129 = V_9;
 		NullCheck(L_129);
@@ -23418,7 +23786,7 @@ IL_03d8:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:686>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:712>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_134 = V_11;
 		NullCheck(L_134);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_135;
@@ -23438,7 +23806,7 @@ IL_03d8:
 		il2cpp_codegen_runtime_class_init_inline(EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A_il2cpp_TypeInfo_var);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_140;
 		L_140 = EditorLandscapeHUD_CreateRect_m2958E20D50F56F8E6C721E76CE0D9DAB014A4F9D(_stringLiteralC9EF522E0E7DFC91E831F3CC7F9BF24144A289C9, L_135, L_136, L_137, L_138, L_139, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:687>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:713>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_141 = L_140;
 		NullCheck(L_141);
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_142;
@@ -23448,16 +23816,16 @@ IL_03d8:
 		Vector2__ctor_m9525B79969AFFE3254B303A40997A56DEEB6F548_inline((&L_143), (42.0f), (38.0f), NULL);
 		NullCheck(L_142);
 		RectTransform_set_sizeDelta_mC9A980EA6036E6725EF24CEDF3EE80A9B2B50EE5(L_142, L_143, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:688>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:714>
 		NullCheck(L_141);
 		RawImage_tFF12F7DB574FBDC1863CF607C7A12A5D9F8D6179* L_144;
 		L_144 = GameObject_AddComponent_TisRawImage_tFF12F7DB574FBDC1863CF607C7A12A5D9F8D6179_mF832D1CFB763BE172F50826618A3D458EE451B43(L_141, GameObject_AddComponent_TisRawImage_tFF12F7DB574FBDC1863CF607C7A12A5D9F8D6179_mF832D1CFB763BE172F50826618A3D458EE451B43_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:689>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:715>
 		RawImage_tFF12F7DB574FBDC1863CF607C7A12A5D9F8D6179* L_145 = L_144;
 		Texture_t791CBB51219779964E0E8A2ED7C1AA5F92A4A700* L_146 = V_14;
 		NullCheck(L_145);
 		RawImage_set_texture_mC016318C95CC17A826D57DD219DBCB6DFD295C02(L_145, L_146, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:690>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:716>
 		NullCheck(L_145);
 		VirtualActionInvoker1< bool >::Invoke(25, L_145, (bool)0);
 		goto IL_04cc;
@@ -23465,7 +23833,7 @@ IL_03d8:
 
 IL_0477:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:694>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:720>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_147 = V_11;
 		NullCheck(L_147);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_148;
@@ -23505,7 +23873,7 @@ IL_0493:
 		NullCheck(G_B46_3);
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_151;
 		L_151 = EditorLandscapeHUD_CreateLabel_m3AD02E399CEC895ECEF2F0578D76F671651C3CF0(G_B46_3, G_B46_2, G_B46_1, G_B46_0, (20.0f), 1, L_150, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:695>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:721>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_152 = L_151;
 		NullCheck(L_152);
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_153;
@@ -23515,7 +23883,7 @@ IL_0493:
 		Vector2__ctor_m9525B79969AFFE3254B303A40997A56DEEB6F548_inline((&L_154), (0.0f), (16.0f), NULL);
 		NullCheck(L_153);
 		RectTransform_set_offsetMin_m07F38B4105C7CA9CC9FBDC9ED0DB008602880AB9(L_153, L_154, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:696>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:722>
 		NullCheck(L_152);
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_155;
 		L_155 = TMP_Text_get_rectTransform_m22DC10116809BEB2C66047A55337A588ED023EBF(L_152, NULL);
@@ -23527,7 +23895,7 @@ IL_0493:
 
 IL_04cc:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:700>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:726>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_157 = V_11;
 		NullCheck(L_157);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_158;
@@ -23548,7 +23916,7 @@ IL_04cc:
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_163;
 		L_163 = EditorLandscapeHUD_CreateRect_m2958E20D50F56F8E6C721E76CE0D9DAB014A4F9D(_stringLiteral5BB3788A197C26B8310159EC9A81635814ABB05B, L_158, L_159, L_160, L_161, L_162, NULL);
 		V_13 = L_163;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:701>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:727>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_164 = V_13;
 		NullCheck(L_164);
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_165;
@@ -23558,7 +23926,7 @@ IL_04cc:
 		Vector2__ctor_m9525B79969AFFE3254B303A40997A56DEEB6F548_inline((&L_166), (-6.0f), (18.0f), NULL);
 		NullCheck(L_165);
 		RectTransform_set_sizeDelta_mC9A980EA6036E6725EF24CEDF3EE80A9B2B50EE5(L_165, L_166, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:702>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:728>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_167 = V_13;
 		NullCheck(L_167);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_168;
@@ -23573,19 +23941,19 @@ IL_04cc:
 		L_172 = Color_get_white_m068F5AF879B0FCA584E3693F762EA41BB65532C6_inline(NULL);
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_173;
 		L_173 = EditorLandscapeHUD_CreateLabel_m3AD02E399CEC895ECEF2F0578D76F671651C3CF0(__this, _stringLiteral21C54BF860BF41F6CB5FA90618AD96345DB385CD, L_168, L_171, (10.0f), 0, L_172, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:703>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:729>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_174 = L_173;
 		NullCheck(L_174);
 		TMP_Text_set_textWrappingMode_mBD3A313CC85C9BB85F924D589A33A500E21DCA3D(L_174, 0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:704>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:730>
 		NullCheck(L_174);
 		TMP_Text_set_overflowMode_mB8911BA07CEE0AC1E4E108B5EB79B230F90E96A1(L_174, 1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:707>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:733>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_175 = V_11;
 		NullCheck(L_175);
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_176;
 		L_176 = GameObject_AddComponent_TisButton_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098_m60FA17F75591FF93A15D1D1FE5969B8CB9E5FAAC(L_175, GameObject_AddComponent_TisButton_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098_m60FA17F75591FF93A15D1D1FE5969B8CB9E5FAAC_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:708>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:734>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_177 = L_176;
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_178 = V_11;
 		NullCheck(L_178);
@@ -23593,14 +23961,17 @@ IL_04cc:
 		L_179 = GameObject_GetComponent_TisImage_tBC1D03F63BF71132E9A5E472B8742F172A011E7E_mA59EA7D5F9133B2593F4AB70B099928BA955EE7D(L_178, GameObject_GetComponent_TisImage_tBC1D03F63BF71132E9A5E472B8742F172A011E7E_mA59EA7D5F9133B2593F4AB70B099928BA955EE7D_RuntimeMethod_var);
 		NullCheck(L_177);
 		Selectable_set_targetGraphic_m23DB0DF4E5F2DABD50C662C708B4555162171FB9(L_177, L_179, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:709>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:710>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:711>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:712>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:713>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:714>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:715>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:716>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:735>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:736>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:737>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:738>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:739>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:740>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:741>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:742>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:743>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:744>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:745>
 		NullCheck(L_177);
 		ButtonClickedEvent_t8EA72E90B3BD1392FB3B3EF167D5121C23569E4C* L_180;
 		L_180 = Button_get_onClick_m701712A7F7F000CC80D517C4510697E15722C35C_inline(L_177, NULL);
@@ -23609,27 +23980,27 @@ IL_04cc:
 		UnityAction__ctor_mC53E20D6B66E0D5688CD81B88DBB34F5A58B7131(L_182, L_181, (intptr_t)((void*)U3CU3Ec__DisplayClass93_2_U3CSetTrayU3Eb__1_mF4C5E8C725565D08A2FA0B0504770FC6D124D58B_RuntimeMethod_var), NULL);
 		NullCheck(L_180);
 		UnityEvent_AddListener_m8AA4287C16628486B41DA41CA5E7A856A706D302(L_180, L_182, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:719>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:748>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_183 = V_11;
 		NullCheck(L_183);
 		DragItem_tD11EF686109372F5CE2A273218D293FE8E337412* L_184;
 		L_184 = GameObject_AddComponent_TisDragItem_tD11EF686109372F5CE2A273218D293FE8E337412_m78BE02479658F587732DBD2105E3F0C52CE640C9(L_183, GameObject_AddComponent_TisDragItem_tD11EF686109372F5CE2A273218D293FE8E337412_m78BE02479658F587732DBD2105E3F0C52CE640C9_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:720>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:749>
 		DragItem_tD11EF686109372F5CE2A273218D293FE8E337412* L_185 = L_184;
 		U3CU3Ec__DisplayClass93_2_t2D328F4F5B333C5531E760FDBC9E932316216741* L_186 = V_9;
 		NullCheck(L_186);
 		int32_t L_187 = L_186->___prefabIdx;
 		NullCheck(L_185);
 		L_185->___prefabIndex = L_187;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:721>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:750>
 		GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* L_188 = __this->___placer;
 		NullCheck(L_185);
 		L_185->___placer = L_188;
 		Il2CppCodeGenWriteBarrier((void**)(&L_185->___placer), (void*)L_188);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:723>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:752>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_189 = V_11;
 		EditorLandscapeHUD_SetLayerRecursive_mD7A76A752F72F95E62A16B068E916D1E20354651(L_189, 5, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:724>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:753>
 		List_1_tB951CE80B58D1BF9650862451D8DAD8C231F207B* L_190 = __this->___spawnedTrayCards;
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_191 = V_11;
 		NullCheck(L_190);
@@ -23638,14 +24009,14 @@ IL_04cc:
 
 IL_05cb:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:660>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:686>
 		int32_t L_192 = V_8;
 		V_8 = ((int32_t)il2cpp_codegen_add(L_192, 1));
 	}
 
 IL_05d1:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:660>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:686>
 		int32_t L_193 = V_8;
 		GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* L_194 = __this->___placer;
 		NullCheck(L_194);
@@ -23657,11 +24028,11 @@ IL_05d1:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:726>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:755>
 		return;
 	}
 }
-// Method Definition Index: 106071
+// Method Definition Index: 104102
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* EditorLandscapeHUD_CleanPrefabName_mBE06D3D47A4367987F6361D1310B92CE1FD2F9A2 (String_t* ___0_raw, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -23676,7 +24047,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* EditorLandscapeHUD_CleanPrefabName_
 	}
 	String_t* V_0 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:730>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:759>
 		String_t* L_0 = ___0_raw;
 		bool L_1;
 		L_1 = String_IsNullOrEmpty_mEA9E3FB005AC28FE02E69FCF95A7B8456192B478(L_0, NULL);
@@ -23686,13 +24057,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* EditorLandscapeHUD_CleanPrefabName_
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:730>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:759>
 		return _stringLiteralB6F02FE6CD732AB22BD11BE4254D9546F3BEEE58;
 	}
 
 IL_000e:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:731>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:760>
 		String_t* L_2 = ___0_raw;
 		NullCheck(L_2);
 		String_t* L_3;
@@ -23704,7 +24075,7 @@ IL_000e:
 		String_t* L_5;
 		L_5 = String_Trim_mCD6D8C6D4CFD15225D12DB7D3E0544CA80FB8DA5(L_4, NULL);
 		V_0 = L_5;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:732>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:761>
 		String_t* L_6 = V_0;
 		NullCheck(L_6);
 		int32_t L_7;
@@ -23728,7 +24099,7 @@ IL_003f:
 		return L_10;
 	}
 }
-// Method Definition Index: 106072
+// Method Definition Index: 104103
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_UpdateVisibilityAndState_mC349FA23E50997908D61C9B396A636369DE7816D (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -23841,12 +24212,12 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_UpdateVisibilityAndSt
 	int32_t G_B107_0 = 0;
 	GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* G_B107_1 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:737>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:766>
 		int32_t L_0;
 		L_0 = Screen_get_width_mF608FF3252213E7EFA1F0D2F744C28110E9E5AC9(NULL);
 		int32_t L_1;
 		L_1 = Screen_get_height_m01A3102DE71EE1FBEA51D09D6B0261CF864FE8F9(NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:738>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:767>
 		ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* L_2 = __this->___editorUI;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_3;
@@ -23877,7 +24248,7 @@ IL_0027:
 IL_0028:
 	{
 		V_0 = (bool)G_B3_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:739>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:768>
 		il2cpp_codegen_runtime_class_init_inline(ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2_il2cpp_TypeInfo_var);
 		ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* L_6;
 		L_6 = ArtworkDialog_get_Instance_m756678F8601806CCAA20F00277C0011C1B966709_inline(NULL);
@@ -23912,7 +24283,7 @@ IL_0042:
 IL_0043:
 	{
 		V_1 = (bool)G_B6_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:740>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:769>
 		bool L_10 = ((GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0_StaticFields*)il2cpp_codegen_static_fields_for(GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0_il2cpp_TypeInfo_var))->___ExternalCameraLock;
 		if (!L_10)
 		{
@@ -23939,7 +24310,7 @@ IL_0055:
 IL_0056:
 	{
 		V_2 = (bool)G_B9_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:742>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:771>
 		if (!G_B9_1)
 		{
 			goto IL_0065;
@@ -23973,7 +24344,7 @@ IL_0065:
 IL_0066:
 	{
 		V_3 = (bool)G_B14_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:743>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:772>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_15 = __this->___rootHud;
 		NullCheck(L_15);
 		bool L_16;
@@ -23985,12 +24356,12 @@ IL_0066:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:745>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:774>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_18 = __this->___rootHud;
 		bool L_19 = V_3;
 		NullCheck(L_18);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_18, L_19, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:746>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:775>
 		bool L_20 = V_3;
 		if (!L_20)
 		{
@@ -23998,7 +24369,7 @@ IL_0066:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:746>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:775>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_21 = __this->___rootHud;
 		NullCheck(L_21);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_22;
@@ -24009,7 +24380,7 @@ IL_0066:
 
 IL_0094:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:749>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:778>
 		bool L_23 = V_3;
 		if (L_23)
 		{
@@ -24017,18 +24388,18 @@ IL_0094:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:749>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:778>
 		return;
 	}
 
 IL_0098:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:751>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:780>
 		il2cpp_codegen_runtime_class_init_inline(NativeBridge_t136DD5FBDFE3F0B6A2120ACF6A46008BAC1971C2_il2cpp_TypeInfo_var);
 		bool L_24;
 		L_24 = NativeBridge_get_IsIndonesian_m66C8B847419687192826B0CDEAF3579AD4F4A248(NULL);
 		V_4 = L_24;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:754>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:783>
 		ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* L_25 = __this->___editorUI;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_26;
@@ -24049,11 +24420,11 @@ IL_0098:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:756>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:785>
 		ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* L_29 = __this->___editorUI;
 		NullCheck(L_29);
 		ExhibitionEditorUI_GetCounts_m40166E4119CEA6CC6E01CBAA19B2B87C52367649(L_29, (&V_8), (&V_9), (&V_10), (&V_11), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:757>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:786>
 		bool L_30 = V_4;
 		if (L_30)
 		{
@@ -24073,7 +24444,7 @@ IL_00df:
 IL_00e4:
 	{
 		V_12 = G_B24_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:758>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:787>
 		bool L_31 = V_4;
 		if (L_31)
 		{
@@ -24093,7 +24464,7 @@ IL_00f1:
 IL_00f6:
 	{
 		V_13 = G_B27_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:759>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:788>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_32 = __this->___counterText;
 		ObjectU5BU5D_t8061030B0A12A55D5AD8652A20C922FE99450918* L_33 = (ObjectU5BU5D_t8061030B0A12A55D5AD8652A20C922FE99450918*)(ObjectU5BU5D_t8061030B0A12A55D5AD8652A20C922FE99450918*)SZArrayNew(ObjectU5BU5D_t8061030B0A12A55D5AD8652A20C922FE99450918_il2cpp_TypeInfo_var, (uint32_t)6);
 		ObjectU5BU5D_t8061030B0A12A55D5AD8652A20C922FE99450918* L_34 = L_33;
@@ -24142,7 +24513,7 @@ IL_00f6:
 
 IL_0145:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:763>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:792>
 		ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* L_55 = __this->___editorUI;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_56;
@@ -24173,13 +24544,13 @@ IL_0145:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:765>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:794>
 		ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* L_61 = __this->___editorUI;
 		NullCheck(L_61);
 		bool L_62;
 		L_62 = ExhibitionEditorUI_get_IsReadyToPublish_m9D7484D3E8E54E0AE1E48091EB7263294BB3D4A9(L_61, NULL);
 		V_14 = L_62;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:766>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:795>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_63 = __this->___publishBg;
 		bool L_64 = V_14;
 		if (L_64)
@@ -24209,9 +24580,9 @@ IL_0192:
 	{
 		NullCheck(G_B34_1);
 		VirtualActionInvoker1< Color_tD001788D726C3A7F1379BEED0260B9591F440C1F >::Invoke(23, G_B34_1, G_B34_0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:767>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:768>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:769>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:796>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:797>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:798>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_67 = __this->___publishLabel;
 		ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* L_68 = __this->___editorUI;
 		NullCheck(L_68);
@@ -24276,7 +24647,7 @@ IL_01cc:
 
 IL_01d1:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:773>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:802>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_72 = __this->___panelBtnBg;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_73;
@@ -24287,7 +24658,7 @@ IL_01d1:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:773>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:802>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_74 = __this->___panelBtnBg;
 		int32_t L_75 = __this->___activeTray;
 		if ((((int32_t)L_75) == ((int32_t)1)))
@@ -24321,7 +24692,7 @@ IL_01fa:
 
 IL_01ff:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:774>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:803>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_78 = __this->___objectBtnBg;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_79;
@@ -24332,7 +24703,7 @@ IL_01ff:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:774>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:803>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_80 = __this->___objectBtnBg;
 		int32_t L_81 = __this->___activeTray;
 		if ((((int32_t)L_81) == ((int32_t)2)))
@@ -24366,7 +24737,7 @@ IL_0228:
 
 IL_022d:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:775>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:804>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_84 = __this->___colorBtnBg;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_85;
@@ -24377,7 +24748,7 @@ IL_022d:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:775>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:804>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_86 = __this->___colorBtnBg;
 		int32_t L_87 = __this->___activeTray;
 		if ((((int32_t)L_87) == ((int32_t)3)))
@@ -24411,7 +24782,7 @@ IL_0256:
 
 IL_025b:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:776>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:805>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_90 = __this->___colorSwatchDot;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_91;
@@ -24432,7 +24803,7 @@ IL_025b:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:776>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:805>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_94 = __this->___colorSwatchDot;
 		ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* L_95 = __this->___editorUI;
 		NullCheck(L_95);
@@ -24444,7 +24815,7 @@ IL_025b:
 
 IL_028d:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:778>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:807>
 		CameraController_tDC4FF0FA10418272A26E5E7539156F4F4A98E8C5* L_97 = __this->___camCtrl;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_98;
@@ -24455,7 +24826,7 @@ IL_028d:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:778>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:807>
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		CameraController_tDC4FF0FA10418272A26E5E7539156F4F4A98E8C5* L_99;
 		L_99 = Object_FindAnyObjectByType_TisCameraController_tDC4FF0FA10418272A26E5E7539156F4F4A98E8C5_m0FC1B1364F813FA636CF6F931305CE0764CF961A(Object_FindAnyObjectByType_TisCameraController_tDC4FF0FA10418272A26E5E7539156F4F4A98E8C5_m0FC1B1364F813FA636CF6F931305CE0764CF961A_RuntimeMethod_var);
@@ -24465,7 +24836,7 @@ IL_028d:
 
 IL_02a6:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:779>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:808>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_100 = __this->___cameraModeBadge;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_101;
@@ -24486,7 +24857,7 @@ IL_02a6:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:781>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:810>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_104 = __this->___cameraModeBadge;
 		CameraController_tDC4FF0FA10418272A26E5E7539156F4F4A98E8C5* L_105 = __this->___camCtrl;
 		NullCheck(L_105);
@@ -24515,7 +24886,7 @@ IL_02e1:
 	{
 		NullCheck(G_B67_1);
 		VirtualActionInvoker1< String_t* >::Invoke(66, G_B67_1, G_B67_0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:782>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:811>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_107 = __this->___cameraBtnBg;
 		CameraController_tDC4FF0FA10418272A26E5E7539156F4F4A98E8C5* L_108 = __this->___camCtrl;
 		NullCheck(L_108);
@@ -24553,7 +24924,7 @@ IL_0319:
 
 IL_031e:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:786>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:815>
 		GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* L_112 = __this->___placer;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_113;
@@ -24580,7 +24951,7 @@ IL_0339:
 IL_033a:
 	{
 		V_5 = (bool)G_B74_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:787>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:816>
 		bool L_116 = V_5;
 		if (L_116)
 		{
@@ -24616,7 +24987,7 @@ IL_0351:
 IL_035c:
 	{
 		V_6 = G_B78_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:789>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:818>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_121 = __this->___crosshairObj;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_122;
@@ -24627,12 +24998,12 @@ IL_035c:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:791>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:820>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_123 = __this->___crosshairObj;
 		bool L_124 = V_5;
 		NullCheck(L_123);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_123, L_124, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:792>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:821>
 		bool L_125 = V_5;
 		if (!L_125)
 		{
@@ -24640,7 +25011,7 @@ IL_035c:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:794>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:823>
 		GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* L_126 = __this->___placer;
 		NullCheck(L_126);
 		bool L_127;
@@ -24668,12 +25039,12 @@ IL_03a5:
 IL_03aa:
 	{
 		V_15 = G_B83_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:795>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:824>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_130 = __this->___crosshairH;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_131 = V_15;
 		NullCheck(L_130);
 		VirtualActionInvoker1< Color_tD001788D726C3A7F1379BEED0260B9591F440C1F >::Invoke(23, L_130, L_131);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:796>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:825>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_132 = __this->___crosshairV;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_133 = V_15;
 		NullCheck(L_132);
@@ -24682,7 +25053,7 @@ IL_03aa:
 
 IL_03c6:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:801>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:830>
 		bool L_134 = V_5;
 		if (L_134)
 		{
@@ -24709,13 +25080,13 @@ IL_03d4:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:802>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:831>
 		EditorLandscapeHUD_SetTray_mFDB6C68CE07275AEC5D21E3A18A1DEB0F8AFF0B2(__this, 0, NULL);
 	}
 
 IL_03e3:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:804>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:833>
 		bool L_138 = V_5;
 		if (L_138)
 		{
@@ -24748,7 +25119,7 @@ IL_03fc:
 IL_03fd:
 	{
 		V_7 = (bool)G_B92_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:805>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:834>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_142 = __this->___actionBarObj;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_143;
@@ -24759,12 +25130,12 @@ IL_03fd:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:807>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:836>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_144 = __this->___actionBarObj;
 		bool L_145 = V_7;
 		NullCheck(L_144);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_144, L_145, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:808>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:837>
 		bool L_146 = V_7;
 		if (!L_146)
 		{
@@ -24772,7 +25143,7 @@ IL_03fd:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:810>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:839>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_147 = __this->___confirmPlaceBtn;
 		NullCheck(L_147);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_148;
@@ -24780,7 +25151,7 @@ IL_03fd:
 		bool L_149 = V_5;
 		NullCheck(L_148);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_148, L_149, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:811>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:840>
 		bool L_150 = V_5;
 		if (!L_150)
 		{
@@ -24798,7 +25169,7 @@ IL_03fd:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:812>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:841>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_153 = __this->___confirmPlaceBg;
 		GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* L_154 = __this->___placer;
 		NullCheck(L_154);
@@ -24835,7 +25206,7 @@ IL_0467:
 
 IL_046c:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:814>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:843>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_158 = __this->___cancelAimBtn;
 		NullCheck(L_158);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_159;
@@ -24843,7 +25214,7 @@ IL_046c:
 		bool L_160 = V_5;
 		NullCheck(L_159);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_159, L_160, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:816>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:845>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_161 = V_6;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_162;
@@ -24881,7 +25252,7 @@ IL_04a5:
 IL_04a6:
 	{
 		V_16 = (bool)G_B104_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:817>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:846>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_168 = __this->___editArtworkBtn;
 		NullCheck(L_168);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_169;
@@ -24893,7 +25264,7 @@ IL_04a6:
 		bool L_172 = V_16;
 		NullCheck(L_169);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_169, (bool)((int32_t)((int32_t)L_171&(int32_t)L_172)), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:818>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:847>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_173 = __this->___moveSelectedBtn;
 		NullCheck(L_173);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_174;
@@ -24903,7 +25274,7 @@ IL_04a6:
 		L_176 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_175, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
 		NullCheck(L_174);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_174, L_176, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:819>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:848>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_177 = __this->___deleteActionBtn;
 		NullCheck(L_177);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_178;
@@ -24913,7 +25284,7 @@ IL_04a6:
 		L_180 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_179, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
 		NullCheck(L_178);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_178, L_180, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:820>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:849>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_181 = __this->___rotateActionBtn;
 		NullCheck(L_181);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_182;
@@ -24952,7 +25323,7 @@ IL_051a:
 
 IL_051f:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:825>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:854>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_187 = __this->___toastPill;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_188;
@@ -24982,7 +25353,7 @@ IL_051f:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:826>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:855>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_193 = __this->___toastPill;
 		NullCheck(L_193);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_193, (bool)0, NULL);
@@ -24990,11 +25361,11 @@ IL_051f:
 
 IL_0553:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:827>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:856>
 		return;
 	}
 }
-// Method Definition Index: 106073
+// Method Definition Index: 104104
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* EditorLandscapeHUD_CreateRect_m2958E20D50F56F8E6C721E76CE0D9DAB014A4F9D (String_t* ___0_name, Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* ___1_parent, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___2_anchorMin, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___3_anchorMax, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___4_pivot, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___5_anchoredPos, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -25007,7 +25378,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR GameObject_t76FEDD663AB33C991A9C9A23129337651
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:833>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:862>
 		String_t* L_0 = ___0_name;
 		TypeU5BU5D_t97234E1129B564EB38B8D85CAC2AD8B5B9522FFB* L_1 = (TypeU5BU5D_t97234E1129B564EB38B8D85CAC2AD8B5B9522FFB*)(TypeU5BU5D_t97234E1129B564EB38B8D85CAC2AD8B5B9522FFB*)SZArrayNew(TypeU5BU5D_t97234E1129B564EB38B8D85CAC2AD8B5B9522FFB_il2cpp_TypeInfo_var, (uint32_t)1);
 		TypeU5BU5D_t97234E1129B564EB38B8D85CAC2AD8B5B9522FFB* L_2 = L_1;
@@ -25020,7 +25391,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR GameObject_t76FEDD663AB33C991A9C9A23129337651
 		(L_2)->SetAt(static_cast<il2cpp_array_size_t>(0), (Type_t*)L_4);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_5 = (GameObject_t76FEDD663AB33C991A9C9A23129337651094216F*)il2cpp_codegen_object_new(GameObject_t76FEDD663AB33C991A9C9A23129337651094216F_il2cpp_TypeInfo_var);
 		GameObject__ctor_m721D643351E55308EA4F5F41B67D5446D11C61F0(L_5, L_0, L_2, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:834>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:863>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_6 = L_5;
 		NullCheck(L_6);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_7;
@@ -25028,41 +25399,41 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR GameObject_t76FEDD663AB33C991A9C9A23129337651
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_8 = ___1_parent;
 		NullCheck(L_7);
 		Transform_SetParent_m9BDD7B7476714B2D7919B10BDC22CE75C0A0A195(L_7, L_8, (bool)0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:835>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:864>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_9 = L_6;
 		NullCheck(L_9);
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_10;
 		L_10 = GameObject_GetComponent_TisRectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5_m1592DCB5AA07291F73A76006F0913A64DFB8A9C4(L_9, GameObject_GetComponent_TisRectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5_m1592DCB5AA07291F73A76006F0913A64DFB8A9C4_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:836>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:865>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_11 = L_10;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_12 = ___2_anchorMin;
 		NullCheck(L_11);
 		RectTransform_set_anchorMin_m931442ABE3368D6D4309F43DF1D64AB64B0F52E3(L_11, L_12, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:837>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:866>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_13 = L_11;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_14 = ___3_anchorMax;
 		NullCheck(L_13);
 		RectTransform_set_anchorMax_m52829ABEDD229ABD3DA20BCA676FA1DCA4A39B7D(L_13, L_14, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:838>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:867>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_15 = L_13;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_16 = ___4_pivot;
 		NullCheck(L_15);
 		RectTransform_set_pivot_m79D0177D383D432A93C2615F1932B739B1C6E146(L_15, L_16, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:839>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:868>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_17 = L_15;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_18;
 		L_18 = Vector2_get_zero_m32506C40EC2EE7D5D4410BF40D3EE683A3D5F32C_inline(NULL);
 		NullCheck(L_17);
 		RectTransform_set_sizeDelta_mC9A980EA6036E6725EF24CEDF3EE80A9B2B50EE5(L_17, L_18, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:840>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:869>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_19 = ___5_anchoredPos;
 		NullCheck(L_17);
 		RectTransform_set_anchoredPosition_mF903ACE04F6959B1CD67E2B94FABC0263068F965(L_17, L_19, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:841>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:870>
 		return L_9;
 	}
 }
-// Method Definition Index: 106074
+// Method Definition Index: 104105
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* EditorLandscapeHUD_CreateSlicedPanel_m1EC5AAB7600341378BB79D77F83EBA10F72B123A (String_t* ___0_name, Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* ___1_parent, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___2_anchorMin, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___3_anchorMax, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___4_pivot, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___5_anchoredPos, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___6_size, Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* ___7_sprite, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___8_color, bool ___9_raycast, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -25074,7 +25445,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR GameObject_t76FEDD663AB33C991A9C9A23129337651
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:850>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:879>
 		String_t* L_0 = ___0_name;
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_1 = ___1_parent;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_2 = ___2_anchorMin;
@@ -25084,7 +25455,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR GameObject_t76FEDD663AB33C991A9C9A23129337651
 		il2cpp_codegen_runtime_class_init_inline(EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A_il2cpp_TypeInfo_var);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_6;
 		L_6 = EditorLandscapeHUD_CreateRect_m2958E20D50F56F8E6C721E76CE0D9DAB014A4F9D(L_0, L_1, L_2, L_3, L_4, L_5, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:851>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:880>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_7 = L_6;
 		NullCheck(L_7);
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_8;
@@ -25092,34 +25463,34 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR GameObject_t76FEDD663AB33C991A9C9A23129337651
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_9 = ___6_size;
 		NullCheck(L_8);
 		RectTransform_set_sizeDelta_mC9A980EA6036E6725EF24CEDF3EE80A9B2B50EE5(L_8, L_9, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:852>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:881>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_10 = L_7;
 		NullCheck(L_10);
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_11;
 		L_11 = GameObject_AddComponent_TisImage_tBC1D03F63BF71132E9A5E472B8742F172A011E7E_mA327C9E1CA12BC531D587E7567F2067B96E6B6A0(L_10, GameObject_AddComponent_TisImage_tBC1D03F63BF71132E9A5E472B8742F172A011E7E_mA327C9E1CA12BC531D587E7567F2067B96E6B6A0_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:853>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:882>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_12 = L_11;
 		Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* L_13 = ___7_sprite;
 		NullCheck(L_12);
 		Image_set_sprite_mC0C248340BA27AAEE56855A3FAFA0D8CA12956DE(L_12, L_13, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:854>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:883>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_14 = L_12;
 		NullCheck(L_14);
 		Image_set_type_mECB8D34772AA393FFBC867B03D18EA0F1A8546BF(L_14, 1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:855>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:884>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_15 = L_14;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_16 = ___8_color;
 		NullCheck(L_15);
 		VirtualActionInvoker1< Color_tD001788D726C3A7F1379BEED0260B9591F440C1F >::Invoke(23, L_15, L_16);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:856>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:885>
 		bool L_17 = ___9_raycast;
 		NullCheck(L_15);
 		VirtualActionInvoker1< bool >::Invoke(25, L_15, L_17);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:857>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:886>
 		return L_10;
 	}
 }
-// Method Definition Index: 106075
+// Method Definition Index: 104106
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* EditorLandscapeHUD_CreateCircleIconButton_m824BB6ABB4385E9EA3C2407722A6E66472330E00 (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, String_t* ___0_name, Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* ___1_parent, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___2_anchorMin, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___3_anchorMax, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___4_pivot, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___5_anchoredPos, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___6_size, Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* ___7_iconSprite, String_t* ___8_fallbackText, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___9_bgColor, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -25157,7 +25528,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE
 	EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* G_B6_4 = NULL;
 	Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* G_B6_5 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:866>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:895>
 		String_t* L_0 = ___0_name;
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_1 = ___1_parent;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_2 = ___2_anchorMin;
@@ -25168,7 +25539,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_6;
 		L_6 = EditorLandscapeHUD_CreateRect_m2958E20D50F56F8E6C721E76CE0D9DAB014A4F9D(L_0, L_1, L_2, L_3, L_4, L_5, NULL);
 		V_0 = L_6;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:867>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:896>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_7 = V_0;
 		NullCheck(L_7);
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_8;
@@ -25176,37 +25547,37 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_9 = ___6_size;
 		NullCheck(L_8);
 		RectTransform_set_sizeDelta_mC9A980EA6036E6725EF24CEDF3EE80A9B2B50EE5(L_8, L_9, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:869>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:898>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_10 = V_0;
 		NullCheck(L_10);
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_11;
 		L_11 = GameObject_AddComponent_TisImage_tBC1D03F63BF71132E9A5E472B8742F172A011E7E_mA327C9E1CA12BC531D587E7567F2067B96E6B6A0(L_10, GameObject_AddComponent_TisImage_tBC1D03F63BF71132E9A5E472B8742F172A011E7E_mA327C9E1CA12BC531D587E7567F2067B96E6B6A0_RuntimeMethod_var);
 		V_1 = L_11;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:870>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:899>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_12 = V_1;
 		Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* L_13 = __this->___circleSprite;
 		NullCheck(L_12);
 		Image_set_sprite_mC0C248340BA27AAEE56855A3FAFA0D8CA12956DE(L_12, L_13, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:871>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:900>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_14 = V_1;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_15 = ___9_bgColor;
 		NullCheck(L_14);
 		VirtualActionInvoker1< Color_tD001788D726C3A7F1379BEED0260B9591F440C1F >::Invoke(23, L_14, L_15);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:872>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:901>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_16 = V_1;
 		NullCheck(L_16);
 		VirtualActionInvoker1< bool >::Invoke(25, L_16, (bool)1);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:874>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:903>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_17 = V_0;
 		NullCheck(L_17);
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_18;
 		L_18 = GameObject_AddComponent_TisButton_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098_m60FA17F75591FF93A15D1D1FE5969B8CB9E5FAAC(L_17, GameObject_AddComponent_TisButton_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098_m60FA17F75591FF93A15D1D1FE5969B8CB9E5FAAC_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:875>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:904>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_19 = L_18;
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_20 = V_1;
 		NullCheck(L_19);
 		Selectable_set_targetGraphic_m23DB0DF4E5F2DABD50C662C708B4555162171FB9(L_19, L_20, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:877>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:906>
 		Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* L_21 = ___7_iconSprite;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_22;
@@ -25219,7 +25590,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE
 		G_B1_0 = L_19;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:879>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:908>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_23 = V_0;
 		NullCheck(L_23);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_24;
@@ -25238,7 +25609,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE
 		il2cpp_codegen_runtime_class_init_inline(EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A_il2cpp_TypeInfo_var);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_29;
 		L_29 = EditorLandscapeHUD_CreateRect_m2958E20D50F56F8E6C721E76CE0D9DAB014A4F9D(_stringLiteralAA8377C0E73B7693B2561A3D923BAA006D1A5E37, L_24, L_25, L_26, L_27, L_28, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:880>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:909>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_30 = L_29;
 		NullCheck(L_30);
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_31;
@@ -25248,26 +25619,26 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE
 		L_33 = Vector2_op_Multiply_m2D984B613020089BF5165BA4CA10988E2DC771FE_inline(L_32, (0.519999981f), NULL);
 		NullCheck(L_31);
 		RectTransform_set_sizeDelta_mC9A980EA6036E6725EF24CEDF3EE80A9B2B50EE5(L_31, L_33, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:881>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:910>
 		NullCheck(L_30);
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_34;
 		L_34 = GameObject_AddComponent_TisImage_tBC1D03F63BF71132E9A5E472B8742F172A011E7E_mA327C9E1CA12BC531D587E7567F2067B96E6B6A0(L_30, GameObject_AddComponent_TisImage_tBC1D03F63BF71132E9A5E472B8742F172A011E7E_mA327C9E1CA12BC531D587E7567F2067B96E6B6A0_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:882>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:911>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_35 = L_34;
 		Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* L_36 = ___7_iconSprite;
 		NullCheck(L_35);
 		Image_set_sprite_mC0C248340BA27AAEE56855A3FAFA0D8CA12956DE(L_35, L_36, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:883>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:912>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_37 = L_35;
 		NullCheck(L_37);
 		Image_set_preserveAspect_mF465AFD1313C0F002B37C8B86C75F98CB72A4098(L_37, (bool)1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:884>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:913>
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_38 = L_37;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_39;
 		L_39 = Color_get_white_m068F5AF879B0FCA584E3693F762EA41BB65532C6_inline(NULL);
 		NullCheck(L_38);
 		VirtualActionInvoker1< Color_tD001788D726C3A7F1379BEED0260B9591F440C1F >::Invoke(23, L_38, L_39);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:885>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:914>
 		NullCheck(L_38);
 		VirtualActionInvoker1< bool >::Invoke(25, L_38, (bool)0);
 		return G_B1_0;
@@ -25275,7 +25646,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE
 
 IL_00d4:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:887>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:916>
 		String_t* L_40 = ___8_fallbackText;
 		bool L_41;
 		L_41 = String_IsNullOrEmpty_mEA9E3FB005AC28FE02E69FCF95A7B8456192B478(L_40, NULL);
@@ -25287,7 +25658,7 @@ IL_00d4:
 		G_B3_0 = G_B2_0;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:889>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:918>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_42 = V_0;
 		NullCheck(L_42);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_43;
@@ -25344,11 +25715,11 @@ IL_0101:
 
 IL_010d:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:892>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:921>
 		return G_B7_0;
 	}
 }
-// Method Definition Index: 106076
+// Method Definition Index: 104107
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* EditorLandscapeHUD_CreateActionPill_m36BE9B42E529B36D2BE47CA3E3C267B3673BB132 (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* ___0_parent, String_t* ___1_text, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___2_bgColor, float ___3_width, UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7* ___4_onClick, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -25363,11 +25734,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE
 	}
 	GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* V_0 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:897>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:898>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:899>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:900>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:901>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:926>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:927>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:928>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:929>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:930>
 		String_t* L_0 = ___1_text;
 		String_t* L_1;
 		L_1 = String_Concat_m9E3155FB84015C823606188F53B47CB44C444991(_stringLiteral4373F797C4DF142FA06EAB5ABD202248376CA4E1, L_0, NULL);
@@ -25393,12 +25764,12 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_11;
 		L_11 = EditorLandscapeHUD_CreateSlicedPanel_m1EC5AAB7600341378BB79D77F83EBA10F72B123A(L_1, L_2, L_3, L_4, L_5, L_6, L_8, L_9, L_10, (bool)1, NULL);
 		V_0 = L_11;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:902>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:931>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_12 = V_0;
 		NullCheck(L_12);
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_13;
 		L_13 = GameObject_AddComponent_TisButton_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098_m60FA17F75591FF93A15D1D1FE5969B8CB9E5FAAC(L_12, GameObject_AddComponent_TisButton_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098_m60FA17F75591FF93A15D1D1FE5969B8CB9E5FAAC_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:903>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:932>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_14 = L_13;
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_15 = V_0;
 		NullCheck(L_15);
@@ -25406,7 +25777,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE
 		L_16 = GameObject_GetComponent_TisImage_tBC1D03F63BF71132E9A5E472B8742F172A011E7E_mA59EA7D5F9133B2593F4AB70B099928BA955EE7D(L_15, GameObject_GetComponent_TisImage_tBC1D03F63BF71132E9A5E472B8742F172A011E7E_mA59EA7D5F9133B2593F4AB70B099928BA955EE7D_RuntimeMethod_var);
 		NullCheck(L_14);
 		Selectable_set_targetGraphic_m23DB0DF4E5F2DABD50C662C708B4555162171FB9(L_14, L_16, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:904>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:933>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_17 = L_14;
 		NullCheck(L_17);
 		ButtonClickedEvent_t8EA72E90B3BD1392FB3B3EF167D5121C23569E4C* L_18;
@@ -25414,7 +25785,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE
 		UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7* L_19 = ___4_onClick;
 		NullCheck(L_18);
 		UnityEvent_AddListener_m8AA4287C16628486B41DA41CA5E7A856A706D302(L_18, L_19, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:905>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:934>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_20 = V_0;
 		NullCheck(L_20);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_21;
@@ -25424,11 +25795,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE
 		L_23 = Color_get_white_m068F5AF879B0FCA584E3693F762EA41BB65532C6_inline(NULL);
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_24;
 		L_24 = EditorLandscapeHUD_CreateLabel_m3AD02E399CEC895ECEF2F0578D76F671651C3CF0(__this, _stringLiteral21C54BF860BF41F6CB5FA90618AD96345DB385CD, L_21, L_22, (12.5f), 1, L_23, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:906>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:935>
 		return L_17;
 	}
 }
-// Method Definition Index: 106077
+// Method Definition Index: 104108
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* EditorLandscapeHUD_CreateLabel_m3AD02E399CEC895ECEF2F0578D76F671651C3CF0 (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, String_t* ___0_name, Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* ___1_parent, String_t* ___2_text, float ___3_fontSize, int32_t ___4_style, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___5_color, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -25442,7 +25813,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEA
 	}
 	TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* V_0 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:911>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:940>
 		String_t* L_0 = ___0_name;
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_1 = ___1_parent;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_2;
@@ -25457,28 +25828,28 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEA
 		il2cpp_codegen_runtime_class_init_inline(EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A_il2cpp_TypeInfo_var);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_6;
 		L_6 = EditorLandscapeHUD_CreateRect_m2958E20D50F56F8E6C721E76CE0D9DAB014A4F9D(L_0, L_1, L_2, L_3, L_4, L_5, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:912>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:941>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_7 = L_6;
 		NullCheck(L_7);
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_8;
 		L_8 = GameObject_GetComponent_TisRectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5_m1592DCB5AA07291F73A76006F0913A64DFB8A9C4(L_7, GameObject_GetComponent_TisRectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5_m1592DCB5AA07291F73A76006F0913A64DFB8A9C4_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:913>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:942>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_9 = L_8;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_10;
 		L_10 = Vector2_get_zero_m32506C40EC2EE7D5D4410BF40D3EE683A3D5F32C_inline(NULL);
 		NullCheck(L_9);
 		RectTransform_set_offsetMin_m07F38B4105C7CA9CC9FBDC9ED0DB008602880AB9(L_9, L_10, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:914>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:943>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_11;
 		L_11 = Vector2_get_zero_m32506C40EC2EE7D5D4410BF40D3EE683A3D5F32C_inline(NULL);
 		NullCheck(L_9);
 		RectTransform_set_offsetMax_m5514D09D86516F2C0E25FA6D11A3A4274D3D002D(L_9, L_11, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:915>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:944>
 		NullCheck(L_7);
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_12;
 		L_12 = GameObject_AddComponent_TisTextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957_m15E50057DA76710B136ADF4E7CA55A463D9DA3EB(L_7, GameObject_AddComponent_TisTextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957_m15E50057DA76710B136ADF4E7CA55A463D9DA3EB_RuntimeMethod_var);
 		V_0 = L_12;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:916>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:945>
 		TMP_FontAsset_t923BF2F78D7C5AC36376E168A1193B7CB4855160* L_13 = __this->___defaultTmpFont;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_14;
@@ -25489,7 +25860,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEA
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:916>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:945>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_15 = V_0;
 		TMP_FontAsset_t923BF2F78D7C5AC36376E168A1193B7CB4855160* L_16 = __this->___defaultTmpFont;
 		NullCheck(L_15);
@@ -25498,40 +25869,40 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEA
 
 IL_0060:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:917>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:946>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_17 = V_0;
 		String_t* L_18 = ___2_text;
 		NullCheck(L_17);
 		VirtualActionInvoker1< String_t* >::Invoke(66, L_17, L_18);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:918>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:947>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_19 = V_0;
 		float L_20 = ___3_fontSize;
 		NullCheck(L_19);
 		TMP_Text_set_fontSize_m1C3A3BA2BC88E5E1D89375FD35A0AA91E75D3AAD(L_19, L_20, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:919>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:948>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_21 = V_0;
 		int32_t L_22 = ___4_style;
 		NullCheck(L_21);
 		TMP_Text_set_fontStyle_m61931944B2E922D50087312D80F8685A2F29EBF8(L_21, L_22, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:920>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:949>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_23 = V_0;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_24 = ___5_color;
 		NullCheck(L_23);
 		VirtualActionInvoker1< Color_tD001788D726C3A7F1379BEED0260B9591F440C1F >::Invoke(23, L_23, L_24);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:921>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:950>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_25 = V_0;
 		NullCheck(L_25);
 		TMP_Text_set_alignment_mE5216A28797987CC19927ED3CB8DFAC438C6B95A(L_25, ((int32_t)514), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:922>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:951>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_26 = V_0;
 		NullCheck(L_26);
 		VirtualActionInvoker1< bool >::Invoke(25, L_26, (bool)0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:923>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:952>
 		TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* L_27 = V_0;
 		return L_27;
 	}
 }
-// Method Definition Index: 106078
+// Method Definition Index: 104109
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* EditorLandscapeHUD_CreateCircleSprite_mE81C189C0DAA91E285A54CEC08F6A9DE16AF0E2B (int32_t ___0_size, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -25550,42 +25921,42 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CA
 	float V_6 = 0.0f;
 	float V_7 = 0.0f;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:928>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:957>
 		int32_t L_0 = ___0_size;
 		int32_t L_1 = ___0_size;
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_2 = (Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4*)il2cpp_codegen_object_new(Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4_il2cpp_TypeInfo_var);
 		Texture2D__ctor_mECF60A9EC0638EC353C02C8E99B6B465D23BE917(L_2, L_0, L_1, 4, (bool)0, NULL);
 		V_0 = L_2;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:929>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:958>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_3 = V_0;
 		NullCheck(L_3);
 		Texture_set_filterMode_mE423E58C0C16D059EA62BA87AD70F44AEA50CCC9(L_3, 1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:930>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:959>
 		int32_t L_4 = ___0_size;
 		int32_t L_5 = ___0_size;
 		ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389* L_6 = (ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389*)(ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389*)SZArrayNew(ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389_il2cpp_TypeInfo_var, (uint32_t)((int32_t)il2cpp_codegen_multiply(L_4, L_5)));
 		V_1 = L_6;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:931>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:960>
 		int32_t L_7 = ___0_size;
 		V_2 = ((float)il2cpp_codegen_multiply(((float)((int32_t)il2cpp_codegen_subtract(L_7, 1))), (0.5f)));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:932>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:961>
 		int32_t L_8 = ___0_size;
 		V_3 = ((float)il2cpp_codegen_subtract(((float)il2cpp_codegen_multiply(((float)L_8), (0.5f))), (1.5f)));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:933>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:962>
 		V_4 = 0;
 		goto IL_009c;
 	}
 
 IL_0039:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:934>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:963>
 		V_5 = 0;
 		goto IL_0091;
 	}
 
 IL_003e:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:936>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:965>
 		int32_t L_9 = V_5;
 		int32_t L_10 = V_4;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_11;
@@ -25599,13 +25970,13 @@ IL_003e:
 		float L_15;
 		L_15 = Vector2_Distance_mBACBB1609E1894D68F882D86A93519E311810C89_inline(L_11, L_14, NULL);
 		V_6 = L_15;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:937>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:966>
 		float L_16 = V_3;
 		float L_17 = V_6;
 		float L_18;
 		L_18 = Mathf_Clamp01_mA7E048DBDA832D399A581BE4D6DED9FA44CE0F14_inline(((float)il2cpp_codegen_add(((float)il2cpp_codegen_subtract(L_16, L_17)), (0.5f))), NULL);
 		V_7 = L_18;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:938>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:967>
 		ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389* L_19 = V_1;
 		int32_t L_20 = V_4;
 		int32_t L_21 = ___0_size;
@@ -25616,14 +25987,14 @@ IL_003e:
 		Color__ctor_m3786F0D6E510D9CFA544523A955870BD2A514C8C_inline((&L_24), (1.0f), (1.0f), (1.0f), L_23, NULL);
 		NullCheck(L_19);
 		(L_19)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)il2cpp_codegen_add(((int32_t)il2cpp_codegen_multiply(L_20, L_21)), L_22))), (Color_tD001788D726C3A7F1379BEED0260B9591F440C1F)L_24);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:934>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:963>
 		int32_t L_25 = V_5;
 		V_5 = ((int32_t)il2cpp_codegen_add(L_25, 1));
 	}
 
 IL_0091:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:934>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:963>
 		int32_t L_26 = V_5;
 		int32_t L_27 = ___0_size;
 		if ((((int32_t)L_26) < ((int32_t)L_27)))
@@ -25632,14 +26003,14 @@ IL_0091:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:933>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:962>
 		int32_t L_28 = V_4;
 		V_4 = ((int32_t)il2cpp_codegen_add(L_28, 1));
 	}
 
 IL_009c:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:933>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:962>
 		int32_t L_29 = V_4;
 		int32_t L_30 = ___0_size;
 		if ((((int32_t)L_29) < ((int32_t)L_30)))
@@ -25648,16 +26019,16 @@ IL_009c:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:940>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:969>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_31 = V_0;
 		ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389* L_32 = V_1;
 		NullCheck(L_31);
 		Texture2D_SetPixels_mAE0CDFA15FA96F840D7FFADC31405D8AF20D9073(L_31, L_32, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:941>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:970>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_33 = V_0;
 		NullCheck(L_33);
 		Texture2D_Apply_mA014182C9EE0BBF6EEE3B286854F29E50EB972DC(L_33, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:942>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:971>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_34 = V_0;
 		int32_t L_35 = ___0_size;
 		int32_t L_36 = ___0_size;
@@ -25672,7 +26043,7 @@ IL_009c:
 		return L_39;
 	}
 }
-// Method Definition Index: 106079
+// Method Definition Index: 104110
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* EditorLandscapeHUD_CreateRingSprite_m1AAD0785A61AB1F87BBE3465525C2002BED6E458 (int32_t ___0_size, float ___1_thickness, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -25698,46 +26069,46 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CA
 	float G_B5_0 = 0.0f;
 	float G_B5_1 = 0.0f;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:947>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:976>
 		int32_t L_0 = ___0_size;
 		int32_t L_1 = ___0_size;
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_2 = (Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4*)il2cpp_codegen_object_new(Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4_il2cpp_TypeInfo_var);
 		Texture2D__ctor_mECF60A9EC0638EC353C02C8E99B6B465D23BE917(L_2, L_0, L_1, 4, (bool)0, NULL);
 		V_0 = L_2;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:948>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:977>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_3 = V_0;
 		NullCheck(L_3);
 		Texture_set_filterMode_mE423E58C0C16D059EA62BA87AD70F44AEA50CCC9(L_3, 1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:949>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:978>
 		int32_t L_4 = ___0_size;
 		int32_t L_5 = ___0_size;
 		ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389* L_6 = (ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389*)(ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389*)SZArrayNew(ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389_il2cpp_TypeInfo_var, (uint32_t)((int32_t)il2cpp_codegen_multiply(L_4, L_5)));
 		V_1 = L_6;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:950>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:979>
 		int32_t L_7 = ___0_size;
 		V_2 = ((float)il2cpp_codegen_multiply(((float)((int32_t)il2cpp_codegen_subtract(L_7, 1))), (0.5f)));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:951>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:980>
 		int32_t L_8 = ___0_size;
 		V_3 = ((float)il2cpp_codegen_subtract(((float)il2cpp_codegen_multiply(((float)L_8), (0.5f))), (2.0f)));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:952>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:981>
 		float L_9 = V_3;
 		float L_10 = ___1_thickness;
 		V_4 = ((float)il2cpp_codegen_subtract(L_9, L_10));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:953>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:982>
 		V_5 = 0;
 		goto IL_00da;
 	}
 
 IL_0041:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:954>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:983>
 		V_6 = 0;
 		goto IL_00cc;
 	}
 
 IL_0049:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:956>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:985>
 		int32_t L_11 = V_6;
 		int32_t L_12 = V_5;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_13;
@@ -25751,18 +26122,18 @@ IL_0049:
 		float L_17;
 		L_17 = Vector2_Distance_mBACBB1609E1894D68F882D86A93519E311810C89_inline(L_13, L_16, NULL);
 		V_7 = L_17;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:957>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:986>
 		float L_18 = V_3;
 		float L_19 = V_7;
 		float L_20;
 		L_20 = Mathf_Clamp01_mA7E048DBDA832D399A581BE4D6DED9FA44CE0F14_inline(((float)il2cpp_codegen_add(((float)il2cpp_codegen_subtract(L_18, L_19)), (0.600000024f))), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:958>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:987>
 		float L_21 = V_7;
 		float L_22 = V_4;
 		float L_23;
 		L_23 = Mathf_Clamp01_mA7E048DBDA832D399A581BE4D6DED9FA44CE0F14_inline(((float)il2cpp_codegen_add(((float)il2cpp_codegen_subtract(L_21, L_22)), (0.600000024f))), NULL);
 		V_8 = L_23;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:959>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:988>
 		float L_24 = V_7;
 		float L_25 = V_4;
 		if ((((float)L_24) < ((float)L_25)))
@@ -25787,14 +26158,14 @@ IL_0090:
 IL_0095:
 	{
 		V_9 = G_B5_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:960>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:989>
 		float L_26 = V_8;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:961>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:990>
 		float L_27 = V_9;
 		float L_28;
 		L_28 = Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline(((float)il2cpp_codegen_multiply(G_B5_1, L_26)), L_27, NULL);
 		V_10 = L_28;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:962>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:991>
 		ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389* L_29 = V_1;
 		int32_t L_30 = V_5;
 		int32_t L_31 = ___0_size;
@@ -25805,14 +26176,14 @@ IL_0095:
 		Color__ctor_m3786F0D6E510D9CFA544523A955870BD2A514C8C_inline((&L_34), (1.0f), (1.0f), (1.0f), L_33, NULL);
 		NullCheck(L_29);
 		(L_29)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)il2cpp_codegen_add(((int32_t)il2cpp_codegen_multiply(L_30, L_31)), L_32))), (Color_tD001788D726C3A7F1379BEED0260B9591F440C1F)L_34);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:954>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:983>
 		int32_t L_35 = V_6;
 		V_6 = ((int32_t)il2cpp_codegen_add(L_35, 1));
 	}
 
 IL_00cc:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:954>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:983>
 		int32_t L_36 = V_6;
 		int32_t L_37 = ___0_size;
 		if ((((int32_t)L_36) < ((int32_t)L_37)))
@@ -25821,14 +26192,14 @@ IL_00cc:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:953>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:982>
 		int32_t L_38 = V_5;
 		V_5 = ((int32_t)il2cpp_codegen_add(L_38, 1));
 	}
 
 IL_00da:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:953>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:982>
 		int32_t L_39 = V_5;
 		int32_t L_40 = ___0_size;
 		if ((((int32_t)L_39) < ((int32_t)L_40)))
@@ -25837,16 +26208,16 @@ IL_00da:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:964>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:993>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_41 = V_0;
 		ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389* L_42 = V_1;
 		NullCheck(L_41);
 		Texture2D_SetPixels_mAE0CDFA15FA96F840D7FFADC31405D8AF20D9073(L_41, L_42, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:965>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:994>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_43 = V_0;
 		NullCheck(L_43);
 		Texture2D_Apply_mA014182C9EE0BBF6EEE3B286854F29E50EB972DC(L_43, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:966>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:995>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_44 = V_0;
 		int32_t L_45 = ___0_size;
 		int32_t L_46 = ___0_size;
@@ -25861,7 +26232,7 @@ IL_00da:
 		return L_49;
 	}
 }
-// Method Definition Index: 106080
+// Method Definition Index: 104111
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* EditorLandscapeHUD_CreateRoundedRectSprite_m4BB813A82182E8883961DB6BFB81CF6703DEFBCF (int32_t ___0_size, int32_t ___1_radius, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -25881,42 +26252,42 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CA
 	float V_7 = 0.0f;
 	float V_8 = 0.0f;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:971>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:1000>
 		int32_t L_0 = ___0_size;
 		int32_t L_1 = ___0_size;
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_2 = (Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4*)il2cpp_codegen_object_new(Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4_il2cpp_TypeInfo_var);
 		Texture2D__ctor_mECF60A9EC0638EC353C02C8E99B6B465D23BE917(L_2, L_0, L_1, 4, (bool)0, NULL);
 		V_0 = L_2;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:972>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:1001>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_3 = V_0;
 		NullCheck(L_3);
 		Texture_set_filterMode_mE423E58C0C16D059EA62BA87AD70F44AEA50CCC9(L_3, 1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:973>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:1002>
 		int32_t L_4 = ___0_size;
 		int32_t L_5 = ___0_size;
 		ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389* L_6 = (ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389*)(ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389*)SZArrayNew(ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389_il2cpp_TypeInfo_var, (uint32_t)((int32_t)il2cpp_codegen_multiply(L_4, L_5)));
 		V_1 = L_6;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:974>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:1003>
 		int32_t L_7 = ___1_radius;
 		int32_t L_8 = ___0_size;
 		float L_9;
 		L_9 = Mathf_Min_m747CA71A9483CDB394B13BD0AD048EE17E48FFE4_inline(((float)L_7), ((float)il2cpp_codegen_subtract(((float)il2cpp_codegen_multiply(((float)L_8), (0.5f))), (1.0f))), NULL);
 		V_2 = L_9;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:975>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:1004>
 		V_4 = 0;
 		goto IL_00ee;
 	}
 
 IL_0038:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:976>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:1005>
 		V_5 = 0;
 		goto IL_00e0;
 	}
 
 IL_0040:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:978>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:1007>
 		int32_t L_10 = V_5;
 		int32_t L_11 = ___0_size;
 		float L_12;
@@ -25926,7 +26297,7 @@ IL_0040:
 		float L_15;
 		L_15 = Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline((0.0f), ((float)il2cpp_codegen_subtract(L_12, ((float)il2cpp_codegen_subtract(((float)il2cpp_codegen_multiply(((float)((int32_t)il2cpp_codegen_subtract(L_13, 1))), (0.5f))), L_14)))), NULL);
 		V_6 = L_15;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:979>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:1008>
 		int32_t L_16 = V_4;
 		int32_t L_17 = ___0_size;
 		float L_18;
@@ -25936,7 +26307,7 @@ IL_0040:
 		float L_21;
 		L_21 = Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline((0.0f), ((float)il2cpp_codegen_subtract(L_18, ((float)il2cpp_codegen_subtract(((float)il2cpp_codegen_multiply(((float)((int32_t)il2cpp_codegen_subtract(L_19, 1))), (0.5f))), L_20)))), NULL);
 		V_7 = L_21;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:980>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:1009>
 		float L_22 = V_2;
 		float L_23 = V_6;
 		float L_24 = V_6;
@@ -25947,7 +26318,7 @@ IL_0040:
 		float L_28;
 		L_28 = Mathf_Clamp01_mA7E048DBDA832D399A581BE4D6DED9FA44CE0F14_inline(((float)il2cpp_codegen_add(((float)il2cpp_codegen_subtract(L_22, L_27)), (0.5f))), NULL);
 		V_8 = L_28;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:981>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:1010>
 		ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389* L_29 = V_1;
 		int32_t L_30 = V_4;
 		int32_t L_31 = ___0_size;
@@ -25958,14 +26329,14 @@ IL_0040:
 		Color__ctor_m3786F0D6E510D9CFA544523A955870BD2A514C8C_inline((&L_34), (1.0f), (1.0f), (1.0f), L_33, NULL);
 		NullCheck(L_29);
 		(L_29)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)il2cpp_codegen_add(((int32_t)il2cpp_codegen_multiply(L_30, L_31)), L_32))), (Color_tD001788D726C3A7F1379BEED0260B9591F440C1F)L_34);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:976>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:1005>
 		int32_t L_35 = V_5;
 		V_5 = ((int32_t)il2cpp_codegen_add(L_35, 1));
 	}
 
 IL_00e0:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:976>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:1005>
 		int32_t L_36 = V_5;
 		int32_t L_37 = ___0_size;
 		if ((((int32_t)L_36) < ((int32_t)L_37)))
@@ -25974,14 +26345,14 @@ IL_00e0:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:975>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:1004>
 		int32_t L_38 = V_4;
 		V_4 = ((int32_t)il2cpp_codegen_add(L_38, 1));
 	}
 
 IL_00ee:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:975>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:1004>
 		int32_t L_39 = V_4;
 		int32_t L_40 = ___0_size;
 		if ((((int32_t)L_39) < ((int32_t)L_40)))
@@ -25990,22 +26361,22 @@ IL_00ee:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:983>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:1012>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_41 = V_0;
 		ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389* L_42 = V_1;
 		NullCheck(L_41);
 		Texture2D_SetPixels_mAE0CDFA15FA96F840D7FFADC31405D8AF20D9073(L_41, L_42, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:984>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:1013>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_43 = V_0;
 		NullCheck(L_43);
 		Texture2D_Apply_mA014182C9EE0BBF6EEE3B286854F29E50EB972DC(L_43, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:985>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:1014>
 		int32_t L_44 = ___1_radius;
 		int32_t L_45 = ___0_size;
 		int32_t L_46;
 		L_46 = Mathf_Min_m888083F74FF5655778F0403BB5E9608BEFDEA8CB_inline(((int32_t)il2cpp_codegen_add(L_44, 2)), ((int32_t)il2cpp_codegen_subtract(((int32_t)(L_45/2)), 1)), NULL);
 		V_3 = L_46;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:986>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/EditorLandscapeHUD.cs:1015>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_47 = V_0;
 		int32_t L_48 = ___0_size;
 		int32_t L_49 = ___0_size;
@@ -26027,7 +26398,7 @@ IL_00ee:
 		return L_57;
 	}
 }
-// Method Definition Index: 106081
+// Method Definition Index: 104112
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD__ctor_m81A59578C35D30918F447EDACDC5FCDC3781152E (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -26061,7 +26432,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD__ctor_m81A59578C35D30
 		return;
 	}
 }
-// Method Definition Index: 106082
+// Method Definition Index: 104113
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD__cctor_m1F3251C683082F5E6FCB6FB21F6C6E6AA31733B9 (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -26104,7 +26475,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD__cctor_m1F3251C683082
 		return;
 	}
 }
-// Method Definition Index: 106083
+// Method Definition Index: 104114
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_U3CBuildTopBarU3Eb__84_0_m2E1F124F321A2B8E189D566D10AEB1B365866062 (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -26137,7 +26508,7 @@ IL_0019:
 		return;
 	}
 }
-// Method Definition Index: 106084
+// Method Definition Index: 104115
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_U3CBuildTopBarU3Eb__84_1_mFFF369C5DF6275FF1E476B4771737574F49D77F5 (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -26172,7 +26543,7 @@ IL_0020:
 		return;
 	}
 }
-// Method Definition Index: 106085
+// Method Definition Index: 104116
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_U3CBuildTopBarU3Eb__84_2_m4D985E93C6ECC3A432598805F4E8934D54563E50 (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -26191,7 +26562,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_U3CBuildTopBarU3Eb__8
 		return;
 	}
 }
-// Method Definition Index: 106086
+// Method Definition Index: 104117
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EditorLandscapeHUD_U3CBuildFloatingTrayU3Eb__87_0_m8D215A3BAD1F1860F6AD4B4B92157034D9676D2E (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, const RuntimeMethod* method) 
 {
 	{
@@ -26223,7 +26594,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Color__ctor_m3786F0D6E510D9C
 		return;
 	}
 }
-// Method Definition Index: 105924
+// Method Definition Index: 103955
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void ArtworkDialog_set_Instance_m9171CDCD5EA85339DAC4E68F883688DA1522516B_inline (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* ___0_value, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -26241,7 +26612,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void ArtworkDialog_set_Instance_m
 		return;
 	}
 }
-// Method Definition Index: 105926
+// Method Definition Index: 103957
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void ArtworkDialog_set_IsOpen_mFBDB70F5A25AD222B97C6F9B5A7472D845F46D54_inline (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, bool ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -26251,7 +26622,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void ArtworkDialog_set_IsOpen_mFB
 		return;
 	}
 }
-// Method Definition Index: 91308
+// Method Definition Index: 91307
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR String_t* TMP_InputField_get_text_mA4ACBF52435893D9DFD822A492454301740B3C6A_inline (TMP_InputField_t3488E0EE8C3DF56C6A328EC95D1BEEA2DF4A7D5F* __this, const RuntimeMethod* method) 
 {
 	{
@@ -26333,7 +26704,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR int32_t String_get_Length_m42625D
 		return L_0;
 	}
 }
-// Method Definition Index: 64372
+// Method Definition Index: 64371
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 Vector2_op_Implicit_mE8EBEE9291F11BB02F062D6E000F4798968CBD96_inline (Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___0_v, const RuntimeMethod* method) 
 {
 	Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 V_0;
@@ -26351,7 +26722,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2D
 		return L_4;
 	}
 }
-// Method Definition Index: 64338
+// Method Definition Index: 64337
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Vector2__ctor_m9525B79969AFFE3254B303A40997A56DEEB6F548_inline (Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7* __this, float ___0_x, float ___1_y, const RuntimeMethod* method) 
 {
 	{
@@ -26399,7 +26770,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Quaternion_tDA59F214EF07D7700B26E
 		return L_0;
 	}
 }
-// Method Definition Index: 103967
+// Method Definition Index: 104884
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR ButtonClickedEvent_t8EA72E90B3BD1392FB3B3EF167D5121C23569E4C* Button_get_onClick_m701712A7F7F000CC80D517C4510697E15722C35C_inline (Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* __this, const RuntimeMethod* method) 
 {
 	{
@@ -26599,7 +26970,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Rect__ctor_m18C3033D135097BE
 		return;
 	}
 }
-// Method Definition Index: 64431
+// Method Definition Index: 64430
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Vector4__ctor_m96B2CD8B862B271F513AF0BDC2EABD58E4DBC813_inline (Vector4_t58B63D32F48C0DBF50DE2C60794C4676C80EDBE3* __this, float ___0_x, float ___1_y, float ___2_z, float ___3_w, const RuntimeMethod* method) 
 {
 	{
@@ -26619,7 +26990,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Vector4__ctor_m96B2CD8B862B2
 		return;
 	}
 }
-// Method Definition Index: 64363
+// Method Definition Index: 64362
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 Vector2_op_Subtraction_m44475FCDAD2DA2F98D78A6625EC2DCDFE8803837_inline (Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_a, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___1_b, const RuntimeMethod* method) 
 {
 	Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 V_0;
@@ -26641,7 +27012,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2D
 		return L_8;
 	}
 }
-// Method Definition Index: 64352
+// Method Definition Index: 64351
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Vector2_Dot_mC1E68FDB4FB462A279A303C043B8FD0AC11C8458_inline (Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_lhs, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___1_rhs, const RuntimeMethod* method) 
 {
 	{
@@ -26657,7 +27028,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Vector2_Dot_mC1E68FDB4FB462
 		return ((float)il2cpp_codegen_add(((float)il2cpp_codegen_multiply(L_1, L_3)), ((float)il2cpp_codegen_multiply(L_5, L_7))));
 	}
 }
-// Method Definition Index: 64367
+// Method Definition Index: 64366
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 Vector2_op_Multiply_m2D984B613020089BF5165BA4CA10988E2DC771FE_inline (Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_a, float ___1_d, const RuntimeMethod* method) 
 {
 	Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 V_0;
@@ -26677,7 +27048,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2D
 		return L_6;
 	}
 }
-// Method Definition Index: 64354
+// Method Definition Index: 64353
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Vector2_get_magnitude_m5C59B4056420AEFDB291AD0914A3F675330A75CE_inline (Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -26698,7 +27069,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Vector2_get_magnitude_m5C59
 		return ((float)L_4);
 	}
 }
-// Method Definition Index: 105030
+// Method Definition Index: 105947
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR ColorBlock_tDD7C62E7AFE442652FC98F8D058CE8AE6BFD7C11 Selectable_get_colors_mB53E365D02351D4B64084295C4B2A7AF2DEC4750_inline (Selectable_t3251808068A17B8E92FB33590A4C2FA66D456712* __this, const RuntimeMethod* method) 
 {
 	{
@@ -26718,7 +27089,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED02
 		return L_0;
 	}
 }
-// Method Definition Index: 104008
+// Method Definition Index: 104925
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void ColorBlock_set_normalColor_m3EBF594F6FA2C6494ACA9FCB9B458807D85B96F8_inline (ColorBlock_tDD7C62E7AFE442652FC98F8D058CE8AE6BFD7C11* __this, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -26729,7 +27100,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void ColorBlock_set_normalColor_m
 		return;
 	}
 }
-// Method Definition Index: 104010
+// Method Definition Index: 104927
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void ColorBlock_set_highlightedColor_m04E97DF2CCE7CAC47120D8F486E18BF62F16FF86_inline (ColorBlock_tDD7C62E7AFE442652FC98F8D058CE8AE6BFD7C11* __this, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -26740,7 +27111,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void ColorBlock_set_highlightedCo
 		return;
 	}
 }
-// Method Definition Index: 104012
+// Method Definition Index: 104929
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void ColorBlock_set_pressedColor_m644C938090857AB07C57B25FE53F6DC2BB0DD5A8_inline (ColorBlock_tDD7C62E7AFE442652FC98F8D058CE8AE6BFD7C11* __this, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -26751,7 +27122,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void ColorBlock_set_pressedColor_
 		return;
 	}
 }
-// Method Definition Index: 104014
+// Method Definition Index: 104931
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void ColorBlock_set_selectedColor_m76FEFB1148798B7A356C974CDEA3BA2E2E3C1D21_inline (ColorBlock_tDD7C62E7AFE442652FC98F8D058CE8AE6BFD7C11* __this, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -26762,7 +27133,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void ColorBlock_set_selectedColor
 		return;
 	}
 }
-// Method Definition Index: 104016
+// Method Definition Index: 104933
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void ColorBlock_set_disabledColor_m4D10D1F8525CCC7E8E200E3994AFB28ADABB1D8E_inline (ColorBlock_tDD7C62E7AFE442652FC98F8D058CE8AE6BFD7C11* __this, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -26773,7 +27144,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void ColorBlock_set_disabledColor
 		return;
 	}
 }
-// Method Definition Index: 104020
+// Method Definition Index: 104937
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void ColorBlock_set_fadeDuration_m8519A304808384CE873377EC104969A6B9FBB6C5_inline (ColorBlock_tDD7C62E7AFE442652FC98F8D058CE8AE6BFD7C11* __this, float ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -26784,7 +27155,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void ColorBlock_set_fadeDuration_
 		return;
 	}
 }
-// Method Definition Index: 64374
+// Method Definition Index: 64373
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 Vector2_get_zero_m32506C40EC2EE7D5D4410BF40D3EE683A3D5F32C_inline (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -26799,7 +27170,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2D
 		return L_0;
 	}
 }
-// Method Definition Index: 64375
+// Method Definition Index: 64374
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 Vector2_get_one_m9097EB8DC23C26118A591AF16702796C3EF51DFB_inline (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -26814,7 +27185,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2D
 		return L_0;
 	}
 }
-// Method Definition Index: 91345
+// Method Definition Index: 91344
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR OnChangeEvent_tDBB13012ABF81899E4DFDD82258EB7E9BB7A9F1D* TMP_InputField_get_onValueChanged_m407B5F5BFD1F4B04032F6B90B06F5072F5993407_inline (TMP_InputField_t3488E0EE8C3DF56C6A328EC95D1BEEA2DF4A7D5F* __this, const RuntimeMethod* method) 
 {
 	{
@@ -26823,7 +27194,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR OnChangeEvent_tDBB13012ABF81899E4
 		return L_0;
 	}
 }
-// Method Definition Index: 91337
+// Method Definition Index: 91336
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR SelectionEvent_t8FC75B869F70C9F0BF13390AD0237AD310511119* TMP_InputField_get_onSelect_m6762226148A4B3265EE5FD70ED894BBE8DE86AF0_inline (TMP_InputField_t3488E0EE8C3DF56C6A328EC95D1BEEA2DF4A7D5F* __this, const RuntimeMethod* method) 
 {
 	{
@@ -26832,7 +27203,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR SelectionEvent_t8FC75B869F70C9F0B
 		return L_0;
 	}
 }
-// Method Definition Index: 91339
+// Method Definition Index: 91338
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR SelectionEvent_t8FC75B869F70C9F0BF13390AD0237AD310511119* TMP_InputField_get_onDeselect_mC9429495032728AEE8FCB818D61EDFB5DC7F9B0A_inline (TMP_InputField_t3488E0EE8C3DF56C6A328EC95D1BEEA2DF4A7D5F* __this, const RuntimeMethod* method) 
 {
 	{
@@ -26841,7 +27212,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR SelectionEvent_t8FC75B869F70C9F0B
 		return L_0;
 	}
 }
-// Method Definition Index: 104881
+// Method Definition Index: 105798
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void ScrollRect_set_horizontal_m99C076AF2B2B596C87435E1465EF0B104281B150_inline (ScrollRect_t17D2F2939CA8953110180DF53164CFC3DC88D70E* __this, bool ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -26852,7 +27223,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void ScrollRect_set_horizontal_m9
 		return;
 	}
 }
-// Method Definition Index: 104883
+// Method Definition Index: 105800
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void ScrollRect_set_vertical_m972088E788E72690AAE139E7C0F8F634C325E7CE_inline (ScrollRect_t17D2F2939CA8953110180DF53164CFC3DC88D70E* __this, bool ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -26863,7 +27234,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void ScrollRect_set_vertical_m972
 		return;
 	}
 }
-// Method Definition Index: 104885
+// Method Definition Index: 105802
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void ScrollRect_set_movementType_m2A900C10E6C005FD6866EFF1DA2DF78AA957534A_inline (ScrollRect_t17D2F2939CA8953110180DF53164CFC3DC88D70E* __this, int32_t ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -26874,7 +27245,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void ScrollRect_set_movementType_
 		return;
 	}
 }
-// Method Definition Index: 104879
+// Method Definition Index: 105796
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void ScrollRect_set_content_m01BF6FE0205985CBD16C6D3BB4B6F345B3AF484E_inline (ScrollRect_t17D2F2939CA8953110180DF53164CFC3DC88D70E* __this, RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -26978,7 +27349,7 @@ IL_0064:
 		return L_24;
 	}
 }
-// Method Definition Index: 106383
+// Method Definition Index: 104428
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR String_t* NativeBridge_get_ApiBaseUrl_m7346D0B13735C8E6FCB7291FD76541049DA464CF_inline (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -26994,7 +27365,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR String_t* NativeBridge_get_ApiBas
 		return L_0;
 	}
 }
-// Method Definition Index: 106381
+// Method Definition Index: 104426
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR String_t* NativeBridge_get_AuthToken_m26025EE9CBBDDC68F3A319E407C56C552B5A6313_inline (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -27010,7 +27381,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR String_t* NativeBridge_get_AuthTo
 		return L_0;
 	}
 }
-// Method Definition Index: 106692
+// Method Definition Index: 104754
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF* RoomTemplate_get_Current_m070E1D2485998DACBEFA64129E68CD8B9DF10AC0_inline (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -27162,7 +27533,7 @@ IL_001d:
 		return L_9;
 	}
 }
-// Method Definition Index: 106001
+// Method Definition Index: 104032
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool CameraController_get_IsFirstPerson_m11561287E3EB26C09198371B1BDC4573C7BED060_inline (CameraController_tDC4FF0FA10418272A26E5E7539156F4F4A98E8C5* __this, const RuntimeMethod* method) 
 {
 	{
@@ -27171,7 +27542,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool CameraController_get_IsFirst
 		return L_0;
 	}
 }
-// Method Definition Index: 106770
+// Method Definition Index: 104832
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 VirtualJoystick_get_Value_mBB931E666E51283C0094E3121E223F2EA21B015C_inline (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -27186,7 +27557,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2D
 		return L_0;
 	}
 }
-// Method Definition Index: 64355
+// Method Definition Index: 64354
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Vector2_get_sqrMagnitude_mA16336720C14EEF8BA9B55AE33B98C9EE2082BDC_inline (Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7* __this, const RuntimeMethod* method) 
 {
 	{
@@ -27285,7 +27656,7 @@ IL_0030:
 		return L_10;
 	}
 }
-// Method Definition Index: 106203
+// Method Definition Index: 104239
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool GridPlacer_get_CameraLocked_m05F73CF4EEC833510DF9500412619B5E3E6192E3_inline (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -27300,7 +27671,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool GridPlacer_get_CameraLocked_
 		return L_0;
 	}
 }
-// Method Definition Index: 106199
+// Method Definition Index: 104235
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool GridPlacer_get_IsPlacing_mB258D15BC87179BCE523434A515367AEAAB7B3F5_inline (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -27315,7 +27686,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool GridPlacer_get_IsPlacing_mB2
 		return L_0;
 	}
 }
-// Method Definition Index: 106201
+// Method Definition Index: 104237
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool GridPlacer_get_IsDraggingGhost_m621D0DFC6856651BB83F69026B2E83BC0A2C5B03_inline (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -27330,7 +27701,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool GridPlacer_get_IsDraggingGho
 		return L_0;
 	}
 }
-// Method Definition Index: 64362
+// Method Definition Index: 64361
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 Vector2_op_Addition_m8136742CE6EE33BA4EB81C5F584678455917D2AE_inline (Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_a, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___1_b, const RuntimeMethod* method) 
 {
 	Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 V_0;
@@ -27352,7 +27723,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2D
 		return L_8;
 	}
 }
-// Method Definition Index: 64357
+// Method Definition Index: 64356
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Vector2_SignedAngle_mAE9940DA6BC6B2182BA95C299B2EC19967B7D438_inline (Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_from, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___1_to, const RuntimeMethod* method) 
 {
 	float V_0 = 0.0f;
@@ -27476,7 +27847,7 @@ IL_003b:
 		return (bool)G_B5_0;
 	}
 }
-// Method Definition Index: 64373
+// Method Definition Index: 64372
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 Vector2_op_Implicit_m6D9CABB2C791A192867D7A4559D132BE86DD3EB7_inline (Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_v, const RuntimeMethod* method) 
 {
 	Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 V_0;
@@ -27525,7 +27896,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D
 		return L_0;
 	}
 }
-// Method Definition Index: 106694
+// Method Definition Index: 104756
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float RoomTemplate_get_Radius_m78BDCE9E542DFF216DD83C4879DC5899276A066A_inline (RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF* __this, const RuntimeMethod* method) 
 {
 	{
@@ -27567,7 +27938,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D
 		return L_0;
 	}
 }
-// Method Definition Index: 106002
+// Method Definition Index: 104033
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void CameraController_set_IsFirstPerson_m7E1CC9D691BE6E957913CC4264E1591538C41568_inline (CameraController_tDC4FF0FA10418272A26E5E7539156F4F4A98E8C5* __this, bool ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -27755,7 +28126,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool Rect_op_Inequality_mB5D7316E
 		return (bool)((((int32_t)L_2) == ((int32_t)0))? 1 : 0);
 	}
 }
-// Method Definition Index: 105570
+// Method Definition Index: 106487
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 PointerEventData_get_position_m5BE71C28EB72EFB8435749E4E6E839213AEF458C_inline (PointerEventData_t9670F3C7D823CCB738A1604C72A1EB90292396FB* __this, const RuntimeMethod* method) 
 {
 	{
@@ -27764,7 +28135,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2D
 		return L_0;
 	}
 }
-// Method Definition Index: 105574
+// Method Definition Index: 106491
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 PointerEventData_get_pressPosition_m8A6788DA6BF81481E4EBCBA2ED1838F786EBAE63_inline (PointerEventData_t9670F3C7D823CCB738A1604C72A1EB90292396FB* __this, const RuntimeMethod* method) 
 {
 	{
@@ -27773,7 +28144,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2D
 		return L_0;
 	}
 }
-// Method Definition Index: 91865
+// Method Definition Index: 91864
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR TMP_FontAsset_t923BF2F78D7C5AC36376E168A1193B7CB4855160* TMP_Text_get_font_m1F5E907B9181A54212FBD8123242583C1CA4BE2A_inline (TMP_Text_tE8D677872D43AD4B2AAF0D6101692A17D0B251A9* __this, const RuntimeMethod* method) 
 {
 	{
@@ -27782,7 +28153,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR TMP_FontAsset_t923BF2F78D7C5AC363
 		return L_0;
 	}
 }
-// Method Definition Index: 104273
+// Method Definition Index: 105190
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* Image_get_sprite_mB2AA377708722E100574F6F75BC102513BB3BCB1_inline (Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* __this, const RuntimeMethod* method) 
 {
 	{
@@ -27791,7 +28162,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Sprite_tAFF74BC83CD68037494CB0B4F
 		return L_0;
 	}
 }
-// Method Definition Index: 104852
+// Method Definition Index: 105769
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Texture_t791CBB51219779964E0E8A2ED7C1AA5F92A4A700* RawImage_get_texture_m84CCFDF78F6886F73EBE5A7C78D6E9C3CA903813_inline (RawImage_tFF12F7DB574FBDC1863CF607C7A12A5D9F8D6179* __this, const RuntimeMethod* method) 
 {
 	{
@@ -27800,7 +28171,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Texture_t791CBB51219779964E0E8A2E
 		return L_0;
 	}
 }
-// Method Definition Index: 104565
+// Method Definition Index: 105482
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void CanvasScaler_set_uiScaleMode_m064C83FFA35E2AED4E9FA7D5EC1AD19630D8FC2A_inline (CanvasScaler_t3BC095205EAD308CF3EAC27136A73387AC32FC3B* __this, int32_t ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -27811,7 +28182,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void CanvasScaler_set_uiScaleMode
 		return;
 	}
 }
-// Method Definition Index: 104575
+// Method Definition Index: 105492
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void CanvasScaler_set_matchWidthOrHeight_m44635DC3E4424255C312814C325A48E37E6B6E30_inline (CanvasScaler_t3BC095205EAD308CF3EAC27136A73387AC32FC3B* __this, float ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -27822,7 +28193,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void CanvasScaler_set_matchWidthO
 		return;
 	}
 }
-// Method Definition Index: 106051
+// Method Definition Index: 104082
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void EditorLandscapeHUD_set_PublishBtnRect_mCA4A164E31DCE4E8DBD2D4FE86CB1B494A8C93C1_inline (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -27833,7 +28204,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void EditorLandscapeHUD_set_Publi
 		return;
 	}
 }
-// Method Definition Index: 106041
+// Method Definition Index: 104072
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void EditorLandscapeHUD_set_JoystickRect_m55CF0D05F4EB5EFB40014EA2F030161811348D5D_inline (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -27844,7 +28215,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void EditorLandscapeHUD_set_Joyst
 		return;
 	}
 }
-// Method Definition Index: 106040
+// Method Definition Index: 104071
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* EditorLandscapeHUD_get_JoystickRect_m02645489F5C391CFBC413E3079E4109CEA48F9C1_inline (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, const RuntimeMethod* method) 
 {
 	{
@@ -27853,7 +28224,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488
 		return L_0;
 	}
 }
-// Method Definition Index: 106043
+// Method Definition Index: 104074
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void EditorLandscapeHUD_set_PanelsBtnRect_mBD1018F71462E452F9038E11979E70110A6EC66B_inline (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -27864,7 +28235,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void EditorLandscapeHUD_set_Panel
 		return;
 	}
 }
-// Method Definition Index: 106045
+// Method Definition Index: 104076
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void EditorLandscapeHUD_set_ObjectsBtnRect_mD8E95FE0BDFD8154B84F01D0952821303B4E3517_inline (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -27875,7 +28246,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void EditorLandscapeHUD_set_Objec
 		return;
 	}
 }
-// Method Definition Index: 106047
+// Method Definition Index: 104078
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void EditorLandscapeHUD_set_ColorBtnRect_m030DF4F5D42B39F9B7664E627DD5A1F301917C0D_inline (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -27886,7 +28257,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void EditorLandscapeHUD_set_Color
 		return;
 	}
 }
-// Method Definition Index: 106049
+// Method Definition Index: 104080
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void EditorLandscapeHUD_set_CameraBtnRect_m2A04A677174FD3E91C1E7452BDF1F48E0A960E2F_inline (EditorLandscapeHUD_t6C66B572E6667E0A5AA845F1D24A56CE3E65CD1A* __this, RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -27897,7 +28268,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void EditorLandscapeHUD_set_Camer
 		return;
 	}
 }
-// Method Definition Index: 105923
+// Method Definition Index: 103954
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* ArtworkDialog_get_Instance_m756678F8601806CCAA20F00277C0011C1B966709_inline (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -27913,7 +28284,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR ArtworkDialog_t4EE32195227CA1DC39
 		return L_0;
 	}
 }
-// Method Definition Index: 105925
+// Method Definition Index: 103956
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool ArtworkDialog_get_IsOpen_m5683EC4345E3516E37EACFEE07A7CE1B47878DF3_inline (ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2* __this, const RuntimeMethod* method) 
 {
 	{
@@ -27922,7 +28293,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool ArtworkDialog_get_IsOpen_m56
 		return L_0;
 	}
 }
-// Method Definition Index: 106113
+// Method Definition Index: 104144
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool ExhibitionEditorUI_get_IsPublishing_m191C7E30317922DB3D300C75290DAA840A7A13FD_inline (ExhibitionEditorUI_t75646490BE9FFB48FEFA3F5CD9DA12837F27CE88* __this, const RuntimeMethod* method) 
 {
 	{
@@ -27931,16 +28302,16 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool ExhibitionEditorUI_get_IsPub
 		return L_0;
 	}
 }
-// Method Definition Index: 106213
+// Method Definition Index: 104251
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* GridPlacer_get_SelectedObject_mC6E40D326E1677C473F5C8998D169B2B0A1D85A1_inline (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:95>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:96>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_0 = __this->___selected;
 		return L_0;
 	}
 }
-// Method Definition Index: 64358
+// Method Definition Index: 64357
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Vector2_Distance_mBACBB1609E1894D68F882D86A93519E311810C89_inline (Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_a, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___1_b, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -28139,7 +28510,7 @@ IL_003c:
 		return;
 	}
 }
-// Method Definition Index: 64322
+// Method Definition Index: 64321
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Mathf_Repeat_m6F1560A163481BB311D685294E1B463C3E4EB3BA_inline (float ___0_t, float ___1_length, const RuntimeMethod* method) 
 {
 	float V_0 = 0.0f;
@@ -28165,7 +28536,7 @@ IL_001b:
 		return L_7;
 	}
 }
-// Method Definition Index: 64356
+// Method Definition Index: 64355
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Vector2_Angle_mB5E31E6EB5E445A53B8E777BD9647B02DCB49931_inline (Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7* ___0_from, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7* ___1_to, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -28446,7 +28817,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D
 		return L_0;
 	}
 }
-// Method Definition Index: 64319
+// Method Definition Index: 64318
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool Mathf_Approximately_m1DADD012A8FC82E11FB282501AE2EBBF9A77150B_inline (float ___0_a, float ___1_b, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -28538,7 +28909,7 @@ IL_003b:
 		return (bool)G_B5_0;
 	}
 }
-// Method Definition Index: 64353
+// Method Definition Index: 64352
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Vector2_Dot_mD510FC4765B9CF4F06E6AC6FEC0215F401EFD4FB_inline (Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7* ___0_lhs, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7* ___1_rhs, const RuntimeMethod* method) 
 {
 	{

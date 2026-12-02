@@ -49,6 +49,7 @@
 
     <!-- Home Strings -->
     <string name="home_coming_soon">Segera Hadir</string>
+    <string name="home_notifications_desc">Notifikasi</string>
     <string name="home_create_post">Buat Post</string>
     <string name="home_request_meeting">Minta Pertemuan</string>
     <string name="home_view_3d">Lihat Pameran 3D</string>
@@ -104,6 +105,12 @@
     <string name="settings_item_privacy_policy">Kebijakan privasi</string>
     <string name="settings_item_help">Bantuan</string>
     <string name="settings_item_logout">Keluar</string>
+    <string name="settings_switch_account">Ganti akun</string>
+    <string name="settings_add_account">Tambah akun</string>
+    <string name="account_switcher_title">Akun</string>
+    <string name="account_switcher_active">Aktif</string>
+    <string name="account_switcher_reauth">Perlu masuk ulang</string>
+    <string name="account_switcher_remove">Hapus</string>
 
     <!-- Settings Subpages -->
     <string name="settings_edit_profile_title">Edit profil</string>
@@ -165,16 +172,17 @@
     <string name="schedule_join_room">Masuk Ruang Privat</string>
     <string name="schedule_copy_link">Salin Link Undangan</string>
     <string name="schedule_link_copied">Link ruang privat disalin</string>
-    <string name="schedule_session_expired">Sesi berakhir (00:00)</string>
+    <string name="schedule_session_expired">Sesi berakhir</string>
     <string name="schedule_waiting_approval">Menunggu persetujuan</string>
     <string name="schedule_duration_minutes">%1$d menit</string>
-    <string name="schedule_private_voice_note">Ruang privat dengan voice chat eksklusif. Berlaku hingga pukul 00:00 di tanggal jadwal.</string>
+    <string name="schedule_estimated_duration">Estimasi durasi: %1$d menit</string>
+    <string name="schedule_private_voice_note">Ruang privat dengan voice chat eksklusif untuk penyelenggara dan tamu yang diundang.</string>
     <string name="schedule_reminder_banner">Ada sesi diskusi privat dalam 24 jam ke depan</string>
     <string name="schedule_history_desc">Riwayat jadwal</string>
     <string name="schedule_approve">Setujui</string>
     <string name="schedule_reject">Tolak</string>
     <string name="schedule_approved_detail_prefix">Dijadwalkan pada </string>
-    <string name="schedule_approved_detail_suffix">. Ruang diskusi privat dengan voice chat siap digunakan dan aktif hingga pukul 00:00.</string>
+    <string name="schedule_approved_detail_suffix">. Ruang diskusi privat dengan voice chat disediakan khusus untuk penyelenggara dan tamu yang diundang.</string>
     <string name="schedule_waiting_detail_prefix">Diajukan untuk </string>
     <string name="schedule_waiting_detail_suffix">. Menunggu pemilik pameran meninjau undangan Anda.</string>
     <string name="schedule_requested_for_prefix">Diminta untuk </string>
@@ -185,15 +193,17 @@
     <string name="schedule_action_approved_success">Undangan disetujui</string>
     <string name="schedule_action_rejected_success">Undangan ditolak</string>
     <string name="schedule_action_join_room_sim">Memasuki ruang privat...</string>
-    <string name="request_meeting_duration_label">Durasi Diskusi</string>
+    <string name="request_meeting_duration_label">Estimasi Durasi</string>
+    <string name="request_meeting_duration_hint">Digunakan sebagai perkiraan lama pertemuan untuk acuan jadwal.</string>
+    <string name="request_meeting_time_24h_hint">Waktu lokal 24 jam (00:00 – 23:59)</string>
     <string name="request_meeting_topic_label">Topik Diskusi</string>
     <string name="request_meeting_error_message_required">Tuliskan topik diskusi minimal 5 karakter</string>
     <string name="waiting_room_title">Ruang Privat</string>
     <string name="waiting_room_checking">Memeriksa akses ruangan…</string>
     <string name="waiting_room_knocking_title">Menunggu persetujuan pemilik pameran</string>
     <string name="waiting_room_knocking_subtitle">Pemilik pameran telah diberi tahu. Anda akan otomatis masuk setelah disetujui.</string>
-    <string name="waiting_room_expired_title">Tautan kadaluarsa</string>
-    <string name="waiting_room_expired_subtitle">Tautan ruang diskusi privat ini sudah berakhir pada pukul 00:00.</string>
+    <string name="waiting_room_expired_title">Sesi berakhir</string>
+    <string name="waiting_room_expired_subtitle">Sesi ruang diskusi privat ini sudah berakhir.</string>
     <string name="waiting_room_rejected_title">Akses ditolak</string>
     <string name="waiting_room_rejected_subtitle">Pemilik pameran menolak permintaan bergabung Anda.</string>
     <string name="waiting_room_back">Kembali</string>
@@ -202,7 +212,7 @@
     <string name="unity_schedule_participants_section">Peserta Diizinkan</string>
     <string name="unity_schedule_empty_waiting">Belum ada tamu yang menunggu</string>
     <string name="unity_schedule_host_only">Hanya pemilik pameran yang dapat mengelola akses ruang privat.</string>
-    <string name="schedule_window_hint_before">Ruangan terbuka 15 menit sebelum jadwal.</string>
+    <string name="schedule_window_hint_before">Ruangan dapat dimasuki menjelang jadwal pertemuan.</string>
     <string name="schedule_window_hint_active">Sesi aktif. Anda dapat masuk sekarang.</string>
     <string name="schedule_window_hint_after">Sesi pertemuan telah berakhir.</string>
     <string name="schedule_rejected_detail_prefix">Permintaan Anda yang dijadwalkan pada </string>
@@ -212,7 +222,16 @@
     <string name="schedule_reason_label">Alasan: </string>
     <string name="schedule_session_code_label">Kode sesi: </string>
     <string name="schedule_session_code_copied">Kode sesi berhasil disalin</string>
-    <string name="schedule_join_window_warning">Ruangan hanya dapat diakses 15 menit sebelum hingga 15 menit setelah jadwal.</string>
+    <string name="schedule_join_window_warning">Estimasi durasi pertemuan dimulai sesuai jadwal yang dipilih.</string>
+    <string name="notifications_title">Notifikasi</string>
+    <string name="notifications_mark_all_read">Tandai semua dibaca</string>
+    <string name="notifications_tab_all">Semua</string>
+    <string name="notifications_tab_unread">Belum Dibaca</string>
+    <string name="notifications_empty">Belum ada notifikasi</string>
+    <string name="notifications_empty_unread">Tidak ada notifikasi belum dibaca</string>
+    <string name="notifications_empty_hint">Pembaruan pengajuan dan pengingat sesi Ruang Privat akan muncul di sini.</string>
+    <string name="notifications_retry">Coba Lagi</string>
+    <string name="notifications_load_more">Muat lebih banyak</string>
     <string name="schedule_load_more">Muat lebih banyak</string>
     <string name="schedule_retry">Coba lagi</string>
     <string name="session_kicked_other_device">Sesi Anda berakhir karena akun login di perangkat lain.</string>

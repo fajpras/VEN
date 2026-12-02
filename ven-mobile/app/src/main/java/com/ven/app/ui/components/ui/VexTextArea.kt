@@ -57,7 +57,7 @@ fun VexTextArea(
     val shape = RoundedCornerShape(VexRadius.md)
 
     val borderModifier = when {
-        isError -> Modifier.border(1.dp, colors.danger, shape)
+        isError -> Modifier.border(if (isFocused) 2.dp else 1.5.dp, colors.danger, shape)
         isFocused -> Modifier.border(2.dp, colors.primary, shape)
         else -> Modifier.border(1.dp, colors.borderInput, shape)
     }
@@ -67,7 +67,7 @@ fun VexTextArea(
             Text(
                 text = label,
                 style = MaterialTheme.typography.titleSmall,
-                color = colors.text,
+                color = if (isError) colors.danger else colors.text,
                 modifier = Modifier.padding(bottom = VexSpace.s2),
             )
         }
@@ -79,7 +79,7 @@ fun VexTextArea(
             singleLine = false,
             keyboardOptions = keyboardOptions,
             keyboardActions = keyboardActions,
-            cursorBrush = SolidColor(colors.primary),
+            cursorBrush = SolidColor(if (isError) colors.danger else colors.primary),
             textStyle = MaterialTheme.typography.bodyLarge.copy(color = colors.text),
             modifier = Modifier
                 .fillMaxWidth()

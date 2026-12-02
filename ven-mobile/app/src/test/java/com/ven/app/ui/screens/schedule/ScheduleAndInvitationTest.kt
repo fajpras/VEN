@@ -1,6 +1,5 @@
 package com.ven.app.ui.screens.schedule
 
-import com.ven.app.data.api.models.UndanganItemModel
 import com.ven.app.ui.screens.requestmeeting.RequestMeetingValidationError
 import com.ven.app.ui.screens.requestmeeting.RequestMeetingViewModel
 import com.ven.app.util.DateFormatter
@@ -8,7 +7,6 @@ import java.time.LocalDate
 import java.util.Calendar
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -20,23 +18,6 @@ class ScheduleAndInvitationTest {
             listOf(ScheduleTab.Approved, ScheduleTab.Request, ScheduleTab.Waiting),
             ScheduleTab.entries,
         )
-    }
-
-    @Test
-    fun `undangan model builds deep link from tautan token`() {
-        val model = UndanganItemModel(
-            idUndangan = 7,
-            idPengguna = "user-1",
-            idRuangan = 12,
-            status = "disetujui",
-            waktu = "2026-12-01 14:00:00",
-            durasiMenit = 45,
-            tautan = "abc123token",
-        )
-        assertEquals("ven://diskusi/abc123token", model.deepLink)
-
-        val pending = model.copy(tautan = null)
-        assertNull(pending.deepLink)
     }
 
     @Test
@@ -114,8 +95,8 @@ class ScheduleAndInvitationTest {
             id = "1",
             title = "Pameran A",
             dateText = "2 Dec 2026",
-            timeText = "10:00 AM",
-            fullDateFormatted = "Wednesday, 2 December 2026 at 10:00 AM",
+            timeText = "10:00",
+            fullDateFormatted = "Wednesday, 2 December 2026, 10:00",
             isApproved = true,
             isExpired = false,
             isReminderDue = true,

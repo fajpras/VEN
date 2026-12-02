@@ -5,7 +5,6 @@ import com.ven.app.R
 import com.ven.app.core.localization.AppStrings
 import com.ven.app.data.api.models.KaryaItemModel
 import com.ven.app.data.api.models.PameranItemModel
-import com.ven.app.data.api.models.SesiAktifModel
 import com.ven.app.ui.screens.explore.PostsFeedItem
 import com.ven.app.util.DateFormatter
 
@@ -40,14 +39,13 @@ data class HomeUiState(
     val canLoadMore: Boolean = true,
     val currentPage: Int = 1,
     val comingSoonEvents: List<ComingSoonEvent> = emptyList(),
-    val activePrivateSessions: List<SesiAktifModel> = emptyList(),
     val posts: List<PostItem> = emptyList(),
     val seenPostIds: Set<String> = emptySet(),
     val errorMessage: String? = null,
 )
 
 fun PameranItemModel.toComingSoonEvent(): ComingSoonEvent {
-    val dateDisplay = createdAt?.take(10) ?: AppStrings.get(R.string.home_coming_soon)
+    val dateDisplay = createdAt?.take(10).orEmpty()
     return ComingSoonEvent(
         id = idPameran.toString(),
         title = judul,

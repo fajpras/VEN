@@ -9,6 +9,7 @@ import com.ven.app.data.api.ApiLogin
 import com.ven.app.data.api.ApiRegister
 import com.ven.app.data.api.SessionManager
 import com.ven.app.data.api.models.AuthData
+import com.ven.app.util.FcmTokenManager
 import com.ven.app.util.GoogleAuthHelper
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
@@ -250,8 +251,8 @@ class RegisterViewModel : ViewModel() {
 
     private fun simpanSesi(context: Context, authData: AuthData) {
         val sesi = SessionManager.getInstance(context)
-        sesi.saveToken(authData.token)
-        sesi.saveUser(authData.pengguna)
+        sesi.saveAuthSession(authData)
+        FcmTokenManager.syncIfLoggedIn(context)
     }
 
     private companion object {

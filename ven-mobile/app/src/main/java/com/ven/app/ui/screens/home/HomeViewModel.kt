@@ -4,10 +4,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ven.app.data.api.ApiClient
 import com.ven.app.data.api.ApiHome
-import com.ven.app.data.api.ApiUndangan
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.async
-import kotlinx.coroutines.supervisorScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -16,22 +15,53 @@ import kotlinx.coroutines.launch
 
 class HomeViewModel(
     private val apiHome: ApiHome = ApiClient.createService(ApiHome::class.java),
+    autoLoad: Boolean = true,
 ) : ViewModel() {
 
-    private val _uiState = MutableStateFlow(HomeUiState(isLoading = true))
+    private val _uiState = MutableStateFlow(HomeUiState(isLoading = autoLoad))
     val uiState: StateFlow<HomeUiState> = _uiState.asStateFlow()
 
+    private var activeUserId: String? = null
+    private var feedJob: Job? = null
+
     init {
-        muatDataBeranda()
+        if (autoLoad) {
+            muatDataBeranda()
+        }
+    }
+
+    fun onSessionReady(userId: String) {
+        if (userId.isBlank()) return
+        if (activeUserId != userId) {
+            activeUserId = userId
+            feedJob?.cancel()
+            _uiState.value = HomeUiState(isLoading = true)
+            muatDataBeranda(isRefresh = false, filterSeen = false)
+        } else if (_uiState.value.posts.isEmpty() && !_uiState.value.isLoading) {
+            muatDataBeranda(isRefresh = false, filterSeen = false)
+        }
+    }
+
+    fun resetSession() {
+        activeUserId = null
+        feedJob?.cancel()
+        _uiState.value = HomeUiState(isLoading = false)
     }
 
     fun muatUlang(filterSeen: Boolean = true) {
-        _uiState.update { it.copy(isRefreshing = true, errorMessage = null) }
+        _uiState.update {
+            it.copy(
+                isLoading = it.posts.isEmpty(),
+                isRefreshing = it.posts.isNotEmpty(),
+                errorMessage = null,
+            )
+        }
         muatDataBeranda(isRefresh = true, filterSeen = filterSeen)
     }
 
     private fun muatDataBeranda(isRefresh: Boolean = false, filterSeen: Boolean = false) {
-        viewModelScope.launch(Dispatchers.IO) {
+        feedJob?.cancel()
+        feedJob = viewModelScope.launch(Dispatchers.IO) {
             try {
                 val currentSeen = if (filterSeen) {
                     _uiState.value.seenPostIds + _uiState.value.posts.map { it.id }.toSet()
@@ -43,34 +73,14 @@ class HomeViewModel(
                     currentSeen.take(30).joinToString(",")
                 } else null
 
-                val (pameranRes, karyaRes) = supervisorScope {
-                    val pameranDeferred = async { apiHome.getRekomendasiPameran(page = 1) }
-                    val karyaDeferred = async {
-                        apiHome.getRekomendasiKarya(
-                            page = 1,
-                            exclude = excludeParam,
-                            refresh = if (isRefresh) true else null,
-                        )
-                    }
-                    Pair(pameranDeferred.await(), karyaDeferred.await())
-                }
-
-                // Muat sesi privat aktif secara terpisah agar tidak memblokir feed utama saat offline/lambat
-                viewModelScope.launch(Dispatchers.IO) {
-                    val sesiAktif = ApiUndangan.getSesiAktif().getOrNull() ?: return@launch
-                    _uiState.update { it.copy(activePrivateSessions = sesiAktif) }
-                }
-
-                val activePrivateSessions = _uiState.value.activePrivateSessions
-
-                val events = if (pameranRes.isSuccessful) {
-                    pameranRes.body()?.data?.data?.map { it.toComingSoonEvent() } ?: emptyList()
-                } else {
-                    emptyList()
-                }
+                val karyaRes = apiHome.getRekomendasiKarya(
+                    page = 1,
+                    exclude = excludeParam,
+                    refresh = if (isRefresh) true else null,
+                )
 
                 val paginatedKarya = karyaRes.body()?.data
-                var rawPosts = if (karyaRes.isSuccessful) {
+                val rawPosts = if (karyaRes.isSuccessful) {
                     paginatedKarya?.data?.map { it.toPostItem() } ?: emptyList()
                 } else {
                     emptyList()
@@ -106,8 +116,6 @@ class HomeViewModel(
                     }
                 }
 
-                // Jika filteredPosts kosong (seluruh karya sudah pernah dilihat):
-                // Acak urutan karya yang ada agar pengguna disajikan hal baru yang segar
                 var finalPosts = when {
                     filteredPosts.isNotEmpty() -> filteredPosts
                     rawPosts.isNotEmpty() -> {
@@ -122,8 +130,6 @@ class HomeViewModel(
                     else -> emptyList()
                 }
 
-                // Fallback: Jika finalPosts kosong karena filterSeen atau seluruh karya di DB sudah pernah dilihat,
-                // ambil ulang rekomendasi segar tanpa exclude agar beranda selalu menyajikan karya dan tidak pernah kosong
                 if (finalPosts.isEmpty() && filterSeen) {
                     val fallbackRes = apiHome.getRekomendasiKarya(page = 1, refresh = true)
                     if (fallbackRes.isSuccessful) {
@@ -134,19 +140,15 @@ class HomeViewModel(
                     }
                 }
 
-                // Pertahankan postingan dan event sebelumnya jika respons server baru kosong/gagal
+                // Stale-while-revalidate: pertahankan postingan sebelumnya saat refresh gagal/kosong
                 val safePosts = (if (finalPosts.isNotEmpty()) finalPosts else _uiState.value.posts)
                     .distinctBy { it.id }
-                val safeEvents = (if (events.isNotEmpty()) events else _uiState.value.comingSoonEvents)
-                    .distinctBy { it.id }
 
-                // Jika kita merotasi ulang karena semua sudah dilihat, reset cache seen ke batch baru ini
                 val updatedSeen = if (filteredPosts.isNotEmpty()) {
                     currentSeen + safePosts.map { it.id }.toSet()
                 } else {
                     safePosts.map { it.id }.toSet()
                 }
-                // Pastikan feed terus dapat memuat chunk berikutnya (konten tidak pernah habis)
                 val canMore = safePosts.isNotEmpty()
 
                 _uiState.update {
@@ -156,20 +158,24 @@ class HomeViewModel(
                         isLoadingMore = false,
                         canLoadMore = canMore,
                         currentPage = currentPage,
-                        comingSoonEvents = safeEvents,
-                        activePrivateSessions = activePrivateSessions,
                         posts = safePosts,
                         seenPostIds = updatedSeen,
                         errorMessage = null,
                     )
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _uiState.update {
                     it.copy(
                         isLoading = false,
                         isRefreshing = false,
                         isLoadingMore = false,
-                        errorMessage = e.localizedMessage ?: "Gagal memuat feed beranda.",
+                        errorMessage = if (it.posts.isEmpty()) {
+                            e.localizedMessage ?: "Gagal memuat feed beranda."
+                        } else {
+                            null
+                        },
                     )
                 }
             }
@@ -190,22 +196,19 @@ class HomeViewModel(
 
             try {
                 val res = apiHome.getRekomendasiKarya(page = nextPage, exclude = excludeParam)
-                var paginated = res.body()?.data
+                val paginated = res.body()?.data
                 var newPosts = if (res.isSuccessful) paginated?.data?.map { it.toPostItem() } ?: emptyList() else emptyList()
 
-                // Jika dengan nextPage kosong (karena karya kategori minat sudah habis), panggil page 1 dengan exclude agar server menyajikan karya kategori lain
                 if (newPosts.isEmpty()) {
                     val fallbackRes = apiHome.getRekomendasiKarya(page = 1, exclude = excludeParam)
                     if (fallbackRes.isSuccessful) {
-                        val fbData = fallbackRes.body()?.data
-                        val fbBatch = fbData?.data?.map { it.toPostItem() } ?: emptyList()
+                        val fbBatch = fallbackRes.body()?.data?.data?.map { it.toPostItem() } ?: emptyList()
                         if (fbBatch.isNotEmpty()) {
                             newPosts = fbBatch
                         }
                     }
                 }
 
-                // Jangan sampai konten habis: jika seluruh karya sudah pernah dilihat, ambil batch acak segar
                 if (newPosts.isEmpty()) {
                     val freshRes = apiHome.getRekomendasiKarya(page = 1, refresh = true)
                     if (freshRes.isSuccessful) {

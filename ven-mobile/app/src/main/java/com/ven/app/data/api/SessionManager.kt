@@ -3,38 +3,193 @@ package com.ven.app.data.api
 import android.content.Context
 import android.content.SharedPreferences
 import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
+import com.ven.app.data.api.models.AuthData
 import com.ven.app.data.api.models.UserModel
+import com.ven.app.util.DateFormatter
+import com.ven.app.util.FcmTokenManager
 import com.ven.app.util.SecurePrefs
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
-class SessionManager(context: Context) {
+data class SavedAccount(
+    val idPengguna: String,
+    val nama: String = "",
+    val namaPanggilan: String = "",
+    val email: String = "",
+    val fotoProfil: String? = null,
+    val role: String? = null,
+    val onboardingSelesai: Boolean? = null,
+    val token: String? = null,
+    val tokenExpiresAt: String? = null,
+    val savedAt: Long = System.currentTimeMillis(),
+) {
+    val displayHandle: String
+        get() = when {
+            namaPanggilan.isNotBlank() && namaPanggilan.startsWith("@") -> namaPanggilan
+            namaPanggilan.isNotBlank() -> "@$namaPanggilan"
+            email.isNotBlank() -> email
+            else -> nama
+        }
 
-    private val appContext: Context = context.applicationContext
-    private val preferences: SharedPreferences =
+    val loginIdentifier: String
+        get() = email.ifBlank { namaPanggilan }
+}
+
+internal interface SessionStorage {
+    fun getActive(key: String): String?
+    fun putActive(key: String, value: String?)
+    fun clearActive()
+    fun getAccountsRaw(): String?
+    fun putAccountsRaw(value: String?)
+    fun clearAccounts()
+}
+
+private class AndroidSessionStorage(context: Context) : SessionStorage {
+    private val appContext = context.applicationContext
+    private val activePrefs: SharedPreferences =
         appContext.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
-    private val gson = Gson()
+    private val accountsPrefs: SharedPreferences =
+        appContext.getSharedPreferences(PREF_ACCOUNTS_NAME, Context.MODE_PRIVATE)
 
-    fun saveToken(token: String?) {
-        preferences.edit().putString(KEY_TOKEN, encryptForStorage(token)).apply()
-    }
-
-    fun getToken(): String? {
-        val stored = preferences.getString(KEY_TOKEN, null) ?: return null
+    override fun getActive(key: String): String? {
+        val stored = activePrefs.getString(key, null) ?: return null
         val decrypted = SecurePrefs.decrypt(stored)
         if (decrypted != null) return decrypted
 
-        // Nilai legacy tersimpan plaintext sebelum enkripsi diaktifkan:
-        // kembalikan dan migrasi diam-diam ke bentuk terenkripsi.
+        // Migrasi diam-diam dari nilai legacy plaintext ke terenkripsi
         val migrated = SecurePrefs.encrypt(stored)
         if (migrated != null) {
-            preferences.edit().putString(KEY_TOKEN, migrated).apply()
+            activePrefs.edit().putString(key, migrated).apply()
             return stored
         }
         return null
     }
 
+    override fun putActive(key: String, value: String?) {
+        val encrypted = if (value.isNullOrBlank()) null else SecurePrefs.encrypt(value)
+        activePrefs.edit().apply {
+            if (encrypted == null) remove(key) else putString(key, encrypted)
+        }.apply()
+    }
+
+    override fun clearActive() {
+        activePrefs.edit().clear().apply()
+    }
+
+    override fun getAccountsRaw(): String? {
+        val stored = accountsPrefs.getString(KEY_SAVED_ACCOUNTS, null) ?: return null
+        return SecurePrefs.decrypt(stored) ?: stored
+    }
+
+    override fun putAccountsRaw(value: String?) {
+        val encrypted = if (value.isNullOrBlank()) null else SecurePrefs.encrypt(value)
+        accountsPrefs.edit().apply {
+            if (encrypted == null) remove(KEY_SAVED_ACCOUNTS) else putString(KEY_SAVED_ACCOUNTS, encrypted)
+        }.apply()
+    }
+
+    override fun clearAccounts() {
+        accountsPrefs.edit().clear().apply()
+    }
+
+    companion object {
+        private const val PREF_NAME = "ven_auth_pref"
+        private const val PREF_ACCOUNTS_NAME = "ven_saved_accounts_pref"
+        private const val KEY_SAVED_ACCOUNTS = "saved_accounts_json"
+    }
+}
+
+class SessionManager internal constructor(
+    private val appContext: Context?,
+    private val storage: SessionStorage,
+    private val onSwitchAccountCleanup: (() -> Unit)? = null,
+    private val onLogoutFcmCleanup: (() -> Unit)? = null,
+) {
+
+    constructor(context: Context) : this(
+        appContext = context.applicationContext,
+        storage = AndroidSessionStorage(context.applicationContext),
+        onSwitchAccountCleanup = {
+            FcmTokenManager.clearSeenNotifications(context.applicationContext)
+            FcmTokenManager.syncIfLoggedIn(context.applicationContext)
+        },
+        onLogoutFcmCleanup = {
+            FcmTokenManager.clearOnLogout(context.applicationContext)
+        },
+    )
+
+    private val gson = Gson()
+    private val accountsListType = object : TypeToken<List<SavedAccount>>() {}.type
+    private val refreshMutex = Mutex()
+
+    private val _activeUser = MutableStateFlow(readUserFromStorage())
+    val activeUser: StateFlow<UserModel?> = _activeUser.asStateFlow()
+
+    private val _isLoggedInFlow = MutableStateFlow(!getToken().isNullOrBlank())
+    val isLoggedInFlow: StateFlow<Boolean> = _isLoggedInFlow.asStateFlow()
+
+    private val _savedAccounts = MutableStateFlow(readSavedAccountsFromStorage())
+    val savedAccounts: StateFlow<List<SavedAccount>> = _savedAccounts.asStateFlow()
+
+    private val _pendingLoginIdentifier = MutableStateFlow<String?>(null)
+    val pendingLoginIdentifier: StateFlow<String?> = _pendingLoginIdentifier.asStateFlow()
+
+    private val _sessionExpiredEvents = MutableSharedFlow<String>(extraBufferCapacity = 4)
+    val sessionExpiredEvents: SharedFlow<String> = _sessionExpiredEvents.asSharedFlow()
+
+    @Volatile
+    private var lastRefreshCheckMs: Long = 0L
+
+    fun saveAuthSession(authData: AuthData) {
+        val token = authData.token
+        val expiresAt = authData.expiresAt
+        val user = authData.pengguna
+        if (!token.isNullOrBlank()) {
+            storage.putActive(KEY_TOKEN, token)
+        }
+        if (!expiresAt.isNullOrBlank()) {
+            storage.putActive(KEY_TOKEN_EXPIRES_AT, expiresAt)
+        }
+        if (user != null) {
+            storage.putActive(KEY_USER, gson.toJson(user))
+            upsertSavedAccount(user = user, token = token ?: getToken(), tokenExpiresAt = expiresAt ?: getTokenExpiresAt())
+        }
+        lastRefreshCheckMs = System.currentTimeMillis()
+        _pendingLoginIdentifier.value = null
+        syncReactiveState()
+    }
+
+    fun saveToken(token: String?, expiresAt: String? = null) {
+        storage.putActive(KEY_TOKEN, token)
+        if (expiresAt != null) {
+            storage.putActive(KEY_TOKEN_EXPIRES_AT, expiresAt)
+        }
+        val currentUser = getUser()
+        if (!token.isNullOrBlank() && currentUser != null) {
+            upsertSavedAccount(currentUser, token, expiresAt ?: getTokenExpiresAt())
+        }
+        syncReactiveState()
+    }
+
+    fun getToken(): String? = storage.getActive(KEY_TOKEN)
+
+    fun getTokenExpiresAt(): String? = storage.getActive(KEY_TOKEN_EXPIRES_AT)
+
     fun saveUser(user: UserModel?) {
         val userJson = if (user != null) gson.toJson(user) else null
-        preferences.edit().putString(KEY_USER, encryptForStorage(userJson)).apply()
+        storage.putActive(KEY_USER, userJson)
+        val currentToken = getToken()
+        if (user != null && !currentToken.isNullOrBlank()) {
+            upsertSavedAccount(user, currentToken, getTokenExpiresAt())
+        }
+        syncReactiveState()
     }
 
     /**
@@ -45,47 +200,267 @@ class SessionManager(context: Context) {
         if (user == null) return
 
         val lama = getUser()
-        saveUser(
-            user.copy(
-                role = user.role ?: lama?.role,
-                onboardingSelesai = user.onboardingSelesai ?: lama?.onboardingSelesai,
-            ),
+        val merged = user.copy(
+            role = user.role ?: lama?.role,
+            onboardingSelesai = user.onboardingSelesai ?: lama?.onboardingSelesai,
         )
+        saveUser(merged)
     }
 
-    fun getUser(): UserModel? {
-        val stored = preferences.getString(KEY_USER, null) ?: return null
-        val userJson = SecurePrefs.decrypt(stored) ?: stored
+    fun getUser(): UserModel? = _activeUser.value ?: readUserFromStorage()
+
+    private fun readUserFromStorage(): UserModel? {
+        val userJson = storage.getActive(KEY_USER) ?: return null
         return try {
             gson.fromJson(userJson, UserModel::class.java)
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             null
         }
     }
 
-    fun clearSession() {
-        com.ven.app.util.FcmTokenManager.clearOnLogout(appContext)
-        preferences.edit().clear().apply()
-    }
-
-    fun isLoggedIn(): Boolean {
-        return !getToken().isNullOrBlank()
+    /**
+     * Menghapus sesi aktif saja tanpa menghapus daftar akun tersimpan.
+     */
+    fun clearActiveSession(notifyFcmLogout: Boolean = false) {
+        if (notifyFcmLogout) {
+            onLogoutFcmCleanup?.invoke()
+        }
+        storage.clearActive()
+        lastRefreshCheckMs = 0L
+        syncReactiveState()
     }
 
     /**
-     * Mengenkripsi nilai sebelum disimpan. Enkripsi bersifat fail-closed:
-     * bila keystore gagal, nilai tidak disimpan agar token tidak pernah
-     * muncul sebagai plaintext di disk.
+     * Dipanggil saat pengguna logout eksplisit: menghapus token milik akun aktif saja
+     * dan membersihkan sesi aktif sambil mempertahankan akun tersimpan lainnya.
      */
-    private fun encryptForStorage(value: String?): String? {
-        if (value.isNullOrBlank()) return value
-        return SecurePrefs.encrypt(value)
+    fun clearSession() {
+        val activeId = getUser()?.idPengguna
+        if (!activeId.isNullOrBlank()) {
+            clearTokenForAccount(activeId)
+        }
+        clearActiveSession(notifyFcmLogout = true)
+    }
+
+    /**
+     * Menghapus token akun yang kedaluwarsa/dicabut (401) saja tanpa menyentuh token akun lain,
+     * lalu menyimpan identifier akun tersebut agar layar Login terisi otomatis.
+     */
+    fun dropActiveAccountToken(prefillLogin: Boolean = true, reason: String? = null) {
+        val currentUser = getUser()
+        val activeId = currentUser?.idPengguna
+        if (!activeId.isNullOrBlank()) {
+            clearTokenForAccount(activeId)
+        }
+        if (prefillLogin && currentUser != null) {
+            val identifier = currentUser.email?.takeIf { it.isNotBlank() }
+                ?: currentUser.namaPanggilan?.takeIf { it.isNotBlank() }
+            if (!identifier.isNullOrBlank()) {
+                _pendingLoginIdentifier.value = identifier
+            }
+        }
+        clearActiveSession(notifyFcmLogout = false)
+        reason?.takeIf { it.isNotBlank() }?.let { _sessionExpiredEvents.tryEmit(it) }
+    }
+
+    fun consumePendingLoginIdentifier(): String? {
+        val id = _pendingLoginIdentifier.value
+        _pendingLoginIdentifier.value = null
+        return id
+    }
+
+    /**
+     * Berpindah ke akun tersimpan tanpa memanggil `/auth/logout` pada akun lain.
+     * Mengembalikan `true` jika akun memiliki token valid, atau `false` jika token kosong
+     * (caller mengarahkan ke Login dengan identifier akun tersebut terisi otomatis).
+     */
+    fun switchAccount(accountId: String): Boolean {
+        val account = _savedAccounts.value.firstOrNull { it.idPengguna == accountId } ?: return false
+        val accountToken = account.token?.takeIf { it.isNotBlank() }
+        if (accountToken == null) {
+            _pendingLoginIdentifier.value = account.loginIdentifier.takeIf { it.isNotBlank() }
+            clearActiveSession(notifyFcmLogout = false)
+            return false
+        }
+
+        val userModel = UserModel(
+            idPengguna = account.idPengguna,
+            nama = account.nama,
+            namaPanggilan = account.namaPanggilan,
+            email = account.email,
+            fotoProfil = account.fotoProfil,
+            role = account.role,
+            onboardingSelesai = account.onboardingSelesai,
+        )
+        storage.putActive(KEY_TOKEN, accountToken)
+        storage.putActive(KEY_TOKEN_EXPIRES_AT, account.tokenExpiresAt)
+        storage.putActive(KEY_USER, gson.toJson(userModel))
+        lastRefreshCheckMs = 0L
+        _pendingLoginIdentifier.value = null
+        upsertSavedAccount(userModel, accountToken, account.tokenExpiresAt)
+        syncReactiveState()
+        onSwitchAccountCleanup?.invoke()
+        return true
+    }
+
+    fun removeSavedAccount(accountId: String) {
+        val currentActiveId = getUser()?.idPengguna
+        val updated = _savedAccounts.value.filterNot { it.idPengguna == accountId }
+        writeSavedAccountsToStorage(updated)
+        if (currentActiveId == accountId) {
+            clearActiveSession(notifyFcmLogout = true)
+        } else {
+            syncReactiveState()
+        }
+    }
+
+    fun removeAllAccounts() {
+        onLogoutFcmCleanup?.invoke()
+        storage.clearActive()
+        storage.clearAccounts()
+        lastRefreshCheckMs = 0L
+        _pendingLoginIdentifier.value = null
+        syncReactiveState()
+    }
+
+    fun isLoggedIn(): Boolean = !getToken().isNullOrBlank()
+
+    suspend fun refreshActiveSessionIfNeeded(
+        force: Boolean = false,
+        refreshCall: suspend () -> Result<AuthData> = { ApiLogin.refresh() },
+    ): Boolean {
+        if (!isLoggedIn()) return false
+        return refreshMutex.withLock {
+            if (!isLoggedIn()) return@withLock false
+            val nowMs = System.currentTimeMillis()
+            val expiresMs = DateFormatter.parseIsoToMillis(getTokenExpiresAt())
+            val needsRefresh = force ||
+                expiresMs == null ||
+                (expiresMs - nowMs) < REFRESH_WINDOW_MS ||
+                (nowMs - lastRefreshCheckMs) > REFRESH_INTERVAL_MS
+
+            if (!needsRefresh) return@withLock true
+
+            val result = refreshCall()
+            val authData = result.getOrNull()
+            if (result.isSuccess && authData != null) {
+                val effectiveToken = authData.token?.takeIf { it.isNotBlank() } ?: getToken()
+                val existingUser = getUser()
+                val mergedUser = authData.pengguna?.let { incoming ->
+                    incoming.copy(
+                        role = incoming.role ?: existingUser?.role,
+                        onboardingSelesai = incoming.onboardingSelesai ?: existingUser?.onboardingSelesai,
+                    )
+                } ?: existingUser
+
+                if (!effectiveToken.isNullOrBlank()) {
+                    storage.putActive(KEY_TOKEN, effectiveToken)
+                }
+                if (!authData.expiresAt.isNullOrBlank()) {
+                    storage.putActive(KEY_TOKEN_EXPIRES_AT, authData.expiresAt)
+                }
+                if (mergedUser != null) {
+                    storage.putActive(KEY_USER, gson.toJson(mergedUser))
+                    upsertSavedAccount(
+                        user = mergedUser,
+                        token = effectiveToken,
+                        tokenExpiresAt = authData.expiresAt ?: getTokenExpiresAt(),
+                    )
+                }
+                lastRefreshCheckMs = System.currentTimeMillis()
+                syncReactiveState()
+                true
+            } else {
+                val err = result.exceptionOrNull()
+                if (err is ApiHttpException && err.statusCode == 401) {
+                    dropActiveAccountToken(prefillLogin = true, reason = err.message)
+                }
+                false
+            }
+        }
+    }
+
+    private fun clearTokenForAccount(accountId: String) {
+        val current = readSavedAccountsFromStorage()
+        if (current.none { it.idPengguna == accountId }) return
+        val updated = current.map { account ->
+            if (account.idPengguna == accountId) {
+                account.copy(token = null, tokenExpiresAt = null)
+            } else {
+                account
+            }
+        }
+        writeSavedAccountsToStorage(updated)
+    }
+
+    private fun upsertSavedAccount(
+        user: UserModel,
+        token: String?,
+        tokenExpiresAt: String?,
+    ) {
+        val id = user.idPengguna?.takeIf { it.isNotBlank() }
+            ?: user.email?.takeIf { it.isNotBlank() }
+            ?: user.namaPanggilan?.takeIf { it.isNotBlank() }
+            ?: return
+
+        val current = readSavedAccountsFromStorage()
+        val existing = current.firstOrNull {
+            it.idPengguna == id ||
+                (!user.email.isNullOrBlank() && it.email.equals(user.email, ignoreCase = true))
+        }
+        val entry = SavedAccount(
+            idPengguna = user.idPengguna?.takeIf { it.isNotBlank() } ?: existing?.idPengguna ?: id,
+            nama = user.nama?.takeIf { it.isNotBlank() } ?: existing?.nama.orEmpty(),
+            namaPanggilan = user.namaPanggilan?.takeIf { it.isNotBlank() } ?: existing?.namaPanggilan.orEmpty(),
+            email = user.email?.takeIf { it.isNotBlank() } ?: existing?.email.orEmpty(),
+            fotoProfil = user.fotoProfil ?: existing?.fotoProfil,
+            role = user.role ?: existing?.role,
+            onboardingSelesai = user.onboardingSelesai ?: existing?.onboardingSelesai,
+            token = token?.takeIf { it.isNotBlank() } ?: existing?.token,
+            tokenExpiresAt = tokenExpiresAt?.takeIf { it.isNotBlank() } ?: existing?.tokenExpiresAt,
+            savedAt = System.currentTimeMillis(),
+        )
+        val filtered = current.filterNot {
+            it.idPengguna == entry.idPengguna ||
+                (entry.email.isNotBlank() && it.email.equals(entry.email, ignoreCase = true))
+        }
+        val updated = (listOf(entry) + filtered).take(MAX_SAVED_ACCOUNTS)
+        writeSavedAccountsToStorage(updated)
+    }
+
+    private fun readSavedAccountsFromStorage(): List<SavedAccount> {
+        val raw = storage.getAccountsRaw() ?: return emptyList()
+        return try {
+            gson.fromJson<List<SavedAccount>>(raw, accountsListType) ?: emptyList()
+        } catch (_: Exception) {
+            emptyList()
+        }
+    }
+
+    private fun writeSavedAccountsToStorage(accounts: List<SavedAccount>) {
+        try {
+            if (accounts.isEmpty()) {
+                storage.putAccountsRaw(null)
+            } else {
+                storage.putAccountsRaw(gson.toJson(accounts, accountsListType))
+            }
+        } catch (_: Exception) {
+        }
+    }
+
+    private fun syncReactiveState() {
+        _activeUser.value = readUserFromStorage()
+        _isLoggedInFlow.value = !getToken().isNullOrBlank()
+        _savedAccounts.value = readSavedAccountsFromStorage()
     }
 
     companion object {
-        private const val PREF_NAME = "ven_auth_pref"
         private const val KEY_TOKEN = "auth_token"
         private const val KEY_USER = "auth_user"
+        private const val KEY_TOKEN_EXPIRES_AT = "auth_token_expires_at"
+        private const val MAX_SAVED_ACCOUNTS = 8
+        private const val REFRESH_WINDOW_MS = 14L * 24L * 60L * 60L * 1000L
+        private const val REFRESH_INTERVAL_MS = 12L * 60L * 60L * 1000L
 
         @Volatile
         private var INSTANCE: SessionManager? = null

@@ -6,11 +6,9 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -24,10 +22,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -45,7 +40,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -55,12 +51,20 @@ import com.ven.app.data.api.ApiNotifikasi
 import com.ven.app.data.api.NotifikasiItemModel
 import com.ven.app.ui.components.ui.VexButton
 import com.ven.app.ui.components.ui.VexButtonVariant
-import com.ven.app.ui.icons.VenStatusIconMapper
-import com.ven.app.ui.icons.VenUiStateKind
+import com.ven.app.ui.components.ui.VexTextTabs
+import com.ven.app.ui.icons.VexIcon
+import com.ven.app.ui.icons.VexIcons
 import com.ven.app.ui.theme.VexRadius
+import com.ven.app.ui.theme.VexSize
 import com.ven.app.ui.theme.VexSpace
 import com.ven.app.ui.theme.VexTheme
+import com.ven.app.util.DateFormatter
 import kotlinx.coroutines.launch
+
+private enum class NotificationFilterTab {
+    All,
+    Unread,
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -76,7 +80,7 @@ fun NotificationListScreen(
     var unreadCount by remember { mutableIntStateOf(0) }
     var currentPage by remember { mutableIntStateOf(1) }
     var lastPage by remember { mutableIntStateOf(1) }
-    var onlyUnread by remember { mutableStateOf(false) }
+    var selectedTab by remember { mutableStateOf(NotificationFilterTab.All) }
     var isLoading by remember { mutableStateOf(true) }
     var isRefreshing by remember { mutableStateOf(false) }
     var isLoadingMore by remember { mutableStateOf(false) }
@@ -110,6 +114,7 @@ fun NotificationListScreen(
         fetchPage(page = 1)
     }
 
+    val onlyUnread = selectedTab == NotificationFilterTab.Unread
     val visibleItems = remember(items, onlyUnread) {
         if (onlyUnread) items.filter { !it.dibaca } else items
     }
@@ -120,103 +125,60 @@ fun NotificationListScreen(
             .background(colors.bg)
             .statusBarsPadding(),
     ) {
-        // Header modern dengan badge unread & tombol Tandai Semua
+        // Header minimalis: tombol kembali, judul, dan aksi teks "Tandai semua dibaca"
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = VexSpace.s3, vertical = VexSpace.s3),
+                .height(VexSize.topBar)
+                .padding(horizontal = VexSpace.s3),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = onBackClick) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.ic_action_back),
-                        contentDescription = "Kembali",
+                    VexIcon(
+                        id = VexIcons.Back,
+                        contentDescription = stringResource(R.string.common_back),
                         tint = colors.text,
-                        modifier = Modifier.size(22.dp),
+                        size = VexSize.icon,
                     )
                 }
                 Spacer(modifier = Modifier.width(4.dp))
-                Column {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        Text(
-                            text = "Notifikasi",
-                            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                            color = colors.text,
-                        )
-                        if (unreadCount > 0) {
-                            Surface(
-                                color = colors.primary,
-                                shape = RoundedCornerShape(999.dp),
-                            ) {
-                                Text(
-                                    text = if (unreadCount > 99) "99+" else unreadCount.toString(),
-                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                    color = colors.onPrimary,
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
-                                )
-                            }
-                        }
-                    }
-                    Text(
-                        text = if (unreadCount > 0) "$unreadCount pembaruan ruang privat belum dibaca" else "Semua notifikasi sudah terbaca",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = colors.textMuted,
-                    )
-                }
+                Text(
+                    text = stringResource(R.string.notifications_title),
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                    color = colors.text,
+                )
             }
 
             if (unreadCount > 0) {
-                Surface(
-                    onClick = {
-                        items = items.map { it.copy(dibaca = true) }
-                        unreadCount = 0
-                        scope.launch { ApiNotifikasi.tandaiSemuaTerbaca() }
-                    },
-                    color = colors.primary.copy(alpha = 0.12f),
-                    shape = RoundedCornerShape(999.dp),
-                ) {
-                    Text(
-                        text = "Baca Semua",
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                        color = colors.primaryText,
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                    )
-                }
+                Text(
+                    text = stringResource(R.string.notifications_mark_all_read),
+                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
+                    color = colors.primaryText,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(VexRadius.md))
+                        .clickable(role = Role.Button) {
+                            items = items.map { it.copy(dibaca = true) }
+                            unreadCount = 0
+                            scope.launch { ApiNotifikasi.tandaiSemuaTerbaca() }
+                        }
+                        .padding(horizontal = VexSpace.s3, vertical = VexSpace.s2),
+                )
             }
         }
 
-        // Filter cepat: Semua vs Belum Dibaca
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = VexSpace.s4)
-                .padding(bottom = VexSpace.s2),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            FilterChip(
-                selected = !onlyUnread,
-                onClick = { onlyUnread = false },
-                label = { Text("Semua (${items.size})", style = MaterialTheme.typography.labelMedium) },
-                colors = FilterChipDefaults.filterChipColors(
-                    selectedContainerColor = colors.primary.copy(alpha = 0.16f),
-                    selectedLabelColor = colors.primaryText,
-                ),
-            )
-            FilterChip(
-                selected = onlyUnread,
-                onClick = { onlyUnread = true },
-                label = { Text("Belum Dibaca ($unreadCount)", style = MaterialTheme.typography.labelMedium) },
-                colors = FilterChipDefaults.filterChipColors(
-                    selectedContainerColor = colors.primary.copy(alpha = 0.16f),
-                    selectedLabelColor = colors.primaryText,
-                ),
-            )
-        }
+        VexTextTabs(
+            tabs = NotificationFilterTab.entries,
+            selectedTab = selectedTab,
+            onTabSelected = { selectedTab = it },
+            labelFor = { tab ->
+                when (tab) {
+                    NotificationFilterTab.All -> stringResource(R.string.notifications_tab_all)
+                    NotificationFilterTab.Unread -> stringResource(R.string.notifications_tab_unread)
+                }
+            },
+        )
 
         HorizontalDivider(thickness = 1.dp, color = colors.border)
 
@@ -229,54 +191,34 @@ fun NotificationListScreen(
         ) {
             when {
                 isLoading && items.isEmpty() -> {
-                    val visual = VenStatusIconMapper.forUiState(VenUiStateKind.LOADING, colors)
-                    Column(
+                    Box(
                         modifier = Modifier.fillMaxSize(),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Center,
+                        contentAlignment = Alignment.Center,
                     ) {
                         CircularProgressIndicator(
-                            modifier = Modifier.size(30.dp),
-                            color = visual.fgColor,
-                            strokeWidth = 2.5.dp,
+                            modifier = Modifier.size(26.dp),
+                            color = colors.primaryText,
+                            strokeWidth = 2.dp,
                         )
-                        Spacer(modifier = Modifier.height(12.dp))
-                        Text(visual.label, style = MaterialTheme.typography.bodyMedium, color = colors.textMuted)
                     }
                 }
 
                 errorMessage != null && items.isEmpty() -> {
-                    val visual = VenStatusIconMapper.forUiState(VenUiStateKind.ERROR, colors)
                     Column(
                         modifier = Modifier
                             .fillMaxSize()
-                            .padding(24.dp),
+                            .padding(VexSpace.s6),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center,
                     ) {
-                        Box(
-                            modifier = Modifier
-                                .size(64.dp)
-                                .clip(CircleShape)
-                                .background(visual.bgColor),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Icon(
-                                painter = painterResource(id = visual.iconRes),
-                                contentDescription = visual.label,
-                                tint = visual.fgColor,
-                                modifier = Modifier.size(30.dp),
-                            )
-                        }
-                        Spacer(modifier = Modifier.height(14.dp))
                         Text(
-                            text = errorMessage ?: visual.label,
+                            text = errorMessage.orEmpty(),
                             style = MaterialTheme.typography.bodyMedium,
                             color = colors.textSecondary,
                         )
-                        Spacer(modifier = Modifier.height(16.dp))
+                        Spacer(modifier = Modifier.height(VexSpace.s4))
                         VexButton(
-                            text = "Coba Lagi",
+                            text = stringResource(R.string.notifications_retry),
                             onClick = { fetchPage(page = 1) },
                             variant = VexButtonVariant.Outline,
                         )
@@ -284,38 +226,38 @@ fun NotificationListScreen(
                 }
 
                 visibleItems.isEmpty() -> {
-                    val visual = VenStatusIconMapper.forUiState(VenUiStateKind.EMPTY, colors)
                     Column(
                         modifier = Modifier
                             .fillMaxSize()
-                            .padding(24.dp),
+                            .padding(VexSpace.s6),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center,
                     ) {
                         Box(
                             modifier = Modifier
-                                .size(68.dp)
+                                .size(52.dp)
                                 .clip(CircleShape)
-                                .background(colors.surface)
-                                .padding(16.dp),
+                                .background(colors.surfaceInput),
                             contentAlignment = Alignment.Center,
                         ) {
-                            Icon(
-                                painter = painterResource(id = visual.iconRes),
-                                contentDescription = visual.label,
+                            VexIcon(
+                                id = VexIcons.Bell,
+                                contentDescription = null,
                                 tint = colors.textMuted,
-                                modifier = Modifier.size(32.dp),
+                                size = 24.dp,
                             )
                         }
-                        Spacer(modifier = Modifier.height(14.dp))
+                        Spacer(modifier = Modifier.height(VexSpace.s3))
                         Text(
-                            text = if (onlyUnread) "Tidak ada notifikasi belum dibaca" else "Belum ada notifikasi",
+                            text = stringResource(
+                                if (onlyUnread) R.string.notifications_empty_unread else R.string.notifications_empty,
+                            ),
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                             color = colors.text,
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = "Pembaruan pengajuan dan pengingat sesi Ruang Privat akan muncul di sini.",
+                            text = stringResource(R.string.notifications_empty_hint),
                             style = MaterialTheme.typography.bodySmall,
                             color = colors.textMuted,
                         )
@@ -326,10 +268,10 @@ fun NotificationListScreen(
                     LazyColumn(
                         modifier = Modifier.fillMaxSize(),
                         contentPadding = PaddingValues(VexSpace.s4),
-                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(VexSpace.s2),
                     ) {
                         items(visibleItems, key = { it.id }) { item ->
-                            ModernNotificationCard(
+                            MinimalNotificationRow(
                                 item = item,
                                 onClick = {
                                     if (!item.dibaca) {
@@ -362,7 +304,10 @@ fun NotificationListScreen(
                                         )
                                     } else {
                                         TextButton(onClick = { fetchPage(page = currentPage + 1) }) {
-                                            Text("Muat lebih banyak", color = colors.primaryText)
+                                            Text(
+                                                text = stringResource(R.string.notifications_load_more),
+                                                color = colors.primaryText,
+                                            )
                                         }
                                     }
                                 }
@@ -376,172 +321,102 @@ fun NotificationListScreen(
 }
 
 @Composable
-private fun ModernNotificationCard(
+private fun MinimalNotificationRow(
     item: NotifikasiItemModel,
     onClick: () -> Unit,
 ) {
     val colors = VexTheme.colors
-    val (statusKey, categoryLabel) = when (item.event) {
-        "pengajuan_disetujui" -> "disetujui" to "Disetujui"
-        "undangan_diterima" -> "disetujui" to "Undangan Diterima"
-        "pengajuan_ditolak" -> "ditolak" to "Ditolak"
-        "pengajuan_dibatalkan" -> "dibatalkan" to "Dibatalkan"
-        "pengingat_sesi" -> "disetujui" to "Pengingat Sesi"
-        "pengajuan_dibuat" -> "diproses" to "Pengajuan Baru"
-        else -> "diproses" to "Info Sesi"
-    }
-    val visual = VenStatusIconMapper.forInvitationStatus(
-        status = statusKey,
-        bisaMasuk = item.event == "pengingat_sesi",
-        colors = colors,
-    )
-
     val isUnread = !item.dibaca
+    val timestampText = remember(item.waktuIso, item.dibuatPada) {
+        val schedule = item.waktuIso?.takeIf { it.isNotBlank() }?.let {
+            DateFormatter.formatScheduleDateTime(it)
+        }
+        val created = item.dibuatPada?.takeIf { it.isNotBlank() }?.let {
+            DateFormatter.formatRelativeTime(it)
+        }
+        listOfNotNull(schedule, created).distinct().joinToString(" · ")
+    }
 
     Surface(
-        shape = RoundedCornerShape(VexRadius.lg),
-        color = if (isUnread) colors.primary.copy(alpha = 0.07f) else colors.surface,
-        border = BorderStroke(
-            width = 1.dp,
-            color = if (isUnread) colors.primary.copy(alpha = 0.35f) else colors.border,
-        ),
-        shadowElevation = if (isUnread) 2.dp else 0.dp,
+        shape = RoundedCornerShape(VexRadius.md),
+        color = colors.surface,
+        border = BorderStroke(1.dp, colors.border),
+        shadowElevation = 0.dp,
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick),
+            .clickable(role = Role.Button, onClick = onClick),
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(IntrinsicSize.Min),
+                .padding(horizontal = VexSpace.s4, vertical = VexSpace.s3),
+            verticalAlignment = Alignment.Top,
+            horizontalArrangement = Arrangement.spacedBy(VexSpace.s3),
         ) {
-            // Garis aksen kiri untuk notifikasi belum dibaca
-            if (isUnread) {
-                Box(
-                    modifier = Modifier
-                        .width(4.dp)
-                        .fillMaxHeight()
-                        .background(colors.primary),
+            Box(
+                modifier = Modifier
+                    .padding(top = 2.dp)
+                    .size(36.dp)
+                    .clip(CircleShape)
+                    .background(colors.surfaceInput),
+                contentAlignment = Alignment.Center,
+            ) {
+                VexIcon(
+                    id = VexIcons.Bell,
+                    contentDescription = null,
+                    tint = if (isUnread) colors.primaryText else colors.textMuted,
+                    size = 18.dp,
                 )
             }
 
-            Row(
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(horizontal = VexSpace.s4, vertical = 14.dp),
-                verticalAlignment = Alignment.Top,
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                // Wadah ikon modern berbingkai lembut
-                Surface(
-                    shape = RoundedCornerShape(12.dp),
-                    color = visual.bgColor,
-                    border = BorderStroke(1.dp, visual.fgColor.copy(alpha = 0.25f)),
-                    modifier = Modifier.size(42.dp),
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Box(contentAlignment = Alignment.Center) {
-                        Icon(
-                            painter = painterResource(id = visual.iconRes),
-                            contentDescription = categoryLabel,
-                            tint = visual.fgColor,
-                            modifier = Modifier.size(20.dp),
+                    Text(
+                        text = item.judul,
+                        style = MaterialTheme.typography.titleSmall.copy(
+                            fontWeight = if (isUnread) FontWeight.SemiBold else FontWeight.Medium,
+                        ),
+                        color = colors.text,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f),
+                    )
+                    if (isUnread) {
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Box(
+                            modifier = Modifier
+                                .size(7.dp)
+                                .clip(CircleShape)
+                                .background(colors.primary),
                         )
                     }
                 }
 
-                Column(
-                    modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    // Baris atas: badge kategori + waktu dibuat
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Surface(
-                            color = visual.bgColor,
-                            shape = RoundedCornerShape(999.dp),
-                        ) {
-                            Text(
-                                text = categoryLabel,
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                color = visual.fgColor,
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
-                            )
-                        }
-
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        ) {
-                            if (!item.dibuatPada.isNullOrBlank()) {
-                                Text(
-                                    text = item.dibuatPada,
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = colors.textMuted,
-                                )
-                            }
-                            if (isUnread) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(8.dp)
-                                        .clip(CircleShape)
-                                        .background(colors.primary),
-                                )
-                            }
-                        }
-                    }
-
-                    // Judul notifikasi
-                    Text(
-                        text = item.judul,
-                        style = MaterialTheme.typography.titleSmall.copy(
-                            fontWeight = if (isUnread) FontWeight.Bold else FontWeight.SemiBold,
-                        ),
-                        color = colors.text,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-
-                    // Pesan detail
+                if (item.pesan.isNotBlank()) {
                     Text(
                         text = item.pesan,
                         style = MaterialTheme.typography.bodySmall.copy(lineHeight = 18.sp),
                         color = colors.textSecondary,
-                        maxLines = 3,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
+                }
 
-                    // Footer: nama pameran & jadwal sesi WIB
-                    if (!item.judulPameran.isNullOrBlank() || !item.waktuWib.isNullOrBlank()) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(top = 2.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            if (!item.judulPameran.isNullOrBlank()) {
-                                Text(
-                                    text = item.judulPameran,
-                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium),
-                                    color = colors.primaryText,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.weight(1f, fill = false),
-                                )
-                            }
-                            if (!item.waktuWib.isNullOrBlank()) {
-                                Spacer(modifier = Modifier.width(8.dp))
-                                Text(
-                                    text = item.waktuWib,
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = colors.textMuted,
-                                )
-                            }
-                        }
-                    }
+                if (timestampText.isNotBlank()) {
+                    Text(
+                        text = timestampText,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = colors.textMuted,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
             }
         }

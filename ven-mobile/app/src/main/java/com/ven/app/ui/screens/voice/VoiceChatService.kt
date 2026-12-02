@@ -5,8 +5,10 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
@@ -16,28 +18,74 @@ import androidx.core.content.ContextCompat
 import com.ven.app.R
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
 /**
- * Foreground service pemilik koneksi voice chat (LiveKit) di proses utama.
+ * Foreground service pemilik koneksi voice chat (LiveKit) di proses utama (`:main`).
  *
- * Voice harus tetap hidup ketika pengguna berpindah ke activity Unity
- * (proses `:unity`), sehingga koneksi tidak boleh dimiliki ViewModel.
- * Kontrol bisu/tutup dipakai lewat notifikasi bergaya panggilan.
+ * Berkomunikasi lintas proses dengan [VenUnityActivity] (`:unity`) via Intent/Broadcast
+ * paket-internal ([ACTION_SET_MIC], [ACTION_TOGGLE_MIC], [ACTION_LEAVE_VOICE] -> `:main`,
+ * dan `:main` -> [ACTION_VOICE_STATE] -> `:unity`).
  */
 class VoiceChatService : Service() {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var klien: KlienVoice? = null
+    private var meterJob: Job? = null
+    private var lastBroadcastLevel: Float = -1f
+    private var lastBroadcastMic: Boolean? = null
+    private var lastBroadcastConnected: Boolean? = null
+
+    private val ipcReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            when (intent?.action) {
+                ACTION_SET_MIC -> {
+                    val micOn = intent.getBooleanExtra(EXTRA_MIC_ON, false)
+                    setMic(micOn)
+                }
+                ACTION_TOGGLE_MIC, AKSI_GANTI_MIC -> gantiMic()
+                ACTION_LEAVE_VOICE, AKSI_TUTUP -> putuskanDanBerhenti()
+                ACTION_REQUEST_VOICE_STATE -> {
+                    val st = VoiceSesiStatus.state.value
+                    broadcastVoiceState(
+                        connected = st.sesi == VoiceSesi.Tersambung,
+                        micOn = st.micAktif,
+                        inputLevel = st.inputLevel,
+                        force = true,
+                    )
+                }
+            }
+        }
+    }
+
+    override fun onCreate() {
+        super.onCreate()
+        val filter = IntentFilter().apply {
+            addAction(ACTION_SET_MIC)
+            addAction(ACTION_TOGGLE_MIC)
+            addAction(ACTION_LEAVE_VOICE)
+            addAction(ACTION_REQUEST_VOICE_STATE)
+        }
+        ContextCompat.registerReceiver(
+            this,
+            ipcReceiver,
+            filter,
+            ContextCompat.RECEIVER_NOT_EXPORTED,
+        )
+    }
 
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
-            AKSI_GANTI_MIC -> gantiMic()
-            AKSI_TUTUP -> putuskanDanBerhenti()
+            ACTION_SET_MIC -> setMic(intent.getBooleanExtra(EXTRA_MIC_ON, false))
+            ACTION_TOGGLE_MIC, AKSI_GANTI_MIC -> gantiMic()
+            ACTION_LEAVE_VOICE, AKSI_TUTUP -> putuskanDanBerhenti()
             else -> gabung(intent)
         }
         return START_NOT_STICKY
@@ -55,18 +103,38 @@ class VoiceChatService : Service() {
             return
         }
 
+        meterJob?.cancel()
         VoiceSesiStatus.menyiapkan()
+        broadcastVoiceState(connected = false, micOn = false, inputLevel = 0f, force = true)
 
         scope.launch {
             try {
+                runCatching { klien?.putuskan() }
                 val penyambung = KlienVoiceLivekit(applicationContext)
                 klien = penyambung
                 penyambung.hubungkan(url, token)
+                VoiceSesiStatus.setMicAktif(true)
                 VoiceSesiStatus.tersambung()
+                perbaruiNotifikasi()
+                broadcastVoiceState(connected = true, micOn = true, inputLevel = 0f, force = true)
+                startMeterLoop(penyambung)
                 amatiPeristiwa(penyambung)
             } catch (e: Exception) {
                 VoiceSesiStatus.gagal(e.message ?: getString(R.string.voice_error_gagal))
                 putuskanDanBerhenti()
+            }
+        }
+    }
+
+    private fun startMeterLoop(penyambung: KlienVoice) {
+        meterJob?.cancel()
+        meterJob = scope.launch {
+            while (isActive && VoiceSesiStatus.state.value.sesi == VoiceSesi.Tersambung) {
+                val micOn = VoiceSesiStatus.state.value.micAktif
+                val level = if (micOn) penyambung.inputLevel() else 0f
+                VoiceSesiStatus.setInputLevel(level)
+                broadcastVoiceState(connected = true, micOn = micOn, inputLevel = level, force = false)
+                delay(METER_POLL_INTERVAL_MS)
             }
         }
     }
@@ -82,23 +150,63 @@ class VoiceChatService : Service() {
         }
     }
 
-    private fun gantiMic() {
-        val aktif = !VoiceSesiStatus.state.value.micAktif
+    private fun setMic(aktif: Boolean) {
         VoiceSesiStatus.setMicAktif(aktif)
         perbaruiNotifikasi()
+        val connected = VoiceSesiStatus.state.value.sesi == VoiceSesi.Tersambung
+        broadcastVoiceState(
+            connected = connected,
+            micOn = aktif,
+            inputLevel = if (aktif) VoiceSesiStatus.state.value.inputLevel else 0f,
+            force = true,
+        )
 
         scope.launch {
             runCatching { klien?.setMicAktif(aktif) }
         }
     }
 
+    private fun gantiMic() {
+        setMic(!VoiceSesiStatus.state.value.micAktif)
+    }
+
     private fun putuskanDanBerhenti() {
+        meterJob?.cancel()
+        meterJob = null
+        broadcastVoiceState(connected = false, micOn = false, inputLevel = 0f, force = true)
         VoiceSesiStatus.reset()
         scope.launch {
             runCatching { klien?.putuskan() }
             klien = null
             stopSelf()
         }
+    }
+
+    private fun broadcastVoiceState(
+        connected: Boolean,
+        micOn: Boolean,
+        inputLevel: Float,
+        force: Boolean,
+    ) {
+        val clampedLevel = inputLevel.coerceIn(0f, 1f)
+        if (!force &&
+            lastBroadcastConnected == connected &&
+            lastBroadcastMic == micOn &&
+            kotlin.math.abs(lastBroadcastLevel - clampedLevel) < 0.02f
+        ) {
+            return
+        }
+        lastBroadcastConnected = connected
+        lastBroadcastMic = micOn
+        lastBroadcastLevel = clampedLevel
+
+        val intent = Intent(ACTION_VOICE_STATE).apply {
+            setPackage(packageName)
+            putExtra(EXTRA_MIC_ON, micOn)
+            putExtra(EXTRA_CONNECTED, connected)
+            putExtra(EXTRA_INPUT_LEVEL, clampedLevel)
+        }
+        runCatching { sendBroadcast(intent) }
     }
 
     private fun mulaiSebagaiForeground() {
@@ -173,6 +281,8 @@ class VoiceChatService : Service() {
     }
 
     override fun onDestroy() {
+        runCatching { unregisterReceiver(ipcReceiver) }
+        meterJob?.cancel()
         scope.cancel()
         VoiceSesiStatus.reset()
         super.onDestroy()
@@ -184,9 +294,20 @@ class VoiceChatService : Service() {
         private const val ID_NOTIFIKASI = 41
         private const val PERMINTAAN_GANTI_MIC = 42
         private const val PERMINTAAN_TUTUP = 43
+        private const val METER_POLL_INTERVAL_MS = 100L
 
         private const val AKSI_GANTI_MIC = "com.ven.app.voice.GANTI_MIC"
         private const val AKSI_TUTUP = "com.ven.app.voice.TUTUP"
+
+        const val ACTION_SET_MIC = "com.ven.app.voice.SET_MIC"
+        const val ACTION_TOGGLE_MIC = "com.ven.app.voice.TOGGLE_MIC"
+        const val ACTION_LEAVE_VOICE = "com.ven.app.voice.LEAVE"
+        const val ACTION_REQUEST_VOICE_STATE = "com.ven.app.voice.REQUEST_STATE"
+        const val ACTION_VOICE_STATE = "com.ven.app.voice.STATE"
+
+        const val EXTRA_MIC_ON = "extra_mic_on"
+        const val EXTRA_CONNECTED = "extra_connected"
+        const val EXTRA_INPUT_LEVEL = "extra_input_level"
 
         private const val EXTRA_URL = "extra_voice_url"
         private const val EXTRA_TOKEN = "extra_voice_token"
@@ -202,9 +323,36 @@ class VoiceChatService : Service() {
 
         /** Akhiri sesi voice yang sedang berjalan (jika ada). */
         fun akhiri(context: Context) {
-            context.startService(
-                Intent(context, VoiceChatService::class.java).setAction(AKSI_TUTUP),
-            )
+            sendLeave(context)
+        }
+
+        fun sendSetMic(context: Context, micOn: Boolean) {
+            val intent = Intent(ACTION_SET_MIC).apply {
+                setPackage(context.packageName)
+                putExtra(EXTRA_MIC_ON, micOn)
+            }
+            context.sendBroadcast(intent)
+        }
+
+        fun sendToggleMic(context: Context) {
+            val intent = Intent(ACTION_TOGGLE_MIC).apply {
+                setPackage(context.packageName)
+            }
+            context.sendBroadcast(intent)
+        }
+
+        fun sendLeave(context: Context) {
+            val intent = Intent(ACTION_LEAVE_VOICE).apply {
+                setPackage(context.packageName)
+            }
+            context.sendBroadcast(intent)
+        }
+
+        fun sendRequestState(context: Context) {
+            val intent = Intent(ACTION_REQUEST_VOICE_STATE).apply {
+                setPackage(context.packageName)
+            }
+            context.sendBroadcast(intent)
         }
     }
 }

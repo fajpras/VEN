@@ -152,8 +152,8 @@ private fun AiRecommendationCard(
         modifier = modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(colors.surfaceInput.copy(alpha = 0.55f))
-            .border(width = 1.dp, color = colors.border.copy(alpha = 0.7f), shape = shape)
+            .background(colors.surface)
+            .border(width = 1.dp, color = colors.borderInput, shape = shape)
             .clickable(onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -162,13 +162,13 @@ private fun AiRecommendationCard(
             modifier = Modifier
                 .size(34.dp)
                 .clip(RoundedCornerShape(8.dp))
-                .background(colors.primary.copy(alpha = 0.12f)),
+                .background(colors.primary.copy(alpha = 0.14f)),
             contentAlignment = Alignment.Center,
         ) {
             VexIcon(
                 id = iconId,
                 contentDescription = actionLabel,
-                tint = colors.primary,
+                tint = colors.primaryText,
                 size = 18.dp,
             )
         }
@@ -202,7 +202,7 @@ private fun AiRecommendationCard(
                     fontSize = 12.sp,
                     lineHeight = 16.sp,
                 ),
-                color = colors.primary,
+                color = colors.primaryText,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -213,7 +213,7 @@ private fun AiRecommendationCard(
         VexIcon(
             id = VexIcons.ChevronRight,
             contentDescription = null,
-            tint = colors.textMuted,
+            tint = colors.textSecondary,
             size = 18.dp,
         )
     }

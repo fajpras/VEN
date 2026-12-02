@@ -2,7 +2,11 @@ package com.ven.app.util
 
 import java.time.LocalDate
 import java.time.YearMonth
+import java.time.ZoneId
+import java.util.Locale
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Test
 
 class DateFormatterTest {
@@ -88,5 +92,30 @@ class DateFormatterTest {
             timeZone = java.util.TimeZone.getTimeZone("UTC")
         }.format(java.util.Date(now - 3 * 24 * 3600 * 1000L))
         assertEquals("3 days ago", DateFormatter.formatRelativeTime(date3DaysAgo, now))
+    }
+
+    @Test
+    fun parseIsoToMillis_supportsIsoOffsetsAndUtc() {
+        val jakarta = DateFormatter.parseIsoToMillis("2026-12-03T14:30:00+07:00")
+        val utc = DateFormatter.parseIsoToMillis("2026-12-03T07:30:00Z")
+        assertNotNull(jakarta)
+        assertEquals(utc, jakarta)
+    }
+
+    @Test
+    fun scheduleFormatters_use24HourLocalTimeWithoutAmPmOrWib() {
+        val zoneWib = ZoneId.of("Asia/Jakarta")
+        val zoneTokyo = ZoneId.of("Asia/Tokyo")
+        val utcIso = "2026-12-03T07:30:00Z"
+
+        assertEquals("14:30", DateFormatter.formatScheduleTime(utcIso, zoneId = zoneWib, locale = Locale.ENGLISH))
+        assertEquals("16:30", DateFormatter.formatScheduleTime(utcIso, zoneId = zoneTokyo, locale = Locale.ENGLISH))
+        assertEquals("3 Dec 2026 · 14:30", DateFormatter.formatScheduleDateTime(utcIso, zoneId = zoneWib, locale = Locale.ENGLISH))
+
+        val full = DateFormatter.formatScheduleFull(utcIso, zoneId = zoneWib, locale = Locale.ENGLISH)
+        assertFalse(full.contains("AM"))
+        assertFalse(full.contains("PM"))
+        assertFalse(full.contains("WIB"))
+        assertEquals("Thursday, 3 December 2026, 14:30", full)
     }
 }

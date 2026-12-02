@@ -27,8 +27,8 @@ fun UserPostsFeedRoute(
     onView3dClick: (String) -> Unit,
     onUserClick: (String) -> Unit,
     onEditPostClick: ((String) -> Unit)? = null,
+    profileViewModel: ProfileViewModel = viewModel(),
 ) {
-    val profileViewModel: ProfileViewModel = viewModel()
     val profileState by profileViewModel.uiState.collectAsStateWithLifecycle()
     val apiPencarian = remember { ApiClient.createService(ApiPencarian::class.java) }
     var userPosts by remember(userId) { mutableStateOf<List<PostsFeedItem>>(emptyList()) }

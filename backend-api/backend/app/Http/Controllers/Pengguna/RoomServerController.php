@@ -20,8 +20,8 @@ class RoomServerController extends Controller
                 return $this->notFound('Ruangan tidak ditemukan.');
             }
 
-            $ruangan = Ruangan::with('pameran')->find((int) $idRuangan);
-            if (! $ruangan || ! $ruangan->pameran) {
+            $ruangan = Ruangan::with('pameran.pengguna')->find((int) $idRuangan);
+            if (! $ruangan || ! $ruangan->pameran || $ruangan->pameran->pengguna?->status !== 'aktif') {
                 return $this->notFound('Ruangan tidak ditemukan.');
             }
 
@@ -34,8 +34,8 @@ class RoomServerController extends Controller
             return $this->notFound('Pameran tidak ditemukan.');
         }
 
-        $pameran = Pameran::find($roomKey);
-        if (! $pameran) {
+        $pameran = Pameran::with('pengguna')->find($roomKey);
+        if (! $pameran || $pameran->pengguna?->status !== 'aktif') {
             return $this->notFound('Pameran tidak ditemukan.');
         }
 
@@ -44,13 +44,20 @@ class RoomServerController extends Controller
 
     public function pameran(Request $request, Pameran $pameran, LayananEdgegapServer $edgegap)
     {
+        $pameran->loadMissing('pengguna');
+        if ($pameran->pengguna?->status !== 'aktif') {
+            return $this->notFound('Pameran tidak ditemukan.');
+        }
+
         return $this->provision($request, (string) $pameran->id_pameran, $edgegap);
     }
 
     public function ruangan(Request $request, Ruangan $ruangan, LayananEdgegapServer $edgegap, PenjagaAksesRuangan $penjaga)
     {
-        $ruangan->loadMissing('pameran');
-        abort_unless($ruangan->pameran, 404);
+        $ruangan->loadMissing('pameran.pengguna');
+        if (! $ruangan->pameran || $ruangan->pameran->pengguna?->status !== 'aktif') {
+            return $this->notFound('Ruangan tidak ditemukan.');
+        }
 
         $penjaga->pastikan($ruangan, $request->user());
 

@@ -12,13 +12,14 @@ use Illuminate\Support\Facades\Route;
 Route::middleware(CatatKeamanan::class)->group(function () {
     
     Route::prefix('auth')->controller(AuthController::class)->group(function () {
-        Route::post('daftar/kirim-otp', 'kirimOtpRegistrasi')->middleware('throttle:5,1');
-        Route::post('daftar', 'register')->middleware('throttle:5,1');
-        Route::post('masuk', 'login')->middleware('throttle:5,1');
-        Route::post('google/daftar', 'registerGoogle')->middleware('throttle:10,1');
-        Route::post('google/masuk', 'loginGoogle')->middleware('throttle:10,1');
-        Route::post('lupa-kata-sandi', 'lupaKataSandi')->middleware('throttle:3,1');
-        Route::post('reset-kata-sandi', 'resetKataSandi')->middleware('throttle:5,1');
+        Route::post('daftar/kirim-otp', 'kirimOtpRegistrasi')->middleware('throttle:auth-register');
+        Route::post('daftar', 'register')->middleware('throttle:auth-register');
+        Route::post('masuk', 'login')->middleware('throttle:auth-login');
+        Route::post('google/daftar', 'registerGoogle')->middleware('throttle:auth-register');
+        Route::post('google/masuk', 'loginGoogle')->middleware('throttle:auth-login');
+        Route::post('lupa-kata-sandi', 'lupaKataSandi')->middleware('throttle:auth-forgot');
+        Route::post('reset-kata-sandi', 'resetKataSandi')->middleware('throttle:auth-register');
+        Route::post('refresh', 'refresh')->middleware(['auth:sanctum', AkunAktif::class, 'throttle:60,1']);
         Route::post('keluar', 'logout')->middleware('auth:sanctum');
     });
 
@@ -76,7 +77,6 @@ Route::middleware(CatatKeamanan::class)->group(function () {
             Route::get('undangan/sesi-aktif', 'sesiAktif');
             Route::get('undangan/riwayat', 'riwayat');
             Route::post('undangan', 'store');
-            Route::get('undangan/tautan/{token}', 'aksesTautan')->where('token', '[A-Za-z0-9_-]+');
             Route::get('undangan/{undangan}', 'show')->whereNumber('undangan');
             Route::get('undangan/{undangan}/status', 'status')->whereNumber('undangan');
             Route::patch('undangan/{undangan}', 'tanggapi')->whereNumber('undangan');

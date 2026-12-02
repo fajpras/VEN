@@ -134,14 +134,36 @@ class RequestMeetingViewModelTest {
     }
 
     @Test
-    fun onPeriodChange_togglesBetweenAmAndPm() {
-        val vm = RequestMeetingViewModel(today = fixedDate)
+    fun sendRequest_rejectsHourOutside24HourRange() {
+        val futureDate = LocalDate.now().plusDays(2)
+        val vm = RequestMeetingViewModel(today = futureDate)
+        vm.onHourChange("24")
+        vm.onMinuteChange("00")
+        vm.onMessageChange("Diskusi karya pameran virtual.")
 
-        vm.onPeriodChange(isAm = true)
-        assertTrue(vm.uiState.value.isAm)
+        vm.sendRequest()
 
-        vm.onPeriodChange(isAm = false)
-        assertFalse(vm.uiState.value.isAm)
+        assertEquals(RequestMeetingValidationError.InvalidSchedule, vm.uiState.value.validationError)
+    }
+
+    @Test
+    fun sendRequest_acceptsZeroHourAnd23HourIn24HourMode() {
+        val futureDate = LocalDate.now().plusDays(2)
+        val vm = RequestMeetingViewModel(today = futureDate)
+        vm.onHourChange("00")
+        vm.onMinuteChange("15")
+        // Too-short topic proves 00:15 passed the 24h time validation and reached message validation
+        vm.onMessageChange("Hi")
+
+        vm.sendRequest()
+
+        assertEquals(RequestMeetingValidationError.MessageRequired, vm.uiState.value.validationError)
+
+        vm.onHourChange("23")
+        vm.onMinuteChange("59")
+        vm.sendRequest()
+
+        assertEquals(RequestMeetingValidationError.MessageRequired, vm.uiState.value.validationError)
     }
 
     @Test

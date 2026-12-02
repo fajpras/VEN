@@ -71,7 +71,7 @@ fun VexTextField(
 
     val (bgColor, textColor, placeholderColor) = when (variant) {
         VexTextFieldVariant.Pill -> {
-            Triple(colors.fieldPill, Color.Black, colors.fieldPillPlaceholder)
+            Triple(colors.fieldPill, colors.text, colors.fieldPillPlaceholder)
         }
         VexTextFieldVariant.Boxed -> {
             Triple(colors.surfaceInput, colors.text, colors.textMuted)
@@ -111,11 +111,7 @@ fun VexTextField(
             keyboardActions = keyboardActions,
             visualTransformation = visualTransformation,
             cursorBrush = SolidColor(
-                when {
-                    isError -> colors.danger
-                    variant == VexTextFieldVariant.Pill -> Color.Black
-                    else -> colors.primary
-                }
+                if (isError) colors.danger else colors.primary
             ),
             textStyle = MaterialTheme.typography.bodyLarge.copy(color = textColor),
             modifier = Modifier

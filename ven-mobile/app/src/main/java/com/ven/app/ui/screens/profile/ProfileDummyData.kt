@@ -64,5 +64,6 @@ val dummyProfileEmptyState = dummyProfileUiState.copy(
 )
 
 val dummyProfileErrorState = ProfileUiState(
+    isLoading = false,
     errorMessage = "Failed to load profile",
 )

@@ -2,21 +2,19 @@
 
 namespace App\Console\Commands;
 
-use App\Mail\UndanganPengingatMail;
 use App\Models\Undangan;
+use App\Notifications\NotifikasiUndanganPrivat;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Mail;
 
 /**
- * Mengirim email pengingat H-1 untuk seluruh undangan diskusi privat yang disetujui
+ * Mengirim notifikasi pengingat H-1 untuk seluruh undangan diskusi privat yang disetujui
  * dan dijadwalkan berlangsung besok.
  */
 class KirimPengingatUndanganCommand extends Command
 {
     protected $signature = 'undangan:kirim-pengingat';
-    protected $description = 'Kirim pengingat H-1 melalui email untuk jadwal diskusi privat besok.';
+    protected $description = 'Kirim pengingat H-1 melalui notifikasi aplikasi untuk jadwal diskusi privat besok.';
 
     public function handle(): int
     {
@@ -49,18 +47,21 @@ class KirimPengingatUndanganCommand extends Command
         $terkirim = 0;
 
         foreach ($daftar as $undangan) {
-            $deepLink = $undangan->tautan ? 'ven://diskusi/'.$undangan->tautan : null;
-            $penerima = array_filter([
-                $undangan->pengguna?->email => $undangan->pengguna?->nama ?? 'Pengguna',
-                $undangan->ruangan?->pameran?->pengguna?->email => $undangan->ruangan?->pameran?->pengguna?->nama ?? 'Pemilik Pameran',
-            ]);
+            if ($undangan->pengguna) {
+                NotifikasiUndanganPrivat::kirimSekali(
+                    $undangan->pengguna,
+                    NotifikasiUndanganPrivat::EVENT_PENGINGAT_SESI,
+                    $undangan,
+                );
+            }
 
-            foreach ($penerima as $email => $nama) {
-                try {
-                    Mail::to($email)->send(new UndanganPengingatMail($undangan, $nama, $deepLink));
-                } catch (\Throwable $e) {
-                    Log::warning("Gagal kirim pengingat H-1 ke {$email}: ".$e->getMessage());
-                }
+            $pemilik = $undangan->ruangan?->pameran?->pengguna;
+            if ($pemilik) {
+                NotifikasiUndanganPrivat::kirimSekali(
+                    $pemilik,
+                    NotifikasiUndanganPrivat::EVENT_PENGINGAT_SESI,
+                    $undangan,
+                );
             }
 
             $undangan->forceFill(['pengingat_dikirim_pada' => now()])->save();

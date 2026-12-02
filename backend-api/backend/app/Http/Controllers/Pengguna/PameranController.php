@@ -32,11 +32,13 @@ class PameranController extends Controller
         ]);
 
         $pameran = Pameran::with(['model3d', self::PENGGUNA_PUBLIK])
+            ->aktifPemilik()
             ->when($request->filled('judul'), fn ($q) => $q->where('judul', 'like', '%'.$this->escapeLike($request->query('judul')).'%'))
             ->when($request->filled('tipe'), fn ($q) => $q->where('tipe', $request->query('tipe')))
             ->when($request->filled('pengguna'), fn ($q) => $q->where('id_pengguna', $request->query('pengguna')))
             ->when($request->boolean('milikku'), fn ($q) => $q->where('id_pengguna', $request->user()->id_pengguna))
-            ->latest('id_pameran')
+            ->latest('pameran.created_at')
+            ->orderByDesc('pameran.id_pameran')
             ->paginate(24);
 
         return $this->ok($pameran);
@@ -51,11 +53,8 @@ class PameranController extends Controller
         $hasOthers = $userCategories->contains(fn ($k) => strcasecmp($k->kategori, 'others') === 0);
 
         $query = Pameran::query()
+            ->aktifPemilik()
             ->with(['model3d', self::PENGGUNA_PUBLIK, 'karya.kategori']);
-
-        if ($user) {
-            $query->orderByRaw('CASE WHEN pameran.id_pengguna = ? THEN 1 ELSE 0 END ASC', [$user->id_pengguna]);
-        }
 
         if ($user && $user->kategori()->exists() && ! $hasOthers) {
             $subqueryBobot = DB::table('karya')
@@ -64,18 +63,34 @@ class PameranController extends Controller
                         ->where('pengguna_kategori.id_pengguna', '=', $user->id_pengguna);
                 })
                 ->whereColumn('karya.id_pameran', 'pameran.id_pameran')
+                ->whereNull('karya.deleted_at')
                 ->selectRaw('COALESCE(SUM(pengguna_kategori.bobot), 0)');
 
             $query->orderByDesc($subqueryBobot);
         }
 
-        $pameran = $query->latest('pameran.id_pameran')->paginate($perPage);
+        if ($user) {
+            $query->orderByRaw(
+                'CASE WHEN pameran.id_pengguna = ? AND pameran.created_at < ? THEN 1 ELSE 0 END ASC',
+                [$user->id_pengguna, now()->subHours(24)]
+            );
+        }
+
+        $pameran = $query
+            ->latest('pameran.created_at')
+            ->orderByDesc('pameran.id_pameran')
+            ->paginate($perPage);
 
         return $this->ok($pameran);
     }
 
     public function show(Pameran $pameran)
     {
+        $pameran->loadMissing('pengguna');
+        if ($pameran->pengguna?->status !== 'aktif') {
+            return $this->notFound('Pameran tidak ditemukan.');
+        }
+
         return $this->ok($pameran->load([
             'model3d', self::PENGGUNA_PUBLIK, 'ruangan',
             'objek.posisi', 'objek.model3d', 'objek.karya.kategori',
@@ -170,6 +185,8 @@ class PameranController extends Controller
         $q = trim((string) $request->query('q', ''));
 
         $paginator = Karya::query()
+            ->aktifPemilik()
+            ->whereHas('pameran', fn ($p) => $p->aktifPemilik())
             ->with(['kategori', self::PENGGUNA_PUBLIK, 'objek.posisi'])
             ->where('id_pameran', $pameran->id_pameran)
             ->when($request->filled('jenis'), fn ($query) => $query->where('jenis', $request->query('jenis')))
@@ -183,6 +200,10 @@ class PameranController extends Controller
             })
             ->latest('created_at')
             ->paginate($perPage);
+
+        if ($paginator->isEmpty() && ! Pameran::query()->aktifPemilik()->whereKey($pameran->id_pameran)->exists()) {
+            return $this->notFound('Pameran tidak ditemukan.');
+        }
 
         return $this->ok([
             'pameran'      => [
@@ -199,6 +220,11 @@ class PameranController extends Controller
 
     public function storeRuangan(Request $request, Pameran $pameran)
     {
+        $pameran->loadMissing('pengguna');
+        if ($pameran->pengguna?->status !== 'aktif') {
+            return $this->notFound('Pameran tidak ditemukan.');
+        }
+
         $this->pastikanPemilik($request, $pameran->id_pengguna);
 
         $validated = $request->validate(['jenis' => ['required', Rule::in(['privat', 'umum'])]]);
@@ -259,33 +285,9 @@ class PameranController extends Controller
         }
 
         // 2. Normalisasi & validasi batas kapasitas template
-        $rawTemplateId = strtolower(trim($validated['templateId'] ?? 'template01'));
-        $templatesConfig = config('exhibition_templates.templates', []);
-
-        $matchedConfig = null;
-        $canonicalKey = 'template01';
-
-        foreach ($templatesConfig as $key => $cfg) {
-            $aliases = array_map('strtolower', $cfg['aliases'] ?? []);
-            if ($rawTemplateId === strtolower($key) || in_array($rawTemplateId, $aliases, true)) {
-                $matchedConfig = $cfg;
-                $canonicalKey = $key;
-                break;
-            }
-        }
-
-        if (!$matchedConfig) {
-            $matchedConfig = $templatesConfig['template01'] ?? [
-                'name' => 'Small',
-                'max_panels' => 9,
-                'max_objects' => 9,
-                'tipe' => 'kecil',
-            ];
-        }
-
-        $tipe = $matchedConfig['tipe'] ?? 'kecil';
-        $maxPanels = (int) ($matchedConfig['max_panels'] ?? 9);
-        $maxObjects = (int) ($matchedConfig['max_objects'] ?? 9);
+        [$tipe, $canonicalKey, $maxPanels, $maxObjects] = $this->resolusiKonfigurasiTemplate(
+            ! empty($validated['templateId']) ? $validated['templateId'] : 'template01'
+        );
 
         $items = $validated['items'] ?? [];
         $panelCount = 0;
@@ -312,6 +314,12 @@ class PameranController extends Controller
         if ($objectCount > $maxObjects) {
             return response()->json([
                 'message' => 'objek melebihi jumlah maksimal',
+            ], 422);
+        }
+
+        if ($panelCount < 1) {
+            return response()->json([
+                'message' => 'minimal 1 panel diperlukan',
             ], 422);
         }
 
@@ -440,7 +448,7 @@ class PameranController extends Controller
         }
 
         [$tipe, $canonicalKey, $maxPanels, $maxObjects] = $this->resolusiKonfigurasiTemplate(
-            $validated['templateId'] ?? $pameran->tipe ?? 'template01'
+            ! empty($validated['templateId']) ? $validated['templateId'] : ($pameran->tipe ?: 'template01')
         );
 
         $items = $validated['items'] ?? [];
@@ -464,6 +472,10 @@ class PameranController extends Controller
 
         if ($objectCount > $maxObjects) {
             return response()->json(['message' => 'objek melebihi jumlah maksimal'], 422);
+        }
+
+        if ($panelCount < 1) {
+            return response()->json(['message' => 'minimal 1 panel diperlukan'], 422);
         }
 
         $pameran = DB::transaction(function () use ($request, $pameran, $validated, $tipe, $items) {
@@ -580,6 +592,11 @@ class PameranController extends Controller
 
     public function roomDto(Pameran $pameran, Request $request)
     {
+        $pameran->loadMissing('pengguna');
+        if ($pameran->pengguna?->status !== 'aktif') {
+            return $this->notFound('Pameran tidak ditemukan.');
+        }
+
         $dto = $this->penyusunRoomDto->susun($pameran, $request->user());
 
         return response()->json($dto);
@@ -597,7 +614,10 @@ class PameranController extends Controller
 
         foreach ($templatesConfig as $key => $cfg) {
             $aliases = array_map('strtolower', $cfg['aliases'] ?? []);
-            if ($normalized === strtolower($key) || in_array($normalized, $aliases, true)) {
+            $cfgTipe = strtolower((string) ($cfg['tipe'] ?? ''));
+            if ($normalized === strtolower($key)
+                || ($cfgTipe !== '' && $normalized === $cfgTipe)
+                || in_array($normalized, $aliases, true)) {
                 $matchedConfig = $cfg;
                 $canonicalKey = $key;
                 break;

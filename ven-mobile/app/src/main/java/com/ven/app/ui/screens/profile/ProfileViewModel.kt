@@ -5,22 +5,77 @@ import androidx.lifecycle.viewModelScope
 import com.ven.app.data.api.ApiClient
 import com.ven.app.data.api.ApiPameran
 import com.ven.app.data.api.ApiProfil
+import com.ven.app.data.api.models.KaryaItemModel
+import com.ven.app.data.api.models.KategoriModel
+import com.ven.app.data.api.models.PameranItemModel
+import com.ven.app.data.api.models.UserModel
 import com.ven.app.ui.components.feature.MediaGridItem
 import com.ven.app.ui.screens.explore.PostsFeedItem
 import com.ven.app.util.DateFormatter
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.supervisorScope
 import java.net.URI
 
-class ProfileViewModel : ViewModel() {
+interface ProfileDataSource {
+    suspend fun profil(): Result<UserModel>
+    suspend fun minat(): Result<List<KategoriModel>>
+    suspend fun jumlahKarya(): Result<Int>
+    suspend fun jumlahPameran(): Result<Int>
+    suspend fun listKaryaMilikku(): Result<List<KaryaItemModel>>
+    suspend fun listPameranMilikku(): Result<List<PameranItemModel>>
+    suspend fun deletePameran(exhibitId: String): Result<Unit>
+}
+
+object ApiProfileDataSource : ProfileDataSource {
+    override suspend fun profil() = ApiProfil.profil()
+    override suspend fun minat() = ApiProfil.minat()
+    override suspend fun jumlahKarya() = ApiProfil.jumlahKarya()
+    override suspend fun jumlahPameran() = ApiProfil.jumlahPameran()
+    override suspend fun listKaryaMilikku() = ApiProfil.listKaryaMilikku()
+    override suspend fun listPameranMilikku() = ApiProfil.listPameranMilikku()
+    override suspend fun deletePameran(exhibitId: String) = ApiPameran.deletePameran(exhibitId)
+}
+
+class ProfileViewModel(
+    private val dataSource: ProfileDataSource = ApiProfileDataSource,
+    private val dispatcher: CoroutineDispatcher = Dispatchers.IO,
+) : ViewModel() {
 
     private val _uiState = MutableStateFlow(ProfileUiState(isLoading = true))
     val uiState = _uiState.asStateFlow()
 
+    private var activeUserId: String? = null
+    private var loadJob: Job? = null
+
+    fun onSessionReady(userId: String) {
+        if (userId.isBlank()) return
+        if (activeUserId != userId) {
+            activeUserId = userId
+            loadJob?.cancel()
+            _uiState.value = ProfileUiState(isLoading = true)
+            muat()
+        } else if (_uiState.value.profile == null) {
+            muat()
+        }
+    }
+
+    fun resetSession() {
+        activeUserId = null
+        loadJob?.cancel()
+        _uiState.value = ProfileUiState(isLoading = true)
+    }
+
     fun muat() {
-        viewModelScope.launch {
+        loadJob?.cancel()
+        loadJob = viewModelScope.launch(dispatcher) {
             _uiState.update {
                 it.copy(
                     isLoading = it.profile == null,
@@ -29,80 +84,171 @@ class ProfileViewModel : ViewModel() {
                 )
             }
 
-            val profil = ApiProfil.profil()
-            if (profil.isFailure) {
-                tampilkanGagal(profil.exceptionOrNull()?.message ?: "Gagal memuat profil")
-                return@launch
+            try {
+                supervisorScope {
+                    val profilDeferred = async { dataSource.profil() }
+                    val minatDeferred = async { dataSource.minat() }
+                    val jumlahKaryaDeferred = async { dataSource.jumlahKarya() }
+                    val jumlahPameranDeferred = async { dataSource.jumlahPameran() }
+                    val listKaryaDeferred = async { dataSource.listKaryaMilikku() }
+                    val listPameranDeferred = async { dataSource.listPameranMilikku() }
+
+                    val profil = profilDeferred.await()
+                    if (profil.isFailure) {
+                        tampilkanGagal(profil.exceptionOrNull()?.message ?: "Gagal memuat profil")
+                        return@supervisorScope
+                    }
+
+                    val pengguna = profil.getOrThrow()
+                    val minat = minatDeferred.await().getOrDefault(emptyList())
+                    val jumlahKarya = jumlahKaryaDeferred.await()
+                    val jumlahPameran = jumlahPameranDeferred.await()
+                    val rawKarya = listKaryaDeferred.await().getOrDefault(emptyList())
+                    val rawPameran = listPameranDeferred.await().getOrDefault(emptyList())
+
+                    val normalizedAvatarUrl = pengguna.fotoProfil
+                        ?.takeIf { it.isNotBlank() }
+                        ?.let { normalisasiUrl(it) }
+
+                    val profile = Profile(
+                        username = pengguna.namaPanggilan.orEmpty(),
+                        fullName = pengguna.nama.orEmpty(),
+                        postCount = jumlahKarya.getOrDefault(rawKarya.size),
+                        exhibitCount = jumlahPameran.getOrDefault(rawPameran.size),
+                        skills = minat.map { Skill(it.nama) },
+                        bio = pengguna.deskripsi.orEmpty(),
+                        email = pengguna.email.orEmpty(),
+                        phone = pengguna.nomorHp.orEmpty(),
+                        avatarUrl = normalizedAvatarUrl,
+                    )
+
+                    val posts = rawKarya.map { k ->
+                        MediaGridItem(
+                            id = k.idKarya,
+                            title = k.judul,
+                            imageUrl = k.fileUrl ?: k.file,
+                        )
+                    }
+                    val exhibits = rawPameran.map { p ->
+                        MediaGridItem(
+                            id = p.idPameran.toString(),
+                            title = p.judul,
+                            imageUrl = p.banner,
+                        )
+                    }
+                    val authorName = pengguna.namaPanggilan.orEmpty().ifBlank { pengguna.nama.orEmpty() }
+                    val feedPosts = rawKarya.map { k ->
+                        val videoPost = k.jenis.equals("video", ignoreCase = true)
+                        PostsFeedItem(
+                            id = k.idKarya,
+                            username = if (authorName.startsWith("@")) authorName else "@$authorName",
+                            userId = pengguna.idPengguna,
+                            userAvatarUrl = normalizedAvatarUrl,
+                            title = k.judul,
+                            timestampText = DateFormatter.formatRelativeTime(k.createdAt),
+                            description = k.deskripsi ?: "",
+                            imageUrl = k.fileUrl ?: k.file,
+                            isVideo = videoPost,
+                            pameranId = k.idPameran?.toString(),
+                            aspectRatio = if (videoPost) 16f / 9f else 4f / 5f,
+                        )
+                    }
+
+                    _uiState.update {
+                        it.copy(
+                            isLoading = false,
+                            isRefreshing = false,
+                            profile = profile,
+                            posts = posts,
+                            exhibits = exhibits,
+                            feedPosts = feedPosts,
+                            errorMessage = null,
+                        )
+                    }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                tampilkanGagal(e.localizedMessage ?: "Gagal memuat profil")
             }
+        }
+    }
 
-            val minat = ApiProfil.minat()
-            if (minat.isFailure) {
-                tampilkanGagal(minat.exceptionOrNull()?.message ?: "Gagal memuat minat")
-                return@launch
-            }
+    fun refreshPostsAndExhibits() {
+        val currentProfile = _uiState.value.profile
+        if (currentProfile == null) {
+            muat()
+            return
+        }
+        viewModelScope.launch(dispatcher) {
+            try {
+                supervisorScope {
+                    val jumlahKaryaDeferred = async { dataSource.jumlahKarya() }
+                    val jumlahPameranDeferred = async { dataSource.jumlahPameran() }
+                    val listKaryaDeferred = async { dataSource.listKaryaMilikku() }
+                    val listPameranDeferred = async { dataSource.listPameranMilikku() }
 
-            val pengguna = profil.getOrThrow()
-            val normalizedAvatarUrl = pengguna.fotoProfil
-                ?.takeIf { it.isNotBlank() }
-                ?.let { normalisasiUrl(it) }
+                    val rawKarya = listKaryaDeferred.await().getOrNull()
+                    val rawPameran = listPameranDeferred.await().getOrNull()
+                    val postCount = jumlahKaryaDeferred.await().getOrNull()
+                        ?: rawKarya?.size
+                        ?: currentProfile.postCount
+                    val exhibitCount = jumlahPameranDeferred.await().getOrNull()
+                        ?: rawPameran?.size
+                        ?: currentProfile.exhibitCount
 
-            val profile = Profile(
-                username = pengguna.namaPanggilan.orEmpty(),
-                fullName = pengguna.nama.orEmpty(),
-                postCount = ApiProfil.jumlahKarya().getOrDefault(0),
-                exhibitCount = ApiProfil.jumlahPameran().getOrDefault(0),
-                skills = minat.getOrThrow().map { Skill(it.nama) },
-                bio = pengguna.deskripsi.orEmpty(),
-                email = pengguna.email.orEmpty(),
-                phone = pengguna.nomorHp.orEmpty(),
-                avatarUrl = normalizedAvatarUrl,
-            )
+                    val authorName = currentProfile.username.ifBlank { currentProfile.fullName }
 
-            val rawKarya = ApiProfil.listKaryaMilikku().getOrDefault(emptyList())
-            val rawPameran = ApiProfil.listPameranMilikku().getOrDefault(emptyList())
+                    _uiState.update { state ->
+                        val updatedPosts = rawKarya?.map { k ->
+                            MediaGridItem(
+                                id = k.idKarya,
+                                title = k.judul,
+                                imageUrl = k.fileUrl ?: k.file,
+                            )
+                        } ?: state.posts
+                        val updatedExhibits = rawPameran?.map { p ->
+                            MediaGridItem(
+                                id = p.idPameran.toString(),
+                                title = p.judul,
+                                imageUrl = p.banner,
+                            )
+                        } ?: state.exhibits
+                        val updatedFeedPosts = rawKarya?.map { k ->
+                            val videoPost = k.jenis.equals("video", ignoreCase = true)
+                            PostsFeedItem(
+                                id = k.idKarya,
+                                username = if (authorName.startsWith("@")) authorName else "@$authorName",
+                                userId = activeUserId,
+                                userAvatarUrl = currentProfile.avatarUrl,
+                                title = k.judul,
+                                timestampText = DateFormatter.formatRelativeTime(k.createdAt),
+                                description = k.deskripsi ?: "",
+                                imageUrl = k.fileUrl ?: k.file,
+                                isVideo = videoPost,
+                                pameranId = k.idPameran?.toString(),
+                                aspectRatio = if (videoPost) 16f / 9f else 4f / 5f,
+                            )
+                        } ?: state.feedPosts
 
-            val posts = rawKarya.map { k ->
-                MediaGridItem(
-                    id = k.idKarya,
-                    title = k.judul,
-                    imageUrl = k.fileUrl ?: k.file,
-                )
-            }
-            val exhibits = rawPameran.map { p ->
-                MediaGridItem(
-                    id = p.idPameran.toString(),
-                    title = p.judul,
-                    imageUrl = p.banner,
-                )
-            }
-            val authorName = pengguna.namaPanggilan.orEmpty().ifBlank { pengguna.nama.orEmpty() }
-            val feedPosts = rawKarya.map { k ->
-                val videoPost = k.jenis.equals("video", ignoreCase = true)
-                PostsFeedItem(
-                    id = k.idKarya,
-                    username = if (authorName.startsWith("@")) authorName else "@$authorName",
-                    userId = pengguna.idPengguna,
-                    userAvatarUrl = normalizedAvatarUrl,
-                    title = k.judul,
-                    timestampText = DateFormatter.formatRelativeTime(k.createdAt),
-                    description = k.deskripsi ?: "",
-                    imageUrl = k.fileUrl ?: k.file,
-                    isVideo = videoPost,
-                    pameranId = k.idPameran?.toString(),
-                    aspectRatio = if (videoPost) 16f / 9f else 4f / 5f,
-                )
-            }
-
-            _uiState.update {
-                it.copy(
-                    isLoading = false,
-                    isRefreshing = false,
-                    profile = profile,
-                    posts = posts,
-                    exhibits = exhibits,
-                    feedPosts = feedPosts,
-                    errorMessage = null,
-                )
+                        state.copy(
+                            profile = (state.profile ?: currentProfile).copy(
+                                postCount = postCount,
+                                exhibitCount = exhibitCount,
+                            ),
+                            posts = updatedPosts,
+                            exhibits = updatedExhibits,
+                            feedPosts = updatedFeedPosts,
+                            isLoading = false,
+                            isRefreshing = false,
+                            errorMessage = null,
+                        )
+                    }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                // Jangan timpa konten profil yang sudah dimuat bila refresh ringan gagal
             }
         }
     }
@@ -116,9 +262,9 @@ class ProfileViewModel : ViewModel() {
     }
 
     fun hapusPameran(exhibitId: String) {
-        viewModelScope.launch {
-            ApiPameran.deletePameran(exhibitId).onSuccess {
-                muat()
+        viewModelScope.launch(dispatcher) {
+            dataSource.deletePameran(exhibitId).onSuccess {
+                refreshPostsAndExhibits()
             }
         }
     }

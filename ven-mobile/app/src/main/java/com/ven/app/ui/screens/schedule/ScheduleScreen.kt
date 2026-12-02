@@ -1,9 +1,6 @@
 package com.ven.app.ui.screens.schedule
 
 import android.Manifest
-import android.content.ClipData
-import android.content.ClipboardManager
-import android.content.Context
 import android.content.pm.PackageManager
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -20,12 +17,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import com.ven.app.ui.icons.VenStatusIconMapper
-import com.ven.app.ui.icons.VenUiStateKind
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -56,6 +49,8 @@ import com.ven.app.ui.components.feature.RequestListItem
 import com.ven.app.ui.components.layout.AppScaffold
 import com.ven.app.ui.components.ui.SearchBar
 import com.ven.app.ui.components.ui.VexTextTabs
+import com.ven.app.ui.icons.VenStatusIconMapper
+import com.ven.app.ui.icons.VenUiStateKind
 import com.ven.app.ui.navigation.BottomNavTab
 import com.ven.app.ui.screens.schedule.components.EventDetailSheet
 import com.ven.app.ui.screens.schedule.components.RequestDetailSheet
@@ -76,7 +71,6 @@ import kotlinx.coroutines.launch
 fun ScheduleScreen(
     onTabSelected: (BottomNavTab) -> Unit,
     onHistoryClick: () -> Unit = {},
-    onNotificationClick: () -> Unit = {},
     modifier: Modifier = Modifier,
     viewModel: ScheduleViewModel = viewModel(),
     voiceViewModel: VoiceChatViewModel = viewModel(),
@@ -87,25 +81,32 @@ fun ScheduleScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val voiceState by voiceViewModel.uiState.collectAsStateWithLifecycle()
 
-    var ruanganMenungguIzin by remember { mutableStateOf<Pair<Int, String?>?>(null) }
-    var unreadNotifications by remember { mutableStateOf(0) }
+    var pendingPrivateJoinId by remember { mutableStateOf<Int?>(null) }
 
-    LaunchedEffect(Unit) {
-        com.ven.app.data.api.ApiNotifikasi.getNotifikasi(page = 1, perPage = 1).onSuccess {
-            unreadNotifications = it.unreadCount
+    fun launchPrivateRoom(idUndangan: Int) {
+        scope.launch {
+            val res = PrivateRoomEntryCoordinator.enterPrivateRoom(context, idUndangan)
+            res.onFailure { err ->
+                Toast.makeText(
+                    context,
+                    err.message ?: "Gagal masuk ke ruang privat.",
+                    Toast.LENGTH_LONG,
+                ).show()
+            }
         }
     }
 
     val izinMicLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions(),
     ) { hasil ->
-        val target = ruanganMenungguIzin
-        ruanganMenungguIzin = null
+        val idUndangan = pendingPrivateJoinId
+        pendingPrivateJoinId = null
 
-        if (hasil[Manifest.permission.RECORD_AUDIO] == true && target != null) {
-            voiceViewModel.mulaiSesi(target.first, target.second)
-        } else if (hasil[Manifest.permission.RECORD_AUDIO] == false) {
+        if (hasil[Manifest.permission.RECORD_AUDIO] == false) {
             Toast.makeText(context, context.getString(R.string.voice_izin_ditolak), Toast.LENGTH_SHORT).show()
+        }
+        if (idUndangan != null) {
+            launchPrivateRoom(idUndangan)
         }
     }
 
@@ -152,31 +153,24 @@ fun ScheduleScreen(
             isRefreshing = uiState.isRefreshing,
             onRefresh = viewModel::refresh,
             onHistoryClick = onHistoryClick,
-            onNotificationClick = onNotificationClick,
-            unreadNotificationCount = unreadNotifications,
             onTabSelected = viewModel::selectTab,
             onSearchQueryChange = viewModel::setSearchQuery,
             onEventClick = viewModel::selectEventDetail,
             onRequestClick = viewModel::selectRequestDetail,
             onDismissDetail = viewModel::dismissDetail,
-            onCopyLink = { link ->
-                val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-                clipboard?.setPrimaryClip(ClipData.newPlainText("VEN Private Room", link))
-                Toast.makeText(context, context.getString(R.string.schedule_link_copied), Toast.LENGTH_SHORT).show()
-            },
             voiceStatus = voiceState.sesi,
             onJoinRoom = { event ->
                 val idUndangan = event.id.toIntOrNull()
                 if (idUndangan != null && event.isApproved && !event.isExpired) {
-                    scope.launch {
-                        val res = PrivateRoomEntryCoordinator.enterPrivateRoom(context, idUndangan)
-                        res.onFailure { err ->
-                            Toast.makeText(
-                                context,
-                                err.message ?: "Gagal masuk ke ruang privat.",
-                                Toast.LENGTH_LONG,
-                            ).show()
-                        }
+                    val hasMicPermission = ContextCompat.checkSelfPermission(
+                        context,
+                        Manifest.permission.RECORD_AUDIO,
+                    ) == PackageManager.PERMISSION_GRANTED
+                    if (hasMicPermission) {
+                        launchPrivateRoom(idUndangan)
+                    } else {
+                        pendingPrivateJoinId = idUndangan
+                        izinMicLauncher.launch(arrayOf(Manifest.permission.RECORD_AUDIO))
                     }
                 } else if (onJoinRoom != null) {
                     onJoinRoom(event.exhibitId, null)
@@ -209,9 +203,6 @@ fun ScheduleContent(
     onRejectRequest: (ScheduleRequestItem) -> Unit,
     modifier: Modifier = Modifier,
     onHistoryClick: () -> Unit = {},
-    onNotificationClick: () -> Unit = {},
-    unreadNotificationCount: Int = 0,
-    onCopyLink: (String) -> Unit = {},
     isRefreshing: Boolean = false,
     onRefresh: () -> Unit = {},
     voiceStatus: VoiceSesi = VoiceSesi.Jeda,
@@ -238,37 +229,15 @@ fun ScheduleContent(
                 color = colors.text,
             )
 
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                val notifVisual = VenStatusIconMapper.forNotificationBadge(unreadNotificationCount, colors)
-                IconButton(onClick = onNotificationClick) {
-                    Box {
-                        Icon(
-                            painter = painterResource(id = notifVisual.iconRes),
-                            contentDescription = "Notifikasi",
-                            tint = notifVisual.fgColor,
-                            modifier = Modifier.size(22.dp),
-                        )
-                        if (unreadNotificationCount > 0) {
-                            Box(
-                                modifier = Modifier
-                                    .size(9.dp)
-                                    .align(Alignment.TopEnd)
-                                    .background(colors.danger, androidx.compose.foundation.shape.CircleShape),
-                            )
-                        }
-                    }
-                }
-
-                IconButton(
-                    onClick = onHistoryClick,
-                ) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.ic_settings_history),
-                        contentDescription = stringResource(R.string.schedule_history_desc),
-                        tint = colors.text,
-                        modifier = Modifier.size(22.dp),
-                    )
-                }
+            IconButton(
+                onClick = onHistoryClick,
+            ) {
+                Icon(
+                    painter = painterResource(id = R.drawable.ic_settings_history),
+                    contentDescription = stringResource(R.string.schedule_history_desc),
+                    tint = colors.text,
+                    modifier = Modifier.size(22.dp),
+                )
             }
         }
 
@@ -417,7 +386,6 @@ fun ScheduleContent(
             onDismissRequest = onDismissDetail,
             onJoinRoom = { onJoinRoom(event) },
             onCancelSession = { onCancelSession(event) },
-            onCopyLink = onCopyLink,
             voiceStatus = voiceStatus,
         )
     }

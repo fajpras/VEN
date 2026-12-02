@@ -62,6 +62,7 @@ object ApiClient {
             val isAuthEndpoint = path.endsWith("/masuk") ||
                 path.endsWith("/daftar") ||
                 path.endsWith("/keluar") ||
+                path.endsWith("/auth/refresh") ||
                 path.contains("/lupa-kata-sandi") ||
                 path.contains("/reset-kata-sandi")
             if (!isAuthEndpoint) {

@@ -105,7 +105,7 @@ fun RequestDetailSheet(
             Spacer(modifier = Modifier.height(VexSpace.s5))
 
             // Label Jadwal Target (Requested for ...)
-            val durationLabel = stringResource(R.string.schedule_duration_minutes, request.durationMinutes)
+            val durationLabel = stringResource(R.string.schedule_estimated_duration, request.durationMinutes)
             val annotatedSchedule = buildAnnotatedString {
                 append(stringResource(R.string.schedule_requested_for_prefix))
                 withStyle(style = SpanStyle(fontWeight = FontWeight.Bold, color = colors.text)) {
@@ -186,9 +186,9 @@ private fun RequestDetailSheetPreview() {
             request = ScheduleRequestItem(
                 id = "req_1",
                 requesterName = "Gra._.aph",
-                dateText = "27/9/26",
-                timeText = "02.00 PM",
-                fullDateFormatted = "Thursday, 24th September 2026 at 02.00 PM",
+                dateText = "27 Sep 2026",
+                timeText = "14:00",
+                fullDateFormatted = "Thursday, 24 September 2026, 14:00",
                 note = "Saya dari perusahaan citra sinar bahagia ingin berdiskusi dengan anda mengenai salah satu proyek yang sedang anda kembangkan, jika anda bersedia saya siap menawarkan sebuah kerjasama berupa kontrak.",
                 bannerRes = R.drawable.poster_3,
             ),

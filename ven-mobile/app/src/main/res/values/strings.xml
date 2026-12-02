@@ -49,6 +49,7 @@
 
     <!-- Home Strings -->
     <string name="home_coming_soon">Coming Soon</string>
+    <string name="home_notifications_desc">Notifications</string>
     <string name="home_create_post">Create Post</string>
     <string name="home_request_meeting">Request meeting</string>
     <string name="home_view_3d">View 3D Exhibit</string>
@@ -104,6 +105,12 @@
     <string name="settings_item_privacy_policy">Privacy policy</string>
     <string name="settings_item_help">Help</string>
     <string name="settings_item_logout">Logout</string>
+    <string name="settings_switch_account">Switch account</string>
+    <string name="settings_add_account">Add account</string>
+    <string name="account_switcher_title">Accounts</string>
+    <string name="account_switcher_active">Active</string>
+    <string name="account_switcher_reauth">Sign in required</string>
+    <string name="account_switcher_remove">Remove</string>
 
     <!-- Settings Subpages -->
     <string name="settings_edit_profile_title">Edit profile</string>
@@ -174,16 +181,17 @@
     <string name="schedule_join_room">Join Private Room</string>
     <string name="schedule_copy_link">Copy Invite Link</string>
     <string name="schedule_link_copied">Private room link copied</string>
-    <string name="schedule_session_expired">Session expired (00:00)</string>
+    <string name="schedule_session_expired">Session ended</string>
     <string name="schedule_waiting_approval">Waiting for approval</string>
     <string name="schedule_duration_minutes">%1$d min</string>
-    <string name="schedule_private_voice_note">Private room with exclusive voice chat. Valid until 00:00 on the scheduled date.</string>
+    <string name="schedule_estimated_duration">Estimated duration: %1$d min</string>
+    <string name="schedule_private_voice_note">Private room with exclusive voice chat for the host and invited guest.</string>
     <string name="schedule_reminder_banner">Upcoming private session within 24 hours</string>
     <string name="schedule_history_desc">Schedule history</string>
     <string name="schedule_approve">Approve</string>
     <string name="schedule_reject">Reject</string>
     <string name="schedule_approved_detail_prefix">Scheduled for </string>
-    <string name="schedule_approved_detail_suffix">. Your private discussion room with voice chat is ready and remains active until 00:00.</string>
+    <string name="schedule_approved_detail_suffix">. Your private discussion room with voice chat is reserved for the host and invited guest.</string>
     <string name="schedule_waiting_detail_prefix">Requested for </string>
     <string name="schedule_waiting_detail_suffix">. Waiting for the exhibition host to review your invitation.</string>
     <string name="schedule_requested_for_prefix">Requested for </string>
@@ -194,15 +202,17 @@
     <string name="schedule_action_approved_success">Invitation approved</string>
     <string name="schedule_action_rejected_success">Invitation rejected</string>
     <string name="schedule_action_join_room_sim">Entering private room...</string>
-    <string name="request_meeting_duration_label">Duration</string>
+    <string name="request_meeting_duration_label">Estimated Duration</string>
+    <string name="request_meeting_duration_hint">Used as an estimated meeting length for scheduling reference.</string>
+    <string name="request_meeting_time_24h_hint">Local 24-hour time (00:00 – 23:59)</string>
     <string name="request_meeting_topic_label">Discussion Topic</string>
     <string name="request_meeting_error_message_required">Please write a discussion topic (at least 5 characters)</string>
     <string name="waiting_room_title">Private Room</string>
     <string name="waiting_room_checking">Checking room access…</string>
     <string name="waiting_room_knocking_title">Waiting for host approval</string>
     <string name="waiting_room_knocking_subtitle">The exhibition owner has been notified. You will enter automatically once approved.</string>
-    <string name="waiting_room_expired_title">Link expired</string>
-    <string name="waiting_room_expired_subtitle">This private discussion link expired at 00:00.</string>
+    <string name="waiting_room_expired_title">Session ended</string>
+    <string name="waiting_room_expired_subtitle">This private discussion session has ended.</string>
     <string name="waiting_room_rejected_title">Access declined</string>
     <string name="waiting_room_rejected_subtitle">The host declined your request to join this private room.</string>
     <string name="waiting_room_back">Back</string>
@@ -211,7 +221,7 @@
     <string name="unity_schedule_participants_section">Allowed Participants</string>
     <string name="unity_schedule_empty_waiting">No one is waiting to join</string>
     <string name="unity_schedule_host_only">Only the exhibition host can manage room access.</string>
-    <string name="schedule_window_hint_before">Room opens 15 minutes before scheduled time.</string>
+    <string name="schedule_window_hint_before">The room will open around your scheduled time.</string>
     <string name="schedule_window_hint_active">Session is active. You can join now.</string>
     <string name="schedule_window_hint_after">Session has ended.</string>
     <string name="schedule_rejected_detail_prefix">Your request which was scheduled on </string>
@@ -221,7 +231,16 @@
     <string name="schedule_reason_label">Reason: </string>
     <string name="schedule_session_code_label">Session code: </string>
     <string name="schedule_session_code_copied">Session code copied to clipboard</string>
-    <string name="schedule_join_window_warning">Room is only accessible 15 minutes before to 15 minutes after the schedule.</string>
+    <string name="schedule_join_window_warning">Estimated session duration starts around the scheduled time.</string>
+    <string name="notifications_title">Notifications</string>
+    <string name="notifications_mark_all_read">Mark all read</string>
+    <string name="notifications_tab_all">All</string>
+    <string name="notifications_tab_unread">Unread</string>
+    <string name="notifications_empty">No notifications yet</string>
+    <string name="notifications_empty_unread">No unread notifications</string>
+    <string name="notifications_empty_hint">Private room request updates and reminders will appear here.</string>
+    <string name="notifications_retry">Retry</string>
+    <string name="notifications_load_more">Load more</string>
     <string name="schedule_load_more">Load more</string>
     <string name="schedule_retry">Retry</string>
     <string name="session_kicked_other_device">Your session ended because this account signed in on another device.</string>

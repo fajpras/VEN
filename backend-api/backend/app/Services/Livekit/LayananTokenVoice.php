@@ -6,14 +6,13 @@ use App\Exceptions\KesalahanVoice;
 use App\Models\Pengguna;
 use App\Models\Ruangan;
 use App\Models\Undangan;
-use App\Services\Diskusi\JendelaSesi;
 
 /**
  * Penyedia sesi voice chat LiveKit untuk ruangan privat.
  *
  * Voice chat hanya tersedia di ruangan privat: peserta wajib memiliki
- * undangan diskusi yang disetujui dan berada di dalam jendela sesi
- * (mulai 15 menit sebelum jadwal hingga 15 menit setelah jadwal).
+ * undangan diskusi yang disetujui dan berada di dalam jendela masuk sesi
+ * (mulai 15 menit sebelum jadwal hingga jadwal + durasi sesi).
  */
 final class LayananTokenVoice
 {
@@ -55,14 +54,17 @@ final class LayananTokenVoice
 
     private function undanganAktif(Ruangan $ruangan, Pengguna $pengguna, ?int $idUndangan): Undangan
     {
-        $ruangan->loadMissing('pameran');
+        $ruangan->loadMissing('pameran.pengguna');
 
-        $penyelenggara = hash_equals((string) $ruangan->pameran?->id_pengguna, (string) $pengguna->id_pengguna);
+        if (! $ruangan->pameran || $ruangan->pameran->pengguna?->status !== 'aktif') {
+            throw KesalahanVoice::tanpaSesiAktif();
+        }
+
+        $penyelenggara = hash_equals((string) $ruangan->pameran->id_pengguna, (string) $pengguna->id_pengguna);
 
         $kueri = Undangan::query()
             ->where('id_ruangan', $ruangan->id_ruangan)
             ->where('status', 'disetujui')
-            ->whereBetween('waktu', [JendelaSesi::mulai(), JendelaSesi::selesai()])
             ->latest('waktu');
 
         if ($idUndangan !== null) {
@@ -75,7 +77,7 @@ final class LayananTokenVoice
             $kueri->where('id_pengguna', $pengguna->id_pengguna);
         }
 
-        $undangan = $kueri->first();
+        $undangan = $kueri->get()->first(fn (Undangan $u): bool => $u->bisaDimasukiSekarang());
 
         if (! $undangan) {
             throw KesalahanVoice::tanpaSesiAktif();

@@ -24,6 +24,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
+use Laravel\Sanctum\PersonalAccessToken;
 use Laravel\Socialite\Facades\Socialite;
 use Throwable;
 
@@ -107,6 +108,26 @@ class AuthController extends Controller
         event(new Logout('sanctum', $pengguna));
 
         return $this->ok(null, __('api.auth.logout_success'));
+    }
+
+    public function refresh(Request $request): JsonResponse
+    {
+        $pengguna = $request->user();
+        $tokenModel = $pengguna->currentAccessToken();
+        $expiresAt = now()->addDays(30);
+
+        if ($tokenModel instanceof PersonalAccessToken) {
+            $tokenModel->setConnection('mysql');
+            $tokenModel->forceFill(['expires_at' => $expiresAt])->save();
+        }
+
+        $penggunaPublik = PenggunaPublik::find($pengguna->id_pengguna);
+
+        return $this->ok([
+            'token' => (string) ($request->bearerToken() ?? ''),
+            'expires_at' => $expiresAt->copy()->utc()->toIso8601String(),
+            'pengguna' => $penggunaPublik ?? $pengguna->fresh(),
+        ], 'Sesi diperpanjang.');
     }
 
     public function registerGoogle(Request $request): JsonResponse
@@ -263,10 +284,12 @@ class AuthController extends Controller
     private function withToken(Pengguna $pengguna): array
     {
         $penggunaPublik = PenggunaPublik::find($pengguna->id_pengguna);
+        $expiresAt = now()->addDays(30);
 
         return [
             'pengguna' => $penggunaPublik ?? $pengguna->fresh(),
-            'token' => $pengguna->createToken('mobile', ['*'], now()->addDays(30))->plainTextToken,
+            'token' => $pengguna->createToken('mobile', ['*'], $expiresAt)->plainTextToken,
+            'expires_at' => $expiresAt->copy()->utc()->toIso8601String(),
         ];
     }
 

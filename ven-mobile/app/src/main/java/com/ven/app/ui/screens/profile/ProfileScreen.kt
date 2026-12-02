@@ -79,6 +79,7 @@ fun ProfileScreen(
     onEditExhibitInfoClick: ((String) -> Unit)? = null,
     onEditExhibit3dClick: ((String, String) -> Unit)? = null,
     onDeleteExhibitClick: ((String) -> Unit)? = null,
+    onSwitchAccountClick: (() -> Unit)? = null,
 ) {
     val colors = VexTheme.colors
     val profile = uiState.profile
@@ -94,11 +95,12 @@ fun ProfileScreen(
                 username = profile?.formattedUsername.orEmpty(),
                 onCreateClick = onCreateClick,
                 onMenuClick = onMenuClick,
+                onUsernameClick = onSwitchAccountClick,
             )
         },
     ) { innerPadding ->
         when {
-            uiState.isLoading -> {
+            uiState.isLoading && profile == null -> {
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
@@ -108,7 +110,7 @@ fun ProfileScreen(
                     CircularProgressIndicator(color = colors.primary)
                 }
             }
-            uiState.errorMessage != null -> {
+            uiState.errorMessage != null && profile == null -> {
                 Column(
                     modifier = Modifier
                         .fillMaxSize()

@@ -16,7 +16,7 @@ return [
             'max_panels' => 9,
             'max_objects' => 9,
             'tipe' => 'kecil',
-            'aliases' => ['tpl_small', 'small', 'template01'],
+            'aliases' => ['tpl_small', 'small', 'template01', 'template011'],
         ],
         'template02' => [
             'name' => 'Medium',

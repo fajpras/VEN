@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Pengguna;
 
 use App\Http\Controllers\Controller;
 use App\Mail\AkunDinonaktifkanMail;
+use App\Models\FcmToken;
 use App\Models\Karya;
 use App\Models\Kategori;
 use App\Models\Pameran;
@@ -203,6 +204,7 @@ class ProfilController extends Controller
         if ($validated['status'] === 'nonaktifkan') {
             $pengguna->forceFill(['status' => 'nonaktifkan'])->saveQuietly();
             $pengguna->tokens()->delete();
+            FcmToken::where('id_pengguna', $pengguna->id_pengguna)->delete();
 
             LogSistem::aktivitas(
                 entitas: $pengguna->nama,
@@ -338,7 +340,8 @@ class ProfilController extends Controller
 
         $pameran = Pameran::where('id_pengguna', $pengguna->id_pengguna)
             ->with(['model3d'])
-            ->latest('id_pameran')
+            ->latest('created_at')
+            ->orderByDesc('id_pameran')
             ->get();
 
         return $this->ok([

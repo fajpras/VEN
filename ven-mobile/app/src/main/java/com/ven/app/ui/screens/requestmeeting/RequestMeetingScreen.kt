@@ -20,6 +20,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
@@ -40,6 +41,7 @@ import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -72,7 +74,6 @@ fun RequestMeetingScreen(
     onNextMonth: () -> Unit = {},
     onHourChange: (String) -> Unit,
     onMinuteChange: (String) -> Unit,
-    onPeriodChange: (Boolean) -> Unit,
     onDurationSelected: (Int) -> Unit = {},
     onMessageChange: (String) -> Unit,
     onSendRequestClick: () -> Unit,
@@ -401,7 +402,7 @@ fun RequestMeetingScreen(
 
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(VexSpace.s2),
+                        horizontalArrangement = Arrangement.spacedBy(VexSpace.s3),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         TimeDigitBox(
@@ -425,21 +426,15 @@ fun RequestMeetingScreen(
                             onValueChange = onMinuteChange,
                             modifier = Modifier.weight(1f),
                         )
-
-                        PeriodToggleBox(
-                            label = stringResource(R.string.request_meeting_am),
-                            isSelected = state.isAm,
-                            onClick = { onPeriodChange(true) },
-                            modifier = Modifier.weight(1f),
-                        )
-
-                        PeriodToggleBox(
-                            label = stringResource(R.string.request_meeting_pm),
-                            isSelected = !state.isAm,
-                            onClick = { onPeriodChange(false) },
-                            modifier = Modifier.weight(1f),
-                        )
                     }
+
+                    Spacer(modifier = Modifier.height(VexSpace.s2))
+
+                    Text(
+                        text = stringResource(R.string.request_meeting_time_24h_hint),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colors.textSecondary,
+                    )
 
                     Spacer(modifier = Modifier.height(VexSpace.s5))
 
@@ -483,6 +478,14 @@ fun RequestMeetingScreen(
                             }
                         }
                     }
+
+                    Spacer(modifier = Modifier.height(VexSpace.s2))
+
+                    Text(
+                        text = stringResource(R.string.request_meeting_duration_hint),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colors.textSecondary,
+                    )
 
                     Spacer(modifier = Modifier.height(VexSpace.s5))
                 }
@@ -546,6 +549,7 @@ private fun TimeDigitBox(
             value = value,
             onValueChange = onValueChange,
             singleLine = true,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             cursorBrush = SolidColor(colors.onPrimary),
             textStyle = MaterialTheme.typography.titleLarge.copy(
                 fontSize = 28.sp,
@@ -554,44 +558,6 @@ private fun TimeDigitBox(
                 textAlign = TextAlign.Center,
             ),
             modifier = Modifier.fillMaxWidth(),
-        )
-    }
-}
-
-@Composable
-private fun PeriodToggleBox(
-    label: String,
-    isSelected: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val colors = VexTheme.colors
-    val shape = RoundedCornerShape(12.dp)
-
-    val bgColor = if (isSelected) colors.primary else colors.surfaceInput
-    val textColor = if (isSelected) colors.onPrimary else colors.textMuted
-
-    Box(
-        modifier = modifier
-            .height(72.dp)
-            .clip(shape)
-            .background(bgColor)
-            .clickable(
-                role = Role.RadioButton,
-                interactionSource = remember { MutableInteractionSource() },
-                indication = ripple(bounded = true),
-                onClick = onClick,
-            ),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.titleMedium.copy(
-                fontSize = 20.sp,
-                fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
-            ),
-            color = textColor,
-            textAlign = TextAlign.Center,
         )
     }
 }
@@ -610,9 +576,8 @@ private fun RequestMeetingDarkPreview() {
                 selectedDateText = DateFormatter.formatRequestMeetingDate(date),
                 monthTitleText = DateFormatter.formatMonthYear(month),
                 calendarDays = buildMonthGrid(month, date, date),
-                hourText = "02",
+                hourText = "14",
                 minuteText = "30",
-                isAm = false,
             ),
             onBackClick = {},
             onDaySelected = {},
@@ -620,7 +585,6 @@ private fun RequestMeetingDarkPreview() {
             onNextMonth = {},
             onHourChange = {},
             onMinuteChange = {},
-            onPeriodChange = {},
             onMessageChange = {},
             onSendRequestClick = {},
         )
@@ -641,9 +605,8 @@ private fun RequestMeetingLightPreview() {
                 selectedDateText = DateFormatter.formatRequestMeetingDate(date),
                 monthTitleText = DateFormatter.formatMonthYear(month),
                 calendarDays = buildMonthGrid(month, date, date),
-                hourText = "02",
+                hourText = "14",
                 minuteText = "30",
-                isAm = false,
             ),
             onBackClick = {},
             onDaySelected = {},
@@ -651,7 +614,6 @@ private fun RequestMeetingLightPreview() {
             onNextMonth = {},
             onHourChange = {},
             onMinuteChange = {},
-            onPeriodChange = {},
             onMessageChange = {},
             onSendRequestClick = {},
         )

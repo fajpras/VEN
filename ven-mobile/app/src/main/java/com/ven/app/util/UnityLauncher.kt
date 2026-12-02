@@ -142,12 +142,16 @@ object UnityLauncher {
         sessionToken: String,
         role: String,
         title: String = "",
+        sessionInitJson: String = "",
     ): Intent {
         return createViewerIntent(context, exhibitionId, roomId).apply {
             putExtra("exhibitionId", exhibitionId)
             putExtra("sessionToken", sessionToken)
             putExtra("role", role)
             putExtra("title", title)
+            if (sessionInitJson.isNotBlank()) {
+                putExtra("session_init_json", sessionInitJson)
+            }
             addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
         }
     }

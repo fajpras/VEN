@@ -1,21 +1,25 @@
 package com.ven.app.util
 
 import android.content.Context
+import android.util.Log
 import com.ven.app.data.api.ApiUndangan
 import com.ven.app.data.api.models.MasukRuangPrivatModel
+import com.ven.app.ui.screens.voice.VoiceChatService
 import com.yourapp.exhibition.UnityBridge
 import org.json.JSONObject
 
 /**
- * Satu sumber kebenaran (single source of truth) untuk masuk ke Ruang Privat Unity 3D.
- * Dipakai bersama oleh:
- * 1. Jalur UTAMA: tombol "Masuk" di tab Jadwal
- * 2. Jalur PINTASAN: kartu "Ruang Privat" di slider Pameran Home
+ * Satu sumber kebenaran (single source of truth) untuk masuk ke Ruang Privat Unity 3D
+ * dari tab Jadwal/Kalender.
  *
- * Alur: validasi ke server (POST /api/undangan/{id}/masuk) -> terbitkan token sesi jangka pendek ->
- * antrekan payload kontrak JSON v1 ke UnityBridge -> buka VenUnityActivity mode ruang privat.
+ * Alur: validasi akses ke server (`POST /api/undangan/{id}/masuk`) ->
+ * bila `canVoice == true`, ambil token LiveKit (`GET /api/ruangan/{roomId}/voice`) dan
+ * jalankan [VoiceChatService.mulai] (degradasi aman bila voice belum dikonfigurasi) ->
+ * antrekan payload kontrak JSON v1 ke [UnityBridge] & extra Intent -> buka [VenUnityActivity].
  */
 object PrivateRoomEntryCoordinator {
+
+    private const val TAG = "PrivateRoomEntry"
 
     suspend fun enterPrivateRoom(
         context: Context,
@@ -25,6 +29,21 @@ object PrivateRoomEntryCoordinator {
         val session = result.getOrNull() ?: return Result.failure(
             result.exceptionOrNull() ?: IllegalStateException("Gagal memverifikasi akses ruang privat."),
         )
+
+        if (session.canVoice) {
+            val numericRoomId = session.roomId.toIntOrNull()
+            if (numericRoomId != null) {
+                ApiUndangan.voiceToken(numericRoomId, idUndangan)
+                    .onSuccess { voiceToken ->
+                        if (!voiceToken.url.isNullOrBlank() && voiceToken.token.isNotBlank()) {
+                            VoiceChatService.mulai(context, voiceToken.url, voiceToken.token)
+                        }
+                    }
+                    .onFailure { err ->
+                        Log.w(TAG, "Voice token unavailable (continuing without voice): ${err.message}")
+                    }
+            }
+        }
 
         val sessionInitJson = JSONObject().apply {
             put("version", 1)
@@ -50,6 +69,7 @@ object PrivateRoomEntryCoordinator {
             sessionToken = session.sessionToken,
             role = session.role,
             title = session.exhibitionTitle,
+            sessionInitJson = sessionInitJson,
         )
         context.startActivity(intent)
 

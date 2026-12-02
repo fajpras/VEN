@@ -48,6 +48,8 @@ fun SettingsScreen(
     modifier: Modifier = Modifier,
     successPopup: SettingsSuccessPopup? = null,
     onDismissSuccessPopup: () -> Unit = {},
+    onSwitchAccountClick: (() -> Unit)? = null,
+    onAddAccountClick: (() -> Unit)? = null,
 ) {
     val colors = VexTheme.colors
     var showLogoutDialog by remember { mutableStateOf(false) }
@@ -120,6 +122,21 @@ fun SettingsScreen(
             )
 
             VexSectionLabel(title = stringResource(R.string.settings_section_login))
+
+            if (onSwitchAccountClick != null) {
+                VexListRow(
+                    icon = R.drawable.ic_settings_profile,
+                    label = stringResource(R.string.settings_switch_account),
+                    onClick = onSwitchAccountClick,
+                )
+            }
+            if (onAddAccountClick != null) {
+                VexListRow(
+                    icon = R.drawable.ic_action_add,
+                    label = stringResource(R.string.settings_add_account),
+                    onClick = onAddAccountClick,
+                )
+            }
 
             VexListRow(
                 icon = R.drawable.ic_settings_logout,

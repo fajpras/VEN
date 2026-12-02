@@ -46,6 +46,7 @@ object VexIcons {
     @DrawableRes val ChevronDown = R.drawable.ic_action_chevron_down
     @DrawableRes val Search = R.drawable.ic_nav_explore_outline
     @DrawableRes val Filter = R.drawable.ic_action_filter
+    @DrawableRes val Bell = R.drawable.ic_notification_bell
     @DrawableRes val ScheduleAction = R.drawable.ic_nav_schedule_outline
     @DrawableRes val Play = R.drawable.ic_action_play
     @DrawableRes val Star = R.drawable.ic_category_star

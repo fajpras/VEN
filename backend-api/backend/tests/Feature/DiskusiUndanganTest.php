@@ -173,7 +173,7 @@ class DiskusiUndanganTest extends TestCase
 
         $response->assertOk();
         $response->assertJsonPath('data.status', 'disetujui');
-        $this->assertNotNull($response->json('data.tautan'));
+        $this->assertArrayNotHasKey('tautan', $response->json('data'));
 
         $this->assertDatabaseHas('undangan', [
             'id_undangan' => $undangan->id_undangan,

@@ -3,19 +3,15 @@
 namespace Tests\Feature;
 
 use App\Http\Middleware\PilihKoneksi;
-use App\Mail\UndanganDitanggapiMail;
-use App\Mail\UndanganMasukMail;
-use App\Mail\UndanganPengingatMail;
 use App\Models\Model3D;
 use App\Models\Pameran;
 use App\Models\Pengguna;
-use App\Models\PermintaanGabungRuangan;
 use App\Models\Ruangan;
 use App\Models\Undangan;
+use App\Notifications\NotifikasiUndanganPrivat;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\URL;
 use Tests\TestCase;
 
 class DiskusiPrivatFlowTest extends TestCase
@@ -88,9 +84,9 @@ class DiskusiPrivatFlowTest extends TestCase
         parent::tearDown();
     }
 
-    public function test_pengajuan_undangan_valid_mengirim_email_ke_penyelenggara(): void
+    public function test_pengajuan_undangan_valid_mengirim_notifikasi_ke_penyelenggara_tanpa_email(): void
     {
-        $waktu = now()->addDays(2)->setTime(14, 0)->format('Y-m-d H:i:s');
+        $waktu = now()->addDays(2)->setTime(14, 0)->toIso8601String();
 
         $response = $this->actingAs($this->pengundang)->postJson('/api/undangan', [
             'id_pameran' => $this->pameran->id_pameran,
@@ -102,12 +98,13 @@ class DiskusiPrivatFlowTest extends TestCase
         $response->assertCreated();
         $response->assertJsonPath('data.durasi_menit', 45);
         $response->assertJsonPath('data.status', 'diproses');
+        $this->assertArrayNotHasKey('tautan', $response->json('data'));
 
-        Mail::assertSent(UndanganMasukMail::class, function (UndanganMasukMail $mail) {
-            return $mail->hasTo($this->penyelenggara->email)
-                && str_contains($mail->urlSetujui, '/tanggapi/setujui')
-                && str_contains($mail->urlTolak, '/tanggapi/tolak');
-        });
+        Mail::assertNothingSent();
+
+        $notif = $this->penyelenggara->notifications()->latest('created_at')->first();
+        $this->assertNotNull($notif);
+        $this->assertSame(NotifikasiUndanganPrivat::EVENT_PENGAJUAN_DIBUAT, $notif->data['event']);
     }
 
     public function test_validasi_durasi_dan_catatan_wajib(): void
@@ -129,7 +126,7 @@ class DiskusiPrivatFlowTest extends TestCase
         ])->assertStatus(422);
     }
 
-    public function test_acc_via_signed_url_email_menghasilkan_tautan_dan_kadaluarsa_tengah_malam(): void
+    public function test_persetujuan_api_mengubah_status_tanpa_tautan_dan_rute_link_dihapus(): void
     {
         $waktu = now()->addDays(2)->setTime(15, 30);
         $undangan = Undangan::forceCreate([
@@ -141,45 +138,31 @@ class DiskusiPrivatFlowTest extends TestCase
             'status' => 'diproses',
         ]);
 
-        $signedUrl = URL::temporarySignedRoute(
-            'undangan.web.tanggapi',
-            now()->addDays(7),
-            ['undangan' => $undangan->id_undangan, 'aksi' => 'setujui']
-        );
+        // Rute web link email sudah dihapus
+        $this->get("/undangan/{$undangan->id_undangan}/tanggapi/setujui")
+            ->assertStatus(404);
 
-        $response = $this->get($signedUrl);
+        $response = $this->actingAs($this->penyelenggara)->patchJson("/api/undangan/{$undangan->id_undangan}", [
+            'status' => 'disetujui',
+        ]);
         $response->assertOk();
 
         $undangan->refresh();
         $this->assertSame('disetujui', $undangan->status);
-        $this->assertNotNull($undangan->tautan);
+        $this->assertNull($undangan->tautan);
         $this->assertSame(
             $waktu->copy()->endOfDay()->format('Y-m-d H:i:s'),
             $undangan->kadaluarsa_pada->format('Y-m-d H:i:s')
         );
 
-        Mail::assertSent(UndanganDitanggapiMail::class, function (UndanganDitanggapiMail $mail) {
-            return $mail->hasTo($this->pengundang->email)
-                && str_starts_with($mail->deepLink, 'ven://diskusi/');
-        });
+        Mail::assertNothingSent();
+
+        $notif = $this->pengundang->notifications()->latest('created_at')->first();
+        $this->assertNotNull($notif);
+        $this->assertSame(NotifikasiUndanganPrivat::EVENT_PENGAJUAN_DISETUJUI, $notif->data['event']);
     }
 
-    public function test_signed_url_tanpa_signature_valid_ditolak_403(): void
-    {
-        $undangan = Undangan::forceCreate([
-            'id_pengguna' => $this->pengundang->id_pengguna,
-            'id_ruangan' => $this->ruanganPrivat->id_ruangan,
-            'waktu' => now()->addDays(2),
-            'durasi_menit' => 30,
-            'catatan' => 'Diskusi',
-            'status' => 'diproses',
-        ]);
-
-        $this->get("/undangan/{$undangan->id_undangan}/tanggapi/setujui")
-            ->assertStatus(403);
-    }
-
-    public function test_tautan_dan_voice_kadaluarsa_setelah_00_00_mengembalikan_410(): void
+    public function test_ruang_privat_dan_voice_kadaluarsa_setelah_00_00_mengembalikan_410(): void
     {
         $hariDiskusi = Carbon::create(2026, 12, 1, 14, 0, 0);
         Carbon::setTestNow(Carbon::create(2026, 12, 1, 13, 55, 0));
@@ -191,21 +174,26 @@ class DiskusiPrivatFlowTest extends TestCase
             'durasi_menit' => 30,
             'catatan' => 'Diskusi hari ini',
             'status' => 'disetujui',
-            'tautan' => 'token-kadaluarsa-test',
             'kadaluarsa_pada' => $hariDiskusi->copy()->endOfDay(),
         ]);
 
-        // Sebelum 00:00 → dapat akses langsung & voice token
+        // Rute tautan publik dihapus -> 404
         $this->actingAs($this->pengundang)
-            ->getJson('/api/undangan/tautan/token-kadaluarsa-test')
-            ->assertOk()
-            ->assertJsonPath('data.status_akses', 'langsung');
+            ->getJson('/api/undangan/tautan/apapun')
+            ->assertStatus(404);
 
-        // Setelah lewat 00:00 (00:01 keesokan harinya) → 410 Gone
+        // Status tidak mengembalikan tautan atau deep_link
+        $statusRes = $this->actingAs($this->pengundang)
+            ->getJson("/api/undangan/{$undangan->id_undangan}/status")
+            ->assertOk();
+        $this->assertArrayNotHasKey('tautan', $statusRes->json('data'));
+        $this->assertArrayNotHasKey('deep_link', $statusRes->json('data'));
+
+        // Setelah lewat 00:00 (00:01 keesokan harinya) -> 410 Gone
         Carbon::setTestNow(Carbon::create(2026, 12, 2, 0, 1, 0));
 
         $this->actingAs($this->pengundang)
-            ->getJson('/api/undangan/tautan/token-kadaluarsa-test')
+            ->postJson("/api/undangan/{$undangan->id_undangan}/masuk")
             ->assertStatus(410);
 
         $this->actingAs($this->pengundang)
@@ -215,6 +203,7 @@ class DiskusiPrivatFlowTest extends TestCase
 
     public function test_masuk_ruang_privat_langsung_dengan_token_sesi_dan_tolak_pengguna_tidak_terdaftar(): void
     {
+        $admin = Pengguna::factory()->create(['role' => 'admin', 'status' => 'aktif']);
         $waktu = now()->addMinutes(5);
         $undangan = Undangan::forceCreate([
             'id_pengguna' => $this->pengundang->id_pengguna,
@@ -223,20 +212,19 @@ class DiskusiPrivatFlowTest extends TestCase
             'durasi_menit' => 30,
             'catatan' => 'Diskusi bersama rekan',
             'status' => 'disetujui',
-            'tautan' => 'token-langsung-test',
             'kadaluarsa_pada' => $waktu->copy()->endOfDay(),
         ]);
 
-        // 1. Sistem waiting room sudah dihapus: endpoint antrean 404, pengguna tak terdaftar ditolak 403 tanpa layar tunggu
+        // 1. Sistem waiting room & tautan sudah dihapus: endpoint antrean 404, pengguna tak terdaftar & admin non-peserta ditolak 403
         $this->actingAs($this->penyelenggara)
             ->getJson("/api/ruangan/{$this->ruanganPrivat->id_ruangan}/antrean")
             ->assertStatus(404);
 
         $this->actingAs($this->tamuKetok)
-            ->getJson('/api/undangan/tautan/token-langsung-test')
+            ->postJson("/api/undangan/{$undangan->id_undangan}/masuk")
             ->assertStatus(403);
 
-        $this->actingAs($this->tamuKetok)
+        $this->actingAs($admin)
             ->postJson("/api/undangan/{$undangan->id_undangan}/masuk")
             ->assertStatus(403);
 
@@ -357,7 +345,7 @@ class DiskusiPrivatFlowTest extends TestCase
             ->assertJsonPath('data.0.bisa_masuk', true);
     }
 
-    public function test_pengingat_h_minus_1_mengirim_email_sekali_dan_idempoten(): void
+    public function test_pengingat_h_minus_1_mengirim_notifikasi_aplikasi_sekali_dan_idempoten(): void
     {
         $besok = now()->addDay()->setTime(10, 0);
         $undangan = Undangan::forceCreate([
@@ -367,21 +355,23 @@ class DiskusiPrivatFlowTest extends TestCase
             'durasi_menit' => 45,
             'catatan' => 'Diskusi besok pagi',
             'status' => 'disetujui',
-            'tautan' => 'token-pengingat-h1',
             'kadaluarsa_pada' => $besok->copy()->endOfDay(),
         ]);
 
-        // Run pertama → kirim ke pengundang & penyelenggara
+        // Run pertama -> kirim notifikasi aplikasi ke pengundang & penyelenggara tanpa email
         $this->artisan('undangan:kirim-pengingat')->assertSuccessful();
 
-        Mail::assertSent(UndanganPengingatMail::class, 2);
+        Mail::assertNothingSent();
+        $this->assertSame(1, $this->pengundang->notifications()->count());
+        $this->assertSame(1, $this->penyelenggara->notifications()->count());
         $undangan->refresh();
         $this->assertNotNull($undangan->pengingat_dikirim_pada);
 
-        // Run kedua → tidak kirim duplikat
-        Mail::fake();
+        // Run kedua -> tidak kirim duplikat
         $this->artisan('undangan:kirim-pengingat')->assertSuccessful();
         Mail::assertNothingSent();
+        $this->assertSame(1, $this->pengundang->notifications()->count());
+        $this->assertSame(1, $this->penyelenggara->notifications()->count());
     }
 
     public function test_mengundang_karya_orang_lain_yang_ada_di_pameran_sendiri_mengarah_ke_pameran_pemilik_karya(): void
@@ -421,6 +411,7 @@ class DiskusiPrivatFlowTest extends TestCase
         $res->assertCreated();
         $res->assertJsonPath('data.ruangan.id_pameran', $this->pameran->id_pameran);
 
-        Mail::assertSent(UndanganMasukMail::class, fn (UndanganMasukMail $m) => $m->hasTo($this->penyelenggara->email));
+        Mail::assertNothingSent();
+        $this->assertSame(1, $this->penyelenggara->notifications()->count());
     }
 }

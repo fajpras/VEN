@@ -316,6 +316,34 @@ class ExploreViewModelTest {
         assertEquals(listOf("k1", "k2"), viewModel.uiState.value.discoveryMedia.map { it.id })
     }
 
+    @Test
+    fun defaultUiState_startsWithLoadingDiscoveryTrue() {
+        val defaultState = ExploreUiState()
+        assertTrue(defaultState.isLoadingDiscovery)
+        assertFalse(defaultState.hasDiscoveryError)
+    }
+
+    @Test
+    fun onQueryChange_nonBlank_setsIsLoadingImmediatelyAndPreservesDiscoveryCache() = runTest(dispatcher) {
+        val api = FakeApiPencarian()
+        api.karyaResponder = { successKaryaPage(listOf(karya("disc-1"))) }
+        val viewModel = viewModel(api)
+
+        viewModel.muatDiscoveryMedia()
+        advanceUntilIdle()
+        assertEquals(listOf("disc-1"), viewModel.uiState.value.discoveryMedia.map { it.id })
+
+        viewModel.onQueryChange("robot")
+        // Immediately after non-blank query change (before 350ms debounce finishes)
+        assertTrue(viewModel.uiState.value.isLoading)
+        assertFalse(viewModel.uiState.value.hasSearchError)
+        assertEquals(listOf("disc-1"), viewModel.uiState.value.discoveryMedia.map { it.id })
+
+        viewModel.setSearchActive(false)
+        assertFalse(viewModel.uiState.value.isSearchActive)
+        assertEquals(listOf("disc-1"), viewModel.uiState.value.discoveryMedia.map { it.id })
+    }
+
     private fun viewModel(
         api: ApiPencarian,
         store: ExploreHistoryStore = FakeHistoryStore(),

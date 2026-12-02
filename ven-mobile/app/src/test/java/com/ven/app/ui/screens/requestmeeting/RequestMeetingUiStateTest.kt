@@ -18,7 +18,6 @@ class RequestMeetingUiStateTest {
         assertNull(state.bannerUrl)
         assertNull(state.bannerColor)
 
-        // Nilai kalender default mengikuti hari ini dan selalu konsisten.
         assertEquals(java.time.YearMonth.from(LocalDate.now()), state.visibleMonth)
         assertEquals(LocalDate.now(), state.selectedDate)
         assertEquals(
@@ -31,9 +30,8 @@ class RequestMeetingUiStateTest {
         )
         assertTrue(state.calendarDays.isEmpty())
 
-        assertEquals("02", state.hourText)
+        assertEquals("14", state.hourText)
         assertEquals("30", state.minuteText)
-        assertFalse("Default should be PM (isAm = false)", state.isAm)
         assertEquals("", state.message)
 
         assertFalse(state.isLoading)

@@ -30,6 +30,8 @@ interface KlienVoice {
     suspend fun putuskan()
 
     fun jumlahPeserta(): Int
+
+    fun inputLevel(): Float = 0f
 }
 
 /**
@@ -41,10 +43,12 @@ class KlienVoiceLivekit(context: Context) : KlienVoice {
     private val appContext = context.applicationContext
     private var room: Room? = null
 
+    @Volatile
+    private var micEnabled: Boolean = false
+
     override val peristiwa: Flow<PeristiwaVoice>
         get() {
             val ruang = room ?: return kotlinx.coroutines.flow.emptyFlow()
-            // Room.events adalah EventListenable; SharedFlow aslinya ada di .events
             return ruang.events.events.mapNotNull { event ->
                 when (event) {
                     is RoomEvent.ParticipantConnected, is RoomEvent.ParticipantDisconnected ->
@@ -62,17 +66,28 @@ class KlienVoiceLivekit(context: Context) : KlienVoice {
         room = ruang
         ruang.connect(url, token)
         ruang.localParticipant.setMicrophoneEnabled(true)
+        micEnabled = true
     }
 
     override suspend fun setMicAktif(aktif: Boolean) {
+        micEnabled = aktif
         room?.localParticipant?.setMicrophoneEnabled(aktif)
     }
 
     override suspend fun putuskan() {
+        micEnabled = false
         room?.disconnect()
         room?.release()
         room = null
     }
 
     override fun jumlahPeserta(): Int = 1 + (room?.remoteParticipants?.size ?: 0)
+
+    override fun inputLevel(): Float {
+        if (!micEnabled) return 0f
+        val lp = room?.localParticipant ?: return 0f
+        if (!lp.isMicrophoneEnabled) return 0f
+        val raw = lp.audioLevel.coerceIn(0f, 1f)
+        return if (lp.isSpeaking && raw < 0.15f) 0.35f else raw
+    }
 }

@@ -1,7 +1,10 @@
 package com.ven.app.ui.screens.unity
 
 import android.animation.ValueAnimator
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.graphics.Typeface
@@ -21,6 +24,7 @@ import android.view.animation.DecelerateInterpolator
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -37,6 +41,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
+import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.lifecycle.setViewTreeViewModelStoreOwner
@@ -45,11 +50,15 @@ import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import com.unity3d.player.UnityPlayer
 import com.unity3d.player.UnityPlayerGameActivity
 import com.ven.app.core.config.AppConfig
+import com.ven.app.data.api.ApiClient
+import com.ven.app.data.api.SessionManager
 import com.ven.app.ui.screens.requestmeeting.RequestMeetingEvent
 import com.ven.app.ui.screens.requestmeeting.RequestMeetingScreen
 import com.ven.app.ui.screens.requestmeeting.RequestMeetingViewModel
+import com.ven.app.ui.screens.voice.VoiceChatService
 import com.ven.app.ui.theme.ThemeMode
 import com.ven.app.ui.theme.VexTheme
+import com.yourapp.exhibition.UnityBridge
 import java.io.DataOutputStream
 import java.io.File
 import java.lang.ref.WeakReference
@@ -75,6 +84,27 @@ class VenUnityActivity : UnityPlayerGameActivity() {
 
     private var isDarkMode by mutableStateOf(false)
     private var isIndonesian by mutableStateOf(true)
+    @Volatile
+    private var unityAuthToken: String = ""
+
+    private val voiceStateReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            if (intent?.action != VoiceChatService.ACTION_VOICE_STATE) return
+            val micOn = intent.getBooleanExtra(VoiceChatService.EXTRA_MIC_ON, false)
+            val connected = intent.getBooleanExtra(VoiceChatService.EXTRA_CONNECTED, false)
+            val inputLevel = intent.getFloatExtra(VoiceChatService.EXTRA_INPUT_LEVEL, 0f)
+            val payload = JSONObject().apply {
+                put("version", 1)
+                put("type", "voice_state")
+                put("micOn", micOn)
+                put("mic_on", micOn)
+                put("connected", connected)
+                put("inputLevel", inputLevel.toDouble())
+                put("input_level", inputLevel.toDouble())
+            }.toString()
+            UnityBridge.enqueueBridgeMessage(payload)
+        }
+    }
 
     // State Compose untuk Form EditorScene (slide-up) & Pop-up Detail Karya PlayScene
     private var isArtworkFormVisible by mutableStateOf(false)
@@ -102,6 +132,8 @@ class VenUnityActivity : UnityPlayerGameActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        configureUnityApiClient(intent)
+        syncPrivateSessionFromIntent(intent)
         mediaPickerLauncher = registerForActivityResult(
             ActivityResultContracts.PickVisualMedia(),
         ) { uri ->
@@ -113,6 +145,54 @@ class VenUnityActivity : UnityPlayerGameActivity() {
         super.onCreate(savedInstanceState)
         applySystemBarTheme()
         configureVoiceAudioForViewer(intent)
+        ContextCompat.registerReceiver(
+            this,
+            voiceStateReceiver,
+            IntentFilter(VoiceChatService.ACTION_VOICE_STATE),
+            ContextCompat.RECEIVER_NOT_EXPORTED,
+        )
+    }
+
+    private fun configureUnityApiClient(targetIntent: Intent?) {
+        val baseUrl = targetIntent?.getStringExtra("apiBaseUrl")?.takeIf { it.isNotBlank() }
+            ?: targetIntent?.getStringExtra("api_base_url")?.takeIf { it.isNotBlank() }
+        if (!baseUrl.isNullOrBlank()) {
+            runCatching { ApiClient.setBaseUrl(baseUrl) }
+        }
+        val intentToken = targetIntent?.getStringExtra("authToken")?.takeIf { it.isNotBlank() }
+            ?: targetIntent?.getStringExtra("token")?.takeIf { it.isNotBlank() }
+            ?: ""
+        if (intentToken.isNotBlank()) {
+            unityAuthToken = intentToken
+        }
+        ApiClient.init(
+            tokenCallback = {
+                unityAuthToken.ifBlank { SessionManager.getInstance(applicationContext).getToken() }
+            },
+            onUnauthorized = {
+                // Di proses :unity, jangan menghapus daftar akun tersimpan milik :main
+                unityAuthToken = ""
+                runOnUiThread {
+                    val msg = if (isIndonesian) {
+                        "Sesi autentikasi pameran tidak valid. Silakan masuk ulang dari aplikasi."
+                    } else {
+                        "Exhibition auth session is invalid. Please sign in again from the app."
+                    }
+                    Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+                }
+            },
+        )
+    }
+
+    private fun syncPrivateSessionFromIntent(targetIntent: Intent?) {
+        val sessionToken = targetIntent?.getStringExtra("sessionToken")?.takeIf { it.isNotBlank() }
+        if (!sessionToken.isNullOrBlank()) {
+            UnityBridge.currentSessionToken = sessionToken
+        }
+        val sessionInitJson = targetIntent?.getStringExtra("session_init_json")?.takeIf { it.isNotBlank() }
+        if (!sessionInitJson.isNullOrBlank()) {
+            UnityBridge.enqueueBridgeMessage(sessionInitJson)
+        }
     }
 
     private fun configureVoiceAudioForViewer(targetIntent: Intent?) {
@@ -137,6 +217,9 @@ class VenUnityActivity : UnityPlayerGameActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        setIntent(intent)
+        configureUnityApiClient(intent)
+        syncPrivateSessionFromIntent(intent)
         syncThemeAndLanguageFromIntent(intent)
         applySystemBarTheme()
     }
@@ -182,6 +265,10 @@ class VenUnityActivity : UnityPlayerGameActivity() {
     }
 
     override fun onDestroy() {
+        runCatching { unregisterReceiver(voiceStateReceiver) }
+        if (intent?.getStringExtra("roomType").equals("ruangan", ignoreCase = true)) {
+            VoiceChatService.sendLeave(this)
+        }
         mainHandler.removeCallbacks(fallbackDismissRunnable)
         mainHandler.removeCallbacks(hideComposeOverlayRunnable)
         progressAnimator?.cancel()
@@ -197,13 +284,19 @@ class VenUnityActivity : UnityPlayerGameActivity() {
         if (activeInstance?.get() === this) {
             activeInstance = null
         }
-        com.yourapp.exhibition.UnityBridge.resetSessionState()
+        UnityBridge.resetSessionState()
         super.onDestroy()
     }
 
-    private fun showComposeOverlay() {
+    private fun showComposeOverlayAndRun(action: () -> Unit) {
         mainHandler.removeCallbacks(hideComposeOverlayRunnable)
-        composeOverlayView?.visibility = View.VISIBLE
+        val view = composeOverlayView
+        if (view != null && view.visibility != View.VISIBLE) {
+            view.visibility = View.VISIBLE
+            view.post { action() }
+        } else {
+            action()
+        }
     }
 
     private fun scheduleHideComposeOverlayIfIdle() {
@@ -312,7 +405,6 @@ class VenUnityActivity : UnityPlayerGameActivity() {
                             onNextMonth = requestViewModel::onNextMonth,
                             onHourChange = requestViewModel::onHourChange,
                             onMinuteChange = requestViewModel::onMinuteChange,
-                            onPeriodChange = requestViewModel::onPeriodChange,
                             onDurationSelected = requestViewModel::onDurationSelected,
                             onMessageChange = requestViewModel::onMessageChange,
                             onSendRequestClick = requestViewModel::sendRequest,
@@ -499,8 +591,9 @@ class VenUnityActivity : UnityPlayerGameActivity() {
                 localPreview = null,
                 errorMessage = null,
             )
-            showComposeOverlay()
-            isArtworkFormVisible = true
+            showComposeOverlayAndRun {
+                isArtworkFormVisible = true
+            }
         } catch (e: Exception) {
             Log.e(TAG, "Failed to parse openArtworkForm payload: ${e.message}")
         }
@@ -688,8 +781,9 @@ class VenUnityActivity : UnityPlayerGameActivity() {
             contentType = contentType,
             contentUrl = contentUrl,
         )
-        showComposeOverlay()
-        isArtworkDetailVisible = true
+        showComposeOverlayAndRun {
+            isArtworkDetailVisible = true
+        }
     }
 
     private fun dismissArtworkDetail() {
@@ -704,8 +798,9 @@ class VenUnityActivity : UnityPlayerGameActivity() {
             intent?.getStringExtra("roomId")?.trim().orEmpty()
         }
         privateMeetingExhibitionId = resolvedId
-        showComposeOverlay()
-        isPrivateMeetingSheetVisible = true
+        showComposeOverlayAndRun {
+            isPrivateMeetingSheetVisible = true
+        }
     }
 
     private fun dismissPrivateMeetingSheet() {
@@ -729,8 +824,9 @@ class VenUnityActivity : UnityPlayerGameActivity() {
             exhibitionTitle = resolvedTitle,
             isLoading = true,
         )
-        showComposeOverlay()
-        isCatalogSheetVisible = true
+        showComposeOverlayAndRun {
+            isCatalogSheetVisible = true
+        }
         loadExhibitionCatalog(resolvedId, resolvedTitle)
     }
 

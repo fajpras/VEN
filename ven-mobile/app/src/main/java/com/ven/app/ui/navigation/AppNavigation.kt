@@ -26,13 +26,16 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.ven.app.R
 import com.ven.app.data.api.ApiLogin
+import com.ven.app.data.api.ApiNotifikasi
 import com.ven.app.data.api.SessionManager
 import kotlinx.coroutines.launch
 import com.ven.app.data.preference.AppLanguage
 import com.ven.app.data.preference.OnboardingPreferences
 import com.ven.app.data.preference.ThemePreferences
+import com.ven.app.ui.components.feature.AccountSwitcherBottomSheet
 import com.ven.app.ui.components.feature.CreateOptionsBottomSheet
 import com.ven.app.ui.screens.ai.AiChatScreen
+import com.ven.app.ui.screens.ai.AiChatViewModel
 import com.ven.app.ui.screens.auth.ForgotPasswordEvent
 import com.ven.app.ui.screens.auth.ForgotPasswordScreen
 import com.ven.app.ui.screens.auth.ForgotPasswordViewModel
@@ -89,8 +92,8 @@ internal fun isOwnUserId(clickedUserId: String, currentUserId: String?): Boolean
 @Composable
 fun AppNavHost(
     showExplore: Boolean = false,
-    deepLinkToken: String? = null,
-    onDeepLinkConsumed: () -> Unit = {},
+    navigateTo: String? = null,
+    onNavigateToConsumed: () -> Unit = {},
     sessionExpiredTick: Int = 0,
 ) {
     val context = LocalContext.current
@@ -100,18 +103,47 @@ fun AppNavHost(
     val coroutineScope = rememberCoroutineScope()
     val currentTheme by themePreferences.themeMode.collectAsStateWithLifecycle()
     var currentLanguage by remember { mutableStateOf(AppLanguage.current()) }
-    var isAccountDisabled by remember { mutableStateOf(false) }
 
-    val isLoggedIn = remember { !sessionManager.getToken().isNullOrBlank() }
+    val isLoggedIn by sessionManager.isLoggedInFlow.collectAsStateWithLifecycle()
+    val activeUser by sessionManager.activeUser.collectAsStateWithLifecycle()
+    val savedAccounts by sessionManager.savedAccounts.collectAsStateWithLifecycle()
+    val activeUserId = activeUser?.idPengguna.orEmpty()
+    var isAccountSwitcherOpen by remember { mutableStateOf(false) }
+
     val startDestination = if (showExplore) Screen.Home.route else Screen.Splash.route
     val navController = rememberNavController()
     val forgotViewModel: ForgotPasswordViewModel = viewModel()
-    val homeViewModel: HomeViewModel = viewModel()
-    val exploreViewModel: ExploreViewModel = viewModel()
+    val homeViewModel: HomeViewModel = viewModel { HomeViewModel(autoLoad = false) }
+    val exploreViewModel: ExploreViewModel = viewModel { ExploreViewModel(autoLoad = false) }
+    val profileViewModel: ProfileViewModel = viewModel()
+    val scheduleViewModel: ScheduleViewModel = viewModel { ScheduleViewModel(autoLoad = false) }
+    val aiChatViewModel: AiChatViewModel = viewModel()
     val createExhibitViewModel: CreateExhibitViewModel = viewModel()
     val createExhibitState by createExhibitViewModel.uiState.collectAsStateWithLifecycle()
     val forgotState by forgotViewModel.uiState.collectAsStateWithLifecycle()
     val changeEmailViewModel: ChangeEmailViewModel = viewModel()
+
+    LaunchedEffect(isLoggedIn, activeUserId) {
+        if (isLoggedIn && activeUserId.isNotBlank()) {
+            homeViewModel.onSessionReady(activeUserId)
+            exploreViewModel.onSessionReady(activeUserId)
+            profileViewModel.onSessionReady(activeUserId)
+            scheduleViewModel.onSessionReady(activeUserId)
+            aiChatViewModel.onSessionReady(activeUserId)
+        } else if (!isLoggedIn) {
+            homeViewModel.resetSession()
+            exploreViewModel.resetSession()
+            profileViewModel.resetSession()
+            scheduleViewModel.resetSession()
+            aiChatViewModel.resetSession()
+        }
+    }
+
+    val refreshAllFeeds: () -> Unit = {
+        homeViewModel.muatUlang(filterSeen = false)
+        exploreViewModel.muatUlang(filterSeen = false)
+        profileViewModel.refreshPostsAndExhibits()
+    }
 
     val navigateToProfileOrOwnTab: (String) -> Unit = { clickedUserId ->
         val currentUserId = sessionManager.getUser()?.idPengguna
@@ -162,13 +194,28 @@ fun AppNavHost(
         }
     }
 
-    LaunchedEffect(deepLinkToken, isLoggedIn) {
-        val token = deepLinkToken?.takeIf { it.isNotBlank() } ?: return@LaunchedEffect
+    LaunchedEffect(navigateTo, isLoggedIn) {
+        val target = navigateTo?.takeIf { it.isNotBlank() } ?: return@LaunchedEffect
         if (isLoggedIn) {
-            navController.navigate(Screen.Schedule.route) {
-                launchSingleTop = true
+            when (target) {
+                com.ven.app.util.FcmTokenManager.NAV_NOTIFICATIONS -> {
+                    navController.navigate(Screen.Notifications.route) {
+                        launchSingleTop = true
+                    }
+                }
+                com.ven.app.util.FcmTokenManager.NAV_SCHEDULE -> {
+                    runCatching {
+                        navController.getBackStackEntry(Screen.Home.route)
+                            .savedStateHandle[SELECT_HOME_TAB_KEY] = BottomNavTab.Schedule.name
+                    }
+                    if (!navController.popBackStack(Screen.Home.route, inclusive = false)) {
+                        navController.navigate(Screen.Home.route) {
+                            launchSingleTop = true
+                        }
+                    }
+                }
             }
-            onDeepLinkConsumed()
+            onNavigateToConsumed()
         }
     }
 
@@ -219,15 +266,15 @@ fun AppNavHost(
         composable(Screen.Login.route) {
             LoginRoute(
                 onNavigateToHome = {
-                    homeViewModel.muatUlang(filterSeen = false)
-                    exploreViewModel.muatUlang(filterSeen = false)
                     navController.navigate(Screen.Home.route) {
-                        popUpTo(Screen.Login.route) { inclusive = true }
+                        popUpTo(0) { inclusive = true }
+                        launchSingleTop = true
                     }
                 },
                 onNavigateToOnboarding = {
                     navController.navigate(Screen.OnboardingInterest.route) {
-                        popUpTo(Screen.Login.route) { inclusive = true }
+                        popUpTo(0) { inclusive = true }
+                        launchSingleTop = true
                     }
                 },
                 onNavigateToRegister = {
@@ -325,6 +372,9 @@ fun AppNavHost(
             MainHomeScreen(
                 homeViewModel = homeViewModel,
                 exploreViewModel = exploreViewModel,
+                profileViewModel = profileViewModel,
+                scheduleViewModel = scheduleViewModel,
+                aiChatViewModel = aiChatViewModel,
                 initialTab = if (showExplore) BottomNavTab.Explore else BottomNavTab.Home,
                 requestedTab = requestedTab,
                 onRequestedTabConsumed = {
@@ -370,6 +420,9 @@ fun AppNavHost(
                 onNavigateToNotifications = {
                     navController.navigate(Screen.Notifications.route)
                 },
+                onSwitchAccountClick = {
+                    isAccountSwitcherOpen = true
+                },
             )
         }
 
@@ -386,11 +439,11 @@ fun AppNavHost(
             CreatePostRoute(
                 onCloseClick = { navController.popBackStack() },
                 onPostSuccess = {
-                    homeViewModel.muatUlang(filterSeen = false)
+                    refreshAllFeeds()
                     navController.popBackStack()
                 },
                 onPlaceInExhibition = { exhibitId, templateId, exhibitTitle, tipe, placement ->
-                    homeViewModel.muatUlang(filterSeen = false)
+                    refreshAllFeeds()
                     com.ven.app.util.UnityLauncher.pendingArtworkPlacement = placement
                     navController.navigate(
                         Screen.CreateExhibitEditor.createRoute(
@@ -426,7 +479,7 @@ fun AppNavHost(
                 editingPostId = postId,
                 onCloseClick = { navController.popBackStack() },
                 onPostSuccess = {
-                    homeViewModel.muatUlang(filterSeen = false)
+                    refreshAllFeeds()
                     navController.popBackStack()
                 },
                 onNavigateToExhibit = {},
@@ -447,7 +500,7 @@ fun AppNavHost(
                 exhibitId = exhibitId,
                 onBackClick = { navController.popBackStack() },
                 onSaved = {
-                    homeViewModel.muatUlang(filterSeen = false)
+                    refreshAllFeeds()
                     navController.popBackStack()
                 },
                 onOpen3dEditor = { templateId, title, tipe, bannerUrl ->
@@ -577,6 +630,7 @@ fun AppNavHost(
                 editRoomId = editRoomId,
                 onBackClick = {
                     createExhibitViewModel.clearTemporaryData()
+                    refreshAllFeeds()
                     if (!navController.popBackStack(Screen.Home.route, inclusive = false)) {
                         navController.navigate(Screen.Home.route) {
                             popUpTo(0)
@@ -606,6 +660,7 @@ fun AppNavHost(
                 isEditor = false,
                 roomId = roomId,
                 onBackClick = {
+                    refreshAllFeeds()
                     navController.popBackStack()
                 },
             )
@@ -648,6 +703,7 @@ fun AppNavHost(
                     onEditPostClick = { editPostId ->
                         navController.navigate(Screen.EditPost.createRoute(editPostId))
                     },
+                    profileViewModel = profileViewModel,
                 )
             } else {
                 PostsFeedScreen(
@@ -709,6 +765,7 @@ fun AppNavHost(
                 onOpenArtwork = { artworkId ->
                     navController.navigate(Screen.PostsFeed.createRoute(postId = artworkId))
                 },
+                viewModel = aiChatViewModel,
             )
         }
 
@@ -725,6 +782,7 @@ fun AppNavHost(
                 requestViewModel.events.collect { event ->
                     when (event) {
                         RequestMeetingEvent.RequestSuccess -> {
+                            scheduleViewModel.refresh()
                             navController.popBackStack()
                         }
                     }
@@ -739,7 +797,6 @@ fun AppNavHost(
                 onNextMonth = requestViewModel::onNextMonth,
                 onHourChange = requestViewModel::onHourChange,
                 onMinuteChange = requestViewModel::onMinuteChange,
-                onPeriodChange = requestViewModel::onPeriodChange,
                 onDurationSelected = requestViewModel::onDurationSelected,
                 onMessageChange = requestViewModel::onMessageChange,
                 onSendRequestClick = requestViewModel::sendRequest,
@@ -770,6 +827,14 @@ fun AppNavHost(
                 successPopup = successPopup,
                 onDismissSuccessPopup = {
                     backStackEntry.savedStateHandle[SETTINGS_SUCCESS_POPUP_KEY] = null
+                },
+                onSwitchAccountClick = {
+                    isAccountSwitcherOpen = true
+                },
+                onAddAccountClick = {
+                    navController.navigate(Screen.Login.route) {
+                        launchSingleTop = true
+                    }
                 },
                 onLogoutConfirmed = {
                     coroutineScope.launch {
@@ -894,12 +959,51 @@ fun AppNavHost(
             )
         }
     }
+
+    if (isAccountSwitcherOpen) {
+        AccountSwitcherBottomSheet(
+            accounts = savedAccounts,
+            activeAccountId = activeUserId,
+            onSelectAccount = { account ->
+                isAccountSwitcherOpen = false
+                if (account.idPengguna != activeUserId || !isLoggedIn) {
+                    val switched = sessionManager.switchAccount(account.idPengguna)
+                    if (switched) {
+                        if (!navController.popBackStack(Screen.Home.route, inclusive = false)) {
+                            navController.navigate(Screen.Home.route) {
+                                popUpTo(0) { inclusive = true }
+                                launchSingleTop = true
+                            }
+                        }
+                    } else {
+                        navController.navigate(Screen.Login.route) {
+                            popUpTo(0) { inclusive = true }
+                            launchSingleTop = true
+                        }
+                    }
+                }
+            },
+            onAddAccount = {
+                isAccountSwitcherOpen = false
+                navController.navigate(Screen.Login.route) {
+                    launchSingleTop = true
+                }
+            },
+            onRemoveAccount = { account ->
+                sessionManager.removeSavedAccount(account.idPengguna)
+            },
+            onDismissRequest = { isAccountSwitcherOpen = false },
+        )
+    }
 }
 
 @Composable
 fun MainHomeScreen(
     homeViewModel: HomeViewModel = viewModel(),
     exploreViewModel: ExploreViewModel = viewModel(),
+    profileViewModel: ProfileViewModel = viewModel(),
+    scheduleViewModel: ScheduleViewModel = viewModel(),
+    aiChatViewModel: AiChatViewModel = viewModel(),
     uiState: HomeUiState = HomeUiState(),
     initialTab: BottomNavTab = BottomNavTab.Home,
     requestedTab: BottomNavTab? = null,
@@ -916,6 +1020,7 @@ fun MainHomeScreen(
     onNavigateToUserProfile: (userId: String) -> Unit = {},
     onNavigateToScheduleHistory: () -> Unit = {},
     onNavigateToNotifications: () -> Unit = {},
+    onSwitchAccountClick: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val sessionManager = remember { SessionManager.getInstance(context) }
@@ -925,10 +1030,26 @@ fun MainHomeScreen(
     val scope = rememberCoroutineScope()
     var lastHomeTapTime by remember { mutableStateOf(0L) }
     var lastExploreTapTime by remember { mutableStateOf(0L) }
-    val profileViewModel: ProfileViewModel = viewModel()
     val profileState by profileViewModel.uiState.collectAsStateWithLifecycle()
     val liveHomeState by homeViewModel.uiState.collectAsStateWithLifecycle()
     var isCreateSheetOpen by remember { mutableStateOf(false) }
+    var unreadNotifications by remember { mutableStateOf(0) }
+
+    val refreshUnreadNotifications: () -> Unit = {
+        if (sessionManager.isLoggedIn()) {
+            scope.launch {
+                ApiNotifikasi.getNotifikasi(page = 1, perPage = 1).onSuccess {
+                    unreadNotifications = it.unreadCount
+                }
+            }
+        } else {
+            unreadNotifications = 0
+        }
+    }
+
+    LaunchedEffect(Unit) {
+        refreshUnreadNotifications()
+    }
 
     LaunchedEffect(requestedTab) {
         if (requestedTab != null) {
@@ -947,20 +1068,24 @@ fun MainHomeScreen(
     }
 
     LaunchedEffect(currentTab) {
-        if (currentTab == BottomNavTab.Home && liveHomeState.posts.isEmpty() && !liveHomeState.isLoading) {
-            homeViewModel.muatUlang(filterSeen = false)
+        if (currentTab == BottomNavTab.Home) {
+            refreshUnreadNotifications()
+            if (liveHomeState.posts.isEmpty() && !liveHomeState.isLoading) {
+                homeViewModel.muatUlang(filterSeen = false)
+            }
         }
-        if (currentTab == BottomNavTab.Profile) {
+        if (currentTab == BottomNavTab.Profile && profileState.profile == null) {
             profileViewModel.muat()
         }
     }
 
     LifecycleResumeEffect(Unit) {
+        refreshUnreadNotifications()
         if (currentTab == BottomNavTab.Home && liveHomeState.posts.isEmpty() && !liveHomeState.isLoading) {
             homeViewModel.muatUlang(filterSeen = false)
         }
         if (currentTab == BottomNavTab.Profile) {
-            profileViewModel.muat()
+            profileViewModel.refreshPostsAndExhibits()
         }
         onPauseOrDispose { }
     }
@@ -1019,13 +1144,15 @@ fun MainHomeScreen(
                     onBannerClick = { eventId -> onNavigateToExhibitViewer(eventId, null) },
                     onLoadMore = homeViewModel::loadNextChunk,
                     onUserClick = handleUserClick,
+                    onNotificationClick = onNavigateToNotifications,
+                    unreadNotificationCount = unreadNotifications,
                 )
             }
             BottomNavTab.Schedule -> {
                 ScheduleScreen(
                     onTabSelected = { currentTab = it },
                     onHistoryClick = onNavigateToScheduleHistory,
-                    onNotificationClick = onNavigateToNotifications,
+                    viewModel = scheduleViewModel,
                     onJoinRoom = { exhibitId, roomId ->
                         onNavigateToExhibitViewer(exhibitId?.ifBlank { "4" } ?: "4", roomId)
                     },
@@ -1036,6 +1163,7 @@ fun MainHomeScreen(
                     onTabSelected = { currentTab = it },
                     onOpenExhibition = { exhibitId -> onNavigateToExhibitViewer(exhibitId, null) },
                     onOpenArtwork = { artworkId -> onNavigateToPostsFeed(artworkId, "") },
+                    viewModel = aiChatViewModel,
                 )
             }
             BottomNavTab.Explore -> {
@@ -1085,6 +1213,7 @@ fun MainHomeScreen(
                     onEditExhibitInfoClick = onNavigateToEditExhibit,
                     onEditExhibit3dClick = onNavigateToEditExhibit3d,
                     onDeleteExhibitClick = profileViewModel::hapusPameran,
+                    onSwitchAccountClick = onSwitchAccountClick,
                 )
             }
         }

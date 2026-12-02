@@ -160,7 +160,7 @@ class SetupDatabase extends Command
         return [
             'pengguna'               => ['SELECT', 'INSERT', 'UPDATE (kata_sandi, google_id, google_id_bidx, foto_profil, status, updated_at)'],
             'reset_kata_sandi'       => ['SELECT', 'INSERT', 'UPDATE (percobaan, used_at)'],
-            'personal_access_tokens' => ['SELECT', 'INSERT', 'UPDATE (last_used_at, updated_at)', 'DELETE'],
+            'personal_access_tokens' => ['SELECT', 'INSERT', 'UPDATE (last_used_at, expires_at, updated_at)', 'DELETE'],
             'sanksi_akun'            => ['SELECT'],
             'log_aktivitas'          => ['INSERT'],
             'log_keamanan'           => ['INSERT'],

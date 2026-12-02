@@ -72,4 +72,10 @@ return [
         'encryption_key' => env('VEN_CUSTOM_KEY'),
     ],
 
+    'fcm' => [
+        'project_id' => env('FCM_PROJECT_ID'),
+        'credentials_json' => env('FCM_CREDENTIALS_JSON'),
+        'access_token' => env('FCM_ACCESS_TOKEN'),
+    ],
+
 ];

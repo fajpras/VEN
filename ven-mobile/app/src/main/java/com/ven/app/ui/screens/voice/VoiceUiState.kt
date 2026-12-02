@@ -28,6 +28,7 @@ data class VoiceUiState(
     val sesi: VoiceSesi = VoiceSesi.Jeda,
     val micAktif: Boolean = true,
     val jumlahPeserta: Int = 1,
+    val inputLevel: Float = 0f,
     val pesanGalat: String? = null,
 )
 
@@ -58,7 +59,7 @@ object VoiceSesiStatus {
     val state: StateFlow<VoiceUiState> = _state.asStateFlow()
 
     fun menyiapkan() {
-        _state.update { it.copy(sesi = VoiceSesi.Menyiapkan, pesanGalat = null) }
+        _state.update { it.copy(sesi = VoiceSesi.Menyiapkan, inputLevel = 0f, pesanGalat = null) }
     }
 
     fun tersambung() {
@@ -66,15 +67,19 @@ object VoiceSesiStatus {
     }
 
     fun gagal(pesan: String) {
-        _state.update { it.copy(sesi = VoiceSesi.Gagal, pesanGalat = pesan) }
+        _state.update { it.copy(sesi = VoiceSesi.Gagal, inputLevel = 0f, pesanGalat = pesan) }
     }
 
     fun setMicAktif(aktif: Boolean) {
-        _state.update { it.copy(micAktif = aktif) }
+        _state.update { it.copy(micAktif = aktif, inputLevel = if (aktif) it.inputLevel else 0f) }
     }
 
     fun setJumlahPeserta(jumlah: Int) {
         _state.update { it.copy(jumlahPeserta = jumlah) }
+    }
+
+    fun setInputLevel(level: Float) {
+        _state.update { it.copy(inputLevel = level.coerceIn(0f, 1f)) }
     }
 
     fun reset() {

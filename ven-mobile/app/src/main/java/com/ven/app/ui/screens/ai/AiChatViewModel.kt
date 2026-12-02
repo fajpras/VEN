@@ -29,13 +29,29 @@ class AiChatViewModel(
 ) : ViewModel() {
 
     private var chatJob: Job? = null
+    private var activeUserOverride: String? = null
 
     private val currentUserId: String
-        get() = try {
+        get() = activeUserOverride ?: try {
             SessionManager.getInstance(VenApplication.instance).getUser()?.idPengguna ?: "guest"
         } catch (_: Exception) {
             "guest"
         }
+
+    fun onSessionReady(userId: String) {
+        if (userId.isBlank()) return
+        if (activeUserOverride == userId) return
+        activeUserOverride = userId
+        chatJob?.cancel()
+        val loaded = historyPrefs?.loadHistory(userId) ?: emptyList()
+        _uiState.value = AiChatUiState(chatHistory = loaded)
+    }
+
+    fun resetSession() {
+        activeUserOverride = null
+        chatJob?.cancel()
+        _uiState.value = AiChatUiState()
+    }
 
     private val _uiState = MutableStateFlow(
         AiChatUiState(

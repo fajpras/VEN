@@ -58,7 +58,6 @@ fun EventDetailSheet(
     onDismissRequest: () -> Unit,
     onJoinRoom: () -> Unit,
     onCancelSession: (() -> Unit)? = null,
-    onCopyLink: (String) -> Unit = {},
     modifier: Modifier = Modifier,
     voiceStatus: VoiceSesi = VoiceSesi.Jeda,
 ) {
@@ -137,21 +136,15 @@ fun EventDetailSheet(
                             style = MaterialTheme.typography.labelMedium,
                             color = colors.textMuted,
                         )
-                        Surface(
-                            color = colors.primary.copy(alpha = 0.10f),
-                            shape = RoundedCornerShape(6.dp),
-                        ) {
-                            Text(
-                                text = "${event.durationMinutes} menit",
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                                color = colors.primary,
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-                            )
-                        }
+                        Text(
+                            text = stringResource(R.string.schedule_estimated_duration, event.durationMinutes),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = colors.textSecondary,
+                        )
                     }
 
                     Text(
-                        text = "${event.fullDateFormatted} WIB",
+                        text = event.fullDateFormatted,
                         style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
                         color = colors.text,
                     )
@@ -218,8 +211,8 @@ private fun EventDetailSheetApprovedPreview() {
                 id = "1",
                 title = "Open Source Competition",
                 dateText = "24 Sep 2026",
-                timeText = "02:00 PM",
-                fullDateFormatted = "24 Sep 2026, 14:00",
+                timeText = "14:00",
+                fullDateFormatted = "Thursday, 24 September 2026, 14:00",
                 isApproved = true,
                 bisaMasuk = true,
                 note = "Diskusi karya pameran virtual.",

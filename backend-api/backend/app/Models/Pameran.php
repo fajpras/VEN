@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -53,5 +54,10 @@ class Pameran extends Model
     public function objek(): HasMany
     {
         return $this->hasMany(Objek::class, 'id_pameran', 'id_pameran');
+    }
+
+    public function scopeAktifPemilik(Builder $query): Builder
+    {
+        return $query->whereHas('pengguna', fn (Builder $u) => $u->where('status', 'aktif'));
     }
 }

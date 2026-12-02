@@ -3,15 +3,20 @@ package com.ven.app.util
 import com.ven.app.R
 import com.ven.app.core.localization.AppStrings
 import java.text.SimpleDateFormat
+import java.time.Instant
 import java.time.LocalDate
+import java.time.OffsetDateTime
 import java.time.YearMonth
+import java.time.ZoneId
+import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 import java.util.TimeZone
 
 /**
  * Utilitas pemformat tanggal untuk aplikasi VEN.
- * Sesuai spesifikasi arsitektur DESIGN.md A3.2 & A8.6.1.
+ * Seluruh tampilan tanggal/jam menggunakan zona waktu lokal perangkat ([ZoneId.systemDefault])
+ * dan format 24 jam (`HH:mm`) tanpa AM/PM atau zona waktu hardcoded.
  */
 object DateFormatter {
 
@@ -19,6 +24,13 @@ object DateFormatter {
         "yyyy-MM-dd'T'HH:mm:ss.SSSSSS'Z'",
         "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'",
         "yyyy-MM-dd'T'HH:mm:ss'Z'",
+    )
+
+    private val offsetDatePatterns = listOf(
+        "yyyy-MM-dd'T'HH:mm:ss.SSSSSSXXX",
+        "yyyy-MM-dd'T'HH:mm:ss.SSSXXX",
+        "yyyy-MM-dd'T'HH:mm:ssXXX",
+        "yyyy-MM-dd'T'HH:mmXXX",
     )
 
     private val localDatePatterns = listOf(
@@ -42,50 +54,13 @@ object DateFormatter {
     }
 
     /**
-     * Mengubah format tanggal ISO / SQL datetime menjadi format waktu relatif ala Instagram
+     * Mengubah format tanggal ISO / SQL datetime menjadi format waktu relatif
      * (mis. "Just now", "2 hours ago", "1 day ago", "3 days ago").
      */
     fun formatRelativeTime(dateString: String?, nowMillis: Long = System.currentTimeMillis()): String {
         if (dateString.isNullOrBlank()) return localized(R.string.time_just_now)
 
-        var parsedMillis: Long? = null
-
-        // Coba parsing pola UTC bila ada akhiran 'Z'
-        if (dateString.endsWith("Z", ignoreCase = true)) {
-            for (pattern in utcDatePatterns) {
-                try {
-                    val sdf = SimpleDateFormat(pattern, Locale.ENGLISH).apply {
-                        timeZone = TimeZone.getTimeZone("UTC")
-                    }
-                    val date = sdf.parse(dateString)
-                    if (date != null) {
-                        parsedMillis = date.time
-                        break
-                    }
-                } catch (_: Exception) {
-                }
-            }
-        }
-
-        // Coba parsing pola lokal / tanpa timezone
-        if (parsedMillis == null) {
-            val allPatterns = if (dateString.endsWith("Z", ignoreCase = true)) localDatePatterns else (localDatePatterns + utcDatePatterns)
-            for (pattern in allPatterns) {
-                try {
-                    val sdf = SimpleDateFormat(pattern, Locale.ENGLISH)
-                    val date = sdf.parse(dateString)
-                    if (date != null) {
-                        parsedMillis = date.time
-                        break
-                    }
-                } catch (_: Exception) {
-                }
-            }
-        }
-
-        if (parsedMillis == null) {
-            return dateString
-        }
+        val parsedMillis = parseIsoToMillis(dateString) ?: return dateString
 
         val diffMillis = nowMillis - parsedMillis
         if (diffMillis <= 0) return localized(R.string.time_just_now)
@@ -158,26 +133,42 @@ object DateFormatter {
     }
 
     /**
-     * Mem-parsing string tanggal ISO / SQL datetime ke epoch millis.
+     * Mem-parsing string tanggal ISO-8601 (dengan offset seperti `+07:00` atau `Z`)
+     * maupun SQL datetime lokal menjadi epoch millis.
      */
     fun parseIsoToMillis(dateString: String?): Long? {
         if (dateString.isNullOrBlank()) return null
-        if (dateString.endsWith("Z", ignoreCase = true)) {
+        val trimmed = dateString.trim()
+
+        runCatching { return OffsetDateTime.parse(trimmed).toInstant().toEpochMilli() }
+        runCatching { return Instant.parse(trimmed).toEpochMilli() }
+
+        if (trimmed.endsWith("Z", ignoreCase = true)) {
             for (pattern in utcDatePatterns) {
                 try {
                     val sdf = SimpleDateFormat(pattern, Locale.ENGLISH).apply {
                         timeZone = TimeZone.getTimeZone("UTC")
                     }
-                    val date = sdf.parse(dateString)
+                    val date = sdf.parse(trimmed)
                     if (date != null) return date.time
                 } catch (_: Exception) {
                 }
             }
         }
+
+        for (pattern in offsetDatePatterns) {
+            try {
+                val sdf = SimpleDateFormat(pattern, Locale.ENGLISH)
+                val date = sdf.parse(trimmed)
+                if (date != null) return date.time
+            } catch (_: Exception) {
+            }
+        }
+
         for (pattern in localDatePatterns) {
             try {
                 val sdf = SimpleDateFormat(pattern, Locale.getDefault())
-                val date = sdf.parse(dateString)
+                val date = sdf.parse(trimmed)
                 if (date != null) return date.time
             } catch (_: Exception) {
             }
@@ -238,29 +229,54 @@ object DateFormatter {
     }
 
     /**
-     * Memformat string waktu ke format tanggal ringkas (mis. "24 Sep 2026").
+     * Memformat string waktu ke format tanggal ringkas lokal (mis. "24 Sep 2026").
      */
-    fun formatScheduleDate(dateString: String?): String {
+    fun formatScheduleDate(
+        dateString: String?,
+        zoneId: ZoneId = ZoneId.systemDefault(),
+        locale: Locale = AppStrings.locale(),
+    ): String {
         val millis = parseIsoToMillis(dateString) ?: return dateString.orEmpty()
-        val sdf = SimpleDateFormat("d MMM yyyy", AppStrings.locale())
-        return sdf.format(java.util.Date(millis))
+        val zdt = ZonedDateTime.ofInstant(Instant.ofEpochMilli(millis), zoneId)
+        return zdt.format(DateTimeFormatter.ofPattern("d MMM yyyy", locale))
     }
 
     /**
-     * Memformat string waktu ke format jam ringkas (mis. "02:00 PM").
+     * Memformat string waktu ke format jam 24 jam lokal (mis. "14:00").
      */
-    fun formatScheduleTime(dateString: String?): String {
+    fun formatScheduleTime(
+        dateString: String?,
+        zoneId: ZoneId = ZoneId.systemDefault(),
+        locale: Locale = AppStrings.locale(),
+    ): String {
         val millis = parseIsoToMillis(dateString) ?: return dateString.orEmpty()
-        val sdf = SimpleDateFormat("hh:mm a", Locale.ENGLISH)
-        return sdf.format(java.util.Date(millis))
+        val zdt = ZonedDateTime.ofInstant(Instant.ofEpochMilli(millis), zoneId)
+        return zdt.format(DateTimeFormatter.ofPattern("HH:mm", locale))
     }
 
     /**
-     * Memformat string waktu ke format lengkap (mis. "Thursday, 24 September 2026 at 02:00 PM").
+     * Memformat string waktu ke format tanggal + jam 24 jam ringkas lokal (mis. "24 Sep 2026 · 14:00").
      */
-    fun formatScheduleFull(dateString: String?): String {
+    fun formatScheduleDateTime(
+        dateString: String?,
+        zoneId: ZoneId = ZoneId.systemDefault(),
+        locale: Locale = AppStrings.locale(),
+    ): String {
         val millis = parseIsoToMillis(dateString) ?: return dateString.orEmpty()
-        val sdf = SimpleDateFormat("EEEE, d MMMM yyyy 'at' hh:mm a", AppStrings.locale())
-        return sdf.format(java.util.Date(millis))
+        val zdt = ZonedDateTime.ofInstant(Instant.ofEpochMilli(millis), zoneId)
+        return zdt.format(DateTimeFormatter.ofPattern("d MMM yyyy · HH:mm", locale))
+    }
+
+    /**
+     * Memformat string waktu ke format lengkap 24 jam lokal (mis. "Thursday, 24 September 2026, 14:00").
+     */
+    fun formatScheduleFull(
+        dateString: String?,
+        zoneId: ZoneId = ZoneId.systemDefault(),
+        locale: Locale = AppStrings.locale(),
+    ): String {
+        val millis = parseIsoToMillis(dateString) ?: return dateString.orEmpty()
+        val zdt = ZonedDateTime.ofInstant(Instant.ofEpochMilli(millis), zoneId)
+        return zdt.format(DateTimeFormatter.ofPattern("EEEE, d MMMM yyyy, HH:mm", locale))
     }
 }

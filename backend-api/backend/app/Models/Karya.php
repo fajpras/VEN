@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
@@ -61,5 +62,10 @@ class Karya extends Model
     public function objek(): BelongsTo
     {
         return $this->belongsTo(Objek::class, 'id_objek', 'id_objek');
+    }
+
+    public function scopeAktifPemilik(Builder $query): Builder
+    {
+        return $query->whereHas('pengguna', fn (Builder $u) => $u->where('status', 'aktif'));
     }
 }

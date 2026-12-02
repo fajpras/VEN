@@ -73,8 +73,14 @@ object UnityBridge {
             if (event == "ready") {
                 isUnityReady = true
                 flushPendingMessages()
+                UnityPlayer.currentActivity?.let {
+                    com.ven.app.ui.screens.voice.VoiceChatService.sendRequestState(it)
+                }
             } else if (event == "left") {
+                leaveVoice()
                 resetSessionState()
+            } else if (event == "leave_voice") {
+                leaveVoice()
             }
 
             onUnityEventListener?.invoke(event, roomId, exhibitionId, message)
@@ -209,5 +215,23 @@ object UnityBridge {
     @JvmStatic
     fun sendError(message: String) {
         UnityPlayer.UnitySendMessage("PlayBridge", "OnRoomError", message)
+    }
+
+    @JvmStatic
+    fun setVoiceMic(micOn: Boolean) {
+        val ctx = UnityPlayer.currentActivity ?: return
+        com.ven.app.ui.screens.voice.VoiceChatService.sendSetMic(ctx, micOn)
+    }
+
+    @JvmStatic
+    fun toggleVoiceMic() {
+        val ctx = UnityPlayer.currentActivity ?: return
+        com.ven.app.ui.screens.voice.VoiceChatService.sendToggleMic(ctx)
+    }
+
+    @JvmStatic
+    fun leaveVoice() {
+        val ctx = UnityPlayer.currentActivity ?: return
+        com.ven.app.ui.screens.voice.VoiceChatService.sendLeave(ctx)
     }
 }

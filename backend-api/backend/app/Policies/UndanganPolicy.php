@@ -9,7 +9,7 @@ class UndanganPolicy
 {
     public function view(Pengguna $user, Undangan $undangan): bool
     {
-        return $this->isPengaju($user, $undangan) || $this->isPenyelenggara($user, $undangan) || $user->isAdmin();
+        return $this->isPengaju($user, $undangan) || $this->isPenyelenggara($user, $undangan);
     }
 
     public function respond(Pengguna $user, Undangan $undangan): bool
@@ -24,7 +24,7 @@ class UndanganPolicy
 
     public function enter(Pengguna $user, Undangan $undangan): bool
     {
-        return $this->isPengaju($user, $undangan) || $this->isPenyelenggara($user, $undangan) || $user->isAdmin();
+        return $this->isPengaju($user, $undangan) || $this->isPenyelenggara($user, $undangan);
     }
 
     private function isPengaju(Pengguna $user, Undangan $undangan): bool

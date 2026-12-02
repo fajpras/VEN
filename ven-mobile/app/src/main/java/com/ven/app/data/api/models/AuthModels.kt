@@ -15,7 +15,10 @@ data class AuthData(
     val pengguna: UserModel? = null,
 
     @SerializedName("token")
-    val token: String? = null
+    val token: String? = null,
+
+    @SerializedName("expires_at")
+    val expiresAt: String? = null,
 )
 
 data class UserModel(

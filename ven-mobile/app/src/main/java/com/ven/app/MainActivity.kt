@@ -1,12 +1,16 @@
 package com.ven.app
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.Color
+import android.os.Build
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -15,22 +19,36 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.core.content.ContextCompat
 import androidx.core.os.LocaleListCompat
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.ven.app.data.api.ApiClient
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.ven.app.data.api.SessionManager
 import com.ven.app.data.preference.AppLanguage
 import com.ven.app.data.preference.ThemePreferences
 import com.ven.app.ui.navigation.AppNavHost
 import com.ven.app.ui.theme.ThemeMode
 import com.ven.app.ui.theme.VexTheme
+import com.ven.app.util.FcmTokenManager
+import com.ven.app.util.NotificationPollJobService
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
 
-    private var pendingDeepLinkToken by mutableStateOf<String?>(null)
+    private var pendingNavigateTo by mutableStateOf<String?>(null)
     private var sessionExpiredTick by mutableIntStateOf(0)
+    private var hasAskedNotificationPermission = false
+
+    private val notificationPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission(),
+    ) { /* Ditangani secara diam-diam; notifikasi lokal berjalan bila izin diberikan */ }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
@@ -44,24 +62,44 @@ class MainActivity : AppCompatActivity() {
 
         val sessionManager = SessionManager.getInstance(applicationContext)
         val themePreferences = ThemePreferences.getInstance(applicationContext)
-        ApiClient.init(
-            tokenCallback = { sessionManager.getToken() },
-            onUnauthorized = {
-                if (!sessionManager.getToken().isNullOrBlank()) {
-                    sessionManager.clearSession()
-                    runOnUiThread {
+
+        pendingNavigateTo = extractNavigateTarget(intent)
+
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch {
+                    sessionManager.sessionExpiredEvents.collect { message ->
                         Toast.makeText(
-                            this,
-                            getString(R.string.session_kicked_other_device),
+                            this@MainActivity,
+                            message.ifBlank { getString(R.string.session_kicked_other_device) },
                             Toast.LENGTH_LONG,
                         ).show()
                         sessionExpiredTick += 1
                     }
                 }
-            },
-        )
 
-        pendingDeepLinkToken = extractPrivateRoomToken(intent)
+                launch {
+                    sessionManager.isLoggedInFlow.collect { loggedIn ->
+                        if (loggedIn) {
+                            requestNotificationPermissionIfNeeded()
+                            NotificationPollJobService.schedule(applicationContext)
+                        } else {
+                            NotificationPollJobService.cancel(applicationContext)
+                        }
+                    }
+                }
+
+                launch(Dispatchers.IO) {
+                    while (isActive) {
+                        if (sessionManager.isLoggedIn()) {
+                            sessionManager.refreshActiveSessionIfNeeded()
+                            FcmTokenManager.pollAndNotify(applicationContext)
+                        }
+                        delay(FOREGROUND_POLL_INTERVAL_MS)
+                    }
+                }
+            }
+        }
 
         enableEdgeToEdge()
         setContent {
@@ -98,8 +136,8 @@ class MainActivity : AppCompatActivity() {
                 AppNavHost(
                     showExplore = BuildConfig.DEBUG &&
                         intent.getBooleanExtra("ven.showExplore", false),
-                    deepLinkToken = pendingDeepLinkToken,
-                    onDeepLinkConsumed = { pendingDeepLinkToken = null },
+                    navigateTo = pendingNavigateTo,
+                    onNavigateToConsumed = { pendingNavigateTo = null },
                     sessionExpiredTick = sessionExpiredTick,
                 )
             }
@@ -109,16 +147,30 @@ class MainActivity : AppCompatActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        extractPrivateRoomToken(intent)?.let { token ->
-            pendingDeepLinkToken = token
+        extractNavigateTarget(intent)?.let { target ->
+            pendingNavigateTo = target
         }
     }
 
-    private fun extractPrivateRoomToken(targetIntent: Intent?): String? {
-        val uri = targetIntent?.data ?: return null
-        if (uri.scheme.equals("ven", ignoreCase = true) && uri.host.equals("diskusi", ignoreCase = true)) {
-            return uri.pathSegments?.firstOrNull()?.takeIf { it.isNotBlank() }
+    private fun extractNavigateTarget(targetIntent: Intent?): String? {
+        return targetIntent?.getStringExtra(FcmTokenManager.EXTRA_NAVIGATE_TO)
+            ?.takeIf { it.isNotBlank() }
+    }
+
+    private fun requestNotificationPermissionIfNeeded() {
+        if (hasAskedNotificationPermission) return
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+        val granted = ContextCompat.checkSelfPermission(
+            this,
+            Manifest.permission.POST_NOTIFICATIONS,
+        ) == PackageManager.PERMISSION_GRANTED
+        if (!granted) {
+            hasAskedNotificationPermission = true
+            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
-        return null
+    }
+
+    companion object {
+        private const val FOREGROUND_POLL_INTERVAL_MS = 45_000L
     }
 }

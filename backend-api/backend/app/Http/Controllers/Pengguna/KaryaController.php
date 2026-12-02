@@ -28,6 +28,7 @@ class KaryaController extends Controller
         ]);
 
         $karya = Karya::with(['kategori', self::PENGGUNA_PUBLIK, 'pameran'])
+            ->aktifPemilik()
             ->when($request->filled('id_kategori'), fn ($q) => $q->where('id_kategori', $request->integer('id_kategori')))
             ->when($request->filled('id_pameran'), fn ($q) => $q->where('id_pameran', $request->string('id_pameran')->toString()))
             ->when($request->filled('jenis'), fn ($q) => $q->where('jenis', $request->query('jenis')))
@@ -52,16 +53,17 @@ class KaryaController extends Controller
         $minatIds = $userCategories->pluck('id_kategori')->toArray();
 
         // KASUS 1: Pengguna memilih "Others" ATAU belum memiliki minat (guest/skip)
-        // -> Tampilkan karya dari SELURUH kategori yang ada, prioritaskan karya kreator lain
+        // -> Tampilkan karya dari SELURUH kategori yang ada, prioritaskan karya terbaru & kreator lain untuk karya lama
+        $batasKaryaBaru = now()->subHours(24);
         if ($hasOthers || empty($minatIds)) {
-            $query = Karya::query()->select('karya.*')->with(['kategori', self::PENGGUNA_PUBLIK, 'pameran']);
+            $query = Karya::query()->select('karya.*')->aktifPemilik()->with(['kategori', self::PENGGUNA_PUBLIK, 'pameran']);
 
             if (!empty($excludeIds)) {
                 $query->whereNotIn('karya.id_karya', $excludeIds);
             }
 
             if ($user) {
-                $query->orderByRaw('CASE WHEN karya.id_pengguna = ? THEN 1 ELSE 0 END ASC', [$user->id_pengguna]);
+                $query->orderByRaw('CASE WHEN karya.id_pengguna = ? AND karya.created_at < ? THEN 1 ELSE 0 END ASC', [$user->id_pengguna, $batasKaryaBaru]);
             }
 
             if ($refresh) {
@@ -72,11 +74,11 @@ class KaryaController extends Controller
 
             $karya = $query->paginate($perPage);
 
-            // Fallback: Jika seluruh karya sudah pernah dilihat, acak ulang seluruh karya (tetap prioritaskan kreator lain)
+            // Fallback: Jika seluruh karya sudah pernah dilihat, acak ulang seluruh karya
             if ($karya->isEmpty() && !empty($excludeIds)) {
-                $fallback = Karya::query()->select('karya.*')->with(['kategori', self::PENGGUNA_PUBLIK, 'pameran']);
+                $fallback = Karya::query()->select('karya.*')->aktifPemilik()->with(['kategori', self::PENGGUNA_PUBLIK, 'pameran']);
                 if ($user) {
-                    $fallback->orderByRaw('CASE WHEN karya.id_pengguna = ? THEN 1 ELSE 0 END ASC', [$user->id_pengguna]);
+                    $fallback->orderByRaw('CASE WHEN karya.id_pengguna = ? AND karya.created_at < ? THEN 1 ELSE 0 END ASC', [$user->id_pengguna, $batasKaryaBaru]);
                 }
                 $karya = $fallback->inRandomOrder()->paginate($perPage);
             }
@@ -86,13 +88,15 @@ class KaryaController extends Controller
 
         // KASUS 2: Pengguna memilih kategori spesifik (misal: 3D, UI/UX) TANPA "Others"
         // Hitung apakah masih ada karya dari kategori yang dipilih yang belum pernah dilihat
-        $totalMinatTersedia = Karya::whereIn('id_kategori', $minatIds)
+        $totalMinatTersedia = Karya::aktifPemilik()
+            ->whereIn('id_kategori', $minatIds)
             ->when(!empty($excludeIds), fn ($q) => $q->whereNotIn('id_karya', $excludeIds))
             ->count();
 
         if ($totalMinatTersedia > 0) {
-            // Fase A: Tampilkan karya yang sesuai kategori pilihan, prioritaskan karya kreator lain
+            // Fase A: Tampilkan karya yang sesuai kategori pilihan
             $minatQuery = Karya::query()->select('karya.*')
+                ->aktifPemilik()
                 ->with(['kategori', self::PENGGUNA_PUBLIK, 'pameran'])
                 ->whereIn('karya.id_kategori', $minatIds);
 
@@ -101,7 +105,7 @@ class KaryaController extends Controller
             }
 
             if ($user) {
-                $minatQuery->orderByRaw('CASE WHEN karya.id_pengguna = ? THEN 1 ELSE 0 END ASC', [$user->id_pengguna]);
+                $minatQuery->orderByRaw('CASE WHEN karya.id_pengguna = ? AND karya.created_at < ? THEN 1 ELSE 0 END ASC', [$user->id_pengguna, $batasKaryaBaru]);
             }
 
             if ($refresh) {
@@ -114,6 +118,7 @@ class KaryaController extends Controller
         } else {
             // Fase B: Karya dari kategori pilihan sudah habis -> Tampilkan karya dari kategori lain
             $lainQuery = Karya::query()->select('karya.*')
+                ->aktifPemilik()
                 ->with(['kategori', self::PENGGUNA_PUBLIK, 'pameran'])
                 ->whereNotIn('karya.id_kategori', $minatIds);
 
@@ -122,7 +127,7 @@ class KaryaController extends Controller
             }
 
             if ($user) {
-                $lainQuery->orderByRaw('CASE WHEN karya.id_pengguna = ? THEN 1 ELSE 0 END ASC', [$user->id_pengguna]);
+                $lainQuery->orderByRaw('CASE WHEN karya.id_pengguna = ? AND karya.created_at < ? THEN 1 ELSE 0 END ASC', [$user->id_pengguna, $batasKaryaBaru]);
             }
 
             if ($refresh) {
@@ -135,18 +140,18 @@ class KaryaController extends Controller
 
             // Fase C (Fallback): Jika seluruh karya kategori lain sudah pernah dilihat, acak ulang
             if ($karya->isEmpty() && !empty($excludeIds)) {
-                $fallbackLain = Karya::query()->select('karya.*')->with(['kategori', self::PENGGUNA_PUBLIK, 'pameran'])
+                $fallbackLain = Karya::query()->select('karya.*')->aktifPemilik()->with(['kategori', self::PENGGUNA_PUBLIK, 'pameran'])
                     ->whereNotIn('karya.id_kategori', $minatIds);
                 if ($user) {
-                    $fallbackLain->orderByRaw('CASE WHEN karya.id_pengguna = ? THEN 1 ELSE 0 END ASC', [$user->id_pengguna]);
+                    $fallbackLain->orderByRaw('CASE WHEN karya.id_pengguna = ? AND karya.created_at < ? THEN 1 ELSE 0 END ASC', [$user->id_pengguna, $batasKaryaBaru]);
                 }
                 $karya = $fallbackLain->inRandomOrder()->paginate($perPage);
 
                 // Jika di database tidak ada karya kategori lain, fallback acak seluruh karya
                 if ($karya->isEmpty()) {
-                    $fallbackSemua = Karya::query()->select('karya.*')->with(['kategori', self::PENGGUNA_PUBLIK, 'pameran']);
+                    $fallbackSemua = Karya::query()->select('karya.*')->aktifPemilik()->with(['kategori', self::PENGGUNA_PUBLIK, 'pameran']);
                     if ($user) {
-                        $fallbackSemua->orderByRaw('CASE WHEN karya.id_pengguna = ? THEN 1 ELSE 0 END ASC', [$user->id_pengguna]);
+                        $fallbackSemua->orderByRaw('CASE WHEN karya.id_pengguna = ? AND karya.created_at < ? THEN 1 ELSE 0 END ASC', [$user->id_pengguna, $batasKaryaBaru]);
                     }
                     $karya = $fallbackSemua->inRandomOrder()->paginate($perPage);
                 }
@@ -158,6 +163,11 @@ class KaryaController extends Controller
 
     public function show(Karya $karya)
     {
+        $karya->loadMissing('pengguna');
+        if ($karya->pengguna?->status !== 'aktif') {
+            return $this->notFound('Karya tidak ditemukan.');
+        }
+
         return $this->ok($karya->load(['kategori', self::PENGGUNA_PUBLIK, 'pameran', 'objek.posisi', 'objek.model3d']));
     }
 
@@ -303,6 +313,11 @@ class KaryaController extends Controller
 
     public function berkas(Karya $karya)
     {
+        $karya->loadMissing('pengguna');
+        if ($karya->pengguna?->status !== 'aktif') {
+            abort(404);
+        }
+
         if (! $karya->file) {
             abort(404);
         }

@@ -120,9 +120,9 @@ fun EventListItem(
                     maxLines = 1,
                 )
                 Text(
-                    text = stringResource(R.string.schedule_duration_minutes, entry.durationMinutes),
+                    text = stringResource(R.string.schedule_estimated_duration, entry.durationMinutes),
                     style = MaterialTheme.typography.bodySmall,
-                    color = colors.textMuted,
+                    color = colors.textSecondary,
                     maxLines = 1,
                 )
             }
@@ -145,9 +145,9 @@ private fun EventListItemDarkPreview() {
             entry = ScheduleEventItem(
                 id = "1",
                 title = "Open Source Competition",
-                dateText = "24th Sep 2026",
-                timeText = "02.00 PM",
-                fullDateFormatted = "Thursday, 24th September 2026 at 02.00 PM",
+                dateText = "24 Sep 2026",
+                timeText = "14:00",
+                fullDateFormatted = "Thursday, 24 September 2026, 14:00",
                 bannerRes = R.drawable.poster_3,
                 isApproved = true,
             ),

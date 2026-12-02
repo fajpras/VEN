@@ -117,7 +117,7 @@ fun AiChatEmptyState(
                     fontWeight = FontWeight.Normal,
                     fontSize = 14.sp,
                     lineHeight = 20.sp,
-                    color = colors.textMuted,
+                    color = colors.textSecondary,
                     textAlign = TextAlign.Center,
                 ),
             )
@@ -136,10 +136,10 @@ fun AiChatEmptyState(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(14.dp))
-                            .background(colors.surfaceInput.copy(alpha = 0.45f))
+                            .background(colors.surface)
                             .border(
                                 width = 1.dp,
-                                color = colors.border.copy(alpha = 0.6f),
+                                color = colors.borderInput,
                                 shape = RoundedCornerShape(14.dp),
                             )
                             .clickable { onSuggestionClick(suggestion) }

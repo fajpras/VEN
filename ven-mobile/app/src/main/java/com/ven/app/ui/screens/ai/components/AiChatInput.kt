@@ -21,9 +21,13 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.stringResource
@@ -35,6 +39,7 @@ import androidx.compose.ui.unit.sp
 import com.ven.app.R
 import com.ven.app.ui.icons.VexIcon
 import com.ven.app.ui.icons.VexIcons
+import com.ven.app.ui.theme.DarkVexColors
 import com.ven.app.ui.theme.ElmsSans
 import com.ven.app.ui.theme.ThemeMode
 import com.ven.app.ui.theme.VexTheme
@@ -49,23 +54,34 @@ fun AiChatInput(
     enabled: Boolean = true,
 ) {
     val colors = VexTheme.colors
+    val isDark = colors.bg == DarkVexColors.bg
     val hasText = value.isNotBlank() && enabled
+    var isFocused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(26.dp)
 
+    val containerBg = if (isDark) Color(0xFF2B2B30) else Color(0xFFF2F2F7)
+    val inactiveSendBg = if (isDark) Color(0xFF3A3A42) else Color(0xFFE0E0E8)
+
     val borderColor by animateColorAsState(
-        targetValue = if (hasText) colors.primary.copy(alpha = 0.55f) else colors.border.copy(alpha = 0.7f),
+        targetValue = when {
+            isFocused -> colors.primary
+            hasText -> colors.primary.copy(alpha = 0.65f)
+            else -> colors.borderInput
+        },
         animationSpec = tween(180),
         label = "inputBorderColor",
     )
 
+    val borderWidth = if (isFocused) 1.5.dp else 1.dp
+
     val sendBgColor by animateColorAsState(
-        targetValue = if (hasText) colors.primary else colors.border.copy(alpha = 0.45f),
+        targetValue = if (hasText) colors.primary else inactiveSendBg,
         animationSpec = tween(180),
         label = "sendBgColor",
     )
 
     val sendTintColor by animateColorAsState(
-        targetValue = if (hasText) Color.White else colors.textMuted,
+        targetValue = if (hasText) Color.White else colors.textSecondary,
         animationSpec = tween(180),
         label = "sendTintColor",
     )
@@ -75,15 +91,17 @@ fun AiChatInput(
             .fillMaxWidth()
             .defaultMinSize(minHeight = 52.dp)
             .clip(shape)
-            .background(colors.surfaceInput.copy(alpha = 0.65f))
-            .border(width = 1.dp, color = borderColor, shape = shape)
+            .background(containerBg)
+            .border(width = borderWidth, color = borderColor, shape = shape)
             .padding(start = 18.dp, end = 8.dp, top = 7.dp, bottom = 7.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         BasicTextField(
             value = value,
             onValueChange = onValueChange,
-            modifier = Modifier.weight(1f),
+            modifier = Modifier
+                .weight(1f)
+                .onFocusChanged { isFocused = it.isFocused },
             enabled = enabled,
             maxLines = 4,
             textStyle = TextStyle(
@@ -110,7 +128,7 @@ fun AiChatInput(
                             style = TextStyle(
                                 fontFamily = ElmsSans,
                                 fontSize = 15.sp,
-                                color = colors.textMuted,
+                                color = colors.textSecondary,
                             ),
                         )
                     }

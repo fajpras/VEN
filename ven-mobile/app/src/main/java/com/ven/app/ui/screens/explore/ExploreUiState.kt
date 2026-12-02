@@ -86,7 +86,7 @@ data class ExploreUiState(
     val resultExhibits: List<ExhibitItem> = emptyList(),
     val feedPosts: List<PostsFeedItem> = emptyList(),
     val isLoading: Boolean = false,
-    val isLoadingDiscovery: Boolean = false,
+    val isLoadingDiscovery: Boolean = true,
     val hasSearchError: Boolean = false,
     val hasDiscoveryError: Boolean = false,
     val isRefreshing: Boolean = false,

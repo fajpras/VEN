@@ -35,7 +35,7 @@ class NotifikasiUndanganPrivat extends Notification implements ShouldQueue
         public readonly string $event,
         public readonly int $idUndangan,
         public readonly string $judulPameran,
-        public readonly string $waktuWib,
+        public readonly ?string $waktuIso,
         public readonly string $judul,
         public readonly string $pesan,
         public readonly string $idempotencyKey,
@@ -53,9 +53,9 @@ class NotifikasiUndanganPrivat extends Notification implements ShouldQueue
     ): bool {
         $undangan->loadMissing('ruangan.pameran', 'pengguna');
         $judulPameran = $undangan->ruangan?->pameran?->judul ?? 'Pameran VEN';
-        $waktuWib = $undangan->waktu
-            ? Carbon::parse($undangan->waktu)->setTimezone('Asia/Jakarta')->format('d M Y, H:i') . ' WIB'
-            : '-';
+        $waktuIso = $undangan->waktu
+            ? Carbon::parse($undangan->waktu)->utc()->toIso8601String()
+            : null;
 
         $idempotencyKey = sprintf('%s:%d:%s', $event, $undangan->id_undangan, $penerima->id_pengguna);
 
@@ -70,13 +70,13 @@ class NotifikasiUndanganPrivat extends Notification implements ShouldQueue
             return false;
         }
 
-        [$judul, $pesan] = self::susunTeks($event, $judulPameran, $waktuWib, $undangan, $alasan);
+        [$judul, $pesan] = self::susunTeks($event, $judulPameran, $undangan, $alasan);
 
         $penerima->notify(new self(
             event: $event,
             idUndangan: (int) $undangan->id_undangan,
             judulPameran: $judulPameran,
-            waktuWib: $waktuWib,
+            waktuIso: $waktuIso,
             judul: $judul,
             pesan: $pesan,
             idempotencyKey: $idempotencyKey,
@@ -92,7 +92,6 @@ class NotifikasiUndanganPrivat extends Notification implements ShouldQueue
     private static function susunTeks(
         string $event,
         string $judulPameran,
-        string $waktuWib,
         Undangan $undangan,
         ?string $alasan,
     ): array {
@@ -101,11 +100,11 @@ class NotifikasiUndanganPrivat extends Notification implements ShouldQueue
         return match ($event) {
             self::EVENT_PENGAJUAN_DIBUAT => [
                 'Pengajuan Ruang Privat Baru',
-                "{$namaPengaju} mengajukan sesi ruang privat pada pameran \"{$judulPameran}\" ({$waktuWib}).",
+                "{$namaPengaju} mengajukan sesi ruang privat pada pameran \"{$judulPameran}\".",
             ],
             self::EVENT_PENGAJUAN_DISETUJUI => [
                 'Pengajuan Ruang Privat Disetujui',
-                "Sesi ruang privat Anda untuk \"{$judulPameran}\" pada {$waktuWib} telah disetujui.",
+                "Sesi ruang privat Anda untuk \"{$judulPameran}\" telah disetujui.",
             ],
             self::EVENT_PENGAJUAN_DITOLAK => [
                 'Pengajuan Ruang Privat Ditolak',
@@ -113,15 +112,15 @@ class NotifikasiUndanganPrivat extends Notification implements ShouldQueue
             ],
             self::EVENT_PENGAJUAN_DIBATALKAN => [
                 'Sesi Ruang Privat Dibatalkan',
-                "Sesi ruang privat pada \"{$judulPameran}\" ({$waktuWib}) telah dibatalkan." . ($alasan ? " Alasan: {$alasan}" : ''),
+                "Sesi ruang privat pada \"{$judulPameran}\" telah dibatalkan." . ($alasan ? " Alasan: {$alasan}" : ''),
             ],
             self::EVENT_PENGINGAT_SESI => [
                 'Sesi Ruang Privat Segera Dimulai',
-                "Sesi ruang privat \"{$judulPameran}\" akan dimulai pada {$waktuWib}. Anda sudah bisa bersiap masuk.",
+                "Sesi ruang privat \"{$judulPameran}\" akan segera dimulai. Anda sudah bisa bersiap masuk.",
             ],
             self::EVENT_UNDANGAN_DITERIMA => [
                 'Undangan Ruang Privat Diterima',
-                "Anda terdaftar pada sesi ruang privat \"{$judulPameran}\" ({$waktuWib}).",
+                "Anda terdaftar pada sesi ruang privat \"{$judulPameran}\".",
             ],
             default => [
                 'Pembaruan Ruang Privat',
@@ -147,11 +146,10 @@ class NotifikasiUndanganPrivat extends Notification implements ShouldQueue
             'event' => $this->event,
             'id_undangan' => $this->idUndangan,
             'judul_pameran' => $this->judulPameran,
-            'waktu_wib' => $this->waktuWib,
+            'waktu_iso' => $this->waktuIso,
             'judul' => $this->judul,
             'pesan' => $this->pesan,
             'alasan' => $this->alasan,
-            'deep_link' => "ven://jadwal/undangan/{$this->idUndangan}",
             'idempotency_key' => $this->idempotencyKey,
         ];
     }
@@ -167,7 +165,9 @@ class NotifikasiUndanganPrivat extends Notification implements ShouldQueue
             'data' => [
                 'event' => $this->event,
                 'id_undangan' => (string) $this->idUndangan,
-                'deep_link' => "ven://jadwal/undangan/{$this->idUndangan}",
+                'judul_pameran' => $this->judulPameran,
+                'waktu_iso' => (string) ($this->waktuIso ?? ''),
+                'navigate_to' => 'notifications',
             ],
         ];
     }

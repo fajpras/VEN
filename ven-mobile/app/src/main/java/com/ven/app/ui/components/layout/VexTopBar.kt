@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -19,6 +21,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -41,6 +44,8 @@ object VexTopBar {
     fun Home(
         onCreateClick: () -> Unit,
         onSettingsClick: () -> Unit = {},
+        onNotificationClick: () -> Unit = {},
+        unreadNotificationCount: Int = 0,
         modifier: Modifier = Modifier,
     ) {
         val colors = VexTheme.colors
@@ -77,8 +82,28 @@ object VexTopBar {
                     contentDescription = stringResource(R.string.app_name),
                 )
 
-                // Penyeimbang lebar agar logo tetap tepat di tengah (ikon Settings hanya di tab Profil)
-                Spacer(modifier = Modifier.size(48.dp))
+                IconButton(
+                    onClick = onNotificationClick,
+                    modifier = Modifier.padding(end = 0.dp),
+                ) {
+                    Box {
+                        VexIcon(
+                            id = VexIcons.Bell,
+                            contentDescription = stringResource(R.string.home_notifications_desc),
+                            size = VexSize.icon,
+                            tint = colors.text,
+                        )
+                        if (unreadNotificationCount > 0) {
+                            Box(
+                                modifier = Modifier
+                                    .size(8.dp)
+                                    .align(Alignment.TopEnd)
+                                    .clip(CircleShape)
+                                    .background(colors.danger),
+                            )
+                        }
+                    }
+                }
             }
         }
     }
@@ -159,6 +184,7 @@ object VexTopBar {
         onMenuClick: () -> Unit,
         modifier: Modifier = Modifier,
         showDivider: Boolean = false,
+        onUsernameClick: (() -> Unit)? = null,
     ) {
         val colors = VexTheme.colors
 
@@ -193,19 +219,41 @@ object VexTopBar {
                         )
                     }
 
-                    Text(
-                        text = username,
-                        style = MaterialTheme.typography.titleMedium.copy(
-                            fontWeight = FontWeight.SemiBold,
-                        ),
-                        color = colors.text,
-                        textAlign = TextAlign.Center,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                    Row(
                         modifier = Modifier
                             .weight(1f)
-                            .padding(horizontal = VexSpace.s2),
-                    )
+                            .padding(horizontal = VexSpace.s2)
+                            .then(
+                                if (onUsernameClick != null) {
+                                    Modifier.clickable(role = Role.Button, onClick = onUsernameClick)
+                                } else {
+                                    Modifier
+                                },
+                            )
+                            .padding(vertical = VexSpace.s1),
+                        horizontalArrangement = Arrangement.Center,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            text = username,
+                            style = MaterialTheme.typography.titleMedium.copy(
+                                fontWeight = FontWeight.SemiBold,
+                            ),
+                            color = colors.text,
+                            textAlign = TextAlign.Center,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        if (onUsernameClick != null && username.isNotBlank()) {
+                            Spacer(modifier = Modifier.width(4.dp))
+                            VexIcon(
+                                id = VexIcons.ChevronDown,
+                                contentDescription = stringResource(R.string.settings_switch_account),
+                                size = 16.dp,
+                                tint = colors.textMuted,
+                            )
+                        }
+                    }
 
                     IconButton(
                         onClick = onMenuClick,

@@ -41,9 +41,10 @@ class ExploreViewModel(
 
     private var searchJob: Job? = null
     private var discoveryJob: Job? = null
+    private var activeUserId: String = "guest"
 
     init {
-        val riwayat = historyStore.load()
+        val riwayat = historyStore.load(activeUserId)
             .take(10)
             .map { RecentSearchItem.Query(id = "query:$it", query = it) }
 
@@ -51,6 +52,7 @@ class ExploreViewModel(
             it.copy(
                 recentSearches = riwayat,
                 availableCategories = exploreCategories,
+                isLoadingDiscovery = autoLoad,
             )
         }
 
@@ -58,6 +60,38 @@ class ExploreViewModel(
             muatKategori()
             muatDiscoveryMedia()
         }
+    }
+
+    fun onSessionReady(userId: String) {
+        if (userId.isBlank()) return
+        if (activeUserId != userId) {
+            activeUserId = userId
+            searchJob?.cancel()
+            discoveryJob?.cancel()
+            val riwayat = historyStore.load(userId)
+                .take(10)
+                .map { RecentSearchItem.Query(id = "query:$it", query = it) }
+            _uiState.value = ExploreUiState(
+                recentSearches = riwayat,
+                availableCategories = exploreCategories,
+                isLoadingDiscovery = true,
+            )
+            muatKategori()
+            muatDiscoveryMedia()
+        } else if (_uiState.value.discoveryMedia.isEmpty() && !_uiState.value.isLoadingDiscovery) {
+            muatKategori()
+            muatDiscoveryMedia()
+        }
+    }
+
+    fun resetSession() {
+        activeUserId = "guest"
+        searchJob?.cancel()
+        discoveryJob?.cancel()
+        _uiState.value = ExploreUiState(
+            availableCategories = exploreCategories,
+            isLoadingDiscovery = true,
+        )
     }
 
     fun muatUlang(filterSeen: Boolean = true) {
@@ -79,7 +113,14 @@ class ExploreViewModel(
     fun muatDiscoveryMedia(isRefresh: Boolean = false, filterSeen: Boolean = false) {
         discoveryJob?.cancel()
         discoveryJob = viewModelScope.launch(dispatcher) {
-            _uiState.update { it.copy(isLoadingDiscovery = true, hasDiscoveryError = false) }
+            val hasCache = _uiState.value.discoveryMedia.isNotEmpty()
+            _uiState.update {
+                it.copy(
+                    isLoadingDiscovery = !hasCache,
+                    isRefreshing = if (isRefresh && hasCache) true else it.isRefreshing,
+                    hasDiscoveryError = false,
+                )
+            }
 
             val state = _uiState.value
             val kategori = state.selectedCategories.toList().ifEmpty { null }
@@ -172,16 +213,17 @@ class ExploreViewModel(
                 }
 
                 _uiState.update {
+                    val mergedDiscovery = items?.takeIf { list -> list.isNotEmpty() || !isRefresh }
+                        ?: it.discoveryMedia
                     it.copy(
-                        discoveryMedia = items ?: it.discoveryMedia,
-                        resultPosts = items ?: it.resultPosts,
+                        discoveryMedia = mergedDiscovery,
                         feedPosts = feedList ?: it.feedPosts,
                         currentPostsPage = currentPage ?: it.currentPostsPage,
                         canLoadMorePosts = hasMore ?: it.canLoadMorePosts,
                         seenMediaIds = updatedSeen ?: it.seenMediaIds,
                         isLoadingDiscovery = false,
                         isRefreshing = false,
-                        hasDiscoveryError = !karyaRes.isSuccessful && items.isNullOrEmpty(),
+                        hasDiscoveryError = !karyaRes.isSuccessful && mergedDiscovery.isEmpty(),
                     )
                 }
             } catch (e: CancellationException) {
@@ -191,7 +233,7 @@ class ExploreViewModel(
                     it.copy(
                         isLoadingDiscovery = false,
                         isRefreshing = false,
-                        hasDiscoveryError = true,
+                        hasDiscoveryError = it.discoveryMedia.isEmpty(),
                     )
                 }
             }
@@ -201,6 +243,7 @@ class ExploreViewModel(
     fun setSearchActive(active: Boolean) {
         if (!active) {
             searchJob?.cancel()
+            val hasCache = _uiState.value.discoveryMedia.isNotEmpty()
             _uiState.update {
                 it.copy(
                     isSearchActive = false,
@@ -211,6 +254,9 @@ class ExploreViewModel(
                     resultPosts = emptyList(),
                     resultExhibits = emptyList(),
                 )
+            }
+            if (!hasCache && !_uiState.value.isLoadingDiscovery) {
+                muatDiscoveryMedia()
             }
             return
         }
@@ -254,12 +300,14 @@ class ExploreViewModel(
     }
 
     fun onQueryChange(query: String) {
-        _uiState.update { it.copy(searchQuery = query, isSearchActive = true, hasSearchError = false) }
         searchJob?.cancel()
 
         if (query.isBlank()) {
             _uiState.update {
                 it.copy(
+                    searchQuery = query,
+                    isSearchActive = true,
+                    hasSearchError = false,
                     isLoading = false,
                     resultAccounts = emptyList(),
                     resultPosts = emptyList(),
@@ -267,6 +315,15 @@ class ExploreViewModel(
                 )
             }
             return
+        }
+
+        _uiState.update {
+            it.copy(
+                searchQuery = query,
+                isSearchActive = true,
+                isLoading = true,
+                hasSearchError = false,
+            )
         }
 
         searchJob = viewModelScope.launch(dispatcher) {
@@ -502,7 +559,7 @@ class ExploreViewModel(
         _uiState.update { it.copy(recentSearches = remaining) }
 
         if (item is RecentSearchItem.Query) {
-            historyStore.save(remaining.filterIsInstance<RecentSearchItem.Query>().map { it.query })
+            historyStore.save(activeUserId, remaining.filterIsInstance<RecentSearchItem.Query>().map { it.query })
         }
     }
 
@@ -515,7 +572,7 @@ class ExploreViewModel(
         ).take(10)
 
         _uiState.update { it.copy(recentSearches = updated) }
-        historyStore.save(updated.filterIsInstance<RecentSearchItem.Query>().map { it.query })
+        historyStore.save(activeUserId, updated.filterIsInstance<RecentSearchItem.Query>().map { it.query })
     }
 
     private fun muatKategori() {

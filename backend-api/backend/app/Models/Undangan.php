@@ -17,6 +17,8 @@ class Undangan extends Model
     protected $table = 'undangan';
     protected $primaryKey = 'id_undangan';
 
+    protected $hidden = ['tautan'];
+
     protected $fillable = [
         'id_pengguna',
         'id_ruangan',
@@ -92,15 +94,26 @@ class Undangan extends Model
     }
 
     /**
-     * Batas berlaku tautan & sesi ruang privat: otomatis mati pukul 00:00 di akhir hari jadwal.
+     * Batas berlaku sesi ruang privat: akhir hari jadwal atau akhir jendela sesi (bila melintasi 00:00 UTC).
      */
     public function batasKadaluarsa(): ?Carbon
     {
+        $akhirHari = $this->waktu?->copy()->endOfDay();
+        $akhirJendela = $this->jendelaMasukBerakhir();
+
         if ($this->kadaluarsa_pada) {
+            if ($akhirJendela && $akhirJendela->greaterThan($this->kadaluarsa_pada)) {
+                return $akhirJendela;
+            }
+
             return $this->kadaluarsa_pada;
         }
 
-        return $this->waktu?->copy()->endOfDay();
+        if ($akhirHari && $akhirJendela) {
+            return $akhirJendela->greaterThan($akhirHari) ? $akhirJendela : $akhirHari;
+        }
+
+        return $akhirHari ?? $akhirJendela;
     }
 
     public function sudahKadaluarsa(): bool

@@ -155,9 +155,25 @@ class DiskusiVoiceTest extends TestCase
             ->assertOk();
     }
 
-    public function test_voice_ditolak_20_menit_setelah_jadwal(): void
+    public function test_voice_diterima_20_menit_setelah_jadwal_untuk_sesi_45_menit(): void
     {
-        $this->buatUndanganDisetujui(now()->subMinutes(20));
+        Undangan::forceCreate([
+            'id_pengguna' => $this->pengundang->id_pengguna,
+            'id_ruangan' => $this->ruanganPrivat->id_ruangan,
+            'waktu' => now()->subMinutes(20),
+            'durasi_menit' => 45,
+            'catatan' => 'Diskusi panjang 45 menit',
+            'status' => 'disetujui',
+        ]);
+
+        $this->actingAs($this->pengundang)
+            ->getJson("/api/ruangan/{$this->ruanganPrivat->id_ruangan}/voice")
+            ->assertOk();
+    }
+
+    public function test_voice_ditolak_setelah_durasi_berakhir(): void
+    {
+        $this->buatUndanganDisetujui(now()->subMinutes(35));
 
         $this->actingAs($this->pengundang)
             ->getJson("/api/ruangan/{$this->ruanganPrivat->id_ruangan}/voice")

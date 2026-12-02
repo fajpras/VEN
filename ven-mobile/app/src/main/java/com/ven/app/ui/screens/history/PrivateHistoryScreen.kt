@@ -43,6 +43,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -57,6 +58,7 @@ import com.ven.app.ui.icons.VenUserRoleKind
 import com.ven.app.ui.theme.VexRadius
 import com.ven.app.ui.theme.VexSpace
 import com.ven.app.ui.theme.VexTheme
+import com.ven.app.util.DateFormatter
 import kotlinx.coroutines.launch
 
 private val RoleFilters = listOf(
@@ -398,15 +400,17 @@ private fun PrivateHistoryCard(item: RiwayatPengajuanItemModel) {
             )
 
             val pihakLabel = if (item.peranSaya == "kreator") "Pengaju" else "Kreator"
+            val durationText = stringResource(R.string.schedule_estimated_duration, item.durasiMenit)
             Text(
-                text = "$pihakLabel: ${item.pihakLain?.nama ?: "Pengguna"} · ${item.durasiMenit} menit",
+                text = "$pihakLabel: ${item.pihakLain?.nama ?: "Pengguna"} · $durationText",
                 style = MaterialTheme.typography.bodySmall,
                 color = colors.textSecondary,
             )
 
-            if (!item.waktuWib.isNullOrBlank()) {
+            val scheduleRaw = item.waktuIso?.takeIf { it.isNotBlank() } ?: item.waktu?.takeIf { it.isNotBlank() }
+            if (scheduleRaw != null) {
                 Text(
-                    text = item.waktuWib,
+                    text = DateFormatter.formatScheduleDateTime(scheduleRaw),
                     style = MaterialTheme.typography.labelSmall,
                     color = colors.textMuted,
                 )

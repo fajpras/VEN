@@ -56,6 +56,9 @@ interface ApiLoginService {
     @POST("auth/keluar")
     suspend fun logout(): Response<ApiResponse<Any>>
 
+    @POST("auth/refresh")
+    suspend fun refresh(): Response<ApiResponse<AuthData>>
+
     @POST("auth/lupa-kata-sandi")
     suspend fun lupaKataSandi(
         @Body request: KirimOtpRequest
@@ -171,6 +174,21 @@ object ApiLogin {
             }
         } catch (e: Exception) {
             Result.failure(Exception(e.localizedMessage ?: "Gagal terhubung ke server"))
+        }
+    }
+
+    suspend fun refresh(): Result<AuthData> {
+        return try {
+            val response = service.refresh()
+            val data = response.body()?.data
+            if (response.isSuccessful && data != null) {
+                Result.success(data)
+            } else {
+                val errorMsg = ApiClient.parseError(response.errorBody()?.string())
+                Result.failure(ApiHttpException(response.code(), errorMsg))
+            }
+        } catch (e: Exception) {
+            Result.failure(Exception(e.localizedMessage ?: "Gagal terhubung ke server", e))
         }
     }
 

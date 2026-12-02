@@ -113,13 +113,14 @@ class DiskusiRuanganRoomDtoTest extends TestCase
         $response->assertStatus(403);
     }
 
-    public function test_admin_dapat_membuka_room_dto_ruangan_privat(): void
+    public function test_admin_bukan_peserta_ditolak_membuka_room_dto_ruangan_privat(): void
     {
+        $this->buatUndangan('disetujui');
+
         $response = $this->actingAs($this->admin)
             ->getJson("/api/ruangan/{$this->ruanganPrivat->id_ruangan}/room-dto");
 
-        $response->assertOk();
-        $response->assertJsonPath('isPublic', false);
+        $response->assertStatus(403);
     }
 
     public function test_penyelenggara_dapat_membuka_ruangan_privat_untuk_mengelola_antrean(): void

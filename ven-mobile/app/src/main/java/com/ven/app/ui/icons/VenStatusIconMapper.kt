@@ -224,14 +224,14 @@ object VenStatusIconMapper {
         val bgAlpha = if (isDark) 0.22f else 0.14f
         return if (unreadCount > 0) {
             VenStatusVisual(
-                iconRes = R.drawable.ic_sound_on,
+                iconRes = R.drawable.ic_notification_bell,
                 label = if (unreadCount > 99) "99+" else unreadCount.toString(),
                 fgColor = colors.primaryText,
                 bgColor = colors.primary.copy(alpha = bgAlpha),
             )
         } else {
             VenStatusVisual(
-                iconRes = R.drawable.ic_sound_off,
+                iconRes = R.drawable.ic_notification_bell,
                 label = "Notifikasi",
                 fgColor = colors.text,
                 bgColor = Color.Transparent,

@@ -207,4 +207,68 @@ class ExhibitionPublishFlowTest extends TestCase
                 'data' => ['url', 'path'],
             ]);
     }
+
+    public function test_publikasi_dan_update_dengan_1_panel_dinding_dan_9_objek_lantai_template01_berhasil(): void
+    {
+        $items = [
+            [
+                'prefabId' => 'Artwork Panel',
+                'surface' => 'wall',
+                'x' => 0.0,
+                'y' => 1.5,
+                'z' => 2.0,
+                'rotY' => 0.0,
+                'contentUrl' => 'https://example.com/poster.jpg',
+                'artworkTitle' => 'Karya Utama',
+            ],
+        ];
+
+        for ($i = 0; $i < 9; $i++) {
+            $items[] = [
+                'prefabId' => 'Chair Modern',
+                'surface' => 'floor',
+                'x' => (float) $i,
+                'y' => 0.0,
+                'z' => 1.0,
+            ];
+        }
+
+        $resCreate = $this->postJson('/api/exhibitions', [
+            'templateId' => 'template01',
+            'title' => 'Pameran Penuh Valid',
+            'description' => '1 panel dinding dan 9 objek lantai',
+            'items' => $items,
+        ]);
+
+        $resCreate->assertOk()
+            ->assertJson(['message' => 'pameran berhasil dipublikasi']);
+
+        $idPameran = $resCreate->json('data.id_pameran');
+
+        $resUpdate = $this->putJson("/api/exhibitions/{$idPameran}", [
+            'templateId' => 'template01',
+            'title' => 'Pameran Penuh Valid Diperbarui',
+            'description' => 'Tetap 1 panel + 9 objek lantai',
+            'items' => $items,
+        ]);
+
+        $resUpdate->assertOk()
+            ->assertJson(['message' => 'pameran berhasil diperbarui']);
+
+        // Tambah 1 objek lantai lagi (total 10 objek) -> harus ditolak 422 dengan alasan jelas
+        $items[] = [
+            'prefabId' => 'Table Round',
+            'surface' => 'floor',
+            'x' => 5.0,
+            'y' => 0.0,
+            'z' => 2.0,
+        ];
+
+        $this->putJson("/api/exhibitions/{$idPameran}", [
+            'templateId' => 'template01',
+            'title' => 'Pameran Kelebihan Objek',
+            'items' => $items,
+        ])->assertStatus(422)
+            ->assertJson(['message' => 'objek melebihi jumlah maksimal']);
+    }
 }

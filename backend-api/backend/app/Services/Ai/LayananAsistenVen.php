@@ -128,6 +128,7 @@ final class LayananAsistenVen
         $karyaRelasi = collect();
         if ($kataKunci !== []) {
             $karyaLangsung = Karya::query()
+                ->aktifPemilik()
                 ->with([
                     'kategori:id_kategori,kategori',
                     'pengguna:id_pengguna,nama,nama_panggilan',
@@ -146,6 +147,7 @@ final class LayananAsistenVen
                 ->get();
 
             $karyaRelasi = Karya::query()
+                ->aktifPemilik()
                 ->with([
                     'kategori:id_kategori,kategori',
                     'pengguna:id_pengguna,nama,nama_panggilan',
@@ -156,8 +158,11 @@ final class LayananAsistenVen
                         $like = '%'.$kata.'%';
                         $q->orWhereHas('kategori', fn ($k) => $k->where('kategori', 'like', $like))
                             ->orWhereHas('pengguna', fn ($u) => $u
-                                ->where('nama', 'like', $like)
-                                ->orWhere('nama_panggilan', 'like', $like))
+                                ->where('status', 'aktif')
+                                ->where(function ($sub) use ($like) {
+                                    $sub->where('nama', 'like', $like)
+                                        ->orWhere('nama_panggilan', 'like', $like);
+                                }))
                             ->orWhereHas('pameran', fn ($p) => $p->where('judul', 'like', $like));
                     }
                 })
@@ -167,6 +172,7 @@ final class LayananAsistenVen
         }
 
         $karyaTerbaru = Karya::query()
+            ->aktifPemilik()
             ->with([
                 'kategori:id_kategori,kategori',
                 'pengguna:id_pengguna,nama,nama_panggilan',
@@ -198,6 +204,7 @@ final class LayananAsistenVen
         $pameranRelevan = collect();
         if ($kataKunci !== []) {
             $pameranRelevan = Pameran::query()
+                ->aktifPemilik()
                 ->with('pengguna:id_pengguna,nama,nama_panggilan')
                 ->withCount('karya')
                 ->where(function ($q) use ($kataKunci) {
@@ -205,18 +212,24 @@ final class LayananAsistenVen
                         $like = '%'.$kata.'%';
                         $q->orWhere('judul', 'like', $like)
                             ->orWhereHas('pengguna', fn ($u) => $u
-                                ->where('nama', 'like', $like)
-                                ->orWhere('nama_panggilan', 'like', $like));
+                                ->where('status', 'aktif')
+                                ->where(function ($sub) use ($like) {
+                                    $sub->where('nama', 'like', $like)
+                                        ->orWhere('nama_panggilan', 'like', $like);
+                                }));
                     }
                 })
+                ->latest('created_at')
                 ->orderByDesc('id_pameran')
                 ->limit(10)
                 ->get();
         }
 
         $pameranTerbaru = Pameran::query()
+            ->aktifPemilik()
             ->with('pengguna:id_pengguna,nama,nama_panggilan')
             ->withCount('karya')
+            ->latest('created_at')
             ->orderByDesc('id_pameran')
             ->limit(10)
             ->get();
@@ -244,8 +257,8 @@ final class LayananAsistenVen
             ->get()
             ->map(fn (Kategori $kat): string => "{$kat->kategori} ({$kat->karya_count} karya)");
 
-        $totalKarya = Karya::count();
-        $totalPameranPublik = Pameran::count();
+        $totalKarya = Karya::aktifPemilik()->count();
+        $totalPameranPublik = Pameran::aktifPemilik()->count();
 
         $konteks = "Statistik Publik VEN: {$totalKarya} karya aktif, {$totalPameranPublik} pameran publik.\n"
             .'Kategori di VEN: '.($ringkasanKategori->isNotEmpty() ? $ringkasanKategori->implode(', ') : 'Belum ada kategori').".\n\n"

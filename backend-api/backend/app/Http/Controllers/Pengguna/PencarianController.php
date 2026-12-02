@@ -62,7 +62,7 @@ class PencarianController extends Controller
         bool $refresh,
         array $kategori,
     ): Builder {
-        $query = Karya::query()->with(['kategori', self::PENGGUNA_PUBLIK]);
+        $query = Karya::query()->aktifPemilik()->with(['kategori', self::PENGGUNA_PUBLIK]);
 
         if ($keyword !== '') {
             $query->where(function (Builder $sub) use ($keyword) {
@@ -115,6 +115,7 @@ class PencarianController extends Controller
         bool $refresh,
     ): Builder {
         $query = Pameran::query()
+            ->aktifPemilik()
             ->with(['model3d', self::PENGGUNA_PUBLIK])
             ->select('pameran.*')
             ->addSelect([
@@ -141,7 +142,7 @@ class PencarianController extends Controller
 
         return $refresh
             ? $query->inRandomOrder()
-            : $query->latest('pameran.id_pameran');
+            : $query->latest('pameran.created_at')->orderByDesc('pameran.id_pameran');
     }
 
     private function terapkanDiscoveryPameran(Request $request, Builder $query, array $kategori): void

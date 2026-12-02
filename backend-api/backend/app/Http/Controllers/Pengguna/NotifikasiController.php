@@ -31,11 +31,10 @@ class NotifikasiController extends Controller
                 'pesan' => $data['pesan'] ?? '',
                 'id_undangan' => $data['id_undangan'] ?? null,
                 'judul_pameran' => $data['judul_pameran'] ?? null,
-                'waktu_wib' => $data['waktu_wib'] ?? null,
-                'deep_link' => $data['deep_link'] ?? null,
+                'waktu_iso' => $data['waktu_iso'] ?? null,
                 'dibaca' => $notif->read_at !== null,
-                'dibaca_pada' => $notif->read_at?->toIso8601String(),
-                'dibuat_pada' => $notif->created_at?->setTimezone('Asia/Jakarta')->format('d M Y, H:i') . ' WIB',
+                'dibaca_pada' => $notif->read_at?->copy()->utc()->toIso8601String(),
+                'dibuat_pada' => $notif->created_at?->copy()->utc()->toIso8601String(),
             ];
         })->values();
 

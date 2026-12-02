@@ -24,10 +24,32 @@ class ScheduleViewModel(
     )
     val uiState: StateFlow<ScheduleUiState> = _uiState.asStateFlow()
 
+    private var activeUserId: String? = null
+
     init {
         if (autoLoad) {
             loadSchedules()
         }
+    }
+
+    fun onSessionReady(userId: String) {
+        if (userId.isBlank()) return
+        if (activeUserId != userId) {
+            activeUserId = userId
+            _uiState.value = ScheduleUiState(isLoading = true)
+            loadSchedules(isRefresh = false)
+        } else if (_uiState.value.approvedItems.isEmpty() &&
+            _uiState.value.waitingItems.isEmpty() &&
+            _uiState.value.requestItems.isEmpty() &&
+            !_uiState.value.isLoading
+        ) {
+            loadSchedules(isRefresh = false)
+        }
+    }
+
+    fun resetSession() {
+        activeUserId = null
+        _uiState.value = ScheduleUiState(isLoading = false)
     }
 
     fun selectTab(tab: ScheduleTab) {
@@ -160,7 +182,7 @@ class ScheduleViewModel(
                         requestItems = updatedRequests,
                         approvedItems = updatedApproved,
                         activeRequestDetail = null,
-                        userFeedbackMessage = "Undangan disetujui & link ruang privat dikirim",
+                        userFeedbackMessage = "Undangan disetujui",
                     )
                 }
             } else {
@@ -263,7 +285,6 @@ class ScheduleViewModel(
             status = u.status,
             note = u.catatan,
             durationMinutes = u.durasiMenit,
-            deepLink = u.deepLink,
             bisaMasuk = u.bisaMasuk,
             isExpired = isExpired,
             isReminderDue = isApproved && DateFormatter.isReminderDue(u.waktu, u.kadaluarsaPada),

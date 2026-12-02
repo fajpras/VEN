@@ -39,18 +39,12 @@ data class UndanganItemModel(
     @SerializedName("alasan")
     val alasan: String? = null,
 
-    @SerializedName("tautan")
-    val tautan: String? = null,
-
     @SerializedName("ruangan")
     val ruangan: RuanganModel? = null,
 
     @SerializedName("pengguna")
     val pengguna: PenggunaRingkasModel? = null,
-) {
-    val deepLink: String?
-        get() = tautan?.takeIf { it.isNotBlank() }?.let { "ven://diskusi/$it" }
-}
+)
 
 data class RuanganModel(
     @SerializedName("id_ruangan")
@@ -149,8 +143,8 @@ data class SesiAktifModel(
     @SerializedName("waktu")
     val waktu: String? = null,
 
-    @SerializedName("waktu_wib")
-    val waktuWib: String? = null,
+    @SerializedName("waktu_iso")
+    val waktuIso: String? = null,
 
     @SerializedName("durasi_menit")
     val durasiMenit: Int = 30,
@@ -220,35 +214,6 @@ data class VoiceTokenModel(
     val token: String,
 )
 
-data class AksesTautanModel(
-    @SerializedName("status_akses")
-    val statusAkses: String,
-
-    @SerializedName("id_undangan")
-    val idUndangan: Int,
-
-    @SerializedName("id_ruangan")
-    val idRuangan: Int,
-
-    @SerializedName("id_pameran")
-    val idPameran: String? = null,
-
-    @SerializedName("judul_pameran")
-    val judulPameran: String? = null,
-
-    @SerializedName("waktu")
-    val waktu: String? = null,
-
-    @SerializedName("durasi_menit")
-    val durasiMenit: Int? = 30,
-
-    @SerializedName("bisa_masuk")
-    val bisaMasuk: Boolean = false,
-
-    @SerializedName("kadaluarsa_pada")
-    val kadaluarsaPada: String? = null,
-)
-
 data class RiwayatPihakLainModel(
     @SerializedName("id_pengguna")
     val idPengguna: String? = null,
@@ -288,8 +253,8 @@ data class RiwayatPengajuanItemModel(
     @SerializedName("waktu")
     val waktu: String? = null,
 
-    @SerializedName("waktu_wib")
-    val waktuWib: String? = null,
+    @SerializedName("waktu_iso")
+    val waktuIso: String? = null,
 
     @SerializedName("durasi_menit")
     val durasiMenit: Int = 30,

@@ -38,7 +38,7 @@ data class Profile(
 
 @Immutable
 data class ProfileUiState(
-    val isLoading: Boolean = false,
+    val isLoading: Boolean = true,
     val isRefreshing: Boolean = false,
     val isOwnProfile: Boolean = true,
     val profile: Profile? = null,

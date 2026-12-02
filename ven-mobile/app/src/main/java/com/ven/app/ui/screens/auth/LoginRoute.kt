@@ -1,8 +1,13 @@
 package com.ven.app.ui.screens.auth
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.ven.app.data.api.SessionManager
 
 /**
  * Penghubung antara [LoginViewModel] dan [LoginScreen] (stateless).
@@ -16,6 +21,15 @@ fun LoginRoute(
     viewModel: LoginViewModel = viewModel(),
 ) {
     val context = LocalContext.current
+    val sessionManager = remember { SessionManager.getInstance(context) }
+    val pendingIdentifier by sessionManager.pendingLoginIdentifier.collectAsStateWithLifecycle()
+
+    LaunchedEffect(pendingIdentifier) {
+        if (!pendingIdentifier.isNullOrBlank()) {
+            viewModel.prefillIdentifierIfEmpty(sessionManager.consumePendingLoginIdentifier())
+        }
+    }
+
     val onAuthenticated: (Boolean) -> Unit = { needsOnboarding ->
         if (needsOnboarding) {
             onNavigateToOnboarding()

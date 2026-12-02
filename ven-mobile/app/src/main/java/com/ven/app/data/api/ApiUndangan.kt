@@ -1,6 +1,5 @@
 package com.ven.app.data.api
 
-import com.ven.app.data.api.models.AksesTautanModel
 import com.ven.app.data.api.models.ApiResponse
 import com.ven.app.data.api.models.BatalUndanganRequest
 import com.ven.app.data.api.models.CreateUndanganRequest
@@ -70,11 +69,6 @@ interface ApiUndanganService {
     suspend fun masukRuangPrivat(
         @Path("id") id: Int,
     ): Response<ApiResponse<MasukRuangPrivatModel>>
-
-    @GET("undangan/tautan/{token}")
-    suspend fun aksesTautan(
-        @Path("token") token: String,
-    ): Response<ApiResponse<AksesTautanModel>>
 
     @GET("ruangan/{id}/voice")
     suspend fun getVoiceToken(
@@ -180,20 +174,6 @@ object ApiUndangan {
     suspend fun masukRuangPrivat(idUndangan: Int): Result<MasukRuangPrivatModel> {
         return try {
             val response = service.masukRuangPrivat(idUndangan)
-            val data = response.body()?.data
-            if (response.isSuccessful && data != null) {
-                Result.success(data)
-            } else {
-                Result.failure(ApiHttpException(response.code(), ApiClient.parseError(response.errorBody()?.string())))
-            }
-        } catch (e: Exception) {
-            Result.failure(e)
-        }
-    }
-
-    suspend fun aksesTautan(token: String): Result<AksesTautanModel> {
-        return try {
-            val response = service.aksesTautan(token)
             val data = response.body()?.data
             if (response.isSuccessful && data != null) {
                 Result.success(data)

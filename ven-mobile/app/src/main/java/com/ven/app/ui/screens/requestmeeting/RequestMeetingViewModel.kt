@@ -11,6 +11,7 @@ import com.ven.app.util.DateFormatter
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.YearMonth
+import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -186,10 +187,6 @@ class RequestMeetingViewModel(
         _uiState.update { it.copy(minuteText = sanitized) }
     }
 
-    fun onPeriodChange(isAm: Boolean) {
-        _uiState.update { it.copy(isAm = isAm) }
-    }
-
     fun onDurationSelected(minutes: Int) {
         if (minutes in listOf(30, 45, 60)) {
             _uiState.update { it.copy(selectedDurationMinutes = minutes) }
@@ -207,18 +204,14 @@ class RequestMeetingViewModel(
             return
         }
 
-        val hourVal = current.hourText.toIntOrNull() ?: 0
-        val minuteVal = current.minuteText.toIntOrNull() ?: 0
-        if (hourVal !in 1..12 || minuteVal !in 0..59) {
+        val hourVal = current.hourText.toIntOrNull()
+        val minuteVal = current.minuteText.toIntOrNull()
+        if (hourVal == null || minuteVal == null || hourVal !in 0..23 || minuteVal !in 0..59) {
             _uiState.update { it.copy(validationError = RequestMeetingValidationError.InvalidSchedule) }
             return
         }
 
-        var hour24 = hourVal
-        if (!current.isAm && hour24 < 12) hour24 += 12
-        if (current.isAm && hour24 == 12) hour24 = 0
-
-        val scheduledDateTime = current.selectedDate.atTime(hour24, minuteVal)
+        val scheduledDateTime = current.selectedDate.atTime(hourVal, minuteVal)
 
         if (scheduledDateTime.isBefore(LocalDateTime.now())) {
             _uiState.update { it.copy(validationError = RequestMeetingValidationError.InvalidSchedule) }
@@ -231,7 +224,11 @@ class RequestMeetingViewModel(
             return
         }
 
-        val formattedWaktu = scheduledDateTime.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))
+        val zonedDateTime = scheduledDateTime.atZone(ZoneId.systemDefault())
+            .toOffsetDateTime()
+            .withSecond(0)
+            .withNano(0)
+        val formattedWaktu = DateTimeFormatter.ISO_OFFSET_DATE_TIME.format(zonedDateTime)
         val target = overrideTargetId ?: currentTargetId
 
         viewModelScope.launch {
