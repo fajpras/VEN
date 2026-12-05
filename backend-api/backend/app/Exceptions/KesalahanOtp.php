@@ -7,8 +7,14 @@ use RuntimeException;
 
 final class KesalahanOtp extends RuntimeException
 {
-    private function __construct(string $pesan, private readonly int $kodeStatus)
-    {
+    /**
+     * @param  array<string, mixed>|null  $data
+     */
+    private function __construct(
+        string $pesan,
+        private readonly int $kodeStatus,
+        private readonly ?array $data = null,
+    ) {
         parent::__construct($pesan);
     }
 
@@ -24,7 +30,11 @@ final class KesalahanOtp extends RuntimeException
 
     public static function terlaluSering(int $sisaDetik): self
     {
-        return new self(__('api.otp.cooldown', ['seconds' => $sisaDetik]), 429);
+        return new self(
+            __('api.otp.cooldown', ['seconds' => $sisaDetik]),
+            429,
+            ['sisa_detik' => $sisaDetik],
+        );
     }
 
     public static function melampauiBatasPerJam(): self
@@ -44,6 +54,6 @@ final class KesalahanOtp extends RuntimeException
 
     public function render(): JsonResponse
     {
-        return response()->json(['data' => null, 'message' => $this->getMessage()], $this->kodeStatus);
+        return response()->json(['data' => $this->data, 'message' => $this->getMessage()], $this->kodeStatus);
     }
 }

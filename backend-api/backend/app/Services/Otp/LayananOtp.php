@@ -45,10 +45,31 @@ final class LayananOtp
 
     public function verifikasi(TujuanOtp $tujuan, string $email, string $kode, ?string $idPengguna = null): ResetKataSandi
     {
-        [$hasil, $otp] = $this->periksa($tujuan, $email, $kode, $idPengguna);
+        return $this->validasiKode($tujuan, $email, $kode, $idPengguna, konsumsi: true);
+    }
+
+    /**
+     * Memeriksa keabsahan kode OTP tanpa menandainya terpakai agar langkah reset kata sandi
+     * berikutnya tetap dapat mengonsumsi OTP secara atomik.
+     */
+    public function periksaTanpaKonsumsi(TujuanOtp $tujuan, string $email, string $kode, ?string $idPengguna = null): ResetKataSandi
+    {
+        return $this->validasiKode($tujuan, $email, $kode, $idPengguna, konsumsi: false);
+    }
+
+    private function validasiKode(
+        TujuanOtp $tujuan,
+        string $email,
+        string $kode,
+        ?string $idPengguna,
+        bool $konsumsi,
+    ): ResetKataSandi {
+        [$hasil, $otp] = $this->periksa($tujuan, $email, $kode, $idPengguna, $konsumsi);
 
         if ($hasil === HasilVerifikasiOtp::Berhasil) {
-            LogSistem::keamanan('otp_terverifikasi', $tujuan->value, 200, $idPengguna);
+            if ($konsumsi) {
+                LogSistem::keamanan('otp_terverifikasi', $tujuan->value, 200, $idPengguna);
+            }
 
             return $otp;
         }
@@ -66,7 +87,7 @@ final class LayananOtp
         };
     }
 
-    private function periksa(TujuanOtp $tujuan, string $email, string $kode, ?string $idPengguna): array
+    private function periksa(TujuanOtp $tujuan, string $email, string $kode, ?string $idPengguna, bool $konsumsi = true): array
     {
         $otp = ResetKataSandi::query()
             ->untuk($tujuan, $email)
@@ -92,6 +113,10 @@ final class LayananOtp
 
         if (! hash_equals($otp->otp_hash, $this->buatSidik($tujuan, $email, $kode))) {
             return [HasilVerifikasiOtp::KodeSalah, $otp];
+        }
+
+        if (! $konsumsi) {
+            return [HasilVerifikasiOtp::Berhasil, $otp];
         }
 
         $dikonsumsi = $this->tandaiTerpakai($otp);

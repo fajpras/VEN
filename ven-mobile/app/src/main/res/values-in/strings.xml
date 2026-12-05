@@ -37,13 +37,18 @@
     <string name="verify_otp_label">OTP</string>
     <string name="verify_otp_didnt_receive">Belum menerima kode?</string>
     <string name="verify_otp_resend">Kirim Ulang</string>
+    <string name="verify_otp_resending">Mengirim ulang…</string>
     <string name="verify_otp_resend_cooldown">Kirim ulang dalam %1$ds</string>
+    <string name="verify_otp_resent_success">Kode verifikasi baru telah dikirim ke email Anda.</string>
+    <string name="verify_otp_session_timer">Kode berlaku %1$s</string>
+    <string name="verify_otp_session_expired">Sesi OTP sudah habis. Silakan kirim ulang kode.</string>
     <string name="verify_otp_button">Verifikasi OTP</string>
     <string name="reset_password_title">Atur Ulang Kata Sandi</string>
     <string name="reset_password_subtitle">Buat kata sandi baru yang kuat untuk akun Anda</string>
     <string name="reset_password_new_label">Kata Sandi Baru</string>
     <string name="reset_password_confirm_label">Konfirmasi Kata Sandi</string>
     <string name="reset_password_button">Atur Ulang Kata Sandi</string>
+    <string name="reset_password_otp_expired_resend">Kirim Ulang OTP</string>
     <string name="reset_password_success">Kata sandi berhasil diatur ulang</string>
     <string name="error_invalid_otp">Kode OTP tidak valid. Harap masukkan 6 digit.</string>
 

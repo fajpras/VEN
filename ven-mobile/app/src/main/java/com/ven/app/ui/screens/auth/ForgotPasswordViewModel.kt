@@ -1,8 +1,14 @@
 package com.ven.app.ui.screens.auth
 
+import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.ven.app.R
+import com.ven.app.core.localization.AppStrings
+import com.ven.app.data.api.ApiHttpException
 import com.ven.app.data.api.ApiLogin
+import com.ven.app.data.api.ForgotOtpResult
+import com.ven.app.data.api.OtpCooldownException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
@@ -20,7 +26,12 @@ data class ForgotPasswordUiState(
     val newPassword: String = "",
     val confirmPassword: String = "",
     val resendCooldown: Int = 0,
+    val otpRemainingSeconds: Int? = null,
+    val isOtpExpired: Boolean = false,
     val isLoading: Boolean = false,
+    val isResendingOtp: Boolean = false,
+    val isOtpSessionInvalidOnReset: Boolean = false,
+    val infoMessage: String? = null,
     val errorMessage: String? = null,
 ) {
     val isEmailValid: Boolean get() = EMAIL_REGEX.matches(email.trim())
@@ -28,17 +39,31 @@ data class ForgotPasswordUiState(
     val isPasswordStrong: Boolean get() = PasswordValidator.isStrong(newPassword)
     val isPasswordMatch: Boolean get() = newPassword == confirmPassword
     val canReset: Boolean
-        get() = isPasswordStrong && confirmPassword.isNotEmpty() && isPasswordMatch && !isLoading
+        get() = isPasswordStrong && confirmPassword.isNotEmpty() && isPasswordMatch &&
+            !isLoading && !isResendingOtp
 }
 
 sealed interface ForgotPasswordEvent {
     data object NavigateToVerifyOtp : ForgotPasswordEvent
     data object NavigateToResetPassword : ForgotPasswordEvent
+    data object NavigateBackToVerifyOtp : ForgotPasswordEvent
     data object NavigateToLogin : ForgotPasswordEvent
     data object NavigateToHome : ForgotPasswordEvent
 }
 
-class ForgotPasswordViewModel : ViewModel() {
+class ForgotPasswordViewModel internal constructor(
+    private val sendOtpRequest: suspend (String) -> Result<ForgotOtpResult>,
+    private val resendOtpRequest: suspend (String) -> Result<ForgotOtpResult>,
+    private val verifyOtpRequest: suspend (String, String) -> Result<Int>,
+    private val resetPasswordRequest: suspend (String, String, String) -> Result<String>,
+) : ViewModel() {
+
+    constructor() : this(
+        sendOtpRequest = ApiLogin::lupaKataSandi,
+        resendOtpRequest = ApiLogin::kirimUlangOtpLupaKataSandi,
+        verifyOtpRequest = ApiLogin::verifikasiOtpLupaKataSandi,
+        resetPasswordRequest = ApiLogin::resetKataSandi,
+    )
 
     private val _uiState = MutableStateFlow(ForgotPasswordUiState())
     val uiState = _uiState.asStateFlow()
@@ -46,10 +71,11 @@ class ForgotPasswordViewModel : ViewModel() {
     private val _events = Channel<ForgotPasswordEvent>(Channel.BUFFERED)
     val events = _events.receiveAsFlow()
 
-    private var timerJob: Job? = null
+    private var cooldownJob: Job? = null
+    private var expiryJob: Job? = null
 
     fun onEmailChange(value: String) {
-        _uiState.update { it.copy(email = value, errorMessage = null) }
+        _uiState.update { it.copy(email = value, errorMessage = null, infoMessage = null) }
     }
 
     fun onOtpChange(value: String) {
@@ -64,27 +90,53 @@ class ForgotPasswordViewModel : ViewModel() {
         _uiState.update { it.copy(confirmPassword = value, errorMessage = null) }
     }
 
+    fun resetFlow() {
+        cooldownJob?.cancel()
+        expiryJob?.cancel()
+        _uiState.value = ForgotPasswordUiState()
+    }
+
     fun sendOtp() {
         val state = _uiState.value
+        if (state.isLoading || state.isResendingOtp) return
         if (!state.isEmailValid) {
-            _uiState.update { it.copy(errorMessage = "Format email tidak valid") }
+            _uiState.update {
+                it.copy(
+                    errorMessage = localizedString(R.string.register_error_email, "Format email tidak valid"),
+                    infoMessage = null,
+                )
+            }
             return
         }
 
         viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true, errorMessage = null) }
+            _uiState.update { it.copy(isLoading = true, errorMessage = null, infoMessage = null) }
 
-            val result = ApiLogin.lupaKataSandi(state.email)
+            val result = sendOtpRequest(state.email)
 
-            result.onSuccess {
-                _uiState.update { it.copy(isLoading = false) }
-                startCooldownTimer()
-                _events.send(ForgotPasswordEvent.NavigateToVerifyOtp)
-            }.onFailure { exception ->
+            result.onSuccess { otpResult ->
                 _uiState.update {
                     it.copy(
                         isLoading = false,
-                        errorMessage = exception.message ?: "Gagal mengirim kode verifikasi"
+                        otp = "",
+                        isOtpExpired = false,
+                        isOtpSessionInvalidOnReset = false,
+                        infoMessage = otpResult.message,
+                        errorMessage = null,
+                    )
+                }
+                startCooldownTimer(otpResult.cooldownDetik)
+                startOtpExpiryTimer(otpResult.berlakuMenit * 60)
+                _events.send(ForgotPasswordEvent.NavigateToVerifyOtp)
+            }.onFailure { exception ->
+                if (exception is OtpCooldownException) {
+                    startCooldownTimer(exception.sisaDetik)
+                }
+                _uiState.update {
+                    it.copy(
+                        isLoading = false,
+                        infoMessage = null,
+                        errorMessage = exception.message ?: "Gagal mengirim kode verifikasi",
                     )
                 }
             }
@@ -92,21 +144,60 @@ class ForgotPasswordViewModel : ViewModel() {
     }
 
     fun resendOtp() {
-        if (_uiState.value.resendCooldown > 0) return
+        resendOtp(fromResetScreen = false)
+    }
+
+    fun resendOtpFromResetScreen() {
+        val state = _uiState.value
+        if (state.isLoading || state.isResendingOtp) return
+        if (state.resendCooldown > 0) {
+            viewModelScope.launch {
+                _events.send(ForgotPasswordEvent.NavigateBackToVerifyOtp)
+            }
+            return
+        }
+        resendOtp(fromResetScreen = true)
+    }
+
+    private fun resendOtp(fromResetScreen: Boolean) {
+        val state = _uiState.value
+        val email = state.email.trim()
+        if (email.isBlank() || state.resendCooldown > 0 || state.isLoading || state.isResendingOtp) return
 
         viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true, errorMessage = null) }
+            _uiState.update { it.copy(isResendingOtp = true, errorMessage = null, infoMessage = null) }
 
-            val result = ApiLogin.lupaKataSandi(_uiState.value.email)
+            val result = resendOtpRequest(email)
 
-            result.onSuccess {
-                _uiState.update { it.copy(isLoading = false) }
-                startCooldownTimer()
-            }.onFailure { exception ->
+            result.onSuccess { otpResult ->
+                val defaultInfo = localizedString(
+                    R.string.verify_otp_resent_success,
+                    "Kode verifikasi baru telah dikirim ke email Anda.",
+                )
                 _uiState.update {
                     it.copy(
-                        isLoading = false,
-                        errorMessage = exception.message ?: "Gagal mengirim ulang kode"
+                        isResendingOtp = false,
+                        otp = "",
+                        isOtpExpired = false,
+                        isOtpSessionInvalidOnReset = false,
+                        errorMessage = null,
+                        infoMessage = otpResult.message.ifBlank { defaultInfo },
+                    )
+                }
+                startCooldownTimer(otpResult.cooldownDetik)
+                startOtpExpiryTimer(otpResult.berlakuMenit * 60)
+                if (fromResetScreen) {
+                    _events.send(ForgotPasswordEvent.NavigateBackToVerifyOtp)
+                }
+            }.onFailure { exception ->
+                if (exception is OtpCooldownException) {
+                    startCooldownTimer(exception.sisaDetik)
+                }
+                _uiState.update {
+                    it.copy(
+                        isResendingOtp = false,
+                        infoMessage = null,
+                        errorMessage = exception.message ?: "Gagal mengirim ulang kode",
                     )
                 }
             }
@@ -115,16 +206,59 @@ class ForgotPasswordViewModel : ViewModel() {
 
     fun verifyOtp() {
         val state = _uiState.value
-        if (!state.isOtpComplete) {
-            _uiState.update { it.copy(errorMessage = "Kode OTP harus 6 digit") }
+        if (state.isLoading || state.isResendingOtp) return
+
+        if (state.isOtpExpired) {
+            _uiState.update {
+                it.copy(
+                    infoMessage = null,
+                    errorMessage = localizedString(
+                        R.string.verify_otp_session_expired,
+                        "Sesi OTP sudah habis. Silakan kirim ulang kode.",
+                    ),
+                )
+            }
             return
         }
 
-        // Backend memverifikasi OTP menyatu dengan reset kata sandi,
-        // jadi di sini cukup validasi lokal lalu lanjut ke layar kata sandi baru.
-        _uiState.update { it.copy(errorMessage = null) }
+        if (!state.isOtpComplete) {
+            _uiState.update {
+                it.copy(
+                    infoMessage = null,
+                    errorMessage = localizedString(R.string.error_invalid_otp, "Kode OTP harus 6 digit"),
+                )
+            }
+            return
+        }
+
         viewModelScope.launch {
-            _events.send(ForgotPasswordEvent.NavigateToResetPassword)
+            _uiState.update { it.copy(isLoading = true, errorMessage = null, infoMessage = null) }
+
+            val result = verifyOtpRequest(state.email, state.otp)
+
+            result.onSuccess { remainingSeconds ->
+                _uiState.update {
+                    it.copy(
+                        isLoading = false,
+                        isOtpExpired = false,
+                        isOtpSessionInvalidOnReset = false,
+                        errorMessage = null,
+                    )
+                }
+                startOtpExpiryTimer(remainingSeconds)
+                _events.send(ForgotPasswordEvent.NavigateToResetPassword)
+            }.onFailure { exception ->
+                val message = exception.message?.takeIf { it.isNotBlank() } ?: "Kode OTP tidak valid"
+                val expired = isExpiredOtpMessage(message)
+                _uiState.update {
+                    it.copy(
+                        isLoading = false,
+                        isOtpExpired = it.isOtpExpired || expired,
+                        infoMessage = null,
+                        errorMessage = message,
+                    )
+                }
+            }
         }
     }
 
@@ -135,42 +269,95 @@ class ForgotPasswordViewModel : ViewModel() {
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorMessage = null) }
 
-            val result = ApiLogin.resetKataSandi(
-                email = state.email,
-                otp = state.otp,
-                kataSandiBaru = state.newPassword,
+            val result = resetPasswordRequest(
+                state.email,
+                state.otp,
+                state.newPassword,
             )
 
             result.onSuccess {
-                _uiState.update { it.copy(isLoading = false) }
+                resetFlow()
                 _events.send(
                     if (toHome) ForgotPasswordEvent.NavigateToHome
                     else ForgotPasswordEvent.NavigateToLogin
                 )
             }.onFailure { exception ->
+                val message = exception.message?.takeIf { it.isNotBlank() } ?: "Gagal mengubah kata sandi"
+                val isOtpSessionError = (exception as? ApiHttpException)?.statusCode == 422 ||
+                    isOtpErrorMessage(message)
+                val expired = isExpiredOtpMessage(message)
                 _uiState.update {
                     it.copy(
                         isLoading = false,
-                        errorMessage = exception.message ?: "Gagal mengubah kata sandi"
+                        isOtpSessionInvalidOnReset = isOtpSessionError,
+                        isOtpExpired = it.isOtpExpired || expired,
+                        errorMessage = message,
                     )
                 }
             }
         }
     }
 
-    private fun startCooldownTimer() {
-        timerJob?.cancel()
-        timerJob = viewModelScope.launch {
-            _uiState.update { it.copy(resendCooldown = 60) }
+    private fun startCooldownTimer(seconds: Int = 60) {
+        cooldownJob?.cancel()
+        val initial = seconds.coerceAtLeast(0)
+        _uiState.update { it.copy(resendCooldown = initial) }
+        if (initial <= 0) return
+
+        cooldownJob = viewModelScope.launch {
             while (_uiState.value.resendCooldown > 0) {
-                delay(1000)
+                delay(1_000L)
                 _uiState.update { it.copy(resendCooldown = (it.resendCooldown - 1).coerceAtLeast(0)) }
             }
         }
     }
 
+    private fun startOtpExpiryTimer(seconds: Int) {
+        expiryJob?.cancel()
+        val initial = seconds.coerceAtLeast(0)
+        _uiState.update {
+            it.copy(
+                otpRemainingSeconds = initial,
+                isOtpExpired = initial <= 0,
+            )
+        }
+        if (initial <= 0) return
+
+        expiryJob = viewModelScope.launch {
+            while ((_uiState.value.otpRemainingSeconds ?: 0) > 0) {
+                delay(1_000L)
+                _uiState.update { current ->
+                    val next = ((current.otpRemainingSeconds ?: 0) - 1).coerceAtLeast(0)
+                    current.copy(
+                        otpRemainingSeconds = next,
+                        isOtpExpired = next <= 0,
+                    )
+                }
+            }
+        }
+    }
+
+    private fun isExpiredOtpMessage(message: String): Boolean {
+        val lower = message.lowercase()
+        return lower.contains("kedaluwarsa") ||
+            lower.contains("expired") ||
+            lower.contains("habis")
+    }
+
+    private fun isOtpErrorMessage(message: String): Boolean {
+        val lower = message.lowercase()
+        return lower.contains("otp") ||
+            lower.contains("kode") ||
+            lower.contains("code") ||
+            isExpiredOtpMessage(message)
+    }
+
+    private fun localizedString(@StringRes id: Int, fallback: String): String =
+        runCatching { AppStrings.get(id).ifBlank { fallback } }.getOrDefault(fallback)
+
     override fun onCleared() {
         super.onCleared()
-        timerJob?.cancel()
+        cooldownJob?.cancel()
+        expiryJob?.cancel()
     }
 }

@@ -4,12 +4,19 @@ namespace Tests\Feature;
 
 use App\Models\Pengguna;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
 class SingleSessionLoginTest extends TestCase
 {
     use DatabaseTransactions;
+
+    protected function tearDown(): void
+    {
+        DB::setDefaultConnection('mysql');
+        parent::tearDown();
+    }
 
     public function test_login_baru_mencabut_token_sesi_sebelumnya(): void
     {

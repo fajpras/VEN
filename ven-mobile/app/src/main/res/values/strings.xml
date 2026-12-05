@@ -37,13 +37,18 @@
     <string name="verify_otp_label">OTP</string>
     <string name="verify_otp_didnt_receive">Didn\'t receive the code?</string>
     <string name="verify_otp_resend">Resend</string>
+    <string name="verify_otp_resending">Resending…</string>
     <string name="verify_otp_resend_cooldown">Resend in %1$ds</string>
+    <string name="verify_otp_resent_success">A new verification code has been sent to your email.</string>
+    <string name="verify_otp_session_timer">Code expires in %1$s</string>
+    <string name="verify_otp_session_expired">OTP session has expired. Please request a new code.</string>
     <string name="verify_otp_button">Verify OTP</string>
     <string name="reset_password_title">Reset Password</string>
     <string name="reset_password_subtitle">Create a strong new password for your account</string>
     <string name="reset_password_new_label">New Password</string>
     <string name="reset_password_confirm_label">Confirm Password</string>
     <string name="reset_password_button">Reset Password</string>
+    <string name="reset_password_otp_expired_resend">Resend OTP</string>
     <string name="reset_password_success">Password reset successfully</string>
     <string name="error_invalid_otp">Invalid OTP code. Please enter 6 digits.</string>
 

@@ -8,6 +8,7 @@ use App\Http\Requests\Auth\KirimOtpRegistrasiRequest;
 use App\Http\Requests\Auth\LupaKataSandiRequest;
 use App\Http\Requests\Auth\RegistrasiRequest;
 use App\Http\Requests\Auth\ResetKataSandiRequest;
+use App\Http\Requests\Auth\VerifikasiOtpLupaKataSandiRequest;
 use App\Models\Pengguna;
 use App\Models\PenggunaPublik;
 use App\Services\Crypto\LayananEnkripsi;
@@ -186,14 +187,47 @@ class AuthController extends Controller
 
     public function lupaKataSandi(LupaKataSandiRequest $request): JsonResponse
     {
-        $email = $request->validated('email');
+        return $this->terbitkanOtpLupaKataSandi($request->validated('email'), 'api.auth.forgot_otp_sent');
+    }
+
+    public function kirimUlangOtpLupaKataSandi(LupaKataSandiRequest $request): JsonResponse
+    {
+        return $this->terbitkanOtpLupaKataSandi($request->validated('email'), 'api.auth.forgot_otp_resent');
+    }
+
+    public function verifikasiOtpLupaKataSandi(VerifikasiOtpLupaKataSandiRequest $request): JsonResponse
+    {
+        $data = $request->validated();
+        $pengguna = Pengguna::where('email', $data['email'])->first();
+
+        if (! $pengguna) {
+            throw KesalahanOtp::tidakValid();
+        }
+
+        $otp = $this->layananOtp->periksaTanpaKonsumsi(
+            TujuanOtp::ResetKataSandi,
+            $data['email'],
+            $data['otp'],
+            $pengguna->id_pengguna,
+        );
+
+        return $this->ok([
+            'sisa_berlaku_detik' => max(0, $otp->expired_at->getTimestamp() - now()->getTimestamp()),
+        ], __('api.auth.forgot_otp_valid'));
+    }
+
+    private function terbitkanOtpLupaKataSandi(string $email, string $pesanKey): JsonResponse
+    {
         $pengguna = Pengguna::where('email', $email)->first();
 
         if ($pengguna) {
             $this->layananOtp->terbitkan(TujuanOtp::ResetKataSandi, $email, $pengguna->id_pengguna);
         }
 
-        return $this->ok(null, 'Jika email terdaftar, kode verifikasi telah dikirim.');
+        return $this->ok([
+            'cooldown_detik' => TujuanOtp::ResetKataSandi->jedaKirimUlangDetik(),
+            'berlaku_menit' => TujuanOtp::ResetKataSandi->masaBerlakuMenit(),
+        ], __($pesanKey));
     }
 
     public function resetKataSandi(ResetKataSandiRequest $request): JsonResponse

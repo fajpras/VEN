@@ -18,6 +18,8 @@ Route::middleware(CatatKeamanan::class)->group(function () {
         Route::post('google/daftar', 'registerGoogle')->middleware('throttle:auth-register');
         Route::post('google/masuk', 'loginGoogle')->middleware('throttle:auth-login');
         Route::post('lupa-kata-sandi', 'lupaKataSandi')->middleware('throttle:auth-forgot');
+        Route::post('lupa-kata-sandi/kirim-ulang', 'kirimUlangOtpLupaKataSandi')->middleware('throttle:auth-forgot');
+        Route::post('lupa-kata-sandi/verifikasi-otp', 'verifikasiOtpLupaKataSandi')->middleware('throttle:auth-forgot');
         Route::post('reset-kata-sandi', 'resetKataSandi')->middleware('throttle:auth-register');
         Route::post('refresh', 'refresh')->middleware(['auth:sanctum', AkunAktif::class, 'throttle:60,1']);
         Route::post('keluar', 'logout')->middleware('auth:sanctum');
