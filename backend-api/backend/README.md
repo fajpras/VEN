@@ -51,32 +51,46 @@ php artisan key:generate
 
 Buka file `.env` dan pastikan konfigurasi dasar telah terisi:
 * `DB_DATABASE=ven`
-* `VEN_CUSTOM_KEY=` *(kunci acak minimal 32 karakter untuk enkripsi AES-256-GCM)*
+* `DB_APP_PASSWORD`, `DB_USER_PASSWORD`, `DB_ADMIN_PASSWORD`, `DB_DBA_PASSWORD` — **ganti placeholder `secret`** sebelum setup; nilai ini dipakai `ven:setup-db` untuk membuat user MySQL
+* `MYSQL_ROOT_USER=root` *(akun root untuk setup; password-nya ditanyakan interaktif, tidak disimpan di `.env`)*
+* `VEN_CUSTOM_KEY=` *(kunci acak minimal 32 karakter untuk enkripsi AES-256-GCM — `openssl rand -base64 32`)*
 * `GEMINI_API_KEY=` *(API key gratis dari [Google AI Studio](https://aistudio.google.com/app/apikey))*
 
 ### 3. Inisialisasi Database & Multi-Role User (Least Privilege)
-Perintah ini akan membuat database `ven`, akun user database terpisah (`ven`, `ven_user`, `ven_admin`, `ven_dba`), serta membatasi hak akses granular per tabel:
-```powershell
-php artisan ven:setup-db
-```
-*(Bila MySQL root Anda menggunakan password, masukkan saat diminta. Jika tanpa password di Laragon, tekan Enter).*
 
-### 4. Jalankan Migrasi Database
-Gunakan koneksi DBA (`mysql_dba`) yang memiliki izin skema penuh:
+**Jalur yang disarankan — satu perintah** (setup DB → migrasi → penyelarasan grants):
 ```powershell
-php artisan migrate --database=mysql_dba
+php artisan ven:initialize-db --no-backup
 ```
+*(`--no-backup` untuk instalasi pertama karena belum ada database yang bisa dicadangkan. Password MySQL root diminta dua kali — sekali per tahap `ven:setup-db`. Tanpa password di Laragon: tekan Enter.)*
 
-### 5. Jalankan Seeder Data Awal (Opsional)
-Mengisi data awal kategori seni, pameran virtual, dan akun pengguna/admin dummy:
+**Jalur manual, bila ingin per langkah** — urutannya penting:
+```powershell
+php artisan ven:setup-db                      # membuat database, 4 akun, dan role
+php artisan migrate --database=mysql_dba      # membuat tabel & view (WAJIB koneksi DBA)
+php artisan ven:setup-db                      # menerapkan grants per tabel SETELAH tabel ada
+```
+`ven:setup-db` sebelum migrasi hanya membuat database + user (output `Tabel belum ada`); grants granular baru bisa diterapkan setelah tabel/view tersedia.
+
+Akun yang dibuat: `ven` (APP, hanya login & log), `ven_user` (USER, operasi bisnis), `ven_admin` (ADMIN, moderasi & audit), `ven_dba` (DBA, DDL/migrasi/backup).
+
+### 4. Jalankan Seeder Data Awal (Opsional)
+Mengisi data awal kategori seni, pameran virtual, karya dummy, dan akun pengguna/admin uji:
 ```powershell
 php artisan db:seed
 ```
+*(Seeder idempoten dan otomatis beralih ke koneksi `mysql_dba`. Untuk hanya karya/pameran: `php artisan db:seed --class=DummyKaryaPameranSeeder`.)*
 
-### 6. Hubungkan Symlink Storage
+### 5. Hubungkan Symlink Storage
 Agar banner pameran dan gambar dapat diakses oleh publik:
 ```powershell
 php artisan storage:link
+```
+
+### 6. Build Aset Panel Admin
+```powershell
+npm install
+npm run build      # sekali saja; pakai `npm run dev` saat mengembangkan tampilan
 ```
 
 ---
@@ -102,7 +116,8 @@ php artisan schedule:work
 | Perintah | Deskripsi |
 |---|---|
 | `php artisan ven:setup-db` | Membuat user, database, role MySQL dan hak akses granular (*Least Privilege*). Tambahkan opsi `--fresh` untuk reset total. |
-| `php artisan ven:initialize-db` | Inisialisasi menyeluruh dalam satu langkah: backup otomatis -> setup db -> migrate skema. |
+| `php artisan ven:initialize-db` | Inisialisasi menyeluruh dalam satu langkah: backup opsional → setup db → migrate skema → penyelarasan grants. Gunakan `--no-backup` pada instalasi pertama. |
+| `php artisan migrate --database=mysql_dba` | Migrasi skema & view; wajib lewat koneksi DBA karena akun aplikasi bersifat least-privilege. |
 | `php artisan ven:backup-db` | Mencadangkan database VEN menggunakan `mysqldump` dengan user DBA ke `storage/app/backups/`. |
 | `php artisan ven:restore-db --path=...` | Memulihkan file SQL dump cadangan ke database tujuan (opsi `--db=ven_restore`). |
 | `php artisan ven:enkripsi-google-id` | Utilitas batch untuk mengenkripsi kolom Google ID lama ke format AES-256-GCM & Blind Index. |
