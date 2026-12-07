@@ -491,10 +491,17 @@ class PameranController extends Controller
             }
             $pameran->fill($updateData)->save();
 
-            // Lepas referensi objek lama pada karya agar UUID karya tetap aman sebelum objek lama diganti
+            // Catat karya yang sebelumnya terpasang pada panel pameran ini agar karya dari panel yang dihapus ikut terhapus
             $oldObjekIds = Objek::where('id_pameran', $pameran->id_pameran)->pluck('id_objek');
             $oldPosisiIds = Objek::where('id_pameran', $pameran->id_pameran)->pluck('id_posisi')->filter();
+            $previousAttachedKaryaIds = $oldObjekIds->isNotEmpty()
+                ? Karya::whereIn('id_objek', $oldObjekIds)
+                    ->where('id_pengguna', $user->id_pengguna)
+                    ->where('id_pameran', $pameran->id_pameran)
+                    ->pluck('id_karya')
+                : collect();
 
+            // Lepas referensi objek lama pada karya agar UUID karya tetap aman sebelum objek lama diganti
             if ($oldObjekIds->isNotEmpty()) {
                 Karya::whereIn('id_objek', $oldObjekIds)->update(['id_objek' => null]);
                 Objek::whereIn('id_objek', $oldObjekIds)->delete();
@@ -504,6 +511,7 @@ class PameranController extends Controller
             }
 
             $defaultCategory = Kategori::first();
+            $retainedKaryaIds = [];
 
             foreach ($items as $item) {
                 $posisi = PosisiObjek::create([
@@ -557,8 +565,9 @@ class PameranController extends Controller
                             'deskripsi' => $artworkDesc,
                             'file' => $fileUrl ?: $existingKarya->file,
                         ])->save();
+                        $retainedKaryaIds[] = $existingKarya->id_karya;
                     } else {
-                        Karya::create([
+                        $createdKarya = Karya::create([
                             'id_kategori' => $categoryId,
                             'id_pengguna' => $user->id_pengguna,
                             'id_pameran' => $pameran->id_pameran,
@@ -568,8 +577,18 @@ class PameranController extends Controller
                             'deskripsi' => $artworkDesc,
                             'file' => $fileUrl,
                         ]);
+                        $retainedKaryaIds[] = $createdKarya->id_karya;
                     }
                 }
+            }
+
+            // Soft-delete karya yang sebelumnya terpasang pada panel pameran ini tetapi panelnya telah dihapus di editor 3D
+            $removedKaryaIds = $previousAttachedKaryaIds->diff($retainedKaryaIds)->values();
+            if ($removedKaryaIds->isNotEmpty()) {
+                Karya::whereIn('id_karya', $removedKaryaIds)
+                    ->where('id_pengguna', $user->id_pengguna)
+                    ->where('id_pameran', $pameran->id_pameran)
+                    ->delete();
             }
 
             return $pameran->fresh(['ruangan', 'model3d']);

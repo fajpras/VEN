@@ -123,6 +123,9 @@ class VenUnityActivity : UnityPlayerGameActivity() {
     private var isExhibitDetailsSheetVisible by mutableStateOf(false)
     private var exhibitDetailsState by mutableStateOf(UnityExhibitDetailsState())
 
+    private var isDeletePanelConfirmVisible by mutableStateOf(false)
+    private var deletePanelConfirmState by mutableStateOf(UnityDeletePanelConfirmState())
+
     private lateinit var mediaPickerLauncher: ActivityResultLauncher<PickVisualMediaRequest>
     private lateinit var exhibitBannerPickerLauncher: ActivityResultLauncher<PickVisualMediaRequest>
 
@@ -131,7 +134,7 @@ class VenUnityActivity : UnityPlayerGameActivity() {
     }
 
     private val hideComposeOverlayRunnable = Runnable {
-        if (!isArtworkFormVisible && !isArtworkDetailVisible && !isPrivateMeetingSheetVisible && !isCatalogSheetVisible && !isExhibitDetailsSheetVisible) {
+        if (!isArtworkFormVisible && !isArtworkDetailVisible && !isPrivateMeetingSheetVisible && !isCatalogSheetVisible && !isExhibitDetailsSheetVisible && !isDeletePanelConfirmVisible) {
             composeOverlayView?.visibility = View.GONE
         }
     }
@@ -272,6 +275,10 @@ class VenUnityActivity : UnityPlayerGameActivity() {
                 if (!exhibitDetailsState.isUploadingBanner) dismissExhibitDetailsSheet()
                 return true
             }
+            if (isDeletePanelConfirmVisible) {
+                cancelDeletePanelConfirm()
+                return true
+            }
         }
         return super.dispatchKeyEvent(event)
     }
@@ -347,7 +354,7 @@ class VenUnityActivity : UnityPlayerGameActivity() {
 
     private fun scheduleHideComposeOverlayIfIdle() {
         mainHandler.removeCallbacks(hideComposeOverlayRunnable)
-        if (!isArtworkFormVisible && !isArtworkDetailVisible && !isPrivateMeetingSheetVisible && !isCatalogSheetVisible && !isExhibitDetailsSheetVisible) {
+        if (!isArtworkFormVisible && !isArtworkDetailVisible && !isPrivateMeetingSheetVisible && !isCatalogSheetVisible && !isExhibitDetailsSheetVisible && !isDeletePanelConfirmVisible) {
             mainHandler.postDelayed(hideComposeOverlayRunnable, 280L)
         }
     }
@@ -427,6 +434,14 @@ class VenUnityActivity : UnityPlayerGameActivity() {
                         detail = artworkDetailState,
                         isIndonesian = isIndonesian,
                         onDismiss = { dismissArtworkDetail() },
+                    )
+
+                    UnityDeletePanelConfirmDialog(
+                        visible = isDeletePanelConfirmVisible,
+                        state = deletePanelConfirmState,
+                        isIndonesian = isIndonesian,
+                        onConfirm = { confirmDeletePanel() },
+                        onCancel = { cancelDeletePanelConfirm() },
                     )
 
                     AnimatedVisibility(
@@ -1123,6 +1138,31 @@ class VenUnityActivity : UnityPlayerGameActivity() {
         }.start()
     }
 
+    private fun openDeletePanelConfirmInternal(jsonPayload: String) {
+        deletePanelConfirmState = UnityDeletePanelConfirmState.fromJson(jsonPayload)
+        showComposeOverlayAndRun {
+            isDeletePanelConfirmVisible = true
+        }
+    }
+
+    private fun confirmDeletePanel() {
+        val receiver = deletePanelConfirmState.receiverObject.ifBlank { "GridPlacer" }
+        isDeletePanelConfirmVisible = false
+        scheduleHideComposeOverlayIfIdle()
+        runCatching {
+            UnityPlayer.UnitySendMessage(receiver, "OnNativeDeletePanelConfirmed", "")
+        }
+    }
+
+    private fun cancelDeletePanelConfirm() {
+        val receiver = deletePanelConfirmState.receiverObject.ifBlank { "GridPlacer" }
+        isDeletePanelConfirmVisible = false
+        scheduleHideComposeOverlayIfIdle()
+        runCatching {
+            UnityPlayer.UnitySendMessage(receiver, "OnNativeDeletePanelCancelled", "")
+        }
+    }
+
     private fun dp(value: Int): Int =
         TypedValue.applyDimension(
             TypedValue.COMPLEX_UNIT_DIP,
@@ -1186,6 +1226,14 @@ class VenUnityActivity : UnityPlayerGameActivity() {
             val activity = activeInstance?.get() ?: return
             activity.runOnUiThread {
                 activity.openExhibitDetailsInternal(title, description, bannerUrl)
+            }
+        }
+
+        @JvmStatic
+        fun openDeletePanelConfirm(jsonPayload: String) {
+            val activity = activeInstance?.get() ?: return
+            activity.runOnUiThread {
+                activity.openDeletePanelConfirmInternal(jsonPayload)
             }
         }
     }

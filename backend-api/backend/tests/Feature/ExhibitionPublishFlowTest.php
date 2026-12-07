@@ -271,4 +271,81 @@ class ExhibitionPublishFlowTest extends TestCase
         ])->assertStatus(422)
             ->assertJson(['message' => 'objek melebihi jumlah maksimal']);
     }
+
+    public function test_menghapus_panel_berisi_karya_saat_update_ikut_menghapus_karya(): void
+    {
+        $resCreate = $this->postJson('/api/exhibitions', [
+            'templateId' => 'template01',
+            'title' => 'Pameran Dua Panel Karya',
+            'description' => 'Menguji sinkronisasi hapus panel dan karya',
+            'items' => [
+                [
+                    'prefabId' => 'Artwork Panel',
+                    'surface' => 'wall',
+                    'x' => 0.0,
+                    'y' => 1.5,
+                    'z' => 2.0,
+                    'rotY' => 0.0,
+                    'contentUrl' => 'https://example.com/karya-pertahankan.jpg',
+                    'artworkTitle' => 'Karya Dipertahankan',
+                    'artworkDescription' => 'Karya ini tetap berada di panel',
+                ],
+                [
+                    'prefabId' => 'Artwork Panel',
+                    'surface' => 'wall',
+                    'x' => 2.0,
+                    'y' => 1.5,
+                    'z' => 2.0,
+                    'rotY' => 0.0,
+                    'contentUrl' => 'https://example.com/karya-dihapus.jpg',
+                    'artworkTitle' => 'Karya Akan Dihapus',
+                    'artworkDescription' => 'Panel ini akan dihapus dari editor 3D',
+                ],
+            ],
+        ]);
+
+        $resCreate->assertOk();
+        $idPameran = $resCreate->json('data.id_pameran');
+
+        $karyaDipertahankan = \App\Models\Karya::where('id_pameran', $idPameran)
+            ->where('judul', 'Karya Dipertahankan')
+            ->firstOrFail();
+        $karyaDihapus = \App\Models\Karya::where('id_pameran', $idPameran)
+            ->where('judul', 'Karya Akan Dihapus')
+            ->firstOrFail();
+
+        // Update pameran dengan hanya menyisakan panel pertama (panel kedua dihapus di editor 3D)
+        $resUpdate = $this->putJson("/api/exhibitions/{$idPameran}", [
+            'templateId' => 'template01',
+            'title' => 'Pameran Satu Panel Tersisa',
+            'description' => 'Panel kedua sudah dihapus',
+            'items' => [
+                [
+                    'prefabId' => 'Artwork Panel',
+                    'surface' => 'wall',
+                    'x' => 0.0,
+                    'y' => 1.5,
+                    'z' => 2.0,
+                    'rotY' => 0.0,
+                    'karyaId' => $karyaDipertahankan->id_karya,
+                    'contentUrl' => 'https://example.com/karya-pertahankan.jpg',
+                    'artworkTitle' => 'Karya Dipertahankan',
+                    'artworkDescription' => 'Karya ini tetap berada di panel',
+                ],
+            ],
+        ]);
+
+        $resUpdate->assertOk()
+            ->assertJson(['message' => 'pameran berhasil diperbarui']);
+
+        // Karya pada panel yang dipertahankan tetap aktif & terpasang pada objek baru
+        $karyaDipertahankan->refresh();
+        $this->assertNull($karyaDipertahankan->deleted_at);
+        $this->assertNotNull($karyaDipertahankan->id_objek);
+
+        // Karya pada panel yang dihapus harus ikut di-soft-delete
+        $this->assertSoftDeleted('karya', [
+            'id_karya' => $karyaDihapus->id_karya,
+        ]);
+    }
 }

@@ -169,6 +169,7 @@ struct HighlightStateU5BU5D_t379C0D94D2EC7B75F6CB7FEEDEB9297B1D8A1DC0;
 struct TourStepU5BU5D_t7D6F335AA5CCF6E531F543FFFC7192060D290207;
 struct TextProcessingElementU5BU5D_tC3E97D1672C8DB6E1F91DB2C0987D0ED9A2E7113;
 struct Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07;
+struct AndroidJavaClass_tE6296B30CC4BF84434A9B765267F3FD0DD8DDB03;
 struct AndroidJavaObject_t8FFB930F335C1178405B82AC2BF512BB1EEF9EB0;
 struct AnimationTriggers_tA0DC06F89C5280C6DD972F6F4C8A56D7F4F79074;
 struct ArtworkDialog_t4EE32195227CA1DC395E086701B0C9443B4C9FD2;
@@ -321,7 +322,8 @@ struct NativeExhibitDetailsPayload_t435D72370061B62ABDC6A4ECEDD16F4E7F064B1E;
 struct U3CPublishU3Ed__5_tF7CBF35781F3F1A80C9A96A46183890D25552464;
 struct ApiErrorResponse_tB2A773078730410DB8F9309055270BA4596E7DC7;
 struct SkinChangedDelegate_tA6D456E853D58AD2EF8A599F543C7E5BA8E94B98;
-struct U3CFlashInvalidU3Ed__119_t2033DDCCECD2EF68E082E22E5C9E489CDE009B67;
+struct U3CFlashInvalidU3Ed__122_t9EB334F966CE52CE59C5D5879937F97526D71C32;
+struct DeletePanelConfirmPayload_tCB6D312A1A7120AD2011853B480B19EE2D85B7D9;
 struct HighlightState_tA7F83FB433D73B917CE005C596C736DF0D7A7787;
 struct U3CU3Ec__DisplayClass84_0_t415D67A95FBC999EADB452A9D5A55EB666B0FBEB;
 struct TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D;
@@ -340,9 +342,11 @@ IL2CPP_EXTERN_C RuntimeClass* Action_1_t3CB5D1A819C3ED3F99E9E39F890F18633253949A
 IL2CPP_EXTERN_C RuntimeClass* Action_1_tBB299ABBBB243382829D16231667D20DFB3A9E6E_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* Action_2_t8EADE87044ADE97906736D729EA2E3EF97F34F3D_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* AndroidJavaClass_tE6296B30CC4BF84434A9B765267F3FD0DD8DDB03_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* AndroidJavaObject_t8FFB930F335C1178405B82AC2BF512BB1EEF9EB0_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* DeletePanelConfirmPayload_tCB6D312A1A7120AD2011853B480B19EE2D85B7D9_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* DownloadHandlerBuffer_t34C626F6513FA9A44FDDDEE85455CF2CD9DA5974_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* EventSystem_t61C51380B105BE9D2C39C4F15B7E655659957707_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* Exception_t_il2cpp_TypeInfo_var;
@@ -394,7 +398,7 @@ IL2CPP_EXTERN_C RuntimeClass* Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF
 IL2CPP_EXTERN_C RuntimeClass* TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* TypeU5BU5D_t97234E1129B564EB38B8D85CAC2AD8B5B9522FFB_il2cpp_TypeInfo_var;
-IL2CPP_EXTERN_C RuntimeClass* U3CFlashInvalidU3Ed__119_t2033DDCCECD2EF68E082E22E5C9E489CDE009B67_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* U3CFlashInvalidU3Ed__122_t9EB334F966CE52CE59C5D5879937F97526D71C32_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* U3CPublishFlowU3Ed__110_t29921CB1620E4EB08B85521431DD7436B2B3F07E_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* U3CPublishU3Ed__5_tF7CBF35781F3F1A80C9A96A46183890D25552464_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* U3CU3Ec__DisplayClass110_0_t3F43BFF5BBD7C37622F95A874796E2DD0150A96B_il2cpp_TypeInfo_var;
@@ -438,6 +442,7 @@ IL2CPP_EXTERN_C String_t* _stringLiteral0B8305F5076DA5F495C7C45A9A8FCE304BAEA8FE
 IL2CPP_EXTERN_C String_t* _stringLiteral0C3C6829C3CCF8020C6AC45B87963ADC095CD44A;
 IL2CPP_EXTERN_C String_t* _stringLiteral0C4326F75E0969DDF999501B0F135B6113730497;
 IL2CPP_EXTERN_C String_t* _stringLiteral0C59CA2C1BB95FFB98186E24CA1AEA3A021AC92D;
+IL2CPP_EXTERN_C String_t* _stringLiteral0D0BBAE8E8D12CE717B3424F5F33DBB7372E4233;
 IL2CPP_EXTERN_C String_t* _stringLiteral0E80AA43BC50A1B408DE7E4F7D61EC6D745E11B5;
 IL2CPP_EXTERN_C String_t* _stringLiteral0F16D18E081B0FA3D2D9F82851CE3D69A0CE90BA;
 IL2CPP_EXTERN_C String_t* _stringLiteral0F3E5C985362819E0BA38E41F8BFB2CFC7FC59E8;
@@ -491,6 +496,7 @@ IL2CPP_EXTERN_C String_t* _stringLiteral31A5C22612AC86E15428400CD3CE26C142DA8B28
 IL2CPP_EXTERN_C String_t* _stringLiteral32232759B21FAB35528A62ED58FCF2C2BC82A7A7;
 IL2CPP_EXTERN_C String_t* _stringLiteral32B0380322B7C8D15D0BC375282DA3DEE9A2F599;
 IL2CPP_EXTERN_C String_t* _stringLiteral3444D65716530D0B80ECB9D5BF2AF4DBD2B97787;
+IL2CPP_EXTERN_C String_t* _stringLiteral36209AE66C8C58A116621E05E2EF1FCFFC7468FF;
 IL2CPP_EXTERN_C String_t* _stringLiteral36B7CDC03ADBA657313F0708AAA10EBECDCFDFFD;
 IL2CPP_EXTERN_C String_t* _stringLiteral372D6BAC535535DE97EB06E7A3A7F7AB1911706A;
 IL2CPP_EXTERN_C String_t* _stringLiteral374B823794EA09ED59DB474800A6B695B4DB46D9;
@@ -556,6 +562,7 @@ IL2CPP_EXTERN_C String_t* _stringLiteral5C8EB35B0705255831FF115F677ED48A705503A7
 IL2CPP_EXTERN_C String_t* _stringLiteral5CEF97386951BB0317F3AAD7E988FD4B2DC3A1DF;
 IL2CPP_EXTERN_C String_t* _stringLiteral5DC96355AFCAA2E836B2900C9D5246E30CB6DEDF;
 IL2CPP_EXTERN_C String_t* _stringLiteral5E2818F2AF8491D461DD3914DB880C1F87199A3E;
+IL2CPP_EXTERN_C String_t* _stringLiteral5F2EF7056B2CD18359F3EA466A5E8E521321396B;
 IL2CPP_EXTERN_C String_t* _stringLiteral5F415B9FA9E05DFD44631C64193859F34CDA85BD;
 IL2CPP_EXTERN_C String_t* _stringLiteral5FC53BD3D516B161E7B256500726EB8B00A2D1C2;
 IL2CPP_EXTERN_C String_t* _stringLiteral610B4504BB179F0A3F1249E850C27288C586A778;
@@ -604,6 +611,7 @@ IL2CPP_EXTERN_C String_t* _stringLiteral7F8D63900071B600F9D765A9BD52B90D9467D1CC
 IL2CPP_EXTERN_C String_t* _stringLiteral805400C55CDF8EA74E9203131CD1B2EB5CC5FE40;
 IL2CPP_EXTERN_C String_t* _stringLiteral82A8647865208C438A744B8A3AEEF418DA186D0B;
 IL2CPP_EXTERN_C String_t* _stringLiteral837C883D6CAC13FE25A7173C339D18EF735F4E71;
+IL2CPP_EXTERN_C String_t* _stringLiteral8438EAE22F8B2A1C9226DE8E848B157A77FE52B1;
 IL2CPP_EXTERN_C String_t* _stringLiteral84E988817F6A9DB1EE79CB54BF66F98A95CBCB28;
 IL2CPP_EXTERN_C String_t* _stringLiteral853D6063D3414E1D1C7B753BE721D2E7B36BC8C4;
 IL2CPP_EXTERN_C String_t* _stringLiteral85C9F157210C7772C70FAC3C9F7CC13CAC1AE9FA;
@@ -950,7 +958,7 @@ IL2CPP_EXTERN_C const RuntimeMethod* Object_FindObjectsByType_TisTransform_tB272
 IL2CPP_EXTERN_C const RuntimeMethod* Object_Instantiate_TisButton_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098_m7E5DAB234B0F85862678D23D1FC7A22468711B06_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* Object_Instantiate_TisGameObject_t76FEDD663AB33C991A9C9A23129337651094216F_m10D87C6E0708CA912BBB02555BF7D0FBC5D7A2B3_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* Object_Instantiate_TisGameObject_t76FEDD663AB33C991A9C9A23129337651094216F_mD136E37F696C00A3A1D4F65724ACAE903E385181_RuntimeMethod_var;
-IL2CPP_EXTERN_C const RuntimeMethod* U3CFlashInvalidU3Ed__119_System_Collections_IEnumerator_Reset_m2034C1E4689FE61D72B976794E2860032373228F_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* U3CFlashInvalidU3Ed__122_System_Collections_IEnumerator_Reset_m3DEC4CBC228CC76A31D97078C08DE3B9FA9227A4_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* U3CPublishFlowU3Ed__110_System_Collections_IEnumerator_Reset_mB40B514837176997E0813E01232C4699EDA89FB8_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* U3CPublishU3Ed__5_System_Collections_IEnumerator_Reset_m137320D725B128F8C72E138064D363CC306D9FB1_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* U3CU3Ec__DisplayClass110_0_U3CPublishFlowU3Eb__0_m643BCA6034B51132B4AB6DE304B6C962586418E3_RuntimeMethod_var;
@@ -1256,12 +1264,20 @@ struct ApiErrorResponse_tB2A773078730410DB8F9309055270BA4596E7DC7  : public Runt
 {
 	String_t* ___message;
 };
-struct U3CFlashInvalidU3Ed__119_t2033DDCCECD2EF68E082E22E5C9E489CDE009B67  : public RuntimeObject
+struct U3CFlashInvalidU3Ed__122_t9EB334F966CE52CE59C5D5879937F97526D71C32  : public RuntimeObject
 {
 	int32_t ___U3CU3E1__state;
 	RuntimeObject* ___U3CU3E2__current;
 	GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* ___U3CU3E4__this;
 	PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* ___po;
+};
+struct DeletePanelConfirmPayload_tCB6D312A1A7120AD2011853B480B19EE2D85B7D9  : public RuntimeObject
+{
+	String_t* ___receiverObject;
+	String_t* ___artworkTitle;
+	String_t* ___artworkDescription;
+	bool ___hasMedia;
+	bool ___isVideo;
 };
 struct HighlightState_tA7F83FB433D73B917CE005C596C736DF0D7A7787  : public RuntimeObject
 {
@@ -1328,6 +1344,9 @@ struct TMP_TextProcessingStack_1_tC8FAEB17246D3B171EFD11165A5761AE39B40D0C
 struct UnityEvent_1_tC9859540CF1468306CAB6D758C0A0D95DBCEC257  : public UnityEventBase_t4968A4C72559F35C0923E4BD9C042C3A842E1DB8
 {
 	ObjectU5BU5D_t8061030B0A12A55D5AD8652A20C922FE99450918* ___m_InvokeArray;
+};
+struct AndroidJavaClass_tE6296B30CC4BF84434A9B765267F3FD0DD8DDB03  : public AndroidJavaObject_t8FFB930F335C1178405B82AC2BF512BB1EEF9EB0
+{
 };
 struct BaseEventData_tE03A848325C0AE8E76C6CA15FD86395EBF83364F  : public AbstractEventData_tAE1A127ED657117548181D29FFE4B1B14D8E67F7
 {
@@ -2349,7 +2368,7 @@ struct U3CPublishU3Ed__5_tF7CBF35781F3F1A80C9A96A46183890D25552464  : public Run
 	bool ___U3CunityWebThrewU3E5__5;
 	UnityWebRequest_t6233B8E22992FC2364A831C1ACB033EF3260C39F* ___U3CreqU3E5__6;
 };
-struct U3CU3Ec__DisplayClass164_0_t69951560DD6C65EB912DE765E5663ADC358CD2C2 
+struct U3CU3Ec__DisplayClass171_0_tDCA87F881D66AA59FC34F8AF068D809278E04500 
 {
 	Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___surf;
 	Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___U;
@@ -3453,6 +3472,8 @@ struct GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0  : public MonoBehavi
 	PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* ___selected;
 	List_1_t0FA2149F2D9DF61AF168303206EFC58E1E866432* ___highlights;
 	LineRenderer_tEFEF960672DB69CB14B6D181FAE6292F0CF8B63D* ___selectionRing;
+	PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* ___pendingDeleteTarget;
+	bool ___pendingDeleteWasEditing;
 	GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* ___lineObj;
 	GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* ___cellObj;
 	Mesh_t6D9C539763A09BC2B12AEAEF36F6DFFC98AE63D4* ___lineMesh;
@@ -5605,16 +5626,23 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Transform_Rotate_m683E67853797040312868B69E963D0E97F433EEB (Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* __this, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___0_axis, float ___1_angle, int32_t ___2_relativeTo, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_UpdateSelectionIndicator_mCA5329A200934DAB14876F306033ED8CF4C1455E (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* ___0_po, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 Transform_get_eulerAngles_mCAAF48EFCF628F1ED91C2FFE75A4FD19C039DD6A (Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* __this, const RuntimeMethod* method) ;
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CFlashInvalidU3Ed__119__ctor_m32B7B6827E70A9D967C906EAF2F8FAA8E006D62A (U3CFlashInvalidU3Ed__119_t2033DDCCECD2EF68E082E22E5C9E489CDE009B67* __this, int32_t ___0_U3CU3E1__state, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CFlashInvalidU3Ed__122__ctor_m55ECA3E30B9990B6EBFEB88F787B5EAE86C942FE (U3CFlashInvalidU3Ed__122_t9EB334F966CE52CE59C5D5879937F97526D71C32* __this, int32_t ___0_U3CU3E1__state, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* GridPlacer_PlaceCurrent_m6B6456897713295A9D54C535DCB4C6821291023F (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_Select_m35522863D45223C87F8C673CB49E3F65F2E3EFDA (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* ___0_po, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool PlaceableObject_get_HasArtworkContent_mC0284071D9F78795D97A2AAC6C75AC5F6C25915F (PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_RequestDeleteFilledPanelConfirmation_m12F2F7AABC981A6C4B06EC1931C57952B7D9531C (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* ___0_target, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_ExecuteDeleteTarget_m6FFC14E6400DBF9B118B9F98796EE1275036D095 (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* ___0_target, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_ClearHighlight_m7A05820EDE67B3316DE725FAB97C393DD24CD797 (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_HideSelectionIndicator_m59A72EFAFD0270F25E3F05F582B98CBD392D458F (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void DeletePanelConfirmPayload__ctor_m7FD28688682D58286DF71BF59D232E7AD52F73E2 (DeletePanelConfirmPayload_tCB6D312A1A7120AD2011853B480B19EE2D85B7D9* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AndroidJavaClass__ctor_mB5466169E1151B8CC44C8FED234D79984B431389 (AndroidJavaClass_tE6296B30CC4BF84434A9B765267F3FD0DD8DDB03* __this, String_t* ___0_className, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AndroidJavaObject_CallStatic_mB677DE04369EDD8E6DECAF2F233116EE1F06555C (AndroidJavaObject_t8FFB930F335C1178405B82AC2BF512BB1EEF9EB0* __this, String_t* ___0_methodName, ObjectU5BU5D_t8061030B0A12A55D5AD8652A20C922FE99450918* ___1_args, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_OnNativeDeletePanelConfirmed_mA0E4D0E9A33373B5179F7107D963384E2EB98206 (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, String_t* ___0__, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_ApplyHighlight_m055CC513FCF40A5C2B05CB2604E9782A882CE63E (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* ___0_po, const RuntimeMethod* method) ;
 inline void Action_1_Invoke_m6BFEEFFE0A734F408EEDD7C31B3B4BAABD47CB72_inline (Action_1_tBB299ABBBB243382829D16231667D20DFB3A9E6E* __this, PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* ___0_obj, const RuntimeMethod* method)
 {
 	((  void (*) (Action_1_tBB299ABBBB243382829D16231667D20DFB3A9E6E*, PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035*, const RuntimeMethod*))Action_1_Invoke_mF2422B2DD29F74CE66F791C3F68E288EC7C3DB9E_gshared_inline)(__this, ___0_obj, method);
 }
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_HideSelectionIndicator_m59A72EFAFD0270F25E3F05F582B98CBD392D458F (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GameObject__ctor_m37D512B05D292F954792225E6C6EEE95293A9B88 (GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* __this, String_t* ___0_name, const RuntimeMethod* method) ;
 inline LineRenderer_tEFEF960672DB69CB14B6D181FAE6292F0CF8B63D* GameObject_AddComponent_TisLineRenderer_tEFEF960672DB69CB14B6D181FAE6292F0CF8B63D_mF8C0D953BCBFDD5A01A09ADB67EB04F0D677A056 (GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* __this, const RuntimeMethod* method)
 {
@@ -5846,9 +5874,9 @@ inline void List_1_Clear_mF6795DE5F49C1D0B91D6A0955F448B22970D67A9_inline (List_
 {
 	((  void (*) (List_1_t05915E9237850A58106982B7FE4BC5DA4E872E73*, const RuntimeMethod*))List_1_Clear_mF6795DE5F49C1D0B91D6A0955F448B22970D67A9_gshared_inline)(__this, method);
 }
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 GridPlacer_U3CDrawGridU3Eg__PU7C164_0_m514397DCE5C4466AB1B8CDD1AC5A82509BFCB642 (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, float ___0_pa, float ___1_pb, float ___2_lift, U3CU3Ec__DisplayClass164_0_t69951560DD6C65EB912DE765E5663ADC358CD2C2* ___3_p, const RuntimeMethod* method) ;
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED0260B9591F440C1F GridPlacer_U3CDrawGridU3Eg__FadeU7C164_1_m66B92CD0A4346B8F29FECE2A9326046EC84A1846 (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, float ___0_pa, float ___1_pb, U3CU3Ec__DisplayClass164_0_t69951560DD6C65EB912DE765E5663ADC358CD2C2* ___2_p, const RuntimeMethod* method) ;
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_U3CDrawGridU3Eg__SegU7C164_2_m919E1BE44B9B44A40A41EF0B0772C4D7F74B6192 (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___0_p0, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___1_c0, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___2_p1, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___3_c1, U3CU3Ec__DisplayClass164_0_t69951560DD6C65EB912DE765E5663ADC358CD2C2* ___4_p, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 GridPlacer_U3CDrawGridU3Eg__PU7C171_0_m510C8906483F706756EF97B656243C188287888D (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, float ___0_pa, float ___1_pb, float ___2_lift, U3CU3Ec__DisplayClass171_0_tDCA87F881D66AA59FC34F8AF068D809278E04500* ___3_p, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED0260B9591F440C1F GridPlacer_U3CDrawGridU3Eg__FadeU7C171_1_m15EFABB3E9DC543CC93BB285DCE85884DABBACB9 (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, float ___0_pa, float ___1_pb, U3CU3Ec__DisplayClass171_0_tDCA87F881D66AA59FC34F8AF068D809278E04500* ___2_p, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_U3CDrawGridU3Eg__SegU7C171_2_m88C1568499DFF990FC5C36528C42054B58894091 (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___0_p0, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___1_c0, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___2_p1, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___3_c1, U3CU3Ec__DisplayClass171_0_tDCA87F881D66AA59FC34F8AF068D809278E04500* ___4_p, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Mesh_Clear_m0F95397EA143D31AD0B4D332E8C6FA25A7957BC0 (Mesh_t6D9C539763A09BC2B12AEAEF36F6DFFC98AE63D4* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Mesh_SetTriangles_mD495DA0B00DB0E60A2B7B500D644F4470C1D61DB (Mesh_t6D9C539763A09BC2B12AEAEF36F6DFFC98AE63D4* __this, List_1_t05915E9237850A58106982B7FE4BC5DA4E872E73* ___0_triangles, int32_t ___1_submesh, const RuntimeMethod* method) ;
 inline RendererU5BU5D_t32FDD782F67917B2291EA4FF242719877440A02A* GameObject_GetComponentsInChildren_TisRenderer_t320575F223BCB177A982E5DDB5DB19FAA89E7FBF_mA2746088DB45856FD76C725AB403CEF5A8997734 (GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* __this, const RuntimeMethod* method)
@@ -17218,7 +17246,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool GridPlacer_get_HasSelection_m650915DDC9D
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:112>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:126>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_0 = __this->___selected;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -17245,7 +17273,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_Start_m658855884790B26D769CF7
 	}
 	int32_t V_0 = 0;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:116>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:130>
 		Camera_tA92CC927D7439999BC82DBEDC0AA45B470F9E184* L_0 = __this->___cam;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -17256,7 +17284,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_Start_m658855884790B26D769CF7
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:116>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:130>
 		Camera_tA92CC927D7439999BC82DBEDC0AA45B470F9E184* L_2;
 		L_2 = Camera_get_main_m52C992F18E05355ABB9EEB64A4BF2215E12762DF(NULL);
 		__this->___cam = L_2;
@@ -17265,19 +17293,19 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_Start_m658855884790B26D769CF7
 
 IL_0019:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:117>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:131>
 		GridPlacer_set_IsPlacing_mDA54B59E7651393890E2771624EEF2FA9C08F3BC_inline((bool)0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:118>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:132>
 		GridPlacer_set_IsDraggingGhost_mD81C762859A669277C5064348E387A7DC6D40829_inline((bool)0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:119>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:133>
 		GridPlacer_set_CameraLocked_m0BF42D497B24DA290ED0245C36318FA111CBFD6F_inline((bool)0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:120>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:134>
 		((GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0_StaticFields*)il2cpp_codegen_static_fields_for(GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0_il2cpp_TypeInfo_var))->___ExternalCameraLock = (bool)0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:122>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:136>
 		int32_t L_3;
 		L_3 = LayerMask_NameToLayer_m2764C530EDA9EC3226A36E3FD43E020B413AF139(_stringLiteral4404E0BBA89CA927E634FA21E24B0FE0CF2FC39F, NULL);
 		V_0 = L_3;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:123>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:137>
 		int32_t L_4 = V_0;
 		if ((((int32_t)L_4) < ((int32_t)0)))
 		{
@@ -17285,7 +17313,7 @@ IL_0019:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:123>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:137>
 		LayerMask_t97CB6BDADEDC3D6423C7BCFEA7F86DA2EC6241DB L_5 = __this->___floorMask;
 		int32_t L_6;
 		L_6 = LayerMask_op_Implicit_m7F5A5B9D079281AC445ED39DEE1FCFA9D795810D(L_5, NULL);
@@ -17297,7 +17325,7 @@ IL_0019:
 
 IL_005d:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:124>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:138>
 		LayerMask_t97CB6BDADEDC3D6423C7BCFEA7F86DA2EC6241DB* L_9 = (LayerMask_t97CB6BDADEDC3D6423C7BCFEA7F86DA2EC6241DB*)(&__this->___placedMask);
 		int32_t L_10;
 		L_10 = LayerMask_get_value_m70CBE32210A1F0FD4ECB850285DA90ED57B87974(L_9, NULL);
@@ -17307,14 +17335,14 @@ IL_005d:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:125>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:139>
 		il2cpp_codegen_runtime_class_init_inline(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var);
 		Debug_LogError_mB00B2B4468EF3CAF041B038D840820FB84C924B2(_stringLiteral8EB970FC5A65FC6579ECC21DCA0971413B09A8EE, NULL);
 	}
 
 IL_0074:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:126>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:140>
 		PlaceableObjectU5BU5D_tE950452DC563DC6A150442D2CE67A94C33FB1753* L_11 = __this->___prefabs;
 		if (!L_11)
 		{
@@ -17332,30 +17360,30 @@ IL_0074:
 
 IL_0085:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:127>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:141>
 		il2cpp_codegen_runtime_class_init_inline(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var);
 		Debug_LogError_mB00B2B4468EF3CAF041B038D840820FB84C924B2(_stringLiteralE770BBD3BA1DD8AE683D274DDB90E095D61334B4, NULL);
 	}
 
 IL_008f:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:129>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:143>
 		GridPlacer_CreateGridVisuals_m4C673FD6D49E574BDD3C0DA166B6CF18848EEC3B(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:130>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:144>
 		GridPlacer_FitPrefabColliders_mE5B210F408FC6C0749E5D35C8FBBBF9E5D1AC104(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:131>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:145>
 		GridPlacer_ValidatePrefabs_m84E0E28F201B45215D0B71EF937959A2413D6666(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:132>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:146>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_13 = __this->___trashButton;
 		UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7* L_14 = (UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7*)il2cpp_codegen_object_new(UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7_il2cpp_TypeInfo_var);
 		UnityAction__ctor_mC53E20D6B66E0D5688CD81B88DBB34F5A58B7131(L_14, __this, (intptr_t)((void*)GridPlacer_DeleteSelected_m3565628A93B9614C51B46C36081D68A72CC33C69_RuntimeMethod_var), NULL);
 		GridPlacer_HookButton_m0D92FBE84664A27622DB609B36CD517B24253F8B(__this, L_13, L_14, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:133>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:147>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_15 = __this->___rotateButton;
 		UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7* L_16 = (UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7*)il2cpp_codegen_object_new(UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7_il2cpp_TypeInfo_var);
 		UnityAction__ctor_mC53E20D6B66E0D5688CD81B88DBB34F5A58B7131(L_16, __this, (intptr_t)((void*)GridPlacer_RotateObject_mD31D1F0D8FE99E5472C49D6846784CC3EFBC55B2_RuntimeMethod_var), NULL);
 		GridPlacer_HookButton_m0D92FBE84664A27622DB609B36CD517B24253F8B(__this, L_15, L_16, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:134>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:148>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_17 = __this->___trashButton;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_18;
@@ -17366,7 +17394,7 @@ IL_008f:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:134>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:148>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_19 = __this->___trashButton;
 		NullCheck(L_19);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_19, (bool)0, NULL);
@@ -17374,7 +17402,7 @@ IL_008f:
 
 IL_00eb:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:135>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:149>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_20 = __this->___rotateButton;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_21;
@@ -17385,7 +17413,7 @@ IL_00eb:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:135>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:149>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_22 = __this->___rotateButton;
 		NullCheck(L_22);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_22, (bool)0, NULL);
@@ -17393,7 +17421,7 @@ IL_00eb:
 
 IL_0105:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:136>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:150>
 		return;
 	}
 }
@@ -17407,7 +17435,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_OnDestroy_m494BA638DC4F76B594
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:140>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:154>
 		Material_t18053F08F347D0DCA5E1140EC7EC4533DD8A14E3* L_0 = __this->___lineMat;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -17418,7 +17446,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_OnDestroy_m494BA638DC4F76B594
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:140>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:154>
 		Material_t18053F08F347D0DCA5E1140EC7EC4533DD8A14E3* L_2 = __this->___lineMat;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		Object_Destroy_mE97D0A766419A81296E8D4E5C23D01D3FE91ACBB(L_2, NULL);
@@ -17426,7 +17454,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_OnDestroy_m494BA638DC4F76B594
 
 IL_0019:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:141>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:155>
 		Material_t18053F08F347D0DCA5E1140EC7EC4533DD8A14E3* L_3 = __this->___cellMat;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_4;
@@ -17437,7 +17465,7 @@ IL_0019:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:141>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:155>
 		Material_t18053F08F347D0DCA5E1140EC7EC4533DD8A14E3* L_5 = __this->___cellMat;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		Object_Destroy_mE97D0A766419A81296E8D4E5C23D01D3FE91ACBB(L_5, NULL);
@@ -17445,7 +17473,7 @@ IL_0019:
 
 IL_0032:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:142>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:156>
 		Mesh_t6D9C539763A09BC2B12AEAEF36F6DFFC98AE63D4* L_6 = __this->___lineMesh;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_7;
@@ -17456,7 +17484,7 @@ IL_0032:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:142>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:156>
 		Mesh_t6D9C539763A09BC2B12AEAEF36F6DFFC98AE63D4* L_8 = __this->___lineMesh;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		Object_Destroy_mE97D0A766419A81296E8D4E5C23D01D3FE91ACBB(L_8, NULL);
@@ -17464,7 +17492,7 @@ IL_0032:
 
 IL_004b:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:143>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:157>
 		Mesh_t6D9C539763A09BC2B12AEAEF36F6DFFC98AE63D4* L_9 = __this->___cellMesh;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_10;
@@ -17475,7 +17503,7 @@ IL_004b:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:143>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:157>
 		Mesh_t6D9C539763A09BC2B12AEAEF36F6DFFC98AE63D4* L_11 = __this->___cellMesh;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		Object_Destroy_mE97D0A766419A81296E8D4E5C23D01D3FE91ACBB(L_11, NULL);
@@ -17483,7 +17511,7 @@ IL_004b:
 
 IL_0064:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:144>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:158>
 		return;
 	}
 }
@@ -17510,7 +17538,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_Update_m02F643B441F00C35133F9
 	int32_t G_B37_0 = 0;
 	GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* G_B37_1 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:149>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:163>
 		RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF* L_0;
 		L_0 = RoomTemplate_get_Current_m070E1D2485998DACBEFA64129E68CD8B9DF10AC0_inline(NULL);
 		RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF* L_1 = __this->___preparedRoom;
@@ -17523,7 +17551,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_Update_m02F643B441F00C35133F9
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:149>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:163>
 		RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF* L_3;
 		L_3 = RoomTemplate_get_Current_m070E1D2485998DACBEFA64129E68CD8B9DF10AC0_inline(NULL);
 		GridPlacer_PrepareRoom_m71D4A5A8D48DF95A65C1715173D3D65DF3D60D2E(__this, L_3, NULL);
@@ -17531,7 +17559,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_Update_m02F643B441F00C35133F9
 
 IL_001d:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:160>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:174>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_4 = __this->___ghost;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_5;
@@ -17542,18 +17570,18 @@ IL_001d:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:162>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:176>
 		GridPlacer_HandlePress_m6AA71546924AF1F9A875CE369C2CE52CB54AD494(__this, NULL);
 		goto IL_00e8;
 	}
 
 IL_0036:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:166>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:180>
 		GridPlacer_UpdatePointer_m894E65C9FAB412F7152A2A6A508BD03A8C968059(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:167>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:181>
 		GridPlacer_UpdateGhost_m66436153D67FB3C157B7AE1B4FA8B843E09D4AC2(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:169>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:183>
 		bool L_6 = __this->___holding;
 		if (!L_6)
 		{
@@ -17561,7 +17589,7 @@ IL_0036:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:172>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:186>
 		bool L_7 = __this->___holdingFromUI;
 		if (L_7)
 		{
@@ -17595,13 +17623,13 @@ IL_0036:
 
 IL_0074:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:172>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:186>
 		GridPlacer_RotateObject_mD31D1F0D8FE99E5472C49D6846784CC3EFBC55B2(__this, NULL);
 	}
 
 IL_007a:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:174>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:188>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_12 = __this->___pointer;
 		bool L_13;
 		L_13 = GridPlacer_IsOverTrash_m534BC8F3BD8BCE841263B3F1B83CA648D347D0A2(__this, L_12, NULL);
@@ -17611,18 +17639,18 @@ IL_007a:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:176>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:190>
 		__this->___canPlace = (bool)0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:177>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:191>
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_14 = __this->___invalidColor;
 		GridPlacer_SetGhostColor_mA0E0C50C1C9B814C3EC0CD99221D389D6DFBE955(__this, L_14, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:178>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:192>
 		GridPlacer_HideGrid_m69CAC46255C7E856BB61424A66920E3FF2B66323(__this, NULL);
 	}
 
 IL_00a1:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:180>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:194>
 		bool L_15 = __this->___holdingFromUI;
 		if (L_15)
 		{
@@ -17638,14 +17666,14 @@ IL_00a1:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:180>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:194>
 		GridPlacer_DropHeld_m1F41CC32D4971F84E8E8B6BD1A365A0D6FD05D31(__this, NULL);
 		goto IL_00e8;
 	}
 
 IL_00b9:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:182>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:196>
 		bool L_17 = __this->___aimCenterMode;
 		if (L_17)
 		{
@@ -17681,16 +17709,16 @@ IL_00b9:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:184>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:198>
 		GridPlacer_ConfirmPlace_m6EE07EC1F038F8FC7E176F265BBD10616AD4122D(__this, NULL);
 	}
 
 IL_00e8:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:188>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:202>
 		bool L_23 = __this->___holding;
 		GridPlacer_set_IsDraggingGhost_mD81C762859A669277C5064348E387A7DC6D40829_inline(L_23, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:189>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:203>
 		bool L_24 = ((GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0_StaticFields*)il2cpp_codegen_static_fields_for(GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0_il2cpp_TypeInfo_var))->___ExternalCameraLock;
 		if (L_24)
 		{
@@ -17734,13 +17762,13 @@ IL_011b:
 IL_011c:
 	{
 		GridPlacer_set_CameraLocked_m0BF42D497B24DA290ED0245C36318FA111CBFD6F_inline((bool)G_B26_0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:190>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:204>
 		int32_t L_29;
 		L_29 = Screen_get_width_mF608FF3252213E7EFA1F0D2F744C28110E9E5AC9(NULL);
 		int32_t L_30;
 		L_30 = Screen_get_height_m01A3102DE71EE1FBEA51D09D6B0261CF864FE8F9(NULL);
 		V_0 = (bool)((((int32_t)L_29) > ((int32_t)L_30))? 1 : 0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:191>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:205>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_31 = __this->___trashButton;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_32;
@@ -17751,7 +17779,7 @@ IL_011c:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:191>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:205>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_33 = __this->___trashButton;
 		bool L_34 = V_0;
 		if (L_34)
@@ -17801,7 +17829,7 @@ IL_015f:
 
 IL_0164:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:192>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:206>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_38 = __this->___rotateButton;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_39;
@@ -17812,7 +17840,7 @@ IL_0164:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:192>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:206>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_40 = __this->___rotateButton;
 		bool L_41 = V_0;
 		if (L_41)
@@ -17844,7 +17872,7 @@ IL_0184:
 
 IL_0189:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:193>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:207>
 		return;
 	}
 }
@@ -17858,10 +17886,10 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_BeginDragFromUI_m20C6B0CC36A1
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:200>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:214>
 		int32_t L_0 = ___0_index;
 		GridPlacer_SelectPrefab_m12A133D594E121A3CEBAE8DD8ABCDC94ADEC096F(__this, L_0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:201>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:215>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_1 = __this->___ghost;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_2;
@@ -17872,24 +17900,24 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_BeginDragFromUI_m20C6B0CC36A1
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:203>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:217>
 		__this->___aimCenterMode = (bool)0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:204>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:218>
 		__this->___holding = (bool)1;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:205>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:219>
 		__this->___holdingFromUI = (bool)1;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:206>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:220>
 		__this->___holdFinger = (-1);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:207>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:221>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_3 = ___1_screenPos;
 		__this->___pointer = L_3;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:208>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:222>
 		GridPlacer_UpdateGhost_m66436153D67FB3C157B7AE1B4FA8B843E09D4AC2(__this, NULL);
 	}
 
 IL_003e:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:210>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:224>
 		return;
 	}
 }
@@ -17903,7 +17931,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_UpdateDragFromUI_m0A25D9E4B60
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:214>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:228>
 		bool L_0 = __this->___holdingFromUI;
 		if (!L_0)
 		{
@@ -17923,16 +17951,16 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_UpdateDragFromUI_m0A25D9E4B60
 
 IL_0016:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:214>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:228>
 		return;
 	}
 
 IL_0017:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:215>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:229>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_3 = ___0_screenPos;
 		__this->___pointer = L_3;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:216>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:230>
 		return;
 	}
 }
@@ -17946,7 +17974,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_EndDragFromUI_mA33E7B41D36AB0
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:220>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:234>
 		bool L_0 = __this->___holdingFromUI;
 		if (L_0)
 		{
@@ -17954,18 +17982,18 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_EndDragFromUI_mA33E7B41D36AB0
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:220>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:234>
 		return;
 	}
 
 IL_0009:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:221>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:235>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_1 = ___0_screenPos;
 		__this->___pointer = L_1;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:222>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:236>
 		__this->___holdingFromUI = (bool)0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:223>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:237>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_2 = __this->___ghost;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_3;
@@ -17976,15 +18004,15 @@ IL_0009:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:225>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:239>
 		GridPlacer_UpdateGhost_m66436153D67FB3C157B7AE1B4FA8B843E09D4AC2(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:226>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:240>
 		GridPlacer_DropHeld_m1F41CC32D4971F84E8E8B6BD1A365A0D6FD05D31(__this, NULL);
 	}
 
 IL_0031:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:228>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:242>
 		return;
 	}
 }
@@ -17998,10 +18026,10 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_BeginDragNew_m615AC7EA52E0F70
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:233>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:247>
 		int32_t L_0 = ___0_index;
 		GridPlacer_SelectPrefab_m12A133D594E121A3CEBAE8DD8ABCDC94ADEC096F(__this, L_0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:234>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:248>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_1 = __this->___ghost;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_2;
@@ -18012,13 +18040,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_BeginDragNew_m615AC7EA52E0F70
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:234>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:248>
 		GridPlacer_StartHold_mC86DA3AD9FAF7B0CCD9A14136E713F5C18548D32(__this, NULL);
 	}
 
 IL_001b:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:235>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:249>
 		return;
 	}
 }
@@ -18053,7 +18081,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_BeginPlacePendingArtwork_m5D0
 	int32_t G_B13_0 = 0;
 	GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* G_B13_1 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:247>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:261>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_0 = ___0_prefab;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -18064,23 +18092,23 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_BeginPlacePendingArtwork_m5D0
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:247>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:261>
 		return;
 	}
 
 IL_000a:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:248>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:262>
 		GridPlacer_CancelPlacement_m05B8B5AEF380BB8E8724AAF12E3D0AA55F3A6587(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:249>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:263>
 		GridPlacer_Deselect_m76AE379B6B1B2B3BF96B08FBE9D158F0D5FD7AE2(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:251>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:265>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_2 = ___0_prefab;
 		__this->___current = L_2;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___current), (void*)L_2);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:252>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:266>
 		__this->___rotY = (0.0f);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:253>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:267>
 		int32_t L_3;
 		L_3 = Screen_get_width_mF608FF3252213E7EFA1F0D2F744C28110E9E5AC9(NULL);
 		int32_t L_4;
@@ -18089,9 +18117,9 @@ IL_000a:
 		memset((&L_5), 0, sizeof(L_5));
 		Vector2__ctor_m9525B79969AFFE3254B303A40997A56DEEB6F548_inline((&L_5), ((float)il2cpp_codegen_multiply(((float)L_3), (0.5f))), ((float)il2cpp_codegen_multiply(((float)L_4), (0.5f))), NULL);
 		__this->___pointer = L_5;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:255>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:269>
 		__this->___hasPendingArtwork = (bool)1;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:256>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:270>
 		String_t* L_6 = ___1_karyaId;
 		String_t* L_7 = L_6;
 		if (L_7)
@@ -18113,7 +18141,7 @@ IL_005d:
 		NullCheck(G_B4_1);
 		G_B4_1->___pendingKaryaId = G_B4_0;
 		Il2CppCodeGenWriteBarrier((void**)(&G_B4_1->___pendingKaryaId), (void*)G_B4_0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:257>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:271>
 		String_t* L_8 = ___2_title;
 		String_t* L_9 = L_8;
 		if (L_9)
@@ -18135,7 +18163,7 @@ IL_006d:
 		NullCheck(G_B6_1);
 		G_B6_1->___pendingArtworkTitle = G_B6_0;
 		Il2CppCodeGenWriteBarrier((void**)(&G_B6_1->___pendingArtworkTitle), (void*)G_B6_0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:258>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:272>
 		String_t* L_10 = ___3_description;
 		String_t* L_11 = L_10;
 		if (L_11)
@@ -18157,7 +18185,7 @@ IL_007e:
 		NullCheck(G_B8_1);
 		G_B8_1->___pendingArtworkDesc = G_B8_0;
 		Il2CppCodeGenWriteBarrier((void**)(&G_B8_1->___pendingArtworkDesc), (void*)G_B8_0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:259>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:273>
 		String_t* L_12 = ___4_contentUrl;
 		String_t* L_13 = L_12;
 		if (L_13)
@@ -18179,7 +18207,7 @@ IL_008f:
 		NullCheck(G_B10_1);
 		G_B10_1->___pendingContentUrl = G_B10_0;
 		Il2CppCodeGenWriteBarrier((void**)(&G_B10_1->___pendingContentUrl), (void*)G_B10_0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:260>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:274>
 		int32_t L_14 = ___5_categoryId;
 		if ((((int32_t)L_14) > ((int32_t)0)))
 		{
@@ -18205,12 +18233,12 @@ IL_009f:
 	{
 		NullCheck(G_B13_1);
 		G_B13_1->___pendingCategoryId = G_B13_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:261>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:275>
 		bool L_16 = ___6_isVideo;
 		__this->___pendingIsVideo = L_16;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:266>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:280>
 		GridPlacer_RefreshLimit_m28D43524259B5FF61F8CD067C249DEB535F35B89(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:267>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:281>
 		return;
 	}
 }
@@ -18218,13 +18246,13 @@ IL_009f:
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_PrepareRoomNow_m228EA00D2B94E0AF6307893587FC654DA36AEA9E (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF* ___0_room, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:272>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:286>
 		__this->___preparedRoom = (RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF*)NULL;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___preparedRoom), (void*)(RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF*)NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:273>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:287>
 		RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF* L_0 = ___0_room;
 		GridPlacer_PrepareRoom_m71D4A5A8D48DF95A65C1715173D3D65DF3D60D2E(__this, L_0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:274>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:288>
 		return;
 	}
 }
@@ -18238,10 +18266,10 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_BeginAimPlacement_mD682003F3A
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:279>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:293>
 		int32_t L_0 = ___0_index;
 		GridPlacer_SelectPrefab_m12A133D594E121A3CEBAE8DD8ABCDC94ADEC096F(__this, L_0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:280>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:294>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_1 = __this->___ghost;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_2;
@@ -18252,13 +18280,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_BeginAimPlacement_mD682003F3A
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:282>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:296>
 		__this->___holding = (bool)0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:283>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:297>
 		__this->___holdingFromUI = (bool)0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:284>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:298>
 		__this->___aimCenterMode = (bool)1;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:285>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:299>
 		int32_t L_3;
 		L_3 = Screen_get_width_mF608FF3252213E7EFA1F0D2F744C28110E9E5AC9(NULL);
 		int32_t L_4;
@@ -18267,13 +18295,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_BeginAimPlacement_mD682003F3A
 		memset((&L_5), 0, sizeof(L_5));
 		Vector2__ctor_m9525B79969AFFE3254B303A40997A56DEEB6F548_inline((&L_5), ((float)il2cpp_codegen_multiply(((float)L_3), (0.5f))), ((float)il2cpp_codegen_multiply(((float)L_4), (0.5f))), NULL);
 		__this->___pointer = L_5;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:286>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:300>
 		GridPlacer_UpdateGhost_m66436153D67FB3C157B7AE1B4FA8B843E09D4AC2(__this, NULL);
 	}
 
 IL_0053:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:288>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:302>
 		return;
 	}
 }
@@ -18288,7 +18316,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_BeginAimMoveSelected_m8B812A4
 	}
 	PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* V_0 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:293>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:307>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_0 = __this->___selected;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -18299,19 +18327,19 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_BeginAimMoveSelected_m8B812A4
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:293>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:307>
 		return;
 	}
 
 IL_000f:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:294>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:308>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_2 = __this->___selected;
 		V_0 = L_2;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:295>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:309>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_3 = V_0;
 		GridPlacer_BeginEdit_mD80357CB95E8CDEB08DFEBEDCE4B4FE67B7552F5(__this, L_3, (bool)0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:296>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:310>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_4 = __this->___ghost;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_5;
@@ -18322,13 +18350,13 @@ IL_000f:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:298>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:312>
 		__this->___holding = (bool)0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:299>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:313>
 		__this->___holdingFromUI = (bool)0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:300>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:314>
 		__this->___aimCenterMode = (bool)1;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:301>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:315>
 		int32_t L_6;
 		L_6 = Screen_get_width_mF608FF3252213E7EFA1F0D2F744C28110E9E5AC9(NULL);
 		int32_t L_7;
@@ -18337,13 +18365,13 @@ IL_000f:
 		memset((&L_8), 0, sizeof(L_8));
 		Vector2__ctor_m9525B79969AFFE3254B303A40997A56DEEB6F548_inline((&L_8), ((float)il2cpp_codegen_multiply(((float)L_6), (0.5f))), ((float)il2cpp_codegen_multiply(((float)L_7), (0.5f))), NULL);
 		__this->___pointer = L_8;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:302>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:316>
 		GridPlacer_UpdateGhost_m66436153D67FB3C157B7AE1B4FA8B843E09D4AC2(__this, NULL);
 	}
 
 IL_006a:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:304>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:318>
 		return;
 	}
 }
@@ -18373,7 +18401,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_SelectPrefab_m12A133D594E121A
 	Action_1_t3CB5D1A819C3ED3F99E9E39F890F18633253949A* G_B9_0 = NULL;
 	Action_1_t3CB5D1A819C3ED3F99E9E39F890F18633253949A* G_B8_0 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:309>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:323>
 		int32_t L_0 = ___0_index;
 		if ((((int32_t)L_0) < ((int32_t)0)))
 		{
@@ -18392,20 +18420,20 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_SelectPrefab_m12A133D594E121A
 
 IL_000f:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:309>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:323>
 		return;
 	}
 
 IL_0010:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:310>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:324>
 		PlaceableObjectU5BU5D_tE950452DC563DC6A150442D2CE67A94C33FB1753* L_3 = __this->___prefabs;
 		int32_t L_4 = ___0_index;
 		NullCheck(L_3);
 		int32_t L_5 = L_4;
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_6 = (L_3)->GetAt(static_cast<il2cpp_array_size_t>(L_5));
 		V_0 = L_6;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:311>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:325>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_7 = V_0;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_8;
@@ -18416,28 +18444,28 @@ IL_0010:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:311>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:325>
 		return;
 	}
 
 IL_0023:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:313>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:327>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_9 = V_0;
 		bool L_10;
 		L_10 = GridPlacer_IsPanelItem_m7F10038E821AA990C0241F966418C9B59DE0705E(L_9, NULL);
 		V_1 = L_10;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:314>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:328>
 		bool L_11 = V_1;
 		int32_t L_12;
 		L_12 = GridPlacer_MaxForKind_mD055F9DD2A7776F5D80E7FFFF9C6DC07C37AF95C(__this, L_11, NULL);
 		V_2 = L_12;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:315>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:329>
 		bool L_13 = V_1;
 		int32_t L_14;
 		L_14 = GridPlacer_CountPlacedKind_m28AC3880783288C1064DB864B5329E0D553C944C(__this, L_13, NULL);
 		V_3 = L_14;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:316>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:330>
 		int32_t L_15 = V_2;
 		if ((((int32_t)L_15) <= ((int32_t)0)))
 		{
@@ -18453,20 +18481,20 @@ IL_0023:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:318>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:332>
 		bool L_18 = V_1;
 		int32_t L_19 = V_3;
 		int32_t L_20 = V_2;
 		String_t* L_21;
 		L_21 = GridPlacer_BuildLimitReachedMessage_mF0874C6A2E59AA848DE67A64D3637B08D31BEAF5(L_18, L_19, L_20, NULL);
 		V_4 = L_21;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:319>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:333>
 		String_t* L_22 = V_4;
 		String_t* L_23;
 		L_23 = String_Concat_m9E3155FB84015C823606188F53B47CB44C444991(_stringLiteralC2B071E4B5BF9D2FCB099E705FB8037AB786420E, L_22, NULL);
 		il2cpp_codegen_runtime_class_init_inline(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var);
 		Debug_LogWarning_m33EF1B897E0C7C6FF538989610BFAFFEF4628CA9(L_23, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:320>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:334>
 		Action_1_t3CB5D1A819C3ED3F99E9E39F890F18633253949A* L_24 = ((GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0_StaticFields*)il2cpp_codegen_static_fields_for(GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0_il2cpp_TypeInfo_var))->___PlacementRejected;
 		Action_1_t3CB5D1A819C3ED3F99E9E39F890F18633253949A* L_25 = L_24;
 		if (L_25)
@@ -18485,23 +18513,23 @@ IL_0067:
 		String_t* L_26 = V_4;
 		NullCheck(G_B9_0);
 		Action_1_Invoke_m690438AAE38F9762172E3AE0A33D0B42ACD35790_inline(G_B9_0, L_26, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:321>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:335>
 		return;
 	}
 
 IL_006f:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:324>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:338>
 		GridPlacer_CancelPlacement_m05B8B5AEF380BB8E8724AAF12E3D0AA55F3A6587(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:325>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:339>
 		GridPlacer_Deselect_m76AE379B6B1B2B3BF96B08FBE9D158F0D5FD7AE2(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:327>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:341>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_27 = V_0;
 		__this->___current = L_27;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___current), (void*)L_27);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:328>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:342>
 		__this->___rotY = (0.0f);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:329>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:343>
 		int32_t L_28;
 		L_28 = Screen_get_width_mF608FF3252213E7EFA1F0D2F744C28110E9E5AC9(NULL);
 		int32_t L_29;
@@ -18510,7 +18538,7 @@ IL_006f:
 		memset((&L_30), 0, sizeof(L_30));
 		Vector2__ctor_m9525B79969AFFE3254B303A40997A56DEEB6F548_inline((&L_30), ((float)il2cpp_codegen_multiply(((float)L_28), (0.5f))), ((float)il2cpp_codegen_multiply(((float)L_29), (0.5f))), NULL);
 		__this->___pointer = L_30;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:331>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:345>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_31 = __this->___current;
 		NullCheck(L_31);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_32;
@@ -18520,7 +18548,7 @@ IL_006f:
 		L_33 = Object_Instantiate_TisGameObject_t76FEDD663AB33C991A9C9A23129337651094216F_m10D87C6E0708CA912BBB02555BF7D0FBC5D7A2B3(L_32, Object_Instantiate_TisGameObject_t76FEDD663AB33C991A9C9A23129337651094216F_m10D87C6E0708CA912BBB02555BF7D0FBC5D7A2B3_RuntimeMethod_var);
 		__this->___ghost = L_33;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___ghost), (void*)L_33);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:332>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:346>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_34 = __this->___ghost;
 		NullCheck(L_34);
 		ColliderU5BU5D_t94A9D70F63D095AFF2A9B4613012A5F7F3141787* L_35;
@@ -18532,13 +18560,13 @@ IL_006f:
 
 IL_00d8:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:332>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:346>
 		ColliderU5BU5D_t94A9D70F63D095AFF2A9B4613012A5F7F3141787* L_36 = V_5;
 		int32_t L_37 = V_6;
 		NullCheck(L_36);
 		int32_t L_38 = L_37;
 		Collider_t1CC3163924FCD6C4CC2E816373A929C1E3D55E76* L_39 = (L_36)->GetAt(static_cast<il2cpp_array_size_t>(L_38));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:332>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:346>
 		NullCheck(L_39);
 		Collider_set_enabled_m8D5C3B5047592D227A52560FC9723D176E209F70(L_39, (bool)0, NULL);
 		int32_t L_40 = V_6;
@@ -18547,7 +18575,7 @@ IL_00d8:
 
 IL_00e9:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:332>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:346>
 		int32_t L_41 = V_6;
 		ColliderU5BU5D_t94A9D70F63D095AFF2A9B4613012A5F7F3141787* L_42 = V_5;
 		NullCheck(L_42);
@@ -18557,7 +18585,7 @@ IL_00e9:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:333>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:347>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_43 = __this->___ghost;
 		NullCheck(L_43);
 		RendererU5BU5D_t32FDD782F67917B2291EA4FF242719877440A02A* L_44;
@@ -18569,13 +18597,13 @@ IL_00e9:
 
 IL_0104:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:333>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:347>
 		RendererU5BU5D_t32FDD782F67917B2291EA4FF242719877440A02A* L_45 = V_7;
 		int32_t L_46 = V_6;
 		NullCheck(L_45);
 		int32_t L_47 = L_46;
 		Renderer_t320575F223BCB177A982E5DDB5DB19FAA89E7FBF* L_48 = (L_45)->GetAt(static_cast<il2cpp_array_size_t>(L_47));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:334>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:348>
 		NullCheck(L_48);
 		Renderer_set_shadowCastingMode_mB0CD3D153E43044388AEFF7AEFDA93E80EB36D11(L_48, 0, NULL);
 		int32_t L_49 = V_6;
@@ -18584,7 +18612,7 @@ IL_0104:
 
 IL_0115:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:333>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:347>
 		int32_t L_50 = V_6;
 		RendererU5BU5D_t32FDD782F67917B2291EA4FF242719877440A02A* L_51 = V_7;
 		NullCheck(L_51);
@@ -18594,14 +18622,14 @@ IL_0115:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:335>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:349>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_52 = __this->___ghost;
 		GridPlacer_SetLayerRecursive_m01B2348C1CF2848DDC6E16ED65AC47D17519129C(L_52, 2, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:336>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:350>
 		GridPlacer_set_IsPlacing_mDA54B59E7651393890E2771624EEF2FA9C08F3BC_inline((bool)1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:337>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:351>
 		GridPlacer_RefreshLimit_m28D43524259B5FF61F8CD067C249DEB535F35B89(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:338>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:352>
 		return;
 	}
 }
@@ -18615,7 +18643,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_CancelPlacement_m05B8B5AEF380
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:342>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:356>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_0 = __this->___editing;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -18626,21 +18654,21 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_CancelPlacement_m05B8B5AEF380
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:342>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:356>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_2 = __this->___editing;
 		NullCheck(L_2);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_3;
 		L_3 = Component_get_gameObject_m57AEFBB14DB39EC476F740BA000E170355DE691B(L_2, NULL);
 		NullCheck(L_3);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_3, (bool)1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:342>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:356>
 		__this->___editing = (PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035*)NULL;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___editing), (void*)(PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035*)NULL);
 	}
 
 IL_0026:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:344>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:358>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_4 = __this->___ghost;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_5;
@@ -18651,7 +18679,7 @@ IL_0026:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:344>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:358>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_6 = __this->___ghost;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		Object_Destroy_mE97D0A766419A81296E8D4E5C23D01D3FE91ACBB(L_6, NULL);
@@ -18659,29 +18687,29 @@ IL_0026:
 
 IL_003f:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:345>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:359>
 		__this->___ghost = (GameObject_t76FEDD663AB33C991A9C9A23129337651094216F*)NULL;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___ghost), (void*)(GameObject_t76FEDD663AB33C991A9C9A23129337651094216F*)NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:346>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:360>
 		__this->___current = (PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035*)NULL;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___current), (void*)(PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035*)NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:347>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:361>
 		__this->___canPlace = (bool)0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:348>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:362>
 		GridPlacer_set_IsPlacing_mDA54B59E7651393890E2771624EEF2FA9C08F3BC_inline((bool)0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:349>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:363>
 		GridPlacer_set_IsDraggingGhost_mD81C762859A669277C5064348E387A7DC6D40829_inline((bool)0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:350>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:364>
 		__this->___holding = (bool)0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:351>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:365>
 		__this->___holdingFromUI = (bool)0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:352>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:366>
 		__this->___aimCenterMode = (bool)0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:353>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:367>
 		__this->___holdFinger = (-1);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:354>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:368>
 		GridPlacer_HideGrid_m69CAC46255C7E856BB61424A66920E3FF2B66323(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:355>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:369>
 		return;
 	}
 }
@@ -18695,7 +18723,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool GridPlacer_get_CanRotate_mC0123D0231A0FA
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:362>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:376>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_0 = __this->___ghost;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -18716,7 +18744,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool GridPlacer_get_CanRotate_mC0123D0231A0FA
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:362>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:376>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_4 = __this->___current;
 		NullCheck(L_4);
 		int32_t L_5 = L_4->___surfaceType;
@@ -18725,7 +18753,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool GridPlacer_get_CanRotate_mC0123D0231A0FA
 
 IL_002b:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:363>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:377>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_6 = __this->___selected;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_7;
@@ -18757,7 +18785,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_RotateObject_mD31D1F0D8FE99E5
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:371>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:385>
 		float L_0;
 		L_0 = Time_get_unscaledTime_mAF4040B858903E1325D1C65B8BF1AC61460B2503(NULL);
 		float L_1 = __this->___lastRotateTime;
@@ -18767,17 +18795,17 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_RotateObject_mD31D1F0D8FE99E5
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:371>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:385>
 		return;
 	}
 
 IL_0014:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:372>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:386>
 		float L_2;
 		L_2 = Time_get_unscaledTime_mAF4040B858903E1325D1C65B8BF1AC61460B2503(NULL);
 		__this->___lastRotateTime = L_2;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:374>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:388>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_3 = __this->___ghost;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_4;
@@ -18788,7 +18816,7 @@ IL_0014:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:376>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:390>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_5 = __this->___current;
 		NullCheck(L_5);
 		int32_t L_6 = L_5->___surfaceType;
@@ -18798,22 +18826,22 @@ IL_0014:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:376>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:390>
 		float L_7 = __this->___rotY;
 		__this->___rotY = ((float)il2cpp_codegen_add(L_7, (90.0f)));
 	}
 
 IL_004c:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:377>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:391>
 		return;
 	}
 
 IL_004d:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:379>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:393>
 		GridPlacer_RotateSelectedInPlace_m98905465D3316B2B32A8D70F4846BB2815B1AB9A(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:380>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:394>
 		return;
 	}
 }
@@ -18837,7 +18865,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_RotateSelectedInPlace_m989054
 	Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 G_B6_0;
 	memset((&G_B6_0), 0, sizeof(G_B6_0));
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:384>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:398>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_0 = __this->___selected;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -18859,22 +18887,22 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_RotateSelectedInPlace_m989054
 
 IL_001b:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:384>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:398>
 		return;
 	}
 
 IL_001c:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:386>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:400>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_4 = __this->___selected;
 		V_0 = L_4;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:387>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:401>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_5 = V_0;
 		NullCheck(L_5);
 		RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF* L_6;
 		L_6 = Component_GetComponentInParent_TisRoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF_mA13C22F74BB98D8A6F82141967FA1BC5CF0432C4(L_5, Component_GetComponentInParent_TisRoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF_mA13C22F74BB98D8A6F82141967FA1BC5CF0432C4_RuntimeMethod_var);
 		V_1 = L_6;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:388>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:402>
 		RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF* L_7 = V_1;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_8;
@@ -18906,7 +18934,7 @@ IL_003a:
 IL_0045:
 	{
 		V_2 = G_B6_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:391>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:405>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_13 = V_0;
 		NullCheck(L_13);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_14;
@@ -18914,10 +18942,10 @@ IL_0045:
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_15 = V_2;
 		NullCheck(L_14);
 		Transform_Rotate_m683E67853797040312868B69E963D0E97F433EEB(L_14, L_15, (90.0f), 0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:392>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:406>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_16 = V_0;
 		GridPlacer_UpdateSelectionIndicator_mCA5329A200934DAB14876F306033ED8CF4C1455E(__this, L_16, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:393>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:407>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_17 = V_0;
 		NullCheck(L_17);
 		String_t* L_18;
@@ -18935,7 +18963,7 @@ IL_0045:
 		L_24 = String_Format_mFB7DA489BD99F4670881FF50EC017BFB0A5C0987(_stringLiteral0B8305F5076DA5F495C7C45A9A8FCE304BAEA8FE, L_18, L_23, NULL);
 		il2cpp_codegen_runtime_class_init_inline(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var);
 		Debug_Log_m87A9A3C761FF5C43ED8A53B16190A53D08F818BB(L_24, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:394>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:408>
 		return;
 	}
 }
@@ -18945,18 +18973,18 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* GridPlacer_FlashInvalid_mF469C
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
 	{
-		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&U3CFlashInvalidU3Ed__119_t2033DDCCECD2EF68E082E22E5C9E489CDE009B67_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&U3CFlashInvalidU3Ed__122_t9EB334F966CE52CE59C5D5879937F97526D71C32_il2cpp_TypeInfo_var);
 		s_Il2CppMethodInitialized = true;
 	}
 	//<source_info:<no-source>:1>
 	{
-		U3CFlashInvalidU3Ed__119_t2033DDCCECD2EF68E082E22E5C9E489CDE009B67* L_0 = (U3CFlashInvalidU3Ed__119_t2033DDCCECD2EF68E082E22E5C9E489CDE009B67*)il2cpp_codegen_object_new(U3CFlashInvalidU3Ed__119_t2033DDCCECD2EF68E082E22E5C9E489CDE009B67_il2cpp_TypeInfo_var);
-		U3CFlashInvalidU3Ed__119__ctor_m32B7B6827E70A9D967C906EAF2F8FAA8E006D62A(L_0, 0, NULL);
-		U3CFlashInvalidU3Ed__119_t2033DDCCECD2EF68E082E22E5C9E489CDE009B67* L_1 = L_0;
+		U3CFlashInvalidU3Ed__122_t9EB334F966CE52CE59C5D5879937F97526D71C32* L_0 = (U3CFlashInvalidU3Ed__122_t9EB334F966CE52CE59C5D5879937F97526D71C32*)il2cpp_codegen_object_new(U3CFlashInvalidU3Ed__122_t9EB334F966CE52CE59C5D5879937F97526D71C32_il2cpp_TypeInfo_var);
+		U3CFlashInvalidU3Ed__122__ctor_m55ECA3E30B9990B6EBFEB88F787B5EAE86C942FE(L_0, 0, NULL);
+		U3CFlashInvalidU3Ed__122_t9EB334F966CE52CE59C5D5879937F97526D71C32* L_1 = L_0;
 		NullCheck(L_1);
 		L_1->___U3CU3E4__this = __this;
 		Il2CppCodeGenWriteBarrier((void**)(&L_1->___U3CU3E4__this), (void*)__this);
-		U3CFlashInvalidU3Ed__119_t2033DDCCECD2EF68E082E22E5C9E489CDE009B67* L_2 = L_1;
+		U3CFlashInvalidU3Ed__122_t9EB334F966CE52CE59C5D5879937F97526D71C32* L_2 = L_1;
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_3 = ___0_po;
 		NullCheck(L_2);
 		L_2->___po = L_3;
@@ -18976,17 +19004,17 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_ConfirmPlace_m6EE07EC1F038F8F
 	bool V_0 = false;
 	PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* V_1 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:406>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:420>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_0 = __this->___editing;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
 		L_1 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_0, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
 		V_0 = L_1;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:407>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:421>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_2;
 		L_2 = GridPlacer_PlaceCurrent_m6B6456897713295A9D54C535DCB4C6821291023F(__this, NULL);
 		V_1 = L_2;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:408>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:422>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_3 = V_1;
 		bool L_4;
 		L_4 = Object_op_Equality_mB6120F782D83091EF56A198FCEBCF066DB4A9605(L_3, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
@@ -18996,15 +19024,15 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_ConfirmPlace_m6EE07EC1F038F8F
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:408>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:422>
 		return;
 	}
 
 IL_001e:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:410>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:424>
 		GridPlacer_RefreshLimit_m28D43524259B5FF61F8CD067C249DEB535F35B89(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:411>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:425>
 		bool L_5 = V_0;
 		if (L_5)
 		{
@@ -19028,16 +19056,16 @@ IL_001e:
 
 IL_0037:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:413>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:427>
 		GridPlacer_CancelPlacement_m05B8B5AEF380BB8E8724AAF12E3D0AA55F3A6587(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:414>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:428>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_8 = V_1;
 		GridPlacer_Select_m35522863D45223C87F8C673CB49E3F65F2E3EFDA(__this, L_8, NULL);
 	}
 
 IL_0044:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:416>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:430>
 		return;
 	}
 }
@@ -19050,67 +19078,700 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_DeleteSelected_m3565628A93B96
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		s_Il2CppMethodInitialized = true;
 	}
+	PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* V_0 = NULL;
+	PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* G_B3_0 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:421>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:435>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_0 = __this->___editing;
+		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		bool L_1;
+		L_1 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_0, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+		if (L_1)
+		{
+			goto IL_0016;
+		}
+	}
+	{
+		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_2 = __this->___selected;
+		G_B3_0 = L_2;
+		goto IL_001c;
+	}
+
+IL_0016:
+	{
+		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_3 = __this->___editing;
+		G_B3_0 = L_3;
+	}
+
+IL_001c:
+	{
+		V_0 = G_B3_0;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:436>
+		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_4 = V_0;
+		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		bool L_5;
+		L_5 = Object_op_Equality_mB6120F782D83091EF56A198FCEBCF066DB4A9605(L_4, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+		if (!L_5)
+		{
+			goto IL_002d;
+		}
+	}
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:438>
+		GridPlacer_CancelPlacement_m05B8B5AEF380BB8E8724AAF12E3D0AA55F3A6587(__this, NULL);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:439>
+		return;
+	}
+
+IL_002d:
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:442>
+		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_6 = V_0;
+		bool L_7;
+		L_7 = GridPlacer_IsPanelItem_m7F10038E821AA990C0241F966418C9B59DE0705E(L_6, NULL);
+		if (!L_7)
+		{
+			goto IL_0045;
+		}
+	}
+	{
+		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_8 = V_0;
+		NullCheck(L_8);
+		bool L_9;
+		L_9 = PlaceableObject_get_HasArtworkContent_mC0284071D9F78795D97A2AAC6C75AC5F6C25915F(L_8, NULL);
+		if (!L_9)
+		{
+			goto IL_0045;
+		}
+	}
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:444>
+		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_10 = V_0;
+		GridPlacer_RequestDeleteFilledPanelConfirmation_m12F2F7AABC981A6C4B06EC1931C57952B7D9531C(__this, L_10, NULL);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:445>
+		return;
+	}
+
+IL_0045:
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:448>
+		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_11 = V_0;
+		GridPlacer_ExecuteDeleteTarget_m6FFC14E6400DBF9B118B9F98796EE1275036D095(__this, L_11, NULL);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:449>
+		return;
+	}
+}
+// Method Definition Index: 104276
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_ExecuteDeleteTarget_m6FFC14E6400DBF9B118B9F98796EE1275036D095 (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* ___0_target, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:453>
+		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_0 = ___0_target;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
 		L_1 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_0, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
 		if (!L_1)
 		{
-			goto IL_0027;
+			goto IL_0046;
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:421>
-		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_2 = __this->___editing;
-		NullCheck(L_2);
-		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_3;
-		L_3 = Component_get_gameObject_m57AEFBB14DB39EC476F740BA000E170355DE691B(L_2, NULL);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:455>
+		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_2 = ___0_target;
+		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_3 = __this->___editing;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
-		Object_Destroy_mE97D0A766419A81296E8D4E5C23D01D3FE91ACBB(L_3, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:421>
+		bool L_4;
+		L_4 = Object_op_Equality_mB6120F782D83091EF56A198FCEBCF066DB4A9605(L_2, L_3, NULL);
+		if (!L_4)
+		{
+			goto IL_001e;
+		}
+	}
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:455>
 		__this->___editing = (PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035*)NULL;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___editing), (void*)(PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035*)NULL);
-		goto IL_004b;
 	}
 
-IL_0027:
+IL_001e:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:422>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:456>
+		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_5 = ___0_target;
+		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_6 = __this->___selected;
+		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		bool L_7;
+		L_7 = Object_op_Equality_mB6120F782D83091EF56A198FCEBCF066DB4A9605(L_5, L_6, NULL);
+		if (!L_7)
+		{
+			goto IL_0039;
+		}
+	}
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:458>
+		GridPlacer_ClearHighlight_m7A05820EDE67B3316DE725FAB97C393DD24CD797(__this, NULL);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:459>
+		__this->___selected = (PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035*)NULL;
+		Il2CppCodeGenWriteBarrier((void**)(&__this->___selected), (void*)(PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035*)NULL);
+	}
+
+IL_0039:
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:461>
+		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_8 = ___0_target;
+		NullCheck(L_8);
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_9;
+		L_9 = Component_get_gameObject_m57AEFBB14DB39EC476F740BA000E170355DE691B(L_8, NULL);
+		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		Object_Destroy_mE97D0A766419A81296E8D4E5C23D01D3FE91ACBB(L_9, NULL);
+		goto IL_0098;
+	}
+
+IL_0046:
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:463>
+		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_10 = __this->___editing;
+		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		bool L_11;
+		L_11 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_10, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+		if (!L_11)
+		{
+			goto IL_006d;
+		}
+	}
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:465>
+		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_12 = __this->___editing;
+		NullCheck(L_12);
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_13;
+		L_13 = Component_get_gameObject_m57AEFBB14DB39EC476F740BA000E170355DE691B(L_12, NULL);
+		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		Object_Destroy_mE97D0A766419A81296E8D4E5C23D01D3FE91ACBB(L_13, NULL);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:466>
+		__this->___editing = (PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035*)NULL;
+		Il2CppCodeGenWriteBarrier((void**)(&__this->___editing), (void*)(PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035*)NULL);
+		goto IL_0098;
+	}
+
+IL_006d:
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:468>
+		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_14 = __this->___selected;
+		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		bool L_15;
+		L_15 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_14, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+		if (!L_15)
+		{
+			goto IL_0098;
+		}
+	}
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:470>
+		GridPlacer_ClearHighlight_m7A05820EDE67B3316DE725FAB97C393DD24CD797(__this, NULL);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:471>
+		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_16 = __this->___selected;
+		NullCheck(L_16);
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_17;
+		L_17 = Component_get_gameObject_m57AEFBB14DB39EC476F740BA000E170355DE691B(L_16, NULL);
+		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		Object_Destroy_mE97D0A766419A81296E8D4E5C23D01D3FE91ACBB(L_17, NULL);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:472>
+		__this->___selected = (PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035*)NULL;
+		Il2CppCodeGenWriteBarrier((void**)(&__this->___selected), (void*)(PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035*)NULL);
+	}
+
+IL_0098:
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:475>
+		__this->___pendingDeleteTarget = (PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035*)NULL;
+		Il2CppCodeGenWriteBarrier((void**)(&__this->___pendingDeleteTarget), (void*)(PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035*)NULL);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:476>
+		__this->___pendingDeleteWasEditing = (bool)0;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:477>
+		GridPlacer_HideSelectionIndicator_m59A72EFAFD0270F25E3F05F582B98CBD392D458F(__this, NULL);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:478>
+		GridPlacer_CancelPlacement_m05B8B5AEF380BB8E8724AAF12E3D0AA55F3A6587(__this, NULL);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:479>
+		return;
+	}
+}
+// Method Definition Index: 104277
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_RequestDeleteFilledPanelConfirmation_m12F2F7AABC981A6C4B06EC1931C57952B7D9531C (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* ___0_target, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AndroidJavaClass_tE6296B30CC4BF84434A9B765267F3FD0DD8DDB03_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&DeletePanelConfirmPayload_tCB6D312A1A7120AD2011853B480B19EE2D85B7D9_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&IDisposable_t030E0496B4E0E4E4F086825007979AF51F7248C5_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&ObjectU5BU5D_t8061030B0A12A55D5AD8652A20C922FE99450918_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral0D0BBAE8E8D12CE717B3424F5F33DBB7372E4233);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral36209AE66C8C58A116621E05E2EF1FCFFC7468FF);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral8438EAE22F8B2A1C9226DE8E848B157A77FE52B1);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteralDA39A3EE5E6B4B0D3255BFEF95601890AFD80709);
+		s_Il2CppMethodInitialized = true;
+	}
+	DeletePanelConfirmPayload_tCB6D312A1A7120AD2011853B480B19EE2D85B7D9* V_0 = NULL;
+	AndroidJavaClass_tE6296B30CC4BF84434A9B765267F3FD0DD8DDB03* V_1 = NULL;
+	Exception_t* V_2 = NULL;
+	il2cpp::utils::ExceptionSupportStack<RuntimeObject*, 1> __active_exceptions;
+	GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* G_B4_0 = NULL;
+	GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* G_B3_0 = NULL;
+	int32_t G_B5_0 = 0;
+	GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* G_B5_1 = NULL;
+	String_t* G_B9_0 = NULL;
+	DeletePanelConfirmPayload_tCB6D312A1A7120AD2011853B480B19EE2D85B7D9* G_B9_1 = NULL;
+	DeletePanelConfirmPayload_tCB6D312A1A7120AD2011853B480B19EE2D85B7D9* G_B9_2 = NULL;
+	String_t* G_B8_0 = NULL;
+	DeletePanelConfirmPayload_tCB6D312A1A7120AD2011853B480B19EE2D85B7D9* G_B8_1 = NULL;
+	DeletePanelConfirmPayload_tCB6D312A1A7120AD2011853B480B19EE2D85B7D9* G_B8_2 = NULL;
+	String_t* G_B11_0 = NULL;
+	DeletePanelConfirmPayload_tCB6D312A1A7120AD2011853B480B19EE2D85B7D9* G_B11_1 = NULL;
+	DeletePanelConfirmPayload_tCB6D312A1A7120AD2011853B480B19EE2D85B7D9* G_B11_2 = NULL;
+	String_t* G_B10_0 = NULL;
+	DeletePanelConfirmPayload_tCB6D312A1A7120AD2011853B480B19EE2D85B7D9* G_B10_1 = NULL;
+	DeletePanelConfirmPayload_tCB6D312A1A7120AD2011853B480B19EE2D85B7D9* G_B10_2 = NULL;
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:483>
+		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_0 = ___0_target;
+		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		bool L_1;
+		L_1 = Object_op_Equality_mB6120F782D83091EF56A198FCEBCF066DB4A9605(L_0, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+		if (!L_1)
+		{
+			goto IL_000a;
+		}
+	}
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:483>
+		return;
+	}
+
+IL_000a:
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:485>
+		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_2 = ___0_target;
+		__this->___pendingDeleteTarget = L_2;
+		Il2CppCodeGenWriteBarrier((void**)(&__this->___pendingDeleteTarget), (void*)L_2);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:486>
+		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_3 = __this->___editing;
+		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		bool L_4;
+		L_4 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_3, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+		if (!L_4)
+		{
+			G_B4_0 = __this;
+			goto IL_002e;
+		}
+		G_B3_0 = __this;
+	}
+	{
+		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_5 = __this->___editing;
+		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_6 = ___0_target;
+		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		bool L_7;
+		L_7 = Object_op_Equality_mB6120F782D83091EF56A198FCEBCF066DB4A9605(L_5, L_6, NULL);
+		G_B5_0 = ((int32_t)(L_7));
+		G_B5_1 = G_B3_0;
+		goto IL_002f;
+	}
+
+IL_002e:
+	{
+		G_B5_0 = 0;
+		G_B5_1 = G_B4_0;
+	}
+
+IL_002f:
+	{
+		NullCheck(G_B5_1);
+		G_B5_1->___pendingDeleteWasEditing = (bool)G_B5_0;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:489>
+		__this->___holding = (bool)0;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:490>
+		__this->___holdingFromUI = (bool)0;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:491>
+		__this->___aimCenterMode = (bool)0;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:492>
+		__this->___holdFinger = (-1);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:493>
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_8 = __this->___ghost;
+		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		bool L_9;
+		L_9 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_8, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+		if (!L_9)
+		{
+			goto IL_006a;
+		}
+	}
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:493>
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_10 = __this->___ghost;
+		NullCheck(L_10);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_10, (bool)0, NULL);
+	}
+
+IL_006a:
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:494>
+		GridPlacer_HideGrid_m69CAC46255C7E856BB61424A66920E3FF2B66323(__this, NULL);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:496>
+		((GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0_StaticFields*)il2cpp_codegen_static_fields_for(GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0_il2cpp_TypeInfo_var))->___ExternalCameraLock = (bool)1;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:499>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:500>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:501>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:502>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:503>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:504>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:505>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:506>
+		DeletePanelConfirmPayload_tCB6D312A1A7120AD2011853B480B19EE2D85B7D9* L_11 = (DeletePanelConfirmPayload_tCB6D312A1A7120AD2011853B480B19EE2D85B7D9*)il2cpp_codegen_object_new(DeletePanelConfirmPayload_tCB6D312A1A7120AD2011853B480B19EE2D85B7D9_il2cpp_TypeInfo_var);
+		DeletePanelConfirmPayload__ctor_m7FD28688682D58286DF71BF59D232E7AD52F73E2(L_11, NULL);
+		DeletePanelConfirmPayload_tCB6D312A1A7120AD2011853B480B19EE2D85B7D9* L_12 = L_11;
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_13;
+		L_13 = Component_get_gameObject_m57AEFBB14DB39EC476F740BA000E170355DE691B(__this, NULL);
+		NullCheck(L_13);
+		String_t* L_14;
+		L_14 = Object_get_name_mAC2F6B897CF1303BA4249B4CB55271AFACBB6392(L_13, NULL);
+		NullCheck(L_12);
+		L_12->___receiverObject = L_14;
+		Il2CppCodeGenWriteBarrier((void**)(&L_12->___receiverObject), (void*)L_14);
+		DeletePanelConfirmPayload_tCB6D312A1A7120AD2011853B480B19EE2D85B7D9* L_15 = L_12;
+		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_16 = ___0_target;
+		NullCheck(L_16);
+		String_t* L_17 = L_16->___artworkTitle;
+		String_t* L_18 = L_17;
+		if (L_18)
+		{
+			G_B9_0 = L_18;
+			G_B9_1 = L_15;
+			G_B9_2 = L_15;
+			goto IL_009c;
+		}
+		G_B8_0 = L_18;
+		G_B8_1 = L_15;
+		G_B8_2 = L_15;
+	}
+	{
+		G_B9_0 = _stringLiteralDA39A3EE5E6B4B0D3255BFEF95601890AFD80709;
+		G_B9_1 = G_B8_1;
+		G_B9_2 = G_B8_2;
+	}
+
+IL_009c:
+	{
+		NullCheck(G_B9_1);
+		G_B9_1->___artworkTitle = G_B9_0;
+		Il2CppCodeGenWriteBarrier((void**)(&G_B9_1->___artworkTitle), (void*)G_B9_0);
+		DeletePanelConfirmPayload_tCB6D312A1A7120AD2011853B480B19EE2D85B7D9* L_19 = G_B9_2;
+		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_20 = ___0_target;
+		NullCheck(L_20);
+		String_t* L_21 = L_20->___artworkDescription;
+		String_t* L_22 = L_21;
+		if (L_22)
+		{
+			G_B11_0 = L_22;
+			G_B11_1 = L_19;
+			G_B11_2 = L_19;
+			goto IL_00b1;
+		}
+		G_B10_0 = L_22;
+		G_B10_1 = L_19;
+		G_B10_2 = L_19;
+	}
+	{
+		G_B11_0 = _stringLiteralDA39A3EE5E6B4B0D3255BFEF95601890AFD80709;
+		G_B11_1 = G_B10_1;
+		G_B11_2 = G_B10_2;
+	}
+
+IL_00b1:
+	{
+		NullCheck(G_B11_1);
+		G_B11_1->___artworkDescription = G_B11_0;
+		Il2CppCodeGenWriteBarrier((void**)(&G_B11_1->___artworkDescription), (void*)G_B11_0);
+		DeletePanelConfirmPayload_tCB6D312A1A7120AD2011853B480B19EE2D85B7D9* L_23 = G_B11_2;
+		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_24 = ___0_target;
+		NullCheck(L_24);
+		String_t* L_25 = L_24->___contentUrl;
+		bool L_26;
+		L_26 = String_IsNullOrWhiteSpace_m42E1F3B2C358068D645E46F01CF1834DC77A5A10(L_25, NULL);
+		NullCheck(L_23);
+		L_23->___hasMedia = (bool)((((int32_t)L_26) == ((int32_t)0))? 1 : 0);
+		DeletePanelConfirmPayload_tCB6D312A1A7120AD2011853B480B19EE2D85B7D9* L_27 = L_23;
+		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_28 = ___0_target;
+		NullCheck(L_28);
+		bool L_29 = L_28->___isVideo;
+		NullCheck(L_27);
+		L_27->___isVideo = L_29;
+		V_0 = L_27;
+	}
+	try
+	{
+		{
+			//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:509>
+			AndroidJavaClass_tE6296B30CC4BF84434A9B765267F3FD0DD8DDB03* L_30 = (AndroidJavaClass_tE6296B30CC4BF84434A9B765267F3FD0DD8DDB03*)il2cpp_codegen_object_new(AndroidJavaClass_tE6296B30CC4BF84434A9B765267F3FD0DD8DDB03_il2cpp_TypeInfo_var);
+			AndroidJavaClass__ctor_mB5466169E1151B8CC44C8FED234D79984B431389(L_30, _stringLiteral8438EAE22F8B2A1C9226DE8E848B157A77FE52B1, NULL);
+			V_1 = L_30;
+		}
+		{
+			auto __finallyBlock = il2cpp::utils::Finally([&]
+			{
+
+FINALLY_00fe_1:
+				{
+					{
+						AndroidJavaClass_tE6296B30CC4BF84434A9B765267F3FD0DD8DDB03* L_31 = V_1;
+						if (!L_31)
+						{
+							goto IL_0107_1;
+						}
+					}
+					{
+						AndroidJavaClass_tE6296B30CC4BF84434A9B765267F3FD0DD8DDB03* L_32 = V_1;
+						NullCheck(L_32);
+						InterfaceActionInvoker0::Invoke(0, IDisposable_t030E0496B4E0E4E4F086825007979AF51F7248C5_il2cpp_TypeInfo_var, L_32);
+					}
+
+IL_0107_1:
+					{
+						return;
+					}
+				}
+			});
+			try
+			{
+				//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:511>
+				AndroidJavaClass_tE6296B30CC4BF84434A9B765267F3FD0DD8DDB03* L_33 = V_1;
+				ObjectU5BU5D_t8061030B0A12A55D5AD8652A20C922FE99450918* L_34 = (ObjectU5BU5D_t8061030B0A12A55D5AD8652A20C922FE99450918*)(ObjectU5BU5D_t8061030B0A12A55D5AD8652A20C922FE99450918*)SZArrayNew(ObjectU5BU5D_t8061030B0A12A55D5AD8652A20C922FE99450918_il2cpp_TypeInfo_var, (uint32_t)1);
+				ObjectU5BU5D_t8061030B0A12A55D5AD8652A20C922FE99450918* L_35 = L_34;
+				DeletePanelConfirmPayload_tCB6D312A1A7120AD2011853B480B19EE2D85B7D9* L_36 = V_0;
+				String_t* L_37;
+				L_37 = JsonUtility_ToJson_m28CC6843B9D3723D88AD13EA3829B71FDE7826BA(L_36, NULL);
+				NullCheck(L_35);
+				ArrayElementTypeCheck (L_35, L_37);
+				(L_35)->SetAt(static_cast<il2cpp_array_size_t>(0), (RuntimeObject*)L_37);
+				NullCheck(L_33);
+				AndroidJavaObject_CallStatic_mB677DE04369EDD8E6DECAF2F233116EE1F06555C(L_33, _stringLiteral36209AE66C8C58A116621E05E2EF1FCFFC7468FF, L_35, NULL);
+				//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:512>
+				goto IL_0108_1;
+			}
+			catch(Il2CppExceptionWrapper& e)
+			{
+				__finallyBlock.StoreException(e.ex);
+			}
+		}
+
+IL_0108_1:
+		{
+			//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:513>
+			goto IL_0148;
+		}
+	}
+	catch(Il2CppExceptionWrapper& e)
+	{
+		if(il2cpp_codegen_class_is_assignable_from (((RuntimeClass*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&Exception_t_il2cpp_TypeInfo_var)), il2cpp_codegen_object_class(e.ex)))
+		{
+			IL2CPP_PUSH_ACTIVE_EXCEPTION(e.ex);
+			goto CATCH_010a;
+		}
+		throw e;
+	}
+
+CATCH_010a:
+	{
+		Exception_t* L_38 = ((Exception_t*)IL2CPP_GET_ACTIVE_EXCEPTION(Exception_t*));;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:515>
+		V_2 = L_38;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:517>
+		Exception_t* L_39 = V_2;
+		NullCheck(L_39);
+		String_t* L_40;
+		L_40 = VirtualFuncInvoker0< String_t* >::Invoke(5, L_39);
+		String_t* L_41;
+		L_41 = String_Concat_m9E3155FB84015C823606188F53B47CB44C444991(((String_t*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&_stringLiteral5F2EF7056B2CD18359F3EA466A5E8E521321396B)), L_40, NULL);
+		il2cpp_codegen_runtime_class_init_inline(((RuntimeClass*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var)));
+		Debug_LogWarning_m33EF1B897E0C7C6FF538989610BFAFFEF4628CA9(L_41, NULL);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:518>
+		((GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0_StaticFields*)il2cpp_codegen_static_fields_for(((RuntimeClass*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0_il2cpp_TypeInfo_var))))->___ExternalCameraLock = (bool)0;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:519>
+		IL2CPP_POP_ACTIVE_EXCEPTION(Exception_t*);
+		goto IL_0128;
+	}
+
+IL_0128:
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:523>
+		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_42 = ___0_target;
+		NullCheck(L_42);
+		String_t* L_43 = L_42->___artworkTitle;
+		String_t* L_44;
+		L_44 = String_Concat_m9E3155FB84015C823606188F53B47CB44C444991(_stringLiteral0D0BBAE8E8D12CE717B3424F5F33DBB7372E4233, L_43, NULL);
+		il2cpp_codegen_runtime_class_init_inline(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var);
+		Debug_LogWarning_m33EF1B897E0C7C6FF538989610BFAFFEF4628CA9(L_44, NULL);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:524>
+		GridPlacer_OnNativeDeletePanelConfirmed_mA0E4D0E9A33373B5179F7107D963384E2EB98206(__this, _stringLiteralDA39A3EE5E6B4B0D3255BFEF95601890AFD80709, NULL);
+	}
+
+IL_0148:
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:525>
+		return;
+	}
+}
+// Method Definition Index: 104278
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_OnNativeDeletePanelConfirmed_mA0E4D0E9A33373B5179F7107D963384E2EB98206 (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, String_t* ___0__, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* V_0 = NULL;
+	PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* G_B5_0 = NULL;
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:530>
+		((GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0_StaticFields*)il2cpp_codegen_static_fields_for(GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0_il2cpp_TypeInfo_var))->___ExternalCameraLock = (bool)0;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:531>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:532>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:533>
+		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_0 = __this->___pendingDeleteTarget;
+		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		bool L_1;
+		L_1 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_0, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+		if (L_1)
+		{
+			goto IL_0032;
+		}
+	}
+	{
+		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_2 = __this->___editing;
+		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		bool L_3;
+		L_3 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_2, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+		if (L_3)
+		{
+			goto IL_002a;
+		}
+	}
+	{
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_4 = __this->___selected;
+		G_B5_0 = L_4;
+		goto IL_0038;
+	}
+
+IL_002a:
+	{
+		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_5 = __this->___editing;
+		G_B5_0 = L_5;
+		goto IL_0038;
+	}
+
+IL_0032:
+	{
+		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_6 = __this->___pendingDeleteTarget;
+		G_B5_0 = L_6;
+	}
+
+IL_0038:
+	{
+		V_0 = G_B5_0;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:534>
+		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_7 = V_0;
+		GridPlacer_ExecuteDeleteTarget_m6FFC14E6400DBF9B118B9F98796EE1275036D095(__this, L_7, NULL);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:535>
+		return;
+	}
+}
+// Method Definition Index: 104279
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_OnNativeDeletePanelCancelled_m13369DADCFCC7ED72672C14F43ED261862E11368 (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, String_t* ___0__, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* V_0 = NULL;
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:540>
+		((GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0_StaticFields*)il2cpp_codegen_static_fields_for(GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0_il2cpp_TypeInfo_var))->___ExternalCameraLock = (bool)0;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:541>
+		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_0 = __this->___pendingDeleteTarget;
+		V_0 = L_0;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:542>
+		bool L_1 = __this->___pendingDeleteWasEditing;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:543>
+		__this->___pendingDeleteTarget = (PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035*)NULL;
+		Il2CppCodeGenWriteBarrier((void**)(&__this->___pendingDeleteTarget), (void*)(PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035*)NULL);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:544>
+		__this->___pendingDeleteWasEditing = (bool)0;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:546>
+		if (L_1)
+		{
+			goto IL_0031;
+		}
+	}
+	{
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_2 = __this->___ghost;
+		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		bool L_3;
+		L_3 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_2, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+		if (!L_3)
+		{
+			goto IL_0037;
+		}
+	}
+
+IL_0031:
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:548>
+		GridPlacer_CancelPlacement_m05B8B5AEF380BB8E8724AAF12E3D0AA55F3A6587(__this, NULL);
+	}
+
+IL_0037:
+	{
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:550>
+		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_4 = V_0;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_5;
 		L_5 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_4, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
 		if (!L_5)
 		{
-			goto IL_004b;
+			goto IL_0053;
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:422>
-		GridPlacer_ClearHighlight_m7A05820EDE67B3316DE725FAB97C393DD24CD797(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:422>
-		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_6 = __this->___selected;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:552>
+		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_6 = V_0;
 		NullCheck(L_6);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_7;
 		L_7 = Component_get_gameObject_m57AEFBB14DB39EC476F740BA000E170355DE691B(L_6, NULL);
-		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
-		Object_Destroy_mE97D0A766419A81296E8D4E5C23D01D3FE91ACBB(L_7, NULL);
+		NullCheck(L_7);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_7, (bool)1, NULL);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:553>
+		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_8 = V_0;
+		GridPlacer_Select_m35522863D45223C87F8C673CB49E3F65F2E3EFDA(__this, L_8, NULL);
 	}
 
-IL_004b:
+IL_0053:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:424>
-		__this->___selected = (PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035*)NULL;
-		Il2CppCodeGenWriteBarrier((void**)(&__this->___selected), (void*)(PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035*)NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:425>
-		GridPlacer_CancelPlacement_m05B8B5AEF380BB8E8724AAF12E3D0AA55F3A6587(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:426>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:555>
 		return;
 	}
 }
-// Method Definition Index: 104276
+// Method Definition Index: 104280
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_Select_m35522863D45223C87F8C673CB49E3F65F2E3EFDA (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* ___0_po, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -19122,19 +19783,19 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_Select_m35522863D45223C87F8C6
 	Action_1_tBB299ABBBB243382829D16231667D20DFB3A9E6E* G_B2_0 = NULL;
 	Action_1_tBB299ABBBB243382829D16231667D20DFB3A9E6E* G_B1_0 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:430>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:559>
 		GridPlacer_Deselect_m76AE379B6B1B2B3BF96B08FBE9D158F0D5FD7AE2(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:431>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:560>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_0 = ___0_po;
 		__this->___selected = L_0;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___selected), (void*)L_0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:432>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:561>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_1 = ___0_po;
 		GridPlacer_ApplyHighlight_m055CC513FCF40A5C2B05CB2604E9782A882CE63E(__this, L_1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:433>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:562>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_2 = ___0_po;
 		GridPlacer_UpdateSelectionIndicator_mCA5329A200934DAB14876F306033ED8CF4C1455E(__this, L_2, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:434>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:563>
 		Action_1_tBB299ABBBB243382829D16231667D20DFB3A9E6E* L_3 = ((GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0_StaticFields*)il2cpp_codegen_static_fields_for(GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0_il2cpp_TypeInfo_var))->___ObjectSelected;
 		Action_1_tBB299ABBBB243382829D16231667D20DFB3A9E6E* L_4 = L_3;
 		if (L_4)
@@ -19153,26 +19814,26 @@ IL_0025:
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_5 = ___0_po;
 		NullCheck(G_B2_0);
 		Action_1_Invoke_m6BFEEFFE0A734F408EEDD7C31B3B4BAABD47CB72_inline(G_B2_0, L_5, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:435>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:564>
 		return;
 	}
 }
-// Method Definition Index: 104277
+// Method Definition Index: 104281
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_Deselect_m76AE379B6B1B2B3BF96B08FBE9D158F0D5FD7AE2 (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:439>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:568>
 		GridPlacer_ClearHighlight_m7A05820EDE67B3316DE725FAB97C393DD24CD797(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:440>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:569>
 		__this->___selected = (PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035*)NULL;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___selected), (void*)(PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035*)NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:441>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:570>
 		GridPlacer_HideSelectionIndicator_m59A72EFAFD0270F25E3F05F582B98CBD392D458F(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:442>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:571>
 		return;
 	}
 }
-// Method Definition Index: 104278
+// Method Definition Index: 104282
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_UpdateSelectionIndicator_mCA5329A200934DAB14876F306033ED8CF4C1455E (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* ___0_po, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -19215,7 +19876,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_UpdateSelectionIndicator_mCA5
 	Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 G_B13_0;
 	memset((&G_B13_0), 0, sizeof(G_B13_0));
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:446>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:575>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_0 = ___0_po;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -19226,15 +19887,15 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_UpdateSelectionIndicator_mCA5
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:446>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:575>
 		GridPlacer_HideSelectionIndicator_m59A72EFAFD0270F25E3F05F582B98CBD392D458F(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:446>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:575>
 		return;
 	}
 
 IL_0010:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:449>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:578>
 		LineRenderer_tEFEF960672DB69CB14B6D181FAE6292F0CF8B63D* L_2 = __this->___selectionRing;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_3;
@@ -19245,46 +19906,46 @@ IL_0010:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:451>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:580>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_4 = (GameObject_t76FEDD663AB33C991A9C9A23129337651094216F*)il2cpp_codegen_object_new(GameObject_t76FEDD663AB33C991A9C9A23129337651094216F_il2cpp_TypeInfo_var);
 		GameObject__ctor_m37D512B05D292F954792225E6C6EEE95293A9B88(L_4, _stringLiteralB640ADF83E82951E1DB1C26F6FD283899066DB14, NULL);
 		V_9 = L_4;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:452>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:581>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_5 = V_9;
 		NullCheck(L_5);
 		GameObject_set_layer_m6E1AF478A2CC86BD222B96317BEB78B7D89B18D0(L_5, 2, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:453>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:582>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_6 = V_9;
 		NullCheck(L_6);
 		LineRenderer_tEFEF960672DB69CB14B6D181FAE6292F0CF8B63D* L_7;
 		L_7 = GameObject_AddComponent_TisLineRenderer_tEFEF960672DB69CB14B6D181FAE6292F0CF8B63D_mF8C0D953BCBFDD5A01A09ADB67EB04F0D677A056(L_6, GameObject_AddComponent_TisLineRenderer_tEFEF960672DB69CB14B6D181FAE6292F0CF8B63D_mF8C0D953BCBFDD5A01A09ADB67EB04F0D677A056_RuntimeMethod_var);
 		__this->___selectionRing = L_7;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___selectionRing), (void*)L_7);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:454>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:583>
 		LineRenderer_tEFEF960672DB69CB14B6D181FAE6292F0CF8B63D* L_8 = __this->___selectionRing;
 		NullCheck(L_8);
 		LineRenderer_set_loop_mC7FBA197A227B62F11DE01264C68357FBA475058(L_8, (bool)1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:455>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:584>
 		LineRenderer_tEFEF960672DB69CB14B6D181FAE6292F0CF8B63D* L_9 = __this->___selectionRing;
 		NullCheck(L_9);
 		LineRenderer_set_useWorldSpace_m0204DB2541CC37DC4DC15DA15FD5A66EDC507CE8(L_9, (bool)1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:456>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:585>
 		LineRenderer_tEFEF960672DB69CB14B6D181FAE6292F0CF8B63D* L_10 = __this->___selectionRing;
 		NullCheck(L_10);
 		LineRenderer_set_positionCount_m2001FB4044053895ECBE897AB833284F3300B205(L_10, 4, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:457>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:586>
 		LineRenderer_tEFEF960672DB69CB14B6D181FAE6292F0CF8B63D* L_11 = __this->___selectionRing;
 		NullCheck(L_11);
 		LineRenderer_set_startWidth_m3899722E198D636DB216CB61C980214707069F4A(L_11, (0.0599999987f), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:458>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:587>
 		LineRenderer_tEFEF960672DB69CB14B6D181FAE6292F0CF8B63D* L_12 = __this->___selectionRing;
 		NullCheck(L_12);
 		LineRenderer_set_endWidth_mC7260401655C8BE1CBDFB832009295C89613F81D(L_12, (0.0599999987f), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:459>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:588>
 		Shader_tADC867D36B7876EE22427FAA2CE485105F4EE692* L_13;
 		L_13 = Shader_Find_m183AA54F78320212DDEC811592F98456898A41C5(_stringLiteral975A5F46FC6E6D8BC7943A3A38CEA489C122E4F1, NULL);
 		V_10 = L_13;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:460>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:589>
 		LineRenderer_tEFEF960672DB69CB14B6D181FAE6292F0CF8B63D* L_14 = __this->___selectionRing;
 		Shader_tADC867D36B7876EE22427FAA2CE485105F4EE692* L_15 = V_10;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
@@ -19318,23 +19979,23 @@ IL_00b0:
 		Material__ctor_m7FDF47105D66D19591BE505A0C42B0F90D88C9BF(L_19, G_B6_0, NULL);
 		NullCheck(G_B6_1);
 		Renderer_set_material_m21E88977071E0A914D62F3D9CFF0193B3117C45A(G_B6_1, L_19, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:461>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:590>
 		Color__ctor_m3786F0D6E510D9CFA544523A955870BD2A514C8C_inline((&V_11), (0.74000001f), (0.100000001f), (0.959999979f), (1.0f), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:462>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:591>
 		LineRenderer_tEFEF960672DB69CB14B6D181FAE6292F0CF8B63D* L_20 = __this->___selectionRing;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_21 = V_11;
 		NullCheck(L_20);
 		LineRenderer_set_startColor_mF72FAB20C09372FC8F2CBFCBD837FA02A87FBA91(L_20, L_21, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:463>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:592>
 		LineRenderer_tEFEF960672DB69CB14B6D181FAE6292F0CF8B63D* L_22 = __this->___selectionRing;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_23 = V_11;
 		NullCheck(L_22);
 		LineRenderer_set_endColor_m6AF26E0174434828BC6EF1BAC1FE188084819D9D(L_22, L_23, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:464>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:593>
 		LineRenderer_tEFEF960672DB69CB14B6D181FAE6292F0CF8B63D* L_24 = __this->___selectionRing;
 		NullCheck(L_24);
 		Renderer_set_shadowCastingMode_mB0CD3D153E43044388AEFF7AEFDA93E80EB36D11(L_24, 0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:465>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:594>
 		LineRenderer_tEFEF960672DB69CB14B6D181FAE6292F0CF8B63D* L_25 = __this->___selectionRing;
 		NullCheck(L_25);
 		Renderer_set_receiveShadows_mABEB4C72E96E65117B7FFFD4180247565D0C1A09(L_25, (bool)0, NULL);
@@ -19342,13 +20003,13 @@ IL_00b0:
 
 IL_0107:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:468>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:597>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_26 = ___0_po;
 		NullCheck(L_26);
 		BoxCollider_tFA5D239388334D6DE0B8FFDAD6825C5B03786E23* L_27;
 		L_27 = Component_GetComponent_TisBoxCollider_tFA5D239388334D6DE0B8FFDAD6825C5B03786E23_m59698092F1230C6FB7F40D0F58F643A931A732D7(L_26, Component_GetComponent_TisBoxCollider_tFA5D239388334D6DE0B8FFDAD6825C5B03786E23_m59698092F1230C6FB7F40D0F58F643A931A732D7_RuntimeMethod_var);
 		V_0 = L_27;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:469>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:598>
 		BoxCollider_tFA5D239388334D6DE0B8FFDAD6825C5B03786E23* L_28 = V_0;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_29;
@@ -19386,7 +20047,7 @@ IL_011e:
 IL_0134:
 	{
 		V_1 = G_B10_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:470>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:599>
 		BoxCollider_tFA5D239388334D6DE0B8FFDAD6825C5B03786E23* L_37 = V_0;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_38;
@@ -19427,25 +20088,25 @@ IL_014b:
 IL_015c:
 	{
 		V_2 = G_B13_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:471>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:600>
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_47 = V_1;
 		float L_48 = L_47.___x;
 		float L_49;
 		L_49 = Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline((0.349999994f), ((float)il2cpp_codegen_add(((float)il2cpp_codegen_multiply(L_48, (0.5f))), (0.119999997f))), NULL);
 		V_3 = L_49;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:472>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:601>
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_50 = V_1;
 		float L_51 = L_50.___z;
 		float L_52;
 		L_52 = Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline((0.349999994f), ((float)il2cpp_codegen_add(((float)il2cpp_codegen_multiply(L_51, (0.5f))), (0.119999997f))), NULL);
 		V_4 = L_52;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:473>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:602>
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_53 = V_2;
 		float L_54 = L_53.___y;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_55 = V_1;
 		float L_56 = L_55.___y;
 		V_5 = ((float)il2cpp_codegen_add(((float)il2cpp_codegen_subtract(L_54, ((float)il2cpp_codegen_multiply(L_56, (0.5f))))), (0.0500000007f)));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:475>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:604>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_57 = ___0_po;
 		NullCheck(L_57);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_58;
@@ -19454,7 +20115,7 @@ IL_015c:
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_59;
 		L_59 = Transform_get_right_mC6DC057C23313802E2186A9E0DB760D795A758A4(L_58, NULL);
 		V_6 = L_59;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:476>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:605>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_60 = ___0_po;
 		NullCheck(L_60);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_61;
@@ -19463,21 +20124,21 @@ IL_015c:
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_62;
 		L_62 = Transform_get_forward_mFCFACF7165FDAB21E80E384C494DF278386CEE2F(L_61, NULL);
 		V_7 = L_62;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:477>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:606>
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_63 = V_2;
 		float L_64 = L_63.___x;
 		float L_65 = V_5;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_66 = V_2;
 		float L_67 = L_66.___z;
 		Vector3__ctor_m376936E6B999EF1ECBE57D990A386303E2283DE0_inline((&V_8), L_64, L_65, L_67, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:479>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:608>
 		LineRenderer_tEFEF960672DB69CB14B6D181FAE6292F0CF8B63D* L_68 = __this->___selectionRing;
 		NullCheck(L_68);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_69;
 		L_69 = Component_get_gameObject_m57AEFBB14DB39EC476F740BA000E170355DE691B(L_68, NULL);
 		NullCheck(L_69);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_69, (bool)1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:480>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:609>
 		LineRenderer_tEFEF960672DB69CB14B6D181FAE6292F0CF8B63D* L_70 = __this->___selectionRing;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_71 = V_8;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_72 = V_6;
@@ -19496,7 +20157,7 @@ IL_015c:
 		L_80 = Vector3_op_Addition_m78C0EC70CB66E8DCAC225743D82B268DAEE92067_inline(L_71, L_79, NULL);
 		NullCheck(L_70);
 		LineRenderer_SetPosition_m84C4AD9ADC6AC62B33DB4D7E4C9F066DFF8440C1(L_70, 0, L_80, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:481>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:610>
 		LineRenderer_tEFEF960672DB69CB14B6D181FAE6292F0CF8B63D* L_81 = __this->___selectionRing;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_82 = V_8;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_83 = V_6;
@@ -19513,7 +20174,7 @@ IL_015c:
 		L_90 = Vector3_op_Addition_m78C0EC70CB66E8DCAC225743D82B268DAEE92067_inline(L_82, L_89, NULL);
 		NullCheck(L_81);
 		LineRenderer_SetPosition_m84C4AD9ADC6AC62B33DB4D7E4C9F066DFF8440C1(L_81, 1, L_90, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:482>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:611>
 		LineRenderer_tEFEF960672DB69CB14B6D181FAE6292F0CF8B63D* L_91 = __this->___selectionRing;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_92 = V_8;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_93 = V_6;
@@ -19530,7 +20191,7 @@ IL_015c:
 		L_100 = Vector3_op_Addition_m78C0EC70CB66E8DCAC225743D82B268DAEE92067_inline(L_92, L_99, NULL);
 		NullCheck(L_91);
 		LineRenderer_SetPosition_m84C4AD9ADC6AC62B33DB4D7E4C9F066DFF8440C1(L_91, 2, L_100, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:483>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:612>
 		LineRenderer_tEFEF960672DB69CB14B6D181FAE6292F0CF8B63D* L_101 = __this->___selectionRing;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_102 = V_8;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_103 = V_6;
@@ -19549,11 +20210,11 @@ IL_015c:
 		L_111 = Vector3_op_Addition_m78C0EC70CB66E8DCAC225743D82B268DAEE92067_inline(L_102, L_110, NULL);
 		NullCheck(L_101);
 		LineRenderer_SetPosition_m84C4AD9ADC6AC62B33DB4D7E4C9F066DFF8440C1(L_101, 3, L_111, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:484>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:613>
 		return;
 	}
 }
-// Method Definition Index: 104279
+// Method Definition Index: 104283
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_HideSelectionIndicator_m59A72EFAFD0270F25E3F05F582B98CBD392D458F (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -19563,7 +20224,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_HideSelectionIndicator_m59A72
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:488>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:617>
 		LineRenderer_tEFEF960672DB69CB14B6D181FAE6292F0CF8B63D* L_0 = __this->___selectionRing;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -19574,7 +20235,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_HideSelectionIndicator_m59A72
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:488>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:617>
 		LineRenderer_tEFEF960672DB69CB14B6D181FAE6292F0CF8B63D* L_2 = __this->___selectionRing;
 		NullCheck(L_2);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_3;
@@ -19585,11 +20246,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_HideSelectionIndicator_m59A72
 
 IL_001f:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:489>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:618>
 		return;
 	}
 }
-// Method Definition Index: 104280
+// Method Definition Index: 104284
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool GridPlacer_IsPanelItem_m7F10038E821AA990C0241F966418C9B59DE0705E (PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* ___0_po, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -19610,7 +20271,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool GridPlacer_IsPanelItem_m7F10038E821AA990
 	PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* G_B5_0 = NULL;
 	String_t* G_B10_0 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:496>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:625>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_0 = ___0_po;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -19621,19 +20282,19 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool GridPlacer_IsPanelItem_m7F10038E821AA990
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:496>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:625>
 		return (bool)0;
 	}
 
 IL_000b:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:497>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:626>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_2 = ___0_po;
 		NullCheck(L_2);
 		PlaceableObjectU5BU5D_tE950452DC563DC6A150442D2CE67A94C33FB1753* L_3;
 		L_3 = Component_GetComponentsInParent_TisPlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035_mE490E8D228B4ABB53096CB797150CC5D02771E82(L_2, (bool)1, Component_GetComponentsInParent_TisPlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035_mE490E8D228B4ABB53096CB797150CC5D02771E82_RuntimeMethod_var);
 		V_0 = L_3;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:498>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:627>
 		PlaceableObjectU5BU5D_tE950452DC563DC6A150442D2CE67A94C33FB1753* L_4 = V_0;
 		NullCheck(L_4);
 		if ((((RuntimeArray*)L_4)->max_length))
@@ -19661,7 +20322,7 @@ IL_001a:
 IL_0021:
 	{
 		V_1 = G_B5_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:499>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:628>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_10 = V_1;
 		NullCheck(L_10);
 		int32_t L_11 = L_10->___surfaceType;
@@ -19671,13 +20332,13 @@ IL_0021:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:499>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:628>
 		return (bool)1;
 	}
 
 IL_002d:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:501>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:630>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_12 = V_1;
 		NullCheck(L_12);
 		String_t* L_13 = L_12->___prefabId;
@@ -19707,7 +20368,7 @@ IL_0047:
 IL_004c:
 	{
 		V_2 = G_B10_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:502>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:631>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_18 = V_1;
 		NullCheck(L_18);
 		String_t* L_19;
@@ -19716,8 +20377,8 @@ IL_004c:
 		String_t* L_20;
 		L_20 = String_ToLowerInvariant_mBE32C93DE27C5353FEA3FA654FC1DDBE3D0EB0F2(L_19, NULL);
 		V_3 = L_20;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:503>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:504>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:632>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:633>
 		String_t* L_21 = V_2;
 		NullCheck(L_21);
 		bool L_22;
@@ -19780,7 +20441,7 @@ IL_00a6:
 		return (bool)1;
 	}
 }
-// Method Definition Index: 104281
+// Method Definition Index: 104285
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t GridPlacer_CountPlacedKind_m28AC3880783288C1064DB864B5329E0D553C944C (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, bool ___0_panels, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -19795,7 +20456,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t GridPlacer_CountPlacedKind_m28AC38807
 	int32_t V_2 = 0;
 	PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* V_3 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:509>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:638>
 		RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF* L_0;
 		L_0 = RoomTemplate_get_Current_m070E1D2485998DACBEFA64129E68CD8B9DF10AC0_inline(NULL);
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
@@ -19807,15 +20468,15 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t GridPlacer_CountPlacedKind_m28AC38807
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:509>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:638>
 		return 0;
 	}
 
 IL_000f:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:510>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:639>
 		V_0 = 0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:511>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:640>
 		RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF* L_2;
 		L_2 = RoomTemplate_get_Current_m070E1D2485998DACBEFA64129E68CD8B9DF10AC0_inline(NULL);
 		NullCheck(L_2);
@@ -19828,14 +20489,14 @@ IL_000f:
 
 IL_0020:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:511>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:640>
 		PlaceableObjectU5BU5D_tE950452DC563DC6A150442D2CE67A94C33FB1753* L_4 = V_1;
 		int32_t L_5 = V_2;
 		NullCheck(L_4);
 		int32_t L_6 = L_5;
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_7 = (L_4)->GetAt(static_cast<il2cpp_array_size_t>(L_6));
 		V_3 = L_7;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:512>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:641>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_8 = V_3;
 		NullCheck(L_8);
 		bool L_9;
@@ -19856,7 +20517,7 @@ IL_0020:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:512>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:641>
 		int32_t L_13 = V_0;
 		V_0 = ((int32_t)il2cpp_codegen_add(L_13, 1));
 	}
@@ -19869,7 +20530,7 @@ IL_0039:
 
 IL_003d:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:511>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:640>
 		int32_t L_15 = V_2;
 		PlaceableObjectU5BU5D_tE950452DC563DC6A150442D2CE67A94C33FB1753* L_16 = V_1;
 		NullCheck(L_16);
@@ -19879,12 +20540,12 @@ IL_003d:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:513>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:642>
 		int32_t L_17 = V_0;
 		return L_17;
 	}
 }
-// Method Definition Index: 104282
+// Method Definition Index: 104286
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t GridPlacer_MaxForKind_mD055F9DD2A7776F5D80E7FFFF9C6DC07C37AF95C (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, bool ___0_panels, const RuntimeMethod* method) 
 {
 	GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* G_B2_0 = NULL;
@@ -19892,7 +20553,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t GridPlacer_MaxForKind_mD055F9DD2A7776
 	int32_t G_B3_0 = 0;
 	GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* G_B3_1 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:516>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:645>
 		bool L_0 = ___0_panels;
 		if (L_0)
 		{
@@ -19921,18 +20582,18 @@ IL_0008:
 		return L_1;
 	}
 }
-// Method Definition Index: 104283
+// Method Definition Index: 104287
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t GridPlacer_CountPlaced_mED63F8661F74E0E32B558CA3D0A86910C5A2450E (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, int32_t ___0_type, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:521>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:650>
 		int32_t L_0 = ___0_type;
 		int32_t L_1;
 		L_1 = GridPlacer_CountPlacedKind_m28AC3880783288C1064DB864B5329E0D553C944C(__this, (bool)((((int32_t)L_0) == ((int32_t)1))? 1 : 0), NULL);
 		return L_1;
 	}
 }
-// Method Definition Index: 104284
+// Method Definition Index: 104288
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_FitPrefabColliders_mE5B210F408FC6C0749E5D35C8FBBBF9E5D1AC104 (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -19945,7 +20606,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_FitPrefabColliders_mE5B210F40
 	int32_t V_1 = 0;
 	PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* V_2 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:527>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:656>
 		PlaceableObjectU5BU5D_tE950452DC563DC6A150442D2CE67A94C33FB1753* L_0 = __this->___prefabs;
 		if (L_0)
 		{
@@ -19953,13 +20614,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_FitPrefabColliders_mE5B210F40
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:527>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:656>
 		return;
 	}
 
 IL_0009:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:528>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:657>
 		PlaceableObjectU5BU5D_tE950452DC563DC6A150442D2CE67A94C33FB1753* L_1 = __this->___prefabs;
 		V_0 = L_1;
 		V_1 = 0;
@@ -19968,14 +20629,14 @@ IL_0009:
 
 IL_0014:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:528>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:657>
 		PlaceableObjectU5BU5D_tE950452DC563DC6A150442D2CE67A94C33FB1753* L_2 = V_0;
 		int32_t L_3 = V_1;
 		NullCheck(L_2);
 		int32_t L_4 = L_3;
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_5 = (L_2)->GetAt(static_cast<il2cpp_array_size_t>(L_4));
 		V_2 = L_5;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:529>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:658>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_6 = V_2;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_7;
@@ -19995,7 +20656,7 @@ IL_0014:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:529>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:658>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_10 = V_2;
 		NullCheck(L_10);
 		bool L_11;
@@ -20010,7 +20671,7 @@ IL_0030:
 
 IL_0034:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:528>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:657>
 		int32_t L_13 = V_1;
 		PlaceableObjectU5BU5D_tE950452DC563DC6A150442D2CE67A94C33FB1753* L_14 = V_0;
 		NullCheck(L_14);
@@ -20020,11 +20681,11 @@ IL_0034:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:530>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:659>
 		return;
 	}
 }
-// Method Definition Index: 104285
+// Method Definition Index: 104289
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_ValidatePrefabs_m84E0E28F201B45215D0B71EF937959A2413D6666 (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -20070,7 +20731,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_ValidatePrefabs_m84E0E28F201B
 	Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 V_5;
 	memset((&V_5), 0, sizeof(V_5));
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:535>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:664>
 		PlaceableObjectU5BU5D_tE950452DC563DC6A150442D2CE67A94C33FB1753* L_0 = __this->___prefabs;
 		if (L_0)
 		{
@@ -20078,35 +20739,35 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_ValidatePrefabs_m84E0E28F201B
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:535>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:664>
 		return;
 	}
 
 IL_0009:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:536>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:665>
 		HashSet_1_tEFC6605F7DE53F71946C33FD371E53C3100F2178* L_1 = (HashSet_1_tEFC6605F7DE53F71946C33FD371E53C3100F2178*)il2cpp_codegen_object_new(HashSet_1_tEFC6605F7DE53F71946C33FD371E53C3100F2178_il2cpp_TypeInfo_var);
 		HashSet_1__ctor_m780CFB8A2D23543157D1A0E1FADF781E1AF81E03(L_1, HashSet_1__ctor_m780CFB8A2D23543157D1A0E1FADF781E1AF81E03_RuntimeMethod_var);
 		V_0 = L_1;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:537>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:666>
 		StringBuilder_t* L_2 = (StringBuilder_t*)il2cpp_codegen_object_new(StringBuilder_t_il2cpp_TypeInfo_var);
 		StringBuilder__ctor_mCD797D942316CB356205FD96415B0B7581CDAD60(L_2, _stringLiteralCE9D6885E614441FF8ECCAC7D9DC7CE96B7B39FA, NULL);
 		V_1 = L_2;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:539>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:668>
 		V_2 = 0;
 		goto IL_0261;
 	}
 
 IL_0021:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:541>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:670>
 		PlaceableObjectU5BU5D_tE950452DC563DC6A150442D2CE67A94C33FB1753* L_3 = __this->___prefabs;
 		int32_t L_4 = V_2;
 		NullCheck(L_3);
 		int32_t L_5 = L_4;
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_6 = (L_3)->GetAt(static_cast<il2cpp_array_size_t>(L_5));
 		V_3 = L_6;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:542>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:671>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_7 = V_3;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_8;
@@ -20117,21 +20778,21 @@ IL_0021:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:542>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:671>
 		String_t* L_9;
 		L_9 = Int32_ToString_m030E01C24E294D6762FB0B6F37CB541581F55CA5((&V_2), NULL);
 		String_t* L_10;
 		L_10 = String_Concat_m8855A6DE10F84DA7F4EC113CADDB59873A25573B(_stringLiteral1A0F601C4325DB07BFD60A7CDDDA03B9799BFDEB, L_9, _stringLiteral4ECE34CAF788FCD9FEAF0F83FED616D1D082B71B, NULL);
 		il2cpp_codegen_runtime_class_init_inline(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var);
 		Debug_LogWarning_m33EF1B897E0C7C6FF538989610BFAFFEF4628CA9(L_10, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:542>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:671>
 		goto IL_025d;
 	}
 
 IL_0053:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:544>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:545>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:673>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:674>
 		StringBuilder_t* L_11 = V_1;
 		NullCheck(L_11);
 		StringBuilder_t* L_12;
@@ -20173,7 +20834,7 @@ IL_0053:
 		NullCheck(L_28);
 		StringBuilder_t* L_29;
 		L_29 = StringBuilder_Append_m08904D74E0C78E5F36DCD9C9303BDD07886D9F7D(L_28, _stringLiteral42646B33B50B6AA15E22733C8900716F0FE19E1D, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:547>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:676>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_30 = V_3;
 		NullCheck(L_30);
 		String_t* L_31 = L_30->___prefabId;
@@ -20185,7 +20846,7 @@ IL_0053:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:548>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:677>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_33 = V_3;
 		NullCheck(L_33);
 		String_t* L_34;
@@ -20200,7 +20861,7 @@ IL_0053:
 
 IL_00dd:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:549>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:678>
 		HashSet_1_tEFC6605F7DE53F71946C33FD371E53C3100F2178* L_37 = V_0;
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_38 = V_3;
 		NullCheck(L_38);
@@ -20214,7 +20875,7 @@ IL_00dd:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:550>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:679>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_41 = V_3;
 		NullCheck(L_41);
 		String_t* L_42 = L_41->___prefabId;
@@ -20227,7 +20888,7 @@ IL_00dd:
 
 IL_0106:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:552>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:681>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_45 = V_3;
 		NullCheck(L_45);
 		PlaceableObjectU5BU5D_tE950452DC563DC6A150442D2CE67A94C33FB1753* L_46;
@@ -20239,8 +20900,8 @@ IL_0106:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:553>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:554>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:682>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:683>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_47 = V_3;
 		NullCheck(L_47);
 		String_t* L_48;
@@ -20254,7 +20915,7 @@ IL_0106:
 
 IL_012d:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:557>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:686>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_51 = V_3;
 		NullCheck(L_51);
 		int32_t L_52 = L_51->___surfaceType;
@@ -20264,13 +20925,13 @@ IL_012d:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:559>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:688>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_53 = V_3;
 		NullCheck(L_53);
 		BoxCollider_tFA5D239388334D6DE0B8FFDAD6825C5B03786E23* L_54;
 		L_54 = Component_GetComponent_TisBoxCollider_tFA5D239388334D6DE0B8FFDAD6825C5B03786E23_m59698092F1230C6FB7F40D0F58F643A931A732D7(L_53, Component_GetComponent_TisBoxCollider_tFA5D239388334D6DE0B8FFDAD6825C5B03786E23_m59698092F1230C6FB7F40D0F58F643A931A732D7_RuntimeMethod_var);
 		V_4 = L_54;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:560>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:689>
 		BoxCollider_tFA5D239388334D6DE0B8FFDAD6825C5B03786E23* L_55 = V_4;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_56;
@@ -20315,9 +20976,9 @@ IL_012d:
 
 IL_0191:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:561>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:562>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:563>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:690>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:691>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:692>
 		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_69 = (StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248*)(StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248*)SZArrayNew(StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248_il2cpp_TypeInfo_var, (uint32_t)((int32_t)9));
 		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_70 = L_69;
 		NullCheck(L_70);
@@ -20383,7 +21044,7 @@ IL_0191:
 
 IL_022b:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:566>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:695>
 		bool L_95 = __this->___debugLog;
 		if (!L_95)
 		{
@@ -20409,7 +21070,7 @@ IL_022b:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:567>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:696>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_100 = V_3;
 		NullCheck(L_100);
 		String_t* L_101;
@@ -20422,14 +21083,14 @@ IL_022b:
 
 IL_025d:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:539>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:668>
 		int32_t L_103 = V_2;
 		V_2 = ((int32_t)il2cpp_codegen_add(L_103, 1));
 	}
 
 IL_0261:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:539>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:668>
 		int32_t L_104 = V_2;
 		PlaceableObjectU5BU5D_tE950452DC563DC6A150442D2CE67A94C33FB1753* L_105 = __this->___prefabs;
 		NullCheck(L_105);
@@ -20439,18 +21100,18 @@ IL_0261:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:569>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:698>
 		StringBuilder_t* L_106 = V_1;
 		NullCheck(L_106);
 		String_t* L_107;
 		L_107 = VirtualFuncInvoker0< String_t* >::Invoke(3, L_106);
 		il2cpp_codegen_runtime_class_init_inline(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var);
 		Debug_Log_m87A9A3C761FF5C43ED8A53B16190A53D08F818BB(L_107, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:570>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:699>
 		return;
 	}
 }
-// Method Definition Index: 104286
+// Method Definition Index: 104290
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t GridPlacer_MaxFor_m3AA8E727272C5583587E4D8888EF266E8D7B805F (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, int32_t ___0_type, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -20461,11 +21122,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t GridPlacer_MaxFor_m3AA8E727272C558358
 	}
 	RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF* V_0 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:575>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:704>
 		RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF* L_0;
 		L_0 = RoomTemplate_get_Current_m070E1D2485998DACBEFA64129E68CD8B9DF10AC0_inline(NULL);
 		V_0 = L_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:576>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:705>
 		RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF* L_1 = V_0;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_2;
@@ -20476,7 +21137,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t GridPlacer_MaxFor_m3AA8E727272C558358
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:576>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:705>
 		RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF* L_3 = V_0;
 		int32_t L_4 = ___0_type;
 		NullCheck(L_3);
@@ -20487,7 +21148,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t GridPlacer_MaxFor_m3AA8E727272C558358
 
 IL_0017:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:577>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:706>
 		int32_t L_6 = ___0_type;
 		if ((((int32_t)L_6) == ((int32_t)1)))
 		{
@@ -20505,7 +21166,7 @@ IL_0022:
 		return L_8;
 	}
 }
-// Method Definition Index: 104287
+// Method Definition Index: 104291
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t GridPlacer_CountPlacedWithContent_m1DAD82E573BEAD3E4905DCD580C86AFF192A9A6F (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, int32_t ___0_type, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -20521,7 +21182,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t GridPlacer_CountPlacedWithContent_m1D
 	int32_t V_3 = 0;
 	PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* V_4 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:583>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:712>
 		RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF* L_0;
 		L_0 = RoomTemplate_get_Current_m070E1D2485998DACBEFA64129E68CD8B9DF10AC0_inline(NULL);
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
@@ -20533,18 +21194,18 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t GridPlacer_CountPlacedWithContent_m1D
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:583>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:712>
 		return 0;
 	}
 
 IL_000f:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:584>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:713>
 		int32_t L_2 = ___0_type;
 		V_0 = (bool)((((int32_t)L_2) == ((int32_t)1))? 1 : 0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:585>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:714>
 		V_1 = 0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:586>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:715>
 		RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF* L_3;
 		L_3 = RoomTemplate_get_Current_m070E1D2485998DACBEFA64129E68CD8B9DF10AC0_inline(NULL);
 		NullCheck(L_3);
@@ -20557,14 +21218,14 @@ IL_000f:
 
 IL_0025:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:586>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:715>
 		PlaceableObjectU5BU5D_tE950452DC563DC6A150442D2CE67A94C33FB1753* L_5 = V_2;
 		int32_t L_6 = V_3;
 		NullCheck(L_5);
 		int32_t L_7 = L_6;
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_8 = (L_5)->GetAt(static_cast<il2cpp_array_size_t>(L_7));
 		V_4 = L_8;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:587>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:716>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_9 = V_4;
 		NullCheck(L_9);
 		bool L_10;
@@ -20595,7 +21256,7 @@ IL_0025:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:587>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:716>
 		int32_t L_16 = V_1;
 		V_1 = ((int32_t)il2cpp_codegen_add(L_16, 1));
 	}
@@ -20608,7 +21269,7 @@ IL_004a:
 
 IL_004e:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:586>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:715>
 		int32_t L_18 = V_3;
 		PlaceableObjectU5BU5D_tE950452DC563DC6A150442D2CE67A94C33FB1753* L_19 = V_2;
 		NullCheck(L_19);
@@ -20618,12 +21279,12 @@ IL_004e:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:588>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:717>
 		int32_t L_20 = V_1;
 		return L_20;
 	}
 }
-// Method Definition Index: 104288
+// Method Definition Index: 104292
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_PrepareRoom_m71D4A5A8D48DF95A65C1715173D3D65DF3D60D2E (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF* ___0_room, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -20645,15 +21306,15 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_PrepareRoom_m71D4A5A8D48DF95A
 	PlaceableObjectU5BU5D_tE950452DC563DC6A150442D2CE67A94C33FB1753* V_3 = NULL;
 	int32_t V_4 = 0;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:595>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:724>
 		GridPlacer_CancelPlacement_m05B8B5AEF380BB8E8724AAF12E3D0AA55F3A6587(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:596>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:725>
 		GridPlacer_Deselect_m76AE379B6B1B2B3BF96B08FBE9D158F0D5FD7AE2(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:597>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:726>
 		RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF* L_0 = ___0_room;
 		__this->___preparedRoom = L_0;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___preparedRoom), (void*)L_0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:598>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:727>
 		RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF* L_1 = ___0_room;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_2;
@@ -20675,18 +21336,18 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_PrepareRoom_m71D4A5A8D48DF95A
 
 IL_0029:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:598>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:727>
 		return;
 	}
 
 IL_002a:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:600>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:729>
 		LayerMask_t97CB6BDADEDC3D6423C7BCFEA7F86DA2EC6241DB L_5 = __this->___placedMask;
 		int32_t L_6;
 		L_6 = GridPlacer_LayerFromMask_mA6618F1824DB9716DF4EC3D6438726D6D3A2B625(L_5, NULL);
 		V_0 = L_6;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:601>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:730>
 		RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF* L_7 = ___0_room;
 		NullCheck(L_7);
 		PlaceableObjectU5BU5D_tE950452DC563DC6A150442D2CE67A94C33FB1753* L_8;
@@ -20698,20 +21359,20 @@ IL_002a:
 
 IL_0043:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:601>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:730>
 		PlaceableObjectU5BU5D_tE950452DC563DC6A150442D2CE67A94C33FB1753* L_9 = V_3;
 		int32_t L_10 = V_4;
 		NullCheck(L_9);
 		int32_t L_11 = L_10;
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_12 = (L_9)->GetAt(static_cast<il2cpp_array_size_t>(L_11));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:603>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:732>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_13 = L_12;
 		NullCheck(L_13);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_14;
 		L_14 = Component_get_gameObject_m57AEFBB14DB39EC476F740BA000E170355DE691B(L_13, NULL);
 		int32_t L_15 = V_0;
 		GridPlacer_SetLayerRecursive_m01B2348C1CF2848DDC6E16ED65AC47D17519129C(L_14, L_15, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:604>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:733>
 		NullCheck(L_13);
 		PlaceableObject_ConfigureShadows_m44CA31A252B24F37CF473EC8EDC382E1C62DB992(L_13, NULL);
 		int32_t L_16 = V_4;
@@ -20720,7 +21381,7 @@ IL_0043:
 
 IL_005e:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:601>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:730>
 		int32_t L_17 = V_4;
 		PlaceableObjectU5BU5D_tE950452DC563DC6A150442D2CE67A94C33FB1753* L_18 = V_3;
 		NullCheck(L_18);
@@ -20730,15 +21391,15 @@ IL_005e:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:607>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:736>
 		int32_t L_19;
 		L_19 = GridPlacer_CountPlacedKind_m28AC3880783288C1064DB864B5329E0D553C944C(__this, (bool)1, NULL);
 		V_1 = L_19;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:608>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:737>
 		int32_t L_20;
 		L_20 = GridPlacer_CountPlacedKind_m28AC3880783288C1064DB864B5329E0D553C944C(__this, (bool)0, NULL);
 		V_2 = L_20;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:609>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:738>
 		RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF* L_21 = ___0_room;
 		NullCheck(L_21);
 		int32_t L_22 = L_21->___maxPanels;
@@ -20758,7 +21419,7 @@ IL_005e:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:610>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:739>
 		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_26 = (StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248*)(StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248*)SZArrayNew(StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248_il2cpp_TypeInfo_var, (uint32_t)6);
 		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_27 = L_26;
 		NullCheck(L_27);
@@ -20796,7 +21457,7 @@ IL_005e:
 
 IL_00d0:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:611>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:740>
 		RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF* L_40 = ___0_room;
 		NullCheck(L_40);
 		int32_t L_41 = L_40->___maxObjects;
@@ -20816,7 +21477,7 @@ IL_00d0:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:612>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:741>
 		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_45 = (StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248*)(StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248*)SZArrayNew(StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248_il2cpp_TypeInfo_var, (uint32_t)6);
 		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_46 = L_45;
 		NullCheck(L_46);
@@ -20854,11 +21515,11 @@ IL_00d0:
 
 IL_012b:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:613>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:742>
 		return;
 	}
 }
-// Method Definition Index: 104289
+// Method Definition Index: 104293
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_HookButton_m0D92FBE84664A27622DB609B36CD517B24253F8B (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* ___0_go, UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7* ___1_action, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -20873,7 +21534,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_HookButton_m0D92FBE84664A2762
 	}
 	Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* V_0 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:618>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:747>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_0 = ___0_go;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -20884,19 +21545,19 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_HookButton_m0D92FBE84664A2762
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:618>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:747>
 		return;
 	}
 
 IL_000a:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:620>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:749>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_2 = ___0_go;
 		NullCheck(L_2);
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_3;
 		L_3 = GameObject_GetComponent_TisButton_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098_mB997CBF78A37938DC1624352E12D0205078CB290(L_2, GameObject_GetComponent_TisButton_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098_mB997CBF78A37938DC1624352E12D0205078CB290_RuntimeMethod_var);
 		V_0 = L_3;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:621>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:750>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_4 = V_0;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_5;
@@ -20907,7 +21568,7 @@ IL_000a:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:621>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:750>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_6 = ___0_go;
 		NullCheck(L_6);
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_7;
@@ -20917,7 +21578,7 @@ IL_000a:
 
 IL_0021:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:623>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:752>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_8 = ___0_go;
 		NullCheck(L_8);
 		Graphic_tCBFCA4585A19E2B75465AECFEAC43F4016BF7931* L_9;
@@ -20931,12 +21592,12 @@ IL_0021:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:625>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:754>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_11 = ___0_go;
 		NullCheck(L_11);
 		Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* L_12;
 		L_12 = GameObject_AddComponent_TisImage_tBC1D03F63BF71132E9A5E472B8742F172A011E7E_mA327C9E1CA12BC531D587E7567F2067B96E6B6A0(L_11, GameObject_AddComponent_TisImage_tBC1D03F63BF71132E9A5E472B8742F172A011E7E_mA327C9E1CA12BC531D587E7567F2067B96E6B6A0_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:626>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:755>
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_13;
 		memset((&L_13), 0, sizeof(L_13));
 		Color__ctor_m3786F0D6E510D9CFA544523A955870BD2A514C8C_inline((&L_13), (0.0f), (0.0f), (0.0f), (0.0f), NULL);
@@ -20946,7 +21607,7 @@ IL_0021:
 
 IL_0053:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:628>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:757>
 		Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* L_14 = V_0;
 		NullCheck(L_14);
 		ButtonClickedEvent_t8EA72E90B3BD1392FB3B3EF167D5121C23569E4C* L_15;
@@ -20954,11 +21615,11 @@ IL_0053:
 		UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7* L_16 = ___1_action;
 		NullCheck(L_15);
 		UnityEvent_AddListener_m8AA4287C16628486B41DA41CA5E7A856A706D302(L_15, L_16, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:629>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:758>
 		return;
 	}
 }
-// Method Definition Index: 104290
+// Method Definition Index: 104294
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_OnGUI_mD2025AC31585B6E555A2186A456337C569095A6A (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -21017,7 +21678,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_OnGUI_mD2025AC31585B6E555A218
 	Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D G_B8_4;
 	memset((&G_B8_4), 0, sizeof(G_B8_4));
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:634>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:763>
 		bool L_0 = __this->___debugOverlay;
 		if (L_0)
 		{
@@ -21025,24 +21686,24 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_OnGUI_mD2025AC31585B6E555A218
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:634>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:763>
 		return;
 	}
 
 IL_0009:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:636>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:765>
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_1;
 		L_1 = Input_get_mousePosition_mFF21FBD2647DAE2A23BD4C45571CA95D05A0A42C(NULL);
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_2;
 		L_2 = Vector2_op_Implicit_mE8EBEE9291F11BB02F062D6E000F4798968CBD96_inline(L_1, NULL);
 		V_0 = L_2;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:637>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:766>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_3 = V_0;
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_4;
 		L_4 = GridPlacer_PlacedObjectAt_m8F5484FEE80F74FA9A23CF141E0DC3AC85E91690(__this, L_3, NULL);
 		V_1 = L_4;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:639>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:768>
 		il2cpp_codegen_runtime_class_init_inline(GUI_tA9CDB3D69DB13D51AD83ABDB587EF95947EC2D2A_il2cpp_TypeInfo_var);
 		GUISkin_t8C65CE1424D4B5D8D73022E266BDAD3BDE8612D9* L_5;
 		L_5 = GUI_get_skin_m97EC9EB4628B311C0DB7DF9FB19FAD82D6790A1B(NULL);
@@ -21055,7 +21716,7 @@ IL_0009:
 		NullCheck(L_8);
 		GUIStyle_set_fontSize_m7F6DFD61AC55072C95DC3825B77FAE3F75F1CCFF(L_8, ((int32_t)16), NULL);
 		V_2 = L_8;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:640>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:769>
 		GUIStyle_t20BA2F9F3FE9D13AAA607EEEBE5547835A6F6580* L_9 = V_2;
 		NullCheck(L_9);
 		GUIStyleState_t7A948723D9DCDFD8EE4F418B6EC909C18E023F95* L_10;
@@ -21064,11 +21725,11 @@ IL_0009:
 		L_11 = Color_get_yellow_m66637FA14383E8D74F24AE256B577CE1D55D469F_inline(NULL);
 		NullCheck(L_10);
 		GUIStyleState_set_textColor_m5868D12858E6402247953BCCDDA7A543BE6084F1(L_10, L_11, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:641>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:642>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:643>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:644>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:645>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:770>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:771>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:772>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:773>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:774>
 		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_12;
 		memset((&L_12), 0, sizeof(L_12));
 		Rect__ctor_m18C3033D135097BEE424AAA68D91C706D2647F23_inline((&L_12), (10.0f), (10.0f), (900.0f), (220.0f), NULL);
@@ -21226,19 +21887,19 @@ IL_012e:
 		GUIStyle_t20BA2F9F3FE9D13AAA607EEEBE5547835A6F6580* L_49 = V_2;
 		il2cpp_codegen_runtime_class_init_inline(GUI_tA9CDB3D69DB13D51AD83ABDB587EF95947EC2D2A_il2cpp_TypeInfo_var);
 		GUI_Label_m0D7BA53414421D71010DFF628EAA6CCCB3DE737E(G_B8_4, L_48, L_49, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:646>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:775>
 		return;
 	}
 }
-// Method Definition Index: 104291
+// Method Definition Index: 104295
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_StartHold_mC86DA3AD9FAF7B0CCD9A14136E713F5C18548D32 (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, const RuntimeMethod* method) 
 {
 	Touch_t03E51455ED508492B3F278903A0114FA0E87B417 V_0;
 	memset((&V_0), 0, sizeof(V_0));
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:651>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:780>
 		__this->___holding = (bool)1;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:652>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:781>
 		int32_t L_0;
 		L_0 = Input_get_touchCount_m057388BFC67A0F4CA53764B1022867ED81D01E39(NULL);
 		if ((((int32_t)L_0) <= ((int32_t)0)))
@@ -21247,15 +21908,15 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_StartHold_mC86DA3AD9FAF7B0CCD
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:654>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:783>
 		Touch_t03E51455ED508492B3F278903A0114FA0E87B417 L_1;
 		L_1 = Input_GetTouch_m75D99FE801A94279874FA8DC6B6ADAD35F5123B1(0, NULL);
 		V_0 = L_1;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:655>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:784>
 		int32_t L_2;
 		L_2 = Touch_get_fingerId_mC1DCE93BFA0574960A3AE5329AE6C5F7E06962BD((&V_0), NULL);
 		__this->___holdFinger = L_2;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:656>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:785>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_3;
 		L_3 = Touch_get_position_m41B9EB0F3F3E1BE98CEB388253A9E31979CB964A((&V_0), NULL);
 		__this->___pointer = L_3;
@@ -21264,25 +21925,25 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_StartHold_mC86DA3AD9FAF7B0CCD
 
 IL_0031:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:660>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:789>
 		__this->___holdFinger = (-1);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:661>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:790>
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_4;
 		L_4 = Input_get_mousePosition_mFF21FBD2647DAE2A23BD4C45571CA95D05A0A42C(NULL);
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_5;
 		L_5 = Vector2_op_Implicit_mE8EBEE9291F11BB02F062D6E000F4798968CBD96_inline(L_4, NULL);
 		__this->___pointer = L_5;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:663>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:792>
 		return;
 	}
 }
-// Method Definition Index: 104292
+// Method Definition Index: 104296
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool GridPlacer_PointerReleased_m5366C46DF6772B5DB84C87D76347A3C2282F791F (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, const RuntimeMethod* method) 
 {
 	Touch_t03E51455ED508492B3F278903A0114FA0E87B417 V_0;
 	memset((&V_0), 0, sizeof(V_0));
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:667>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:796>
 		int32_t L_0 = __this->___holdFinger;
 		if ((((int32_t)L_0) < ((int32_t)0)))
 		{
@@ -21290,7 +21951,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool GridPlacer_PointerReleased_m5366C46DF677
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:669>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:798>
 		int32_t L_1 = __this->___holdFinger;
 		bool L_2;
 		L_2 = GridPlacer_TryGetTouch_mCB00332A0062FF00DD437E65287DB0D8ABAB815F(L_1, (&V_0), NULL);
@@ -21300,13 +21961,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool GridPlacer_PointerReleased_m5366C46DF677
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:669>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:798>
 		return (bool)1;
 	}
 
 IL_001a:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:670>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:799>
 		int32_t L_3;
 		L_3 = Touch_get_phase_mB82409FB2BE1C32ABDBA6A72E52A099D28AB70B0((&V_0), NULL);
 		if ((((int32_t)L_3) == ((int32_t)3)))
@@ -21327,7 +21988,7 @@ IL_002f:
 
 IL_0031:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:672>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:801>
 		bool L_5;
 		L_5 = Input_GetMouseButtonUp_mBE89CC9C69BBEA9A863819E77EA54411B0476ED6(0, NULL);
 		if (L_5)
@@ -21346,26 +22007,26 @@ IL_0043:
 		return (bool)1;
 	}
 }
-// Method Definition Index: 104293
+// Method Definition Index: 104297
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool GridPlacer_TryGetTouch_mCB00332A0062FF00DD437E65287DB0D8ABAB815F (int32_t ___0_fingerId, Touch_t03E51455ED508492B3F278903A0114FA0E87B417* ___1_touch, const RuntimeMethod* method) 
 {
 	int32_t V_0 = 0;
 	Touch_t03E51455ED508492B3F278903A0114FA0E87B417 V_1;
 	memset((&V_1), 0, sizeof(V_1));
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:677>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:806>
 		V_0 = 0;
 		goto IL_0022;
 	}
 
 IL_0004:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:679>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:808>
 		int32_t L_0 = V_0;
 		Touch_t03E51455ED508492B3F278903A0114FA0E87B417 L_1;
 		L_1 = Input_GetTouch_m75D99FE801A94279874FA8DC6B6ADAD35F5123B1(L_0, NULL);
 		V_1 = L_1;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:680>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:809>
 		int32_t L_2;
 		L_2 = Touch_get_fingerId_mC1DCE93BFA0574960A3AE5329AE6C5F7E06962BD((&V_1), NULL);
 		int32_t L_3 = ___0_fingerId;
@@ -21375,24 +22036,24 @@ IL_0004:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:680>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:809>
 		Touch_t03E51455ED508492B3F278903A0114FA0E87B417* L_4 = ___1_touch;
 		Touch_t03E51455ED508492B3F278903A0114FA0E87B417 L_5 = V_1;
 		*(Touch_t03E51455ED508492B3F278903A0114FA0E87B417*)L_4 = L_5;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:680>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:809>
 		return (bool)1;
 	}
 
 IL_001e:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:677>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:806>
 		int32_t L_6 = V_0;
 		V_0 = ((int32_t)il2cpp_codegen_add(L_6, 1));
 	}
 
 IL_0022:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:677>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:806>
 		int32_t L_7 = V_0;
 		int32_t L_8;
 		L_8 = Input_get_touchCount_m057388BFC67A0F4CA53764B1022867ED81D01E39(NULL);
@@ -21402,14 +22063,14 @@ IL_0022:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:682>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:811>
 		Touch_t03E51455ED508492B3F278903A0114FA0E87B417* L_9 = ___1_touch;
 		il2cpp_codegen_initobj(L_9, sizeof(Touch_t03E51455ED508492B3F278903A0114FA0E87B417));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:683>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:812>
 		return (bool)0;
 	}
 }
-// Method Definition Index: 104294
+// Method Definition Index: 104298
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_DropHeld_m1F41CC32D4971F84E8E8B6BD1A365A0D6FD05D31 (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -21423,7 +22084,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_DropHeld_m1F41CC32D4971F84E8E
 	PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* V_2 = NULL;
 	PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* G_B5_0 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:688>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:817>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_0 = __this->___pointer;
 		bool L_1;
 		L_1 = GridPlacer_IsOverTrash_m534BC8F3BD8BCE841263B3F1B83CA648D347D0A2(__this, L_0, NULL);
@@ -21433,24 +22094,24 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_DropHeld_m1F41CC32D4971F84E8E
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:688>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:817>
 		GridPlacer_DeleteSelected_m3565628A93B9614C51B46C36081D68A72CC33C69(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:688>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:817>
 		return;
 	}
 
 IL_0015:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:690>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:819>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_2 = __this->___editing;
 		V_0 = L_2;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:691>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:820>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_3;
 		L_3 = GridPlacer_PlaceCurrent_m6B6456897713295A9D54C535DCB4C6821291023F(__this, NULL);
 		V_1 = L_3;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:693>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:822>
 		GridPlacer_CancelPlacement_m05B8B5AEF380BB8E8724AAF12E3D0AA55F3A6587(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:694>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:823>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_4 = V_1;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_5;
@@ -21475,7 +22136,7 @@ IL_0035:
 IL_0036:
 	{
 		V_2 = G_B5_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:695>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:824>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_8 = V_2;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_9;
@@ -21486,18 +22147,18 @@ IL_0036:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:695>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:824>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_10 = V_2;
 		GridPlacer_Select_m35522863D45223C87F8C673CB49E3F65F2E3EFDA(__this, L_10, NULL);
 	}
 
 IL_0047:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:696>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:825>
 		return;
 	}
 }
-// Method Definition Index: 104295
+// Method Definition Index: 104299
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* GridPlacer_PlaceCurrent_m6B6456897713295A9D54C535DCB4C6821291023F (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -21524,7 +22185,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR PlaceableObject_t2A84406E00F309D8056BF2D19AD9
 	Action_1_tBB299ABBBB243382829D16231667D20DFB3A9E6E* G_B25_0 = NULL;
 	Action_1_tBB299ABBBB243382829D16231667D20DFB3A9E6E* G_B24_0 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:701>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:830>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_0 = __this->___ghost;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -21554,13 +22215,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR PlaceableObject_t2A84406E00F309D8056BF2D19AD9
 
 IL_0023:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:701>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:830>
 		return (PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035*)NULL;
 	}
 
 IL_0025:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:703>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:832>
 		RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF* L_5 = __this->___currentRoom;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_6;
@@ -21587,7 +22248,7 @@ IL_0036:
 IL_0041:
 	{
 		V_0 = G_B7_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:705>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:834>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_9 = __this->___editing;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_10;
@@ -21598,9 +22259,9 @@ IL_0041:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:707>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:836>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_11 = __this->___editing;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:708>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:837>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_12 = L_11;
 		NullCheck(L_12);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_13;
@@ -21621,7 +22282,7 @@ IL_0041:
 		L_19 = Transform_get_rotation_m32AF40CA0D50C797DA639A696F8EAEC7524C179C(L_18, NULL);
 		NullCheck(L_13);
 		Transform_SetPositionAndRotation_m418859BF59086EEAA084FFD6F258A43FAB408F5A(L_13, L_16, L_19, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:709>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:838>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_20 = L_12;
 		NullCheck(L_20);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_21;
@@ -21629,23 +22290,23 @@ IL_0041:
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_22 = V_0;
 		NullCheck(L_21);
 		Transform_SetParent_m9BDD7B7476714B2D7919B10BDC22CE75C0A0A195(L_21, L_22, (bool)1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:710>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:839>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_23 = L_20;
 		NullCheck(L_23);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_24;
 		L_24 = Component_get_gameObject_m57AEFBB14DB39EC476F740BA000E170355DE691B(L_23, NULL);
 		NullCheck(L_24);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_24, (bool)1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:711>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:840>
 		__this->___editing = (PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035*)NULL;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___editing), (void*)(PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035*)NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:712>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:841>
 		return L_23;
 	}
 
 IL_00a2:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:715>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:844>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_25 = __this->___current;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_26;
@@ -21656,22 +22317,22 @@ IL_00a2:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:717>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:846>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_27 = __this->___current;
 		bool L_28;
 		L_28 = GridPlacer_IsPanelItem_m7F10038E821AA990C0241F966418C9B59DE0705E(L_27, NULL);
 		V_2 = L_28;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:718>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:847>
 		bool L_29 = V_2;
 		int32_t L_30;
 		L_30 = GridPlacer_MaxForKind_mD055F9DD2A7776F5D80E7FFFF9C6DC07C37AF95C(__this, L_29, NULL);
 		V_3 = L_30;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:719>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:848>
 		bool L_31 = V_2;
 		int32_t L_32;
 		L_32 = GridPlacer_CountPlacedKind_m28AC3880783288C1064DB864B5329E0D553C944C(__this, L_31, NULL);
 		V_4 = L_32;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:720>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:849>
 		int32_t L_33 = V_3;
 		if ((((int32_t)L_33) <= ((int32_t)0)))
 		{
@@ -21687,20 +22348,20 @@ IL_00a2:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:722>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:851>
 		bool L_36 = V_2;
 		int32_t L_37 = V_4;
 		int32_t L_38 = V_3;
 		String_t* L_39;
 		L_39 = GridPlacer_BuildLimitReachedMessage_mF0874C6A2E59AA848DE67A64D3637B08D31BEAF5(L_36, L_37, L_38, NULL);
 		V_5 = L_39;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:723>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:852>
 		String_t* L_40 = V_5;
 		String_t* L_41;
 		L_41 = String_Concat_m9E3155FB84015C823606188F53B47CB44C444991(_stringLiteralC2B071E4B5BF9D2FCB099E705FB8037AB786420E, L_40, NULL);
 		il2cpp_codegen_runtime_class_init_inline(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var);
 		Debug_LogWarning_m33EF1B897E0C7C6FF538989610BFAFFEF4628CA9(L_41, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:724>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:853>
 		Action_1_t3CB5D1A819C3ED3F99E9E39F890F18633253949A* L_42 = ((GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0_StaticFields*)il2cpp_codegen_static_fields_for(GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0_il2cpp_TypeInfo_var))->___PlacementRejected;
 		Action_1_t3CB5D1A819C3ED3F99E9E39F890F18633253949A* L_43 = L_42;
 		if (L_43)
@@ -21723,13 +22384,13 @@ IL_00fd:
 
 IL_0104:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:725>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:854>
 		return (PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035*)NULL;
 	}
 
 IL_0106:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:729>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:858>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_45 = __this->___current;
 		NullCheck(L_45);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_46;
@@ -21752,18 +22413,18 @@ IL_0106:
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_54;
 		L_54 = Object_Instantiate_TisGameObject_t76FEDD663AB33C991A9C9A23129337651094216F_mD136E37F696C00A3A1D4F65724ACAE903E385181(L_46, L_49, L_52, L_53, Object_Instantiate_TisGameObject_t76FEDD663AB33C991A9C9A23129337651094216F_mD136E37F696C00A3A1D4F65724ACAE903E385181_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:730>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:859>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_55 = L_54;
 		LayerMask_t97CB6BDADEDC3D6423C7BCFEA7F86DA2EC6241DB L_56 = __this->___placedMask;
 		int32_t L_57;
 		L_57 = GridPlacer_LayerFromMask_mA6618F1824DB9716DF4EC3D6438726D6D3A2B625(L_56, NULL);
 		GridPlacer_SetLayerRecursive_m01B2348C1CF2848DDC6E16ED65AC47D17519129C(L_55, L_57, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:731>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:860>
 		NullCheck(L_55);
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_58;
 		L_58 = GameObject_GetComponent_TisPlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035_m821911FC3501A47D0D8FD55142A28A6991BBE6FC(L_55, GameObject_GetComponent_TisPlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035_m821911FC3501A47D0D8FD55142A28A6991BBE6FC_RuntimeMethod_var);
 		V_1 = L_58;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:732>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:861>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_59 = V_1;
 		bool L_60;
 		L_60 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_59, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
@@ -21773,7 +22434,7 @@ IL_0106:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:732>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:861>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_61 = V_1;
 		NullCheck(L_61);
 		PlaceableObject_ConfigureShadows_m44CA31A252B24F37CF473EC8EDC382E1C62DB992(L_61, NULL);
@@ -21781,7 +22442,7 @@ IL_0106:
 
 IL_015d:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:733>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:862>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_62 = V_1;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_63;
@@ -21799,35 +22460,35 @@ IL_015d:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:735>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:864>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_65 = V_1;
 		String_t* L_66 = __this->___pendingKaryaId;
 		NullCheck(L_65);
 		L_65->___karyaId = L_66;
 		Il2CppCodeGenWriteBarrier((void**)(&L_65->___karyaId), (void*)L_66);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:736>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:865>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_67 = V_1;
 		String_t* L_68 = __this->___pendingArtworkTitle;
 		NullCheck(L_67);
 		L_67->___artworkTitle = L_68;
 		Il2CppCodeGenWriteBarrier((void**)(&L_67->___artworkTitle), (void*)L_68);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:737>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:866>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_69 = V_1;
 		String_t* L_70 = __this->___pendingArtworkDesc;
 		NullCheck(L_69);
 		L_69->___artworkDescription = L_70;
 		Il2CppCodeGenWriteBarrier((void**)(&L_69->___artworkDescription), (void*)L_70);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:738>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:867>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_71 = V_1;
 		int32_t L_72 = __this->___pendingCategoryId;
 		NullCheck(L_71);
 		L_71->___categoryId = L_72;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:739>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:868>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_73 = V_1;
 		bool L_74 = __this->___pendingIsVideo;
 		NullCheck(L_73);
 		L_73->___isVideo = L_74;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:740>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:869>
 		String_t* L_75 = __this->___pendingContentUrl;
 		bool L_76;
 		L_76 = String_IsNullOrEmpty_mEA9E3FB005AC28FE02E69FCF95A7B8456192B478(L_75, NULL);
@@ -21837,7 +22498,7 @@ IL_015d:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:742>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:871>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_77 = V_1;
 		String_t* L_78 = __this->___pendingContentUrl;
 		NullCheck(L_77);
@@ -21846,25 +22507,25 @@ IL_015d:
 
 IL_01c9:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:744>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:873>
 		__this->___hasPendingArtwork = (bool)0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:745>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:874>
 		__this->___pendingKaryaId = _stringLiteralDA39A3EE5E6B4B0D3255BFEF95601890AFD80709;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___pendingKaryaId), (void*)_stringLiteralDA39A3EE5E6B4B0D3255BFEF95601890AFD80709);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:746>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:875>
 		__this->___pendingArtworkTitle = _stringLiteralDA39A3EE5E6B4B0D3255BFEF95601890AFD80709;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___pendingArtworkTitle), (void*)_stringLiteralDA39A3EE5E6B4B0D3255BFEF95601890AFD80709);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:747>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:876>
 		__this->___pendingArtworkDesc = _stringLiteralDA39A3EE5E6B4B0D3255BFEF95601890AFD80709;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___pendingArtworkDesc), (void*)_stringLiteralDA39A3EE5E6B4B0D3255BFEF95601890AFD80709);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:748>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:877>
 		__this->___pendingContentUrl = _stringLiteralDA39A3EE5E6B4B0D3255BFEF95601890AFD80709;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___pendingContentUrl), (void*)_stringLiteralDA39A3EE5E6B4B0D3255BFEF95601890AFD80709);
 	}
 
 IL_01fc:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:750>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:879>
 		Action_1_tBB299ABBBB243382829D16231667D20DFB3A9E6E* L_79 = ((GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0_StaticFields*)il2cpp_codegen_static_fields_for(GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0_il2cpp_TypeInfo_var))->___ObjectPlaced;
 		Action_1_tBB299ABBBB243382829D16231667D20DFB3A9E6E* L_80 = L_79;
 		if (L_80)
@@ -21887,12 +22548,12 @@ IL_0207:
 
 IL_020d:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:751>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:880>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_82 = V_1;
 		return L_82;
 	}
 }
-// Method Definition Index: 104296
+// Method Definition Index: 104300
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool GridPlacer_IsOverTrash_m534BC8F3BD8BCE841263B3F1B83CA648D347D0A2 (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_p, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -21903,8 +22564,8 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool GridPlacer_IsOverTrash_m534BC8F3BD8BCE84
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:756>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:757>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:885>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:886>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_0 = __this->___trashZone;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -21941,7 +22602,7 @@ IL_002e:
 		return (bool)0;
 	}
 }
-// Method Definition Index: 104297
+// Method Definition Index: 104301
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_HandlePress_m6AA71546924AF1F9A875CE369C2CE52CB54AD494 (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -21964,7 +22625,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_HandlePress_m6AA71546924AF1F9
 	Touch_t03E51455ED508492B3F278903A0114FA0E87B417 V_4;
 	memset((&V_4), 0, sizeof(V_4));
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:763>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:892>
 		int32_t L_0;
 		L_0 = Input_get_touchCount_m057388BFC67A0F4CA53764B1022867ED81D01E39(NULL);
 		if ((((int32_t)L_0) <= ((int32_t)0)))
@@ -21973,23 +22634,23 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_HandlePress_m6AA71546924AF1F9
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:765>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:894>
 		il2cpp_codegen_initobj((&V_0), sizeof(Nullable_1_tD25B32AD6E0895D73D450757F64ECE301153195E));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:766>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:895>
 		V_1 = 0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:768>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:897>
 		V_3 = 0;
 		goto IL_0109;
 	}
 
 IL_001c:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:770>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:899>
 		int32_t L_1 = V_3;
 		Touch_t03E51455ED508492B3F278903A0114FA0E87B417 L_2;
 		L_2 = Input_GetTouch_m75D99FE801A94279874FA8DC6B6ADAD35F5123B1(L_1, NULL);
 		V_4 = L_2;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:771>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:900>
 		int32_t L_3;
 		L_3 = Touch_get_phase_mB82409FB2BE1C32ABDBA6A72E52A099D28AB70B0((&V_4), NULL);
 		if (L_3)
@@ -21998,7 +22659,7 @@ IL_001c:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:773>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:902>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_4;
 		L_4 = Touch_get_position_m41B9EB0F3F3E1BE98CEB388253A9E31979CB964A((&V_4), NULL);
 		bool L_5;
@@ -22009,20 +22670,20 @@ IL_001c:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:775>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:904>
 		HashSet_1_t4A2F2B74276D0AD3ED0F873045BD61E9504ECAE2* L_6 = __this->___pressUiFingers;
 		int32_t L_7;
 		L_7 = Touch_get_fingerId_mC1DCE93BFA0574960A3AE5329AE6C5F7E06962BD((&V_4), NULL);
 		NullCheck(L_6);
 		bool L_8;
 		L_8 = HashSet_1_Add_m9B0DD9902395EE95D3DC522264BE1EBBBD3513EB(L_6, L_7, HashSet_1_Add_m9B0DD9902395EE95D3DC522264BE1EBBBD3513EB_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:776>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:905>
 		goto IL_0105;
 	}
 
 IL_0054:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:778>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:907>
 		HashSet_1_t4A2F2B74276D0AD3ED0F873045BD61E9504ECAE2* L_9 = __this->___pressUiFingers;
 		int32_t L_10;
 		L_10 = Touch_get_fingerId_mC1DCE93BFA0574960A3AE5329AE6C5F7E06962BD((&V_4), NULL);
@@ -22034,7 +22695,7 @@ IL_0054:
 
 IL_0069:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:780>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:909>
 		HashSet_1_t4A2F2B74276D0AD3ED0F873045BD61E9504ECAE2* L_12 = __this->___pressUiFingers;
 		int32_t L_13;
 		L_13 = Touch_get_fingerId_mC1DCE93BFA0574960A3AE5329AE6C5F7E06962BD((&V_4), NULL);
@@ -22047,7 +22708,7 @@ IL_0069:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:782>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:911>
 		int32_t L_15;
 		L_15 = Touch_get_phase_mB82409FB2BE1C32ABDBA6A72E52A099D28AB70B0((&V_4), NULL);
 		if ((((int32_t)L_15) == ((int32_t)3)))
@@ -22066,20 +22727,20 @@ IL_0069:
 
 IL_0091:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:783>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:912>
 		HashSet_1_t4A2F2B74276D0AD3ED0F873045BD61E9504ECAE2* L_17 = __this->___pressUiFingers;
 		int32_t L_18;
 		L_18 = Touch_get_fingerId_mC1DCE93BFA0574960A3AE5329AE6C5F7E06962BD((&V_4), NULL);
 		NullCheck(L_17);
 		bool L_19;
 		L_19 = HashSet_1_Remove_mF4C8539185EBCAAE0803DF227E006B701007DD65(L_17, L_18, HashSet_1_Remove_mF4C8539185EBCAAE0803DF227E006B701007DD65_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:784>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:913>
 		goto IL_0105;
 	}
 
 IL_00a6:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:787>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:916>
 		int32_t L_20;
 		L_20 = Touch_get_phase_mB82409FB2BE1C32ABDBA6A72E52A099D28AB70B0((&V_4), NULL);
 		if ((((int32_t)L_20) == ((int32_t)3)))
@@ -22098,7 +22759,7 @@ IL_00a6:
 
 IL_00ba:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:788>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:917>
 		HashSet_1_t4A2F2B74276D0AD3ED0F873045BD61E9504ECAE2* L_22 = __this->___pressUiFingers;
 		int32_t L_23;
 		L_23 = Touch_get_fingerId_mC1DCE93BFA0574960A3AE5329AE6C5F7E06962BD((&V_4), NULL);
@@ -22109,10 +22770,10 @@ IL_00ba:
 
 IL_00cd:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:790>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:919>
 		int32_t L_25 = V_1;
 		V_1 = ((int32_t)il2cpp_codegen_add(L_25, 1));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:791>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:920>
 		bool L_26 = __this->___pressActive;
 		if (!L_26)
 		{
@@ -22129,7 +22790,7 @@ IL_00cd:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:792>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:921>
 		Touch_t03E51455ED508492B3F278903A0114FA0E87B417 L_29 = V_4;
 		Nullable_1__ctor_mEFB621F25B0BEB6B5822C818BD8ABB758DE65458((&V_0), L_29, Nullable_1__ctor_mEFB621F25B0BEB6B5822C818BD8ABB758DE65458_RuntimeMethod_var);
 		goto IL_0105;
@@ -22137,7 +22798,7 @@ IL_00cd:
 
 IL_00f3:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:793>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:922>
 		bool L_30;
 		L_30 = Nullable_1_get_HasValue_m0CC9A04BB0A57F9BA1C03668C8E72B8AFA904F43_inline((&V_0), Nullable_1_get_HasValue_m0CC9A04BB0A57F9BA1C03668C8E72B8AFA904F43_RuntimeMethod_var);
 		if (L_30)
@@ -22146,21 +22807,21 @@ IL_00f3:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:794>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:923>
 		Touch_t03E51455ED508492B3F278903A0114FA0E87B417 L_31 = V_4;
 		Nullable_1__ctor_mEFB621F25B0BEB6B5822C818BD8ABB758DE65458((&V_0), L_31, Nullable_1__ctor_mEFB621F25B0BEB6B5822C818BD8ABB758DE65458_RuntimeMethod_var);
 	}
 
 IL_0105:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:768>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:897>
 		int32_t L_32 = V_3;
 		V_3 = ((int32_t)il2cpp_codegen_add(L_32, 1));
 	}
 
 IL_0109:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:768>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:897>
 		int32_t L_33 = V_3;
 		int32_t L_34;
 		L_34 = Input_get_touchCount_m057388BFC67A0F4CA53764B1022867ED81D01E39(NULL);
@@ -22170,7 +22831,7 @@ IL_0109:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:797>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:926>
 		int32_t L_35 = V_1;
 		if ((((int32_t)L_35) <= ((int32_t)1)))
 		{
@@ -22178,15 +22839,15 @@ IL_0109:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:797>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:926>
 		__this->___pressActive = (bool)0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:797>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:926>
 		return;
 	}
 
 IL_0120:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:798>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:927>
 		bool L_36;
 		L_36 = Nullable_1_get_HasValue_m0CC9A04BB0A57F9BA1C03668C8E72B8AFA904F43_inline((&V_0), Nullable_1_get_HasValue_m0CC9A04BB0A57F9BA1C03668C8E72B8AFA904F43_RuntimeMethod_var);
 		if (L_36)
@@ -22195,17 +22856,17 @@ IL_0120:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:798>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:927>
 		return;
 	}
 
 IL_012a:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:800>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:929>
 		Touch_t03E51455ED508492B3F278903A0114FA0E87B417 L_37;
 		L_37 = Nullable_1_get_Value_mEC59C217E430607BCE120F4668F7A27C8C93B370((&V_0), Nullable_1_get_Value_mEC59C217E430607BCE120F4668F7A27C8C93B370_RuntimeMethod_var);
 		V_2 = L_37;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:801>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:930>
 		int32_t L_38;
 		L_38 = Touch_get_phase_mB82409FB2BE1C32ABDBA6A72E52A099D28AB70B0((&V_2), NULL);
 		if (L_38)
@@ -22214,7 +22875,7 @@ IL_012a:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:803>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:932>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_39;
 		L_39 = Touch_get_position_m41B9EB0F3F3E1BE98CEB388253A9E31979CB964A((&V_2), NULL);
 		int32_t L_40;
@@ -22226,7 +22887,7 @@ IL_012a:
 
 IL_0157:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:805>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:934>
 		bool L_42 = __this->___pressActive;
 		if (!L_42)
 		{
@@ -22243,7 +22904,7 @@ IL_0157:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:807>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:936>
 		int32_t L_45;
 		L_45 = Touch_get_phase_mB82409FB2BE1C32ABDBA6A72E52A099D28AB70B0((&V_2), NULL);
 		if ((((int32_t)L_45) == ((int32_t)1)))
@@ -22262,7 +22923,7 @@ IL_0157:
 
 IL_0188:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:807>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:936>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_47;
 		L_47 = Touch_get_position_m41B9EB0F3F3E1BE98CEB388253A9E31979CB964A((&V_2), NULL);
 		GridPlacer_PressMoved_m827EF42A5C1AAA9ED646EC99C884E68A6F325A03(__this, L_47, NULL);
@@ -22271,7 +22932,7 @@ IL_0188:
 
 IL_0196:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:808>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:937>
 		int32_t L_48;
 		L_48 = Touch_get_phase_mB82409FB2BE1C32ABDBA6A72E52A099D28AB70B0((&V_2), NULL);
 		if ((!(((uint32_t)L_48) == ((uint32_t)3))))
@@ -22280,7 +22941,7 @@ IL_0196:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:808>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:937>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_49;
 		L_49 = Touch_get_position_m41B9EB0F3F3E1BE98CEB388253A9E31979CB964A((&V_2), NULL);
 		GridPlacer_EndPress_m2212CAF061681F276E2F37B25A0C0A6BD5CEB264(__this, L_49, NULL);
@@ -22289,7 +22950,7 @@ IL_0196:
 
 IL_01ae:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:809>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:938>
 		int32_t L_50;
 		L_50 = Touch_get_phase_mB82409FB2BE1C32ABDBA6A72E52A099D28AB70B0((&V_2), NULL);
 		if ((!(((uint32_t)L_50) == ((uint32_t)4))))
@@ -22298,14 +22959,14 @@ IL_01ae:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:809>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:938>
 		__this->___pressActive = (bool)0;
 		return;
 	}
 
 IL_01c0:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:814>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:943>
 		bool L_51;
 		L_51 = Input_GetMouseButtonDown_m8DFC792D15FFF15D311614D5CC6C5D055E5A1DE3(0, NULL);
 		if (!L_51)
@@ -22314,7 +22975,7 @@ IL_01c0:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:814>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:943>
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_52;
 		L_52 = Input_get_mousePosition_mFF21FBD2647DAE2A23BD4C45571CA95D05A0A42C(NULL);
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_53;
@@ -22332,7 +22993,7 @@ IL_01c0:
 
 IL_01f0:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:815>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:944>
 		bool L_58 = __this->___pressActive;
 		if (!L_58)
 		{
@@ -22348,7 +23009,7 @@ IL_01f0:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:815>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:944>
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_60;
 		L_60 = Input_get_mousePosition_mFF21FBD2647DAE2A23BD4C45571CA95D05A0A42C(NULL);
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_61;
@@ -22359,7 +23020,7 @@ IL_01f0:
 
 IL_0211:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:816>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:945>
 		bool L_62 = __this->___pressActive;
 		if (!L_62)
 		{
@@ -22375,7 +23036,7 @@ IL_0211:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:816>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:945>
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_64;
 		L_64 = Input_get_mousePosition_mFF21FBD2647DAE2A23BD4C45571CA95D05A0A42C(NULL);
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_65;
@@ -22385,11 +23046,11 @@ IL_0211:
 
 IL_0231:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:818>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:947>
 		return;
 	}
 }
-// Method Definition Index: 104298
+// Method Definition Index: 104302
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_BeginPress_mD1664A6B7FA98AECF744B1AC22D8C476E837D17E (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_pos, int32_t ___1_finger, bool ___2_overUI, float ___3_limit, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -22433,19 +23094,19 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_BeginPress_mD1664A6B7FA98AECF
 	String_t* G_B12_0 = NULL;
 	String_t* G_B12_1 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:822>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:951>
 		bool L_0 = ___2_overUI;
 		__this->___pressActive = (bool)((((int32_t)L_0) == ((int32_t)0))? 1 : 0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:823>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:952>
 		int32_t L_1 = ___1_finger;
 		__this->___pressFinger = L_1;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:824>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:953>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_2 = ___0_pos;
 		__this->___pressStart = L_2;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:825>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:954>
 		float L_3 = ___3_limit;
 		__this->___pressLimit = L_3;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:826>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:955>
 		bool L_4 = __this->___pressActive;
 		if (L_4)
 		{
@@ -22474,7 +23135,7 @@ IL_0033:
 		NullCheck(G_B3_1);
 		G_B3_1->___pressObject = G_B3_0;
 		Il2CppCodeGenWriteBarrier((void**)(&G_B3_1->___pressObject), (void*)G_B3_0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:828>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:957>
 		bool L_7 = __this->___debugLog;
 		if (!L_7)
 		{
@@ -22482,7 +23143,7 @@ IL_0033:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:830>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:959>
 		il2cpp_codegen_runtime_class_init_inline(il2cpp_defaults.boolean_class);
 		String_t* L_8;
 		L_8 = Boolean_ToString_m6646C8026B1DF381A1EE8CD13549175E9703CC63((&___2_overUI), NULL);
@@ -22527,7 +23188,7 @@ IL_0074:
 		L_13 = String_Concat_m093934F71A9B351911EE46311674ED463B180006(G_B7_3, G_B7_2, G_B7_1, G_B7_0, NULL);
 		il2cpp_codegen_runtime_class_init_inline(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var);
 		Debug_Log_m87A9A3C761FF5C43ED8A53B16190A53D08F818BB(L_13, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:831>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:960>
 		bool L_14 = ___2_overUI;
 		if (!L_14)
 		{
@@ -22547,7 +23208,7 @@ IL_0074:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:833>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:962>
 		il2cpp_codegen_runtime_class_init_inline(EventSystem_t61C51380B105BE9D2C39C4F15B7E655659957707_il2cpp_TypeInfo_var);
 		EventSystem_t61C51380B105BE9D2C39C4F15B7E655659957707* L_17;
 		L_17 = EventSystem_get_current_mC87C69FB418563DC2A571A10E2F9DB59A6785016(NULL);
@@ -22558,18 +23219,18 @@ IL_0074:
 		NullCheck(L_19);
 		PointerEventData_set_position_m66E8DFE693F550372E6B085C6E2F887FDB092FAA_inline(L_19, L_20, NULL);
 		V_0 = L_19;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:834>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:963>
 		List_1_t8292C421BBB00D7661DC07462822936152BAB446* L_21 = (List_1_t8292C421BBB00D7661DC07462822936152BAB446*)il2cpp_codegen_object_new(List_1_t8292C421BBB00D7661DC07462822936152BAB446_il2cpp_TypeInfo_var);
 		List_1__ctor_m95532062701811F50E0B0270E05E27297B2B3A7B(L_21, List_1__ctor_m95532062701811F50E0B0270E05E27297B2B3A7B_RuntimeMethod_var);
 		V_1 = L_21;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:835>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:964>
 		EventSystem_t61C51380B105BE9D2C39C4F15B7E655659957707* L_22;
 		L_22 = EventSystem_get_current_mC87C69FB418563DC2A571A10E2F9DB59A6785016(NULL);
 		PointerEventData_t9670F3C7D823CCB738A1604C72A1EB90292396FB* L_23 = V_0;
 		List_1_t8292C421BBB00D7661DC07462822936152BAB446* L_24 = V_1;
 		NullCheck(L_22);
 		EventSystem_RaycastAll_mE93CC75909438D20D17A0EF98348A064FBFEA528(L_22, L_23, L_24, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:836>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:965>
 		List_1_t8292C421BBB00D7661DC07462822936152BAB446* L_25 = V_1;
 		NullCheck(L_25);
 		int32_t L_26;
@@ -22613,11 +23274,11 @@ IL_00db:
 
 IL_00e5:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:839>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:968>
 		return;
 	}
 }
-// Method Definition Index: 104299
+// Method Definition Index: 104303
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_PressMoved_m827EF42A5C1AAA9ED646EC99C884E68A6F325A03 (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_pos, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -22630,7 +23291,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_PressMoved_m827EF42A5C1AAA9ED
 	memset((&V_0), 0, sizeof(V_0));
 	PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* V_1 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:843>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:972>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_0 = __this->___pressObject;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -22641,13 +23302,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_PressMoved_m827EF42A5C1AAA9ED
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:843>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:972>
 		return;
 	}
 
 IL_000f:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:844>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:973>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_2 = ___0_pos;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_3 = __this->___pressStart;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_4;
@@ -22662,26 +23323,26 @@ IL_000f:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:846>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:975>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_7 = __this->___pressObject;
 		V_1 = L_7;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:847>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:976>
 		__this->___pressActive = (bool)0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:848>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:977>
 		__this->___pressObject = (PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035*)NULL;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___pressObject), (void*)(PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035*)NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:849>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:978>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_8 = V_1;
 		GridPlacer_BeginEdit_mD80357CB95E8CDEB08DFEBEDCE4B4FE67B7552F5(__this, L_8, (bool)1, NULL);
 	}
 
 IL_0048:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:851>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:980>
 		return;
 	}
 }
-// Method Definition Index: 104300
+// Method Definition Index: 104304
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_EndPress_m2212CAF061681F276E2F37B25A0C0A6BD5CEB264 (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_pos, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -22693,7 +23354,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_EndPress_m2212CAF061681F276E2
 	Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 V_0;
 	memset((&V_0), 0, sizeof(V_0));
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:855>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:984>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_0 = ___0_pos;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_1 = __this->___pressStart;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_2;
@@ -22702,16 +23363,16 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_EndPress_m2212CAF061681F276E2
 		float L_3;
 		L_3 = Vector2_get_magnitude_m5C59B4056420AEFDB291AD0914A3F675330A75CE_inline((&V_0), NULL);
 		float L_4 = __this->___pressLimit;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:856>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:985>
 		__this->___pressActive = (bool)0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:857>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:986>
 		if (!((((int32_t)((!(((float)L_3) <= ((float)L_4)))? 1 : 0)) == ((int32_t)0))? 1 : 0))
 		{
 			goto IL_004a;
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:859>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:988>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_5 = __this->___pressObject;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_6;
@@ -22722,7 +23383,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_EndPress_m2212CAF061681F276E2
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:859>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:988>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_7 = __this->___pressObject;
 		GridPlacer_Select_m35522863D45223C87F8C673CB49E3F65F2E3EFDA(__this, L_7, NULL);
 		goto IL_004a;
@@ -22730,20 +23391,20 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_EndPress_m2212CAF061681F276E2
 
 IL_0044:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:860>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:989>
 		GridPlacer_Deselect_m76AE379B6B1B2B3BF96B08FBE9D158F0D5FD7AE2(__this, NULL);
 	}
 
 IL_004a:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:862>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:991>
 		__this->___pressObject = (PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035*)NULL;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___pressObject), (void*)(PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035*)NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:863>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:992>
 		return;
 	}
 }
-// Method Definition Index: 104301
+// Method Definition Index: 104305
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* GridPlacer_PlacedObjectAt_m8F5484FEE80F74FA9A23CF141E0DC3AC85E91690 (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_screenPos, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -22756,7 +23417,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR PlaceableObject_t2A84406E00F309D8056BF2D19AD9
 	RaycastHit_t6F30BD0B38B56401CA833A1B87BD74F2ACD2F2B5 V_0;
 	memset((&V_0), 0, sizeof(V_0));
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:867>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:996>
 		Camera_tA92CC927D7439999BC82DBEDC0AA45B470F9E184* L_0 = __this->___cam;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_1 = ___0_screenPos;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_2;
@@ -22764,7 +23425,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR PlaceableObject_t2A84406E00F309D8056BF2D19AD9
 		NullCheck(L_0);
 		Ray_t2B1742D7958DC05BDC3EFC7461D3593E1430DC00 L_3;
 		L_3 = Camera_ScreenPointToRay_m2887B9A49880B7AB670C57D66B67D6A6689FE315(L_0, L_2, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:870>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:999>
 		LayerMask_t97CB6BDADEDC3D6423C7BCFEA7F86DA2EC6241DB L_4 = __this->___placedMask;
 		int32_t L_5;
 		L_5 = LayerMask_op_Implicit_m7F5A5B9D079281AC445ED39DEE1FCFA9D795810D(L_4, NULL);
@@ -22777,13 +23438,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR PlaceableObject_t2A84406E00F309D8056BF2D19AD9
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:870>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:999>
 		return (PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035*)NULL;
 	}
 
 IL_002c:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:871>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1000>
 		Collider_t1CC3163924FCD6C4CC2E816373A929C1E3D55E76* L_7;
 		L_7 = RaycastHit_get_collider_m84B160439BBEAB6D9E94B799F720E25C9E2D444D((&V_0), NULL);
 		NullCheck(L_7);
@@ -22792,7 +23453,7 @@ IL_002c:
 		return L_8;
 	}
 }
-// Method Definition Index: 104302
+// Method Definition Index: 104306
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_BeginEdit_mD80357CB95E8CDEB08DFEBEDCE4B4FE67B7552F5 (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* ___0_po, bool ___1_hold, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -22815,26 +23476,26 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_BeginEdit_mD80357CB95E8CDEB08
 	Action_1_tBB299ABBBB243382829D16231667D20DFB3A9E6E* G_B9_0 = NULL;
 	Action_1_tBB299ABBBB243382829D16231667D20DFB3A9E6E* G_B8_0 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:876>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1005>
 		GridPlacer_CancelPlacement_m05B8B5AEF380BB8E8724AAF12E3D0AA55F3A6587(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:877>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1006>
 		GridPlacer_Deselect_m76AE379B6B1B2B3BF96B08FBE9D158F0D5FD7AE2(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:879>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1008>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_0 = ___0_po;
 		__this->___editing = L_0;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___editing), (void*)L_0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:880>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1009>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_1 = ___0_po;
 		__this->___current = L_1;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___current), (void*)L_1);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:883>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1012>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_2 = ___0_po;
 		NullCheck(L_2);
 		RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF* L_3;
 		L_3 = Component_GetComponentInParent_TisRoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF_mA13C22F74BB98D8A6F82141967FA1BC5CF0432C4(L_2, Component_GetComponentInParent_TisRoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF_mA13C22F74BB98D8A6F82141967FA1BC5CF0432C4_RuntimeMethod_var);
 		V_0 = L_3;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:884>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:885>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1013>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1014>
 		RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF* L_4 = V_0;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_5;
@@ -22882,14 +23543,14 @@ IL_0037:
 IL_0057:
 	{
 		V_1 = G_B3_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:886>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1015>
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_17;
 		L_17 = Quaternion_get_eulerAngles_m2DB5158B5C3A71FD60FC8A6EE43D3AAA1CFED122_inline((&V_1), NULL);
 		float L_18 = L_17.___y;
 		float L_19;
 		L_19 = bankers_roundf(((float)(L_18/(90.0f))));
 		__this->___rotY = ((float)il2cpp_codegen_multiply(L_19, (90.0f)));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:888>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1017>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_20 = ___0_po;
 		NullCheck(L_20);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_21;
@@ -22899,7 +23560,7 @@ IL_0057:
 		L_22 = Object_Instantiate_TisGameObject_t76FEDD663AB33C991A9C9A23129337651094216F_m10D87C6E0708CA912BBB02555BF7D0FBC5D7A2B3(L_21, Object_Instantiate_TisGameObject_t76FEDD663AB33C991A9C9A23129337651094216F_m10D87C6E0708CA912BBB02555BF7D0FBC5D7A2B3_RuntimeMethod_var);
 		__this->___ghost = L_22;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___ghost), (void*)L_22);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:889>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1018>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_23 = __this->___ghost;
 		NullCheck(L_23);
 		ColliderU5BU5D_t94A9D70F63D095AFF2A9B4613012A5F7F3141787* L_24;
@@ -22911,13 +23572,13 @@ IL_0057:
 
 IL_009c:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:889>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1018>
 		ColliderU5BU5D_t94A9D70F63D095AFF2A9B4613012A5F7F3141787* L_25 = V_2;
 		int32_t L_26 = V_3;
 		NullCheck(L_25);
 		int32_t L_27 = L_26;
 		Collider_t1CC3163924FCD6C4CC2E816373A929C1E3D55E76* L_28 = (L_25)->GetAt(static_cast<il2cpp_array_size_t>(L_27));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:889>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1018>
 		NullCheck(L_28);
 		Collider_set_enabled_m8D5C3B5047592D227A52560FC9723D176E209F70(L_28, (bool)0, NULL);
 		int32_t L_29 = V_3;
@@ -22926,7 +23587,7 @@ IL_009c:
 
 IL_00a9:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:889>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1018>
 		int32_t L_30 = V_3;
 		ColliderU5BU5D_t94A9D70F63D095AFF2A9B4613012A5F7F3141787* L_31 = V_2;
 		NullCheck(L_31);
@@ -22936,21 +23597,21 @@ IL_00a9:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:890>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1019>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_32 = __this->___ghost;
 		GridPlacer_SetLayerRecursive_m01B2348C1CF2848DDC6E16ED65AC47D17519129C(L_32, 2, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:892>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1021>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_33 = ___0_po;
 		NullCheck(L_33);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_34;
 		L_34 = Component_get_gameObject_m57AEFBB14DB39EC476F740BA000E170355DE691B(L_33, NULL);
 		NullCheck(L_34);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_34, (bool)0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:893>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1022>
 		GridPlacer_set_IsPlacing_mDA54B59E7651393890E2771624EEF2FA9C08F3BC_inline((bool)1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:894>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1023>
 		GridPlacer_RefreshLimit_m28D43524259B5FF61F8CD067C249DEB535F35B89(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:895>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1024>
 		bool L_35 = ___1_hold;
 		if (!L_35)
 		{
@@ -22958,9 +23619,9 @@ IL_00a9:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:897>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1026>
 		GridPlacer_StartHold_mC86DA3AD9FAF7B0CCD9A14136E713F5C18548D32(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:898>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1027>
 		Action_1_tBB299ABBBB243382829D16231667D20DFB3A9E6E* L_36 = ((GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0_StaticFields*)il2cpp_codegen_static_fields_for(GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0_il2cpp_TypeInfo_var))->___ObjectPickedUp;
 		Action_1_tBB299ABBBB243382829D16231667D20DFB3A9E6E* L_37 = L_36;
 		if (L_37)
@@ -22983,11 +23644,11 @@ IL_00e6:
 
 IL_00ec:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:900>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1029>
 		return;
 	}
 }
-// Method Definition Index: 104303
+// Method Definition Index: 104307
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool GridPlacer_HasColor_mEE7EC04AF6D598064EEE636DFC4C89D0A238370B (Material_t18053F08F347D0DCA5E1140EC7EC4533DD8A14E3* ___0_m, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -22998,7 +23659,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool GridPlacer_HasColor_mEE7EC04AF6D598064EE
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:903>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1032>
 		Material_t18053F08F347D0DCA5E1140EC7EC4533DD8A14E3* L_0 = ___0_m;
 		NullCheck(L_0);
 		bool L_1;
@@ -23021,19 +23682,19 @@ IL_0019:
 		return (bool)1;
 	}
 }
-// Method Definition Index: 104304
+// Method Definition Index: 104308
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_ApplyHighlight_m055CC513FCF40A5C2B05CB2604E9782A882CE63E (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* ___0_po, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:905>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1034>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_0 = ___0_po;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_1 = __this->___selectColor;
 		GridPlacer_ApplyHighlight_mE12A09F12018256087DA1201F5C85B7CA9EDC27D(__this, L_0, L_1, (0.449999988f), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:905>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1034>
 		return;
 	}
 }
-// Method Definition Index: 104305
+// Method Definition Index: 104309
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_ApplyHighlight_mE12A09F12018256087DA1201F5C85B7CA9EDC27D (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* ___0_po, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___1_tint, float ___2_amount, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -23053,9 +23714,9 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_ApplyHighlight_mE12A09F120182
 	ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389* V_4 = NULL;
 	int32_t V_5 = 0;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:909>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1038>
 		GridPlacer_ClearHighlight_m7A05820EDE67B3316DE725FAB97C393DD24CD797(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:910>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1039>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_0 = ___0_po;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -23066,13 +23727,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_ApplyHighlight_mE12A09F120182
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:910>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1039>
 		return;
 	}
 
 IL_0010:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:912>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1041>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_2 = ___0_po;
 		NullCheck(L_2);
 		RendererU5BU5D_t32FDD782F67917B2291EA4FF242719877440A02A* L_3;
@@ -23084,32 +23745,32 @@ IL_0010:
 
 IL_001e:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:912>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1041>
 		RendererU5BU5D_t32FDD782F67917B2291EA4FF242719877440A02A* L_4 = V_0;
 		int32_t L_5 = V_1;
 		NullCheck(L_4);
 		int32_t L_6 = L_5;
 		Renderer_t320575F223BCB177A982E5DDB5DB19FAA89E7FBF* L_7 = (L_4)->GetAt(static_cast<il2cpp_array_size_t>(L_6));
 		V_2 = L_7;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:914>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1043>
 		Renderer_t320575F223BCB177A982E5DDB5DB19FAA89E7FBF* L_8 = V_2;
 		NullCheck(L_8);
 		MaterialU5BU5D_t2B1D11C42DB07A4400C0535F92DBB87A2E346D3D* L_9;
 		L_9 = Renderer_get_materials_m43D33328432700524EAEAB093C67AE5689976118(L_8, NULL);
 		V_3 = L_9;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:915>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1044>
 		MaterialU5BU5D_t2B1D11C42DB07A4400C0535F92DBB87A2E346D3D* L_10 = V_3;
 		NullCheck(L_10);
 		ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389* L_11 = (ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389*)(ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389*)SZArrayNew(ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389_il2cpp_TypeInfo_var, (uint32_t)((int32_t)(((RuntimeArray*)L_10)->max_length)));
 		V_4 = L_11;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:916>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1045>
 		V_5 = 0;
 		goto IL_0084;
 	}
 
 IL_0038:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:918>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1047>
 		MaterialU5BU5D_t2B1D11C42DB07A4400C0535F92DBB87A2E346D3D* L_12 = V_3;
 		int32_t L_13 = V_5;
 		NullCheck(L_12);
@@ -23123,20 +23784,20 @@ IL_0038:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:918>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1047>
 		ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389* L_17 = V_4;
 		int32_t L_18 = V_5;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_19;
 		L_19 = Color_get_white_m068F5AF879B0FCA584E3693F762EA41BB65532C6_inline(NULL);
 		NullCheck(L_17);
 		(L_17)->SetAt(static_cast<il2cpp_array_size_t>(L_18), (Color_tD001788D726C3A7F1379BEED0260B9591F440C1F)L_19);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:918>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1047>
 		goto IL_007e;
 	}
 
 IL_0053:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:919>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1048>
 		ColorU5BU5D_t612261CF293F6FFC3D80AB52259FF0DC2B2CC389* L_20 = V_4;
 		int32_t L_21 = V_5;
 		MaterialU5BU5D_t2B1D11C42DB07A4400C0535F92DBB87A2E346D3D* L_22 = V_3;
@@ -23149,7 +23810,7 @@ IL_0053:
 		L_26 = Material_get_color_mA4B7D4B96200D9D8B4F36BF19957E9DA81071DBB(L_25, NULL);
 		NullCheck(L_20);
 		(L_20)->SetAt(static_cast<il2cpp_array_size_t>(L_21), (Color_tD001788D726C3A7F1379BEED0260B9591F440C1F)L_26);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:920>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1049>
 		MaterialU5BU5D_t2B1D11C42DB07A4400C0535F92DBB87A2E346D3D* L_27 = V_3;
 		int32_t L_28 = V_5;
 		NullCheck(L_27);
@@ -23170,14 +23831,14 @@ IL_0053:
 
 IL_007e:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:916>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1045>
 		int32_t L_38 = V_5;
 		V_5 = ((int32_t)il2cpp_codegen_add(L_38, 1));
 	}
 
 IL_0084:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:916>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1045>
 		int32_t L_39 = V_5;
 		MaterialU5BU5D_t2B1D11C42DB07A4400C0535F92DBB87A2E346D3D* L_40 = V_3;
 		NullCheck(L_40);
@@ -23187,7 +23848,7 @@ IL_0084:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:922>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1051>
 		List_1_t0FA2149F2D9DF61AF168303206EFC58E1E866432* L_41 = __this->___highlights;
 		HighlightState_tA7F83FB433D73B917CE005C596C736DF0D7A7787* L_42 = (HighlightState_tA7F83FB433D73B917CE005C596C736DF0D7A7787*)il2cpp_codegen_object_new(HighlightState_tA7F83FB433D73B917CE005C596C736DF0D7A7787_il2cpp_TypeInfo_var);
 		HighlightState__ctor_m141C8EB22C88DEECB8FB3FE782F60F23FC9CBD60(L_42, NULL);
@@ -23209,7 +23870,7 @@ IL_0084:
 
 IL_00ae:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:912>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1041>
 		int32_t L_48 = V_1;
 		RendererU5BU5D_t32FDD782F67917B2291EA4FF242719877440A02A* L_49 = V_0;
 		NullCheck(L_49);
@@ -23219,11 +23880,11 @@ IL_00ae:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:924>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1053>
 		return;
 	}
 }
-// Method Definition Index: 104306
+// Method Definition Index: 104310
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_ClearHighlight_m7A05820EDE67B3316DE725FAB97C393DD24CD797 (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -23243,7 +23904,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_ClearHighlight_m7A05820EDE67B
 	MaterialU5BU5D_t2B1D11C42DB07A4400C0535F92DBB87A2E346D3D* V_2 = NULL;
 	int32_t V_3 = 0;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:928>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1057>
 		List_1_t0FA2149F2D9DF61AF168303206EFC58E1E866432* L_0 = __this->___highlights;
 		NullCheck(L_0);
 		Enumerator_t2941D677901206D3A97913C9E2A0579EE4510309 L_1;
@@ -23268,11 +23929,11 @@ FINALLY_0072:
 
 IL_000e_1:
 			{
-				//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:928>
+				//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1057>
 				HighlightState_tA7F83FB433D73B917CE005C596C736DF0D7A7787* L_2;
 				L_2 = Enumerator_get_Current_m1E5A878E86ADFD96997E768F2CA614E7F2BC71F8_inline((&V_0), Enumerator_get_Current_m1E5A878E86ADFD96997E768F2CA614E7F2BC71F8_RuntimeMethod_var);
 				V_1 = L_2;
-				//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:930>
+				//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1059>
 				HighlightState_tA7F83FB433D73B917CE005C596C736DF0D7A7787* L_3 = V_1;
 				NullCheck(L_3);
 				Renderer_t320575F223BCB177A982E5DDB5DB19FAA89E7FBF* L_4 = L_3->___r;
@@ -23285,7 +23946,7 @@ IL_000e_1:
 				}
 			}
 			{
-				//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:931>
+				//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1060>
 				HighlightState_tA7F83FB433D73B917CE005C596C736DF0D7A7787* L_6 = V_1;
 				NullCheck(L_6);
 				Renderer_t320575F223BCB177A982E5DDB5DB19FAA89E7FBF* L_7 = L_6->___r;
@@ -23293,14 +23954,14 @@ IL_000e_1:
 				MaterialU5BU5D_t2B1D11C42DB07A4400C0535F92DBB87A2E346D3D* L_8;
 				L_8 = Renderer_get_materials_m43D33328432700524EAEAB093C67AE5689976118(L_7, NULL);
 				V_2 = L_8;
-				//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:932>
+				//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1061>
 				V_3 = 0;
 				goto IL_0056_1;
 			}
 
 IL_0034_1:
 			{
-				//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:933>
+				//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1062>
 				MaterialU5BU5D_t2B1D11C42DB07A4400C0535F92DBB87A2E346D3D* L_9 = V_2;
 				int32_t L_10 = V_3;
 				NullCheck(L_9);
@@ -23314,7 +23975,7 @@ IL_0034_1:
 				}
 			}
 			{
-				//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:933>
+				//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1062>
 				MaterialU5BU5D_t2B1D11C42DB07A4400C0535F92DBB87A2E346D3D* L_14 = V_2;
 				int32_t L_15 = V_3;
 				NullCheck(L_14);
@@ -23333,14 +23994,14 @@ IL_0034_1:
 
 IL_0052_1:
 			{
-				//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:932>
+				//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1061>
 				int32_t L_23 = V_3;
 				V_3 = ((int32_t)il2cpp_codegen_add(L_23, 1));
 			}
 
 IL_0056_1:
 			{
-				//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:932>
+				//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1061>
 				int32_t L_24 = V_3;
 				MaterialU5BU5D_t2B1D11C42DB07A4400C0535F92DBB87A2E346D3D* L_25 = V_2;
 				NullCheck(L_25);
@@ -23363,7 +24024,7 @@ IL_0056_1:
 
 IL_0067_1:
 			{
-				//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:928>
+				//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1057>
 				bool L_29;
 				L_29 = Enumerator_MoveNext_m344FDCC0B7136AA319DD85B8DC77B98314DBDAA5((&V_0), Enumerator_MoveNext_m344FDCC0B7136AA319DD85B8DC77B98314DBDAA5_RuntimeMethod_var);
 				if (L_29)
@@ -23383,15 +24044,15 @@ IL_0067_1:
 
 IL_0080:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:935>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1064>
 		List_1_t0FA2149F2D9DF61AF168303206EFC58E1E866432* L_30 = __this->___highlights;
 		NullCheck(L_30);
 		List_1_Clear_mE73DEA535F347E79395485914D9EBEAB9B356E5A_inline(L_30, List_1_Clear_mE73DEA535F347E79395485914D9EBEAB9B356E5A_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:936>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1065>
 		return;
 	}
 }
-// Method Definition Index: 104307
+// Method Definition Index: 104311
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_UpdatePointer_m894E65C9FAB412F7152A2A6A508BD03A8C968059 (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, const RuntimeMethod* method) 
 {
 	Touch_t03E51455ED508492B3F278903A0114FA0E87B417 V_0;
@@ -23399,7 +24060,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_UpdatePointer_m894E65C9FAB412
 	Touch_t03E51455ED508492B3F278903A0114FA0E87B417 V_1;
 	memset((&V_1), 0, sizeof(V_1));
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:941>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1070>
 		bool L_0 = __this->___aimCenterMode;
 		if (!L_0)
 		{
@@ -23414,7 +24075,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_UpdatePointer_m894E65C9FAB412
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:943>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1072>
 		int32_t L_2;
 		L_2 = Screen_get_width_mF608FF3252213E7EFA1F0D2F744C28110E9E5AC9(NULL);
 		int32_t L_3;
@@ -23423,13 +24084,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_UpdatePointer_m894E65C9FAB412
 		memset((&L_4), 0, sizeof(L_4));
 		Vector2__ctor_m9525B79969AFFE3254B303A40997A56DEEB6F548_inline((&L_4), ((float)il2cpp_codegen_multiply(((float)L_2), (0.5f))), ((float)il2cpp_codegen_multiply(((float)L_3), (0.5f))), NULL);
 		__this->___pointer = L_4;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:944>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1073>
 		return;
 	}
 
 IL_0034:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:947>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1076>
 		bool L_5 = __this->___holdingFromUI;
 		if (!L_5)
 		{
@@ -23437,13 +24098,13 @@ IL_0034:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:949>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1078>
 		return;
 	}
 
 IL_003d:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:952>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1081>
 		bool L_6 = __this->___holding;
 		if (!L_6)
 		{
@@ -23451,7 +24112,7 @@ IL_003d:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:954>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1083>
 		int32_t L_7 = __this->___holdFinger;
 		if ((((int32_t)L_7) < ((int32_t)0)))
 		{
@@ -23459,7 +24120,7 @@ IL_003d:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:956>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1085>
 		int32_t L_8 = __this->___holdFinger;
 		bool L_9;
 		L_9 = GridPlacer_TryGetTouch_mCB00332A0062FF00DD437E65287DB0D8ABAB815F(L_8, (&V_0), NULL);
@@ -23469,7 +24130,7 @@ IL_003d:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:956>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1085>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_10;
 		L_10 = Touch_get_position_m41B9EB0F3F3E1BE98CEB388253A9E31979CB964A((&V_0), NULL);
 		__this->___pointer = L_10;
@@ -23478,7 +24139,7 @@ IL_003d:
 
 IL_006b:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:958>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1087>
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_11;
 		L_11 = Input_get_mousePosition_mFF21FBD2647DAE2A23BD4C45571CA95D05A0A42C(NULL);
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_12;
@@ -23488,13 +24149,13 @@ IL_006b:
 
 IL_007b:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:959>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1088>
 		return;
 	}
 
 IL_007c:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:963>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1092>
 		int32_t L_13;
 		L_13 = Input_get_touchCount_m057388BFC67A0F4CA53764B1022867ED81D01E39(NULL);
 		if ((!(((uint32_t)L_13) == ((uint32_t)1))))
@@ -23503,11 +24164,11 @@ IL_007c:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:965>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1094>
 		Touch_t03E51455ED508492B3F278903A0114FA0E87B417 L_14;
 		L_14 = Input_GetTouch_m75D99FE801A94279874FA8DC6B6ADAD35F5123B1(0, NULL);
 		V_1 = L_14;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:966>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1095>
 		int32_t L_15;
 		L_15 = Touch_get_phase_mB82409FB2BE1C32ABDBA6A72E52A099D28AB70B0((&V_1), NULL);
 		if (L_15)
@@ -23516,7 +24177,7 @@ IL_007c:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:967>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1096>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_16;
 		L_16 = Touch_get_position_m41B9EB0F3F3E1BE98CEB388253A9E31979CB964A((&V_1), NULL);
 		bool L_17;
@@ -23526,7 +24187,7 @@ IL_007c:
 
 IL_00a7:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:968>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1097>
 		bool L_18 = __this->___touchStartedOnUI;
 		if (L_18)
 		{
@@ -23534,7 +24195,7 @@ IL_00a7:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:968>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1097>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_19;
 		L_19 = Touch_get_position_m41B9EB0F3F3E1BE98CEB388253A9E31979CB964A((&V_1), NULL);
 		__this->___pointer = L_19;
@@ -23543,7 +24204,7 @@ IL_00a7:
 
 IL_00bd:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:970>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1099>
 		int32_t L_20;
 		L_20 = Input_get_touchCount_m057388BFC67A0F4CA53764B1022867ED81D01E39(NULL);
 		if (L_20)
@@ -23552,7 +24213,7 @@ IL_00bd:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:972>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1101>
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_21;
 		L_21 = Input_get_mousePosition_mFF21FBD2647DAE2A23BD4C45571CA95D05A0A42C(NULL);
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_22;
@@ -23562,11 +24223,11 @@ IL_00bd:
 
 IL_00d4:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:974>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1103>
 		return;
 	}
 }
-// Method Definition Index: 104308
+// Method Definition Index: 104312
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool GridPlacer_OverUI_mB863D301B8287934EF496B77FA71D423E85C8499 (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_screenPos, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -23576,7 +24237,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool GridPlacer_OverUI_mB863D301B8287934EF496
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:981>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1110>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_0 = __this->___trashButton;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_1 = ___0_screenPos;
 		bool L_2;
@@ -23599,13 +24260,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool GridPlacer_OverUI_mB863D301B8287934EF496
 
 IL_001c:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:981>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1110>
 		return (bool)1;
 	}
 
 IL_001e:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:982>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1111>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_6 = ___0_screenPos;
 		Camera_tA92CC927D7439999BC82DBEDC0AA45B470F9E184* L_7 = __this->___cam;
 		il2cpp_codegen_runtime_class_init_inline(UIHit_tAFA34517783CF73C2ED52DC3B3B666198D9C0D4D_il2cpp_TypeInfo_var);
@@ -23614,7 +24275,7 @@ IL_001e:
 		return L_8;
 	}
 }
-// Method Definition Index: 104309
+// Method Definition Index: 104313
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool GridPlacer_OverButton_mFFCC5321D83AD35A2CCA8662178D59936080B3E0 (GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* ___0_go, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___1_screenPos, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -23627,7 +24288,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool GridPlacer_OverButton_mFFCC5321D83AD35A2
 	}
 	RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* V_0 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:987>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1116>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_0 = ___0_go;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -23650,19 +24311,19 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool GridPlacer_OverButton_mFFCC5321D83AD35A2
 
 IL_0011:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:987>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1116>
 		return (bool)0;
 	}
 
 IL_0013:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:988>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1117>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_4 = ___0_go;
 		NullCheck(L_4);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_5;
 		L_5 = GameObject_get_transform_m0BC10ADFA1632166AE5544BDF9038A2650C2AE56(L_4, NULL);
 		V_0 = ((RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5*)IsInstSealed((RuntimeObject*)L_5, RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5_il2cpp_TypeInfo_var));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:989>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1118>
 		RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* L_6 = V_0;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_7;
@@ -23686,7 +24347,7 @@ IL_0031:
 		return (bool)0;
 	}
 }
-// Method Definition Index: 104310
+// Method Definition Index: 104314
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_UpdateGhost_m66436153D67FB3C157B7AE1B4FA8B843E09D4AC2 (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -23815,7 +24476,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_UpdateGhost_m66436153D67FB3C1
 	memset((&G_B46_0), 0, sizeof(G_B46_0));
 	GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* G_B46_1 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:995>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1124>
 		Camera_tA92CC927D7439999BC82DBEDC0AA45B470F9E184* L_0 = __this->___cam;
 		NullCheck(L_0);
 		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_1;
@@ -23831,26 +24492,26 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_UpdateGhost_m66436153D67FB3C1
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:997>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1126>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_4 = __this->___ghost;
 		NullCheck(L_4);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_4, (bool)0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:998>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1127>
 		__this->___canPlace = (bool)0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:999>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1128>
 		GridPlacer_HideGrid_m69CAC46255C7E856BB61424A66920E3FF2B66323(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1000>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1129>
 		return;
 	}
 
 IL_0036:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1003>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1132>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_5 = __this->___current;
 		NullCheck(L_5);
 		int32_t L_6 = L_5->___surfaceType;
 		V_0 = (bool)((((int32_t)L_6) == ((int32_t)0))? 1 : 0);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1004>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1133>
 		bool L_7 = V_0;
 		if (L_7)
 		{
@@ -23872,7 +24533,7 @@ IL_0050:
 IL_0056:
 	{
 		V_1 = G_B5_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1006>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1135>
 		Camera_tA92CC927D7439999BC82DBEDC0AA45B470F9E184* L_10 = __this->___cam;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_11 = __this->___pointer;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_12;
@@ -23880,7 +24541,7 @@ IL_0056:
 		NullCheck(L_10);
 		Ray_t2B1742D7958DC05BDC3EFC7461D3593E1430DC00 L_13;
 		L_13 = Camera_ScreenPointToRay_m2887B9A49880B7AB670C57D66B67D6A6689FE315(L_10, L_12, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1007>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1136>
 		LayerMask_t97CB6BDADEDC3D6423C7BCFEA7F86DA2EC6241DB L_14 = V_1;
 		int32_t L_15;
 		L_15 = LayerMask_op_Implicit_m7F5A5B9D079281AC445ED39DEE1FCFA9D795810D(L_14, NULL);
@@ -23893,25 +24554,25 @@ IL_0056:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1009>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1138>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_17 = __this->___ghost;
 		NullCheck(L_17);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_17, (bool)0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1010>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1139>
 		__this->___canPlace = (bool)0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1011>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1140>
 		GridPlacer_HideGrid_m69CAC46255C7E856BB61424A66920E3FF2B66323(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1012>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1141>
 		return;
 	}
 
 IL_009b:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1014>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1143>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_18 = __this->___ghost;
 		NullCheck(L_18);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_18, (bool)1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1017>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1146>
 		Collider_t1CC3163924FCD6C4CC2E816373A929C1E3D55E76* L_19;
 		L_19 = RaycastHit_get_collider_m84B160439BBEAB6D9E94B799F720E25C9E2D444D((&V_2), NULL);
 		NullCheck(L_19);
@@ -23919,7 +24580,7 @@ IL_009b:
 		L_20 = Component_GetComponentInParent_TisRoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF_mA13C22F74BB98D8A6F82141967FA1BC5CF0432C4(L_19, Component_GetComponentInParent_TisRoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF_mA13C22F74BB98D8A6F82141967FA1BC5CF0432C4_RuntimeMethod_var);
 		__this->___currentRoom = L_20;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___currentRoom), (void*)L_20);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1018>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1147>
 		RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF* L_21 = __this->___currentRoom;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_22;
@@ -23946,7 +24607,7 @@ IL_00ca:
 IL_00d5:
 	{
 		V_3 = G_B10_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1019>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1148>
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_25 = V_3;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_26;
@@ -23975,7 +24636,7 @@ IL_00e6:
 IL_00ec:
 	{
 		V_4 = G_B13_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1021>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1150>
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_30 = V_3;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_31;
@@ -24005,7 +24666,7 @@ IL_0100:
 
 IL_010d:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1022>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1151>
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_36 = V_3;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_37;
@@ -24040,13 +24701,13 @@ IL_011f:
 IL_012c:
 	{
 		V_5 = G_B19_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1024>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1153>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_42 = __this->___current;
 		NullCheck(L_42);
 		BoxCollider_tFA5D239388334D6DE0B8FFDAD6825C5B03786E23* L_43;
 		L_43 = Component_GetComponent_TisBoxCollider_tFA5D239388334D6DE0B8FFDAD6825C5B03786E23_m59698092F1230C6FB7F40D0F58F643A931A732D7(L_42, Component_GetComponent_TisBoxCollider_tFA5D239388334D6DE0B8FFDAD6825C5B03786E23_m59698092F1230C6FB7F40D0F58F643A931A732D7_RuntimeMethod_var);
 		V_6 = L_43;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1025>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1154>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_44 = __this->___current;
 		NullCheck(L_44);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_45;
@@ -24055,7 +24716,7 @@ IL_012c:
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_46;
 		L_46 = Transform_get_localScale_m804A002A53A645CDFCD15BB0F37209162720363F(L_45, NULL);
 		V_7 = L_46;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1026>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1155>
 		BoxCollider_tFA5D239388334D6DE0B8FFDAD6825C5B03786E23* L_47 = V_6;
 		NullCheck(L_47);
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_48;
@@ -24064,7 +24725,7 @@ IL_012c:
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_50;
 		L_50 = Vector3_Scale_m7C3CD199271902D5C00CBF35CD230DEB62B68CAE_inline(L_48, L_49, NULL);
 		V_8 = L_50;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1032>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1161>
 		bool L_51 = V_0;
 		if (!L_51)
 		{
@@ -24074,23 +24735,23 @@ IL_012c:
 		G_B20_0 = G_B19_1;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1034>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1163>
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_52;
 		L_52 = Vector3_get_right_mFF573AFBBB2186E7AFA1BA7CA271A78DF67E4EA0_inline(NULL);
 		V_9 = L_52;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1034>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1163>
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_53;
 		L_53 = Vector3_get_forward_mAA55A7034304DF8B2152EAD49AE779FC4CA2EB4A_inline(NULL);
 		V_10 = L_53;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1034>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1163>
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_54;
 		L_54 = Vector3_get_up_m128AF3FDC820BF59D5DE86D973E7DE3F20C3AEBA_inline(NULL);
 		V_11 = L_54;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1035>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1164>
 		float L_55 = __this->___rotY;
 		int32_t L_56;
 		L_56 = Mathf_RoundToInt_m60F8B66CF27F1FA75AA219342BD184B75771EB4B_inline(((float)(L_55/(90.0f))), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1036>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1165>
 		int32_t L_57 = ((!(((uint32_t)((int32_t)(L_56%2))) <= ((uint32_t)0)))? 1 : 0);
 		if (L_57)
 		{
@@ -24122,7 +24783,7 @@ IL_0197:
 IL_019e:
 	{
 		V_12 = G_B23_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1037>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1166>
 		if (G_B23_1)
 		{
 			G_B25_0 = G_B23_2;
@@ -24155,11 +24816,11 @@ IL_01b2:
 
 IL_01b9:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1041>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1170>
 		(&V_5)->___y = (0.0f);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1041>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1170>
 		Vector3_Normalize_mC749B887A4C74BA0A2E13E6377F17CCAEB0AADA8_inline((&V_5), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1042>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1171>
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_66 = V_5;
 		float L_67 = L_66.___x;
 		float L_68;
@@ -24168,7 +24829,7 @@ IL_01b9:
 		float L_70 = L_69.___z;
 		float L_71;
 		L_71 = fabsf(L_70);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1043>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1172>
 		int32_t L_72 = ((((float)L_68) > ((float)L_71))? 1 : 0);
 		if (L_72)
 		{
@@ -24200,11 +24861,11 @@ IL_01f0:
 IL_01f5:
 	{
 		V_9 = G_B30_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1044>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1173>
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_75;
 		L_75 = Vector3_get_up_m128AF3FDC820BF59D5DE86D973E7DE3F20C3AEBA_inline(NULL);
 		V_10 = L_75;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1045>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1174>
 		if (G_B30_1)
 		{
 			G_B32_0 = G_B30_2;
@@ -24241,11 +24902,11 @@ IL_021d:
 IL_0238:
 	{
 		V_11 = G_B33_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1046>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1175>
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_84 = V_8;
 		float L_85 = L_84.___x;
 		V_12 = L_85;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1047>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1176>
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_86 = V_8;
 		float L_87 = L_86.___y;
 		V_13 = L_87;
@@ -24254,19 +24915,19 @@ IL_0238:
 
 IL_024c:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1051>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1180>
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_88 = G_B34_0;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_89 = V_9;
 		float L_90;
 		L_90 = Vector3_Dot_mBB86BB940AA0A32FA7D3C02AC42E5BC7095A5D52_inline(L_88, L_89, NULL);
 		V_14 = L_90;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1052>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1181>
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_91 = L_88;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_92 = V_10;
 		float L_93;
 		L_93 = Vector3_Dot_mBB86BB940AA0A32FA7D3C02AC42E5BC7095A5D52_inline(L_91, L_92, NULL);
 		V_15 = L_93;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1053>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1182>
 		float L_94 = V_12;
 		float L_95 = __this->___gridSize;
 		int32_t L_96;
@@ -24274,7 +24935,7 @@ IL_024c:
 		int32_t L_97;
 		L_97 = Mathf_Max_m7FA442918DE37E3A00106D1F2E789D65829792B8_inline(1, L_96, NULL);
 		V_16 = L_97;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1054>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1183>
 		float L_98 = V_13;
 		float L_99 = __this->___gridSize;
 		int32_t L_100;
@@ -24282,19 +24943,19 @@ IL_024c:
 		int32_t L_101;
 		L_101 = Mathf_Max_m7FA442918DE37E3A00106D1F2E789D65829792B8_inline(1, L_100, NULL);
 		V_17 = L_101;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1055>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1184>
 		float L_102 = V_14;
 		int32_t L_103 = V_16;
 		float L_104;
 		L_104 = GridPlacer_SnapCells_mC03D6C443B9DE7A674FA91C2EB3DD812EDE5DB59(__this, L_102, L_103, NULL);
 		V_18 = L_104;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1056>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1185>
 		float L_105 = V_15;
 		int32_t L_106 = V_17;
 		float L_107;
 		L_107 = GridPlacer_SnapCells_mC03D6C443B9DE7A674FA91C2EB3DD812EDE5DB59(__this, L_105, L_106, NULL);
 		V_19 = L_107;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1058>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1187>
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_108 = V_9;
 		float L_109 = V_14;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_110;
@@ -24308,7 +24969,7 @@ IL_024c:
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_115;
 		L_115 = Vector3_op_Subtraction_mE42023FF80067CB44A1D4A27EB7CF2B24CABB828_inline(L_111, L_114, NULL);
 		V_20 = L_115;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1059>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1188>
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_116 = V_20;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_117 = V_9;
 		float L_118 = V_18;
@@ -24323,7 +24984,7 @@ IL_024c:
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_124;
 		L_124 = Vector3_op_Addition_m78C0EC70CB66E8DCAC225743D82B268DAEE92067_inline(L_120, L_123, NULL);
 		V_21 = L_124;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1060>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1189>
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_125 = V_3;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_126;
@@ -24352,7 +25013,7 @@ IL_02ef:
 IL_02f7:
 	{
 		V_22 = G_B37_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1065>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1194>
 		bool L_131 = V_0;
 		if (!L_131)
 		{
@@ -24360,7 +25021,7 @@ IL_02f7:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1067>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1196>
 		Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974 L_132 = V_4;
 		float L_133 = __this->___rotY;
 		Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974 L_134;
@@ -24368,7 +25029,7 @@ IL_02f7:
 		Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974 L_135;
 		L_135 = Quaternion_op_Multiply_mCB375FCCC12A2EC8F9EB824A1BFB4453B58C2012_inline(L_132, L_134, NULL);
 		V_24 = L_135;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1068>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1197>
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_136 = V_22;
 		Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974 L_137 = V_4;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_138;
@@ -24397,18 +25058,18 @@ IL_02f7:
 
 IL_035d:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1072>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1201>
 		Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974 L_150 = V_4;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_151 = V_11;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_152;
 		L_152 = Quaternion_op_Multiply_mE1EBA73F9173432B50F8F17CE8190C5A7986FB8C(L_150, L_151, NULL);
 		V_29 = L_152;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1073>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1202>
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_153 = V_29;
 		Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974 L_154;
 		L_154 = Quaternion_LookRotation_mDB2CCA75B8E1AB98104F2A6E1A1EA57D0D1298D7_inline(L_153, NULL);
 		V_24 = L_154;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1074>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1203>
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_155 = V_22;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_156 = V_29;
 		BoxCollider_tFA5D239388334D6DE0B8FFDAD6825C5B03786E23* L_157 = V_6;
@@ -24432,7 +25093,7 @@ IL_035d:
 
 IL_03a8:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1077>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1206>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_167 = __this->___ghost;
 		NullCheck(L_167);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_168;
@@ -24441,7 +25102,7 @@ IL_03a8:
 		Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974 L_170 = V_24;
 		NullCheck(L_168);
 		Transform_SetPositionAndRotation_m418859BF59086EEAA084FFD6F258A43FAB408F5A(L_168, L_169, L_170, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1079>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1208>
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_171 = V_23;
 		Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974 L_172 = V_24;
 		BoxCollider_tFA5D239388334D6DE0B8FFDAD6825C5B03786E23* L_173 = V_6;
@@ -24455,7 +25116,7 @@ IL_03a8:
 		L_177 = Quaternion_op_Multiply_mE1EBA73F9173432B50F8F17CE8190C5A7986FB8C(L_172, L_176, NULL);
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_178;
 		L_178 = Vector3_op_Addition_m78C0EC70CB66E8DCAC225743D82B268DAEE92067_inline(L_171, L_177, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1080>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1209>
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_179 = V_8;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_180;
 		L_180 = Vector3_op_Multiply_m87BA7C578F96C8E49BB07088DAAC4649F83B0353_inline(L_179, (0.5f), NULL);
@@ -24466,7 +25127,7 @@ IL_03a8:
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_183;
 		L_183 = Vector3_op_Subtraction_mE42023FF80067CB44A1D4A27EB7CF2B24CABB828_inline(L_180, L_182, NULL);
 		V_25 = L_183;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1081>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1210>
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_184 = V_25;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_185;
 		L_185 = Vector3_get_one_mC9B289F1E15C42C597180C9FE6FB492495B51D02_inline(NULL);
@@ -24475,7 +25136,7 @@ IL_03a8:
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_187;
 		L_187 = Vector3_Max_m9B6D8FEE7F4CE32C0AAB682606FFBA59E1F37C74_inline(L_184, L_186, NULL);
 		V_25 = L_187;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1082>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1211>
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_188 = V_25;
 		Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974 L_189 = V_24;
 		LayerMask_t97CB6BDADEDC3D6423C7BCFEA7F86DA2EC6241DB L_190 = __this->___placedMask;
@@ -24491,7 +25152,7 @@ IL_03a8:
 		bool L_196;
 		L_196 = Physics_CheckBox_mF035945E1FA93C042EDDDF431246B78C4A686F15(L_178, L_188, L_189, ((int32_t)(((int32_t)(L_191|L_193))|L_195)), NULL);
 		V_26 = L_196;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1084>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1213>
 		BoxCollider_tFA5D239388334D6DE0B8FFDAD6825C5B03786E23* L_197 = V_6;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_198 = V_7;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_199 = V_23;
@@ -24501,7 +25162,7 @@ IL_03a8:
 		bool L_203;
 		L_203 = GridPlacer_FootprintSupported_m88DBA01A89F387477A8334AA5A3F7228F2403656(__this, L_197, L_198, L_199, L_200, L_201, L_202, NULL);
 		V_27 = L_203;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1086>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1215>
 		bool L_204 = V_26;
 		bool L_205 = V_27;
 		if (!((int32_t)(((((int32_t)L_204) == ((int32_t)0))? 1 : 0)&(int32_t)L_205)))
@@ -24528,7 +25189,7 @@ IL_0469:
 	{
 		NullCheck(G_B43_1);
 		G_B43_1->___canPlace = (bool)G_B43_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1087>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1216>
 		bool L_207 = __this->___canPlace;
 		if (L_207)
 		{
@@ -24555,7 +25216,7 @@ IL_0485:
 	{
 		NullCheck(G_B46_1);
 		GridPlacer_SetGhostColor_mA0E0C50C1C9B814C3EC0CD99221D389D6DFBE955(G_B46_1, G_B46_0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1089>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1218>
 		bool L_210 = __this->___showGrid;
 		if (!L_210)
 		{
@@ -24563,7 +25224,7 @@ IL_0485:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1089>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1218>
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_211 = V_3;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_212 = V_20;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_213 = V_9;
@@ -24580,13 +25241,13 @@ IL_0485:
 
 IL_04b0:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1090>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1219>
 		GridPlacer_HideGrid_m69CAC46255C7E856BB61424A66920E3FF2B66323(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1091>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1220>
 		return;
 	}
 }
-// Method Definition Index: 104311
+// Method Definition Index: 104315
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_RefreshLimit_m28D43524259B5FF61F8CD067C249DEB535F35B89 (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -24602,7 +25263,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_RefreshLimit_m28D43524259B5FF
 	int32_t G_B6_0 = 0;
 	GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* G_B6_1 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1096>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1225>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_0 = __this->___current;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -24625,25 +25286,25 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_RefreshLimit_m28D43524259B5FF
 
 IL_001c:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1098>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1227>
 		__this->___limitReached = (bool)0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1099>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1228>
 		return;
 	}
 
 IL_0024:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1101>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1230>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_4 = __this->___current;
 		bool L_5;
 		L_5 = GridPlacer_IsPanelItem_m7F10038E821AA990C0241F966418C9B59DE0705E(L_4, NULL);
 		V_0 = L_5;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1102>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1231>
 		bool L_6 = V_0;
 		int32_t L_7;
 		L_7 = GridPlacer_MaxForKind_mD055F9DD2A7776F5D80E7FFFF9C6DC07C37AF95C(__this, L_6, NULL);
 		V_1 = L_7;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1103>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1232>
 		int32_t L_8 = V_1;
 		if ((((int32_t)L_8) <= ((int32_t)0)))
 		{
@@ -24672,11 +25333,11 @@ IL_004d:
 	{
 		NullCheck(G_B6_1);
 		G_B6_1->___limitReached = (bool)G_B6_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1104>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1233>
 		return;
 	}
 }
-// Method Definition Index: 104312
+// Method Definition Index: 104316
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* GridPlacer_BuildLimitReachedMessage_mF0874C6A2E59AA848DE67A64D3637B08D31BEAF5 (bool ___0_isPanel, int32_t ___1_placed, int32_t ___2_max, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -24691,12 +25352,12 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* GridPlacer_BuildLimitReachedMessage
 	}
 	bool V_0 = false;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1108>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1237>
 		il2cpp_codegen_runtime_class_init_inline(NativeBridge_t136DD5FBDFE3F0B6A2120ACF6A46008BAC1971C2_il2cpp_TypeInfo_var);
 		bool L_0;
 		L_0 = NativeBridge_get_IsIndonesian_m66C8B847419687192826B0CDEAF3579AD4F4A248(NULL);
 		V_0 = L_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1109>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1238>
 		bool L_1 = ___0_isPanel;
 		if (!L_1)
 		{
@@ -24704,9 +25365,9 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* GridPlacer_BuildLimitReachedMessage
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1111>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1112>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1113>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1240>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1241>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1242>
 		bool L_2 = V_0;
 		if (L_2)
 		{
@@ -24740,9 +25401,9 @@ IL_0023:
 
 IL_003a:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1115>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1116>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1117>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1244>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1245>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1246>
 		bool L_17 = V_0;
 		if (L_17)
 		{
@@ -24774,11 +25435,11 @@ IL_0054:
 		return L_31;
 	}
 }
-// Method Definition Index: 104313
+// Method Definition Index: 104317
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float GridPlacer_SnapCells_mC03D6C443B9DE7A674FA91C2EB3DD812EDE5DB59 (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, float ___0_v, int32_t ___1_cells, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1122>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1251>
 		int32_t L_0 = ___1_cells;
 		if ((!(((uint32_t)((int32_t)(L_0%2))) == ((uint32_t)1))))
 		{
@@ -24786,7 +25447,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float GridPlacer_SnapCells_mC03D6C443B9DE7A67
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1122>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1251>
 		float L_1 = ___0_v;
 		float L_2 = __this->___gridSize;
 		float L_3;
@@ -24797,7 +25458,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float GridPlacer_SnapCells_mC03D6C443B9DE7A67
 
 IL_0021:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1123>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1252>
 		float L_5 = ___0_v;
 		float L_6 = __this->___gridSize;
 		float L_7;
@@ -24806,7 +25467,7 @@ IL_0021:
 		return ((float)il2cpp_codegen_multiply(L_7, L_8));
 	}
 }
-// Method Definition Index: 104314
+// Method Definition Index: 104318
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool GridPlacer_FootprintSupported_m88DBA01A89F387477A8334AA5A3F7228F2403656 (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, BoxCollider_tFA5D239388334D6DE0B8FFDAD6825C5B03786E23* ___0_box, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___1_scale, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___2_pos, Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974 ___3_rot, bool ___4_isFloor, LayerMask_t97CB6BDADEDC3D6423C7BCFEA7F86DA2EC6241DB ___5_surface, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -24826,7 +25487,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool GridPlacer_FootprintSupported_m88DBA01A8
 	Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 V_5;
 	memset((&V_5), 0, sizeof(V_5));
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1128>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1257>
 		BoxCollider_tFA5D239388334D6DE0B8FFDAD6825C5B03786E23* L_0 = ___0_box;
 		NullCheck(L_0);
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_1;
@@ -24837,7 +25498,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool GridPlacer_FootprintSupported_m88DBA01A8
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_4;
 		L_4 = Vector3_op_Multiply_m87BA7C578F96C8E49BB07088DAAC4649F83B0353_inline(L_3, (0.5f), NULL);
 		V_0 = L_4;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1129>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1258>
 		BoxCollider_tFA5D239388334D6DE0B8FFDAD6825C5B03786E23* L_5 = ___0_box;
 		NullCheck(L_5);
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_6;
@@ -24846,21 +25507,21 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool GridPlacer_FootprintSupported_m88DBA01A8
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_8;
 		L_8 = Vector3_Scale_m7C3CD199271902D5C00CBF35CD230DEB62B68CAE_inline(L_6, L_7, NULL);
 		V_1 = L_8;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1132>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1261>
 		V_2 = (-1);
 		goto IL_011a;
 	}
 
 IL_002b:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1133>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1262>
 		V_3 = (-1);
 		goto IL_010f;
 	}
 
 IL_0032:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1136>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1265>
 		bool L_9 = ___4_isFloor;
 		if (!L_9)
 		{
@@ -24868,7 +25529,7 @@ IL_0032:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1138>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1267>
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_10 = V_1;
 		float L_11 = L_10.___x;
 		int32_t L_12 = V_2;
@@ -24884,7 +25545,7 @@ IL_0032:
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_22 = V_0;
 		float L_23 = L_22.___z;
 		Vector3__ctor_m376936E6B999EF1ECBE57D990A386303E2283DE0_inline((&V_4), ((float)il2cpp_codegen_add(L_11, ((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_multiply(((float)L_12), L_14)), (0.949999988f))))), ((float)il2cpp_codegen_subtract(L_16, L_18)), ((float)il2cpp_codegen_add(L_20, ((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_multiply(((float)L_21), L_23)), (0.949999988f))))), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1139>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1268>
 		Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974 L_24 = ___3_rot;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_25;
 		L_25 = Vector3_get_down_mF62B2AE7C5AC31EAC9CB62797C7190C90A7A8599_inline(NULL);
@@ -24896,7 +25557,7 @@ IL_0032:
 
 IL_0086:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1143>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1272>
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_27 = V_1;
 		float L_28 = L_27.___x;
 		int32_t L_29 = V_2;
@@ -24912,7 +25573,7 @@ IL_0086:
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_39 = V_0;
 		float L_40 = L_39.___z;
 		Vector3__ctor_m376936E6B999EF1ECBE57D990A386303E2283DE0_inline((&V_4), ((float)il2cpp_codegen_add(L_28, ((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_multiply(((float)L_29), L_31)), (0.949999988f))))), ((float)il2cpp_codegen_add(L_33, ((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_multiply(((float)L_34), L_36)), (0.949999988f))))), ((float)il2cpp_codegen_subtract(L_38, L_40)), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1144>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1273>
 		Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974 L_41 = ___3_rot;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_42;
 		L_42 = Vector3_get_back_mCA5A84170E8DE5CE38C0551B4CCAD647BF215E57_inline(NULL);
@@ -24923,7 +25584,7 @@ IL_0086:
 
 IL_00d4:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1146>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1275>
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_44 = ___2_pos;
 		Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974 L_45 = ___3_rot;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_46 = V_4;
@@ -24936,7 +25597,7 @@ IL_00d4:
 		L_50 = Vector3_op_Multiply_m87BA7C578F96C8E49BB07088DAAC4649F83B0353_inline(L_49, (0.100000001f), NULL);
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_51;
 		L_51 = Vector3_op_Subtraction_mE42023FF80067CB44A1D4A27EB7CF2B24CABB828_inline(L_48, L_50, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1147>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1276>
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_52 = V_5;
 		LayerMask_t97CB6BDADEDC3D6423C7BCFEA7F86DA2EC6241DB L_53 = ___5_surface;
 		int32_t L_54;
@@ -24950,20 +25611,20 @@ IL_00d4:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1147>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1276>
 		return (bool)0;
 	}
 
 IL_010b:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1133>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1262>
 		int32_t L_56 = V_3;
 		V_3 = ((int32_t)il2cpp_codegen_add(L_56, 2));
 	}
 
 IL_010f:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1133>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1262>
 		int32_t L_57 = V_3;
 		if ((((int32_t)L_57) <= ((int32_t)1)))
 		{
@@ -24971,14 +25632,14 @@ IL_010f:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1132>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1261>
 		int32_t L_58 = V_2;
 		V_2 = ((int32_t)il2cpp_codegen_add(L_58, 2));
 	}
 
 IL_011a:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1132>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1261>
 		int32_t L_59 = V_2;
 		if ((((int32_t)L_59) <= ((int32_t)1)))
 		{
@@ -24986,11 +25647,11 @@ IL_011a:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1149>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1278>
 		return (bool)1;
 	}
 }
-// Method Definition Index: 104315
+// Method Definition Index: 104319
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_CreateGridVisuals_m4C673FD6D49E574BDD3C0DA166B6CF18848EEC3B (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -25009,7 +25670,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_CreateGridVisuals_m4C673FD6D4
 	Shader_tADC867D36B7876EE22427FAA2CE485105F4EE692* V_0 = NULL;
 	Shader_tADC867D36B7876EE22427FAA2CE485105F4EE692* G_B3_0 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1155>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1284>
 		Shader_tADC867D36B7876EE22427FAA2CE485105F4EE692* L_0 = __this->___gridShader;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -25035,7 +25696,7 @@ IL_001a:
 IL_0020:
 	{
 		V_0 = G_B3_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1156>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1285>
 		Shader_tADC867D36B7876EE22427FAA2CE485105F4EE692* L_4 = V_0;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_5;
@@ -25046,28 +25707,28 @@ IL_0020:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1156>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1285>
 		il2cpp_codegen_runtime_class_init_inline(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var);
 		Debug_LogWarning_m33EF1B897E0C7C6FF538989610BFAFFEF4628CA9(_stringLiteral3D54EC7F3366FB574D49C63F009C1D5178D313DC, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1156>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1285>
 		return;
 	}
 
 IL_0035:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1158>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1287>
 		Shader_tADC867D36B7876EE22427FAA2CE485105F4EE692* L_6 = V_0;
 		Material_t18053F08F347D0DCA5E1140EC7EC4533DD8A14E3* L_7 = (Material_t18053F08F347D0DCA5E1140EC7EC4533DD8A14E3*)il2cpp_codegen_object_new(Material_t18053F08F347D0DCA5E1140EC7EC4533DD8A14E3_il2cpp_TypeInfo_var);
 		Material__ctor_m7FDF47105D66D19591BE505A0C42B0F90D88C9BF(L_7, L_6, NULL);
 		__this->___lineMat = L_7;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___lineMat), (void*)L_7);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1159>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1288>
 		Shader_tADC867D36B7876EE22427FAA2CE485105F4EE692* L_8 = V_0;
 		Material_t18053F08F347D0DCA5E1140EC7EC4533DD8A14E3* L_9 = (Material_t18053F08F347D0DCA5E1140EC7EC4533DD8A14E3*)il2cpp_codegen_object_new(Material_t18053F08F347D0DCA5E1140EC7EC4533DD8A14E3_il2cpp_TypeInfo_var);
 		Material__ctor_m7FDF47105D66D19591BE505A0C42B0F90D88C9BF(L_9, L_8, NULL);
 		__this->___cellMat = L_9;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___cellMat), (void*)L_9);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1160>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1289>
 		Material_t18053F08F347D0DCA5E1140EC7EC4533DD8A14E3* L_10 = __this->___lineMat;
 		NullCheck(L_10);
 		bool L_11;
@@ -25078,11 +25739,11 @@ IL_0035:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1162>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1291>
 		Material_t18053F08F347D0DCA5E1140EC7EC4533DD8A14E3* L_12 = __this->___lineMat;
 		NullCheck(L_12);
 		Material_SetFloat_m879CF81D740BAE6F23C9822400679F4D16365836(L_12, _stringLiteral3C73394BEFC13A1F539275C77FA59F83301065F5, (4.0f), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1163>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1292>
 		Material_t18053F08F347D0DCA5E1140EC7EC4533DD8A14E3* L_13 = __this->___cellMat;
 		NullCheck(L_13);
 		Material_SetFloat_m879CF81D740BAE6F23C9822400679F4D16365836(L_13, _stringLiteral3C73394BEFC13A1F539275C77FA59F83301065F5, (8.0f), NULL);
@@ -25090,27 +25751,27 @@ IL_0035:
 
 IL_0089:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1166>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1295>
 		Material_t18053F08F347D0DCA5E1140EC7EC4533DD8A14E3* L_14 = __this->___lineMat;
 		Mesh_t6D9C539763A09BC2B12AEAEF36F6DFFC98AE63D4** L_15 = (Mesh_t6D9C539763A09BC2B12AEAEF36F6DFFC98AE63D4**)(&__this->___lineMesh);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_16;
 		L_16 = GridPlacer_MakeMeshObject_m158C408F3106AD1C5A7917058A834B1BA0C1941E(_stringLiteral6DD054C19B9D8D0F7326F5FEA7D28C0FE96283BF, L_14, L_15, NULL);
 		__this->___lineObj = L_16;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___lineObj), (void*)L_16);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1167>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1296>
 		Material_t18053F08F347D0DCA5E1140EC7EC4533DD8A14E3* L_17 = __this->___cellMat;
 		Mesh_t6D9C539763A09BC2B12AEAEF36F6DFFC98AE63D4** L_18 = (Mesh_t6D9C539763A09BC2B12AEAEF36F6DFFC98AE63D4**)(&__this->___cellMesh);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_19;
 		L_19 = GridPlacer_MakeMeshObject_m158C408F3106AD1C5A7917058A834B1BA0C1941E(_stringLiteral8D01B865C2600D2AF13BD007D82B9A5FCF00F68A, L_17, L_18, NULL);
 		__this->___cellObj = L_19;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___cellObj), (void*)L_19);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1168>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1297>
 		GridPlacer_HideGrid_m69CAC46255C7E856BB61424A66920E3FF2B66323(__this, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1169>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1298>
 		return;
 	}
 }
-// Method Definition Index: 104316
+// Method Definition Index: 104320
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* GridPlacer_MakeMeshObject_m158C408F3106AD1C5A7917058A834B1BA0C1941E (String_t* ___0_name, Material_t18053F08F347D0DCA5E1140EC7EC4533DD8A14E3* ___1_mat, Mesh_t6D9C539763A09BC2B12AEAEF36F6DFFC98AE63D4** ___2_mesh, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -25123,15 +25784,15 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR GameObject_t76FEDD663AB33C991A9C9A23129337651
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1173>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1302>
 		String_t* L_0 = ___0_name;
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_1 = (GameObject_t76FEDD663AB33C991A9C9A23129337651094216F*)il2cpp_codegen_object_new(GameObject_t76FEDD663AB33C991A9C9A23129337651094216F_il2cpp_TypeInfo_var);
 		GameObject__ctor_m37D512B05D292F954792225E6C6EEE95293A9B88(L_1, L_0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1174>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1303>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_2 = L_1;
 		NullCheck(L_2);
 		GameObject_set_layer_m6E1AF478A2CC86BD222B96317BEB78B7D89B18D0(L_2, 2, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1175>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1304>
 		Mesh_t6D9C539763A09BC2B12AEAEF36F6DFFC98AE63D4** L_3 = ___2_mesh;
 		Mesh_t6D9C539763A09BC2B12AEAEF36F6DFFC98AE63D4* L_4 = (Mesh_t6D9C539763A09BC2B12AEAEF36F6DFFC98AE63D4*)il2cpp_codegen_object_new(Mesh_t6D9C539763A09BC2B12AEAEF36F6DFFC98AE63D4_il2cpp_TypeInfo_var);
 		Mesh__ctor_m5A9AECEDDAFFD84811ED8928012BDE97A9CEBD00(L_4, NULL);
@@ -25141,12 +25802,12 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR GameObject_t76FEDD663AB33C991A9C9A23129337651
 		Object_set_name_mC79E6DC8FFD72479C90F0C4CC7F42A0FEAF5AE47(L_5, L_6, NULL);
 		*((Mesh_t6D9C539763A09BC2B12AEAEF36F6DFFC98AE63D4**)L_3) = (Mesh_t6D9C539763A09BC2B12AEAEF36F6DFFC98AE63D4*)L_5;
 		Il2CppCodeGenWriteBarrier((void**)(Mesh_t6D9C539763A09BC2B12AEAEF36F6DFFC98AE63D4**)L_3, (void*)(Mesh_t6D9C539763A09BC2B12AEAEF36F6DFFC98AE63D4*)L_5);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1176>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1305>
 		Mesh_t6D9C539763A09BC2B12AEAEF36F6DFFC98AE63D4** L_7 = ___2_mesh;
 		Mesh_t6D9C539763A09BC2B12AEAEF36F6DFFC98AE63D4* L_8 = *((Mesh_t6D9C539763A09BC2B12AEAEF36F6DFFC98AE63D4**)L_7);
 		NullCheck(L_8);
 		Mesh_MarkDynamic_m718089940F240AFE625D6DC9DA4E6F20229CC322(L_8, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1177>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1306>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_9 = L_2;
 		NullCheck(L_9);
 		MeshFilter_t6D1CE2473A1E45AC73013400585A1163BF66B2F5* L_10;
@@ -25155,28 +25816,28 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR GameObject_t76FEDD663AB33C991A9C9A23129337651
 		Mesh_t6D9C539763A09BC2B12AEAEF36F6DFFC98AE63D4* L_12 = *((Mesh_t6D9C539763A09BC2B12AEAEF36F6DFFC98AE63D4**)L_11);
 		NullCheck(L_10);
 		MeshFilter_set_sharedMesh_m946F7E3F583761982642BDA4753784AF1DF6E16F(L_10, L_12, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1178>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1307>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_13 = L_9;
 		NullCheck(L_13);
 		MeshRenderer_t4B7747212F0B88244BB7790C61AE124BFC15BAAE* L_14;
 		L_14 = GameObject_AddComponent_TisMeshRenderer_t4B7747212F0B88244BB7790C61AE124BFC15BAAE_mCDD3E77673305199F52C772AE8C7952F3864740D(L_13, GameObject_AddComponent_TisMeshRenderer_t4B7747212F0B88244BB7790C61AE124BFC15BAAE_mCDD3E77673305199F52C772AE8C7952F3864740D_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1179>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1308>
 		MeshRenderer_t4B7747212F0B88244BB7790C61AE124BFC15BAAE* L_15 = L_14;
 		Material_t18053F08F347D0DCA5E1140EC7EC4533DD8A14E3* L_16 = ___1_mat;
 		NullCheck(L_15);
 		Renderer_set_sharedMaterial_m5E842F9A06CFB7B77656EB319881CB4B3E8E4288(L_15, L_16, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1180>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1309>
 		MeshRenderer_t4B7747212F0B88244BB7790C61AE124BFC15BAAE* L_17 = L_15;
 		NullCheck(L_17);
 		Renderer_set_shadowCastingMode_mB0CD3D153E43044388AEFF7AEFDA93E80EB36D11(L_17, 0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1181>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1310>
 		NullCheck(L_17);
 		Renderer_set_receiveShadows_mABEB4C72E96E65117B7FFFD4180247565D0C1A09(L_17, (bool)0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1182>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1311>
 		return L_13;
 	}
 }
-// Method Definition Index: 104317
+// Method Definition Index: 104321
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_HideGrid_m69CAC46255C7E856BB61424A66920E3FF2B66323 (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -25186,7 +25847,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_HideGrid_m69CAC46255C7E856BB6
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1187>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1316>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_0 = __this->___lineObj;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -25197,7 +25858,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_HideGrid_m69CAC46255C7E856BB6
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1187>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1316>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_2 = __this->___lineObj;
 		NullCheck(L_2);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_2, (bool)0, NULL);
@@ -25205,7 +25866,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_HideGrid_m69CAC46255C7E856BB6
 
 IL_001a:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1188>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1317>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_3 = __this->___cellObj;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_4;
@@ -25216,7 +25877,7 @@ IL_001a:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1188>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1317>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_5 = __this->___cellObj;
 		NullCheck(L_5);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_5, (bool)0, NULL);
@@ -25224,11 +25885,11 @@ IL_001a:
 
 IL_0034:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1189>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1318>
 		return;
 	}
 }
-// Method Definition Index: 104318
+// Method Definition Index: 104322
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_DrawGrid_mD190EA706BCB9FAC61F73AE6E1DF9B72E5C79E91 (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* ___0_space, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___1_surf, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___2_U, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___3_V, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___4_Nout, float ___5_aC, float ___6_bC, int32_t ___7_nu, int32_t ___8_nv, bool ___9_valid, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -25244,7 +25905,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_DrawGrid_mD190EA706BCB9FAC61F
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		s_Il2CppMethodInitialized = true;
 	}
-	U3CU3Ec__DisplayClass164_0_t69951560DD6C65EB912DE765E5663ADC358CD2C2 V_0;
+	U3CU3Ec__DisplayClass171_0_tDCA87F881D66AA59FC34F8AF068D809278E04500 V_0;
 	memset((&V_0), 0, sizeof(V_0));
 	float V_1 = 0.0f;
 	int32_t V_2 = 0;
@@ -25289,7 +25950,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_DrawGrid_mD190EA706BCB9FAC61F
 		(&V_0)->___bC = L_6;
 		(&V_0)->___U3CU3E4__this = __this;
 		Il2CppCodeGenWriteBarrier((void**)(&(&V_0)->___U3CU3E4__this), (void*)__this);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1194>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1323>
 		Mesh_t6D9C539763A09BC2B12AEAEF36F6DFFC98AE63D4* L_7 = __this->___lineMesh;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_8;
@@ -25312,53 +25973,53 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_DrawGrid_mD190EA706BCB9FAC61F
 
 IL_0060:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1194>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1323>
 		return;
 	}
 
 IL_0061:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1202>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1331>
 		float L_11 = __this->___gridSize;
 		V_1 = L_11;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1203>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1332>
 		int32_t L_12 = __this->___gridRadius;
 		int32_t L_13;
 		L_13 = Mathf_Max_m7FA442918DE37E3A00106D1F2E789D65829792B8_inline(1, L_12, NULL);
 		V_2 = L_13;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1204>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1333>
 		int32_t L_14 = V_2;
 		float L_15 = V_1;
 		(&V_0)->___maxDist = ((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_add(((float)L_14), (0.5f))), L_15));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1222>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1351>
 		List_1_t77B94703E05C519A9010DD0614F757F974E1CD8B* L_16 = __this->___lv;
 		NullCheck(L_16);
 		List_1_Clear_m455780C5A45049F9BDC25EAD3BA10A681D16385D_inline(L_16, List_1_Clear_m455780C5A45049F9BDC25EAD3BA10A681D16385D_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1222>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1351>
 		List_1_t242CDEAEC9C92000DA96982CDB9D592DDE2AADAF* L_17 = __this->___lc;
 		NullCheck(L_17);
 		List_1_Clear_mE5CCE3E4C785E8D9A9482D1E9D78F42472075F81_inline(L_17, List_1_Clear_mE5CCE3E4C785E8D9A9482D1E9D78F42472075F81_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1222>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1351>
 		List_1_t05915E9237850A58106982B7FE4BC5DA4E872E73* L_18 = __this->___li;
 		NullCheck(L_18);
 		List_1_Clear_mF6795DE5F49C1D0B91D6A0955F448B22970D67A9_inline(L_18, List_1_Clear_mF6795DE5F49C1D0B91D6A0955F448B22970D67A9_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1223>
-		U3CU3Ec__DisplayClass164_0_t69951560DD6C65EB912DE765E5663ADC358CD2C2 L_19 = V_0;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1352>
+		U3CU3Ec__DisplayClass171_0_tDCA87F881D66AA59FC34F8AF068D809278E04500 L_19 = V_0;
 		float L_20 = L_19.___aC;
 		float L_21 = V_1;
 		float L_22;
 		L_22 = floorf(((float)(L_20/L_21)));
 		float L_23 = V_1;
 		V_3 = ((float)il2cpp_codegen_multiply(L_22, L_23));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1224>
-		U3CU3Ec__DisplayClass164_0_t69951560DD6C65EB912DE765E5663ADC358CD2C2 L_24 = V_0;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1353>
+		U3CU3Ec__DisplayClass171_0_tDCA87F881D66AA59FC34F8AF068D809278E04500 L_24 = V_0;
 		float L_25 = L_24.___bC;
 		float L_26 = V_1;
 		float L_27;
 		L_27 = floorf(((float)(L_25/L_26)));
 		float L_28 = V_1;
 		V_4 = ((float)il2cpp_codegen_multiply(L_27, L_28));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1226>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1355>
 		int32_t L_29 = V_2;
 		V_9 = ((-L_29));
 		goto IL_01a9;
@@ -25366,17 +26027,17 @@ IL_0061:
 
 IL_00d1:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1228>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1357>
 		float L_30 = V_3;
 		int32_t L_31 = V_9;
 		float L_32 = V_1;
 		V_10 = ((float)il2cpp_codegen_add(L_30, ((float)il2cpp_codegen_multiply(((float)L_31), L_32))));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1229>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1358>
 		float L_33 = V_4;
 		int32_t L_34 = V_9;
 		float L_35 = V_1;
 		V_11 = ((float)il2cpp_codegen_add(L_33, ((float)il2cpp_codegen_multiply(((float)L_34), L_35))));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1230>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1359>
 		int32_t L_36 = V_2;
 		V_12 = ((-L_36));
 		goto IL_019b;
@@ -25384,68 +26045,68 @@ IL_00d1:
 
 IL_00ed:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1232>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1361>
 		int32_t L_37 = V_12;
 		float L_38 = V_1;
 		V_13 = ((float)il2cpp_codegen_multiply(((float)L_37), L_38));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1232>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1361>
 		int32_t L_39 = V_12;
 		float L_40 = V_1;
 		V_14 = ((float)il2cpp_codegen_multiply(((float)((int32_t)il2cpp_codegen_add(L_39, 1))), L_40));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1234>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1235>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1363>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1364>
 		float L_41 = V_10;
 		float L_42 = V_4;
 		float L_43 = V_13;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_44;
-		L_44 = GridPlacer_U3CDrawGridU3Eg__PU7C164_0_m514397DCE5C4466AB1B8CDD1AC5A82509BFCB642(__this, L_41, ((float)il2cpp_codegen_add(L_42, L_43)), (0.0199999996f), (&V_0), NULL);
+		L_44 = GridPlacer_U3CDrawGridU3Eg__PU7C171_0_m510C8906483F706756EF97B656243C188287888D(__this, L_41, ((float)il2cpp_codegen_add(L_42, L_43)), (0.0199999996f), (&V_0), NULL);
 		float L_45 = V_10;
 		float L_46 = V_4;
 		float L_47 = V_13;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_48;
-		L_48 = GridPlacer_U3CDrawGridU3Eg__FadeU7C164_1_m66B92CD0A4346B8F29FECE2A9326046EC84A1846(__this, L_45, ((float)il2cpp_codegen_add(L_46, L_47)), (&V_0), NULL);
+		L_48 = GridPlacer_U3CDrawGridU3Eg__FadeU7C171_1_m15EFABB3E9DC543CC93BB285DCE85884DABBACB9(__this, L_45, ((float)il2cpp_codegen_add(L_46, L_47)), (&V_0), NULL);
 		float L_49 = V_10;
 		float L_50 = V_4;
 		float L_51 = V_14;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_52;
-		L_52 = GridPlacer_U3CDrawGridU3Eg__PU7C164_0_m514397DCE5C4466AB1B8CDD1AC5A82509BFCB642(__this, L_49, ((float)il2cpp_codegen_add(L_50, L_51)), (0.0199999996f), (&V_0), NULL);
+		L_52 = GridPlacer_U3CDrawGridU3Eg__PU7C171_0_m510C8906483F706756EF97B656243C188287888D(__this, L_49, ((float)il2cpp_codegen_add(L_50, L_51)), (0.0199999996f), (&V_0), NULL);
 		float L_53 = V_10;
 		float L_54 = V_4;
 		float L_55 = V_14;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_56;
-		L_56 = GridPlacer_U3CDrawGridU3Eg__FadeU7C164_1_m66B92CD0A4346B8F29FECE2A9326046EC84A1846(__this, L_53, ((float)il2cpp_codegen_add(L_54, L_55)), (&V_0), NULL);
-		GridPlacer_U3CDrawGridU3Eg__SegU7C164_2_m919E1BE44B9B44A40A41EF0B0772C4D7F74B6192(__this, L_44, L_48, L_52, L_56, (&V_0), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1236>
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1237>
+		L_56 = GridPlacer_U3CDrawGridU3Eg__FadeU7C171_1_m15EFABB3E9DC543CC93BB285DCE85884DABBACB9(__this, L_53, ((float)il2cpp_codegen_add(L_54, L_55)), (&V_0), NULL);
+		GridPlacer_U3CDrawGridU3Eg__SegU7C171_2_m88C1568499DFF990FC5C36528C42054B58894091(__this, L_44, L_48, L_52, L_56, (&V_0), NULL);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1365>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1366>
 		float L_57 = V_3;
 		float L_58 = V_13;
 		float L_59 = V_11;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_60;
-		L_60 = GridPlacer_U3CDrawGridU3Eg__PU7C164_0_m514397DCE5C4466AB1B8CDD1AC5A82509BFCB642(__this, ((float)il2cpp_codegen_add(L_57, L_58)), L_59, (0.0199999996f), (&V_0), NULL);
+		L_60 = GridPlacer_U3CDrawGridU3Eg__PU7C171_0_m510C8906483F706756EF97B656243C188287888D(__this, ((float)il2cpp_codegen_add(L_57, L_58)), L_59, (0.0199999996f), (&V_0), NULL);
 		float L_61 = V_3;
 		float L_62 = V_13;
 		float L_63 = V_11;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_64;
-		L_64 = GridPlacer_U3CDrawGridU3Eg__FadeU7C164_1_m66B92CD0A4346B8F29FECE2A9326046EC84A1846(__this, ((float)il2cpp_codegen_add(L_61, L_62)), L_63, (&V_0), NULL);
+		L_64 = GridPlacer_U3CDrawGridU3Eg__FadeU7C171_1_m15EFABB3E9DC543CC93BB285DCE85884DABBACB9(__this, ((float)il2cpp_codegen_add(L_61, L_62)), L_63, (&V_0), NULL);
 		float L_65 = V_3;
 		float L_66 = V_14;
 		float L_67 = V_11;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_68;
-		L_68 = GridPlacer_U3CDrawGridU3Eg__PU7C164_0_m514397DCE5C4466AB1B8CDD1AC5A82509BFCB642(__this, ((float)il2cpp_codegen_add(L_65, L_66)), L_67, (0.0199999996f), (&V_0), NULL);
+		L_68 = GridPlacer_U3CDrawGridU3Eg__PU7C171_0_m510C8906483F706756EF97B656243C188287888D(__this, ((float)il2cpp_codegen_add(L_65, L_66)), L_67, (0.0199999996f), (&V_0), NULL);
 		float L_69 = V_3;
 		float L_70 = V_14;
 		float L_71 = V_11;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_72;
-		L_72 = GridPlacer_U3CDrawGridU3Eg__FadeU7C164_1_m66B92CD0A4346B8F29FECE2A9326046EC84A1846(__this, ((float)il2cpp_codegen_add(L_69, L_70)), L_71, (&V_0), NULL);
-		GridPlacer_U3CDrawGridU3Eg__SegU7C164_2_m919E1BE44B9B44A40A41EF0B0772C4D7F74B6192(__this, L_60, L_64, L_68, L_72, (&V_0), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1230>
+		L_72 = GridPlacer_U3CDrawGridU3Eg__FadeU7C171_1_m15EFABB3E9DC543CC93BB285DCE85884DABBACB9(__this, ((float)il2cpp_codegen_add(L_69, L_70)), L_71, (&V_0), NULL);
+		GridPlacer_U3CDrawGridU3Eg__SegU7C171_2_m88C1568499DFF990FC5C36528C42054B58894091(__this, L_60, L_64, L_68, L_72, (&V_0), NULL);
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1359>
 		int32_t L_73 = V_12;
 		V_12 = ((int32_t)il2cpp_codegen_add(L_73, 1));
 	}
 
 IL_019b:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1230>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1359>
 		int32_t L_74 = V_12;
 		int32_t L_75 = V_2;
 		if ((((int32_t)L_74) <= ((int32_t)L_75)))
@@ -25454,14 +26115,14 @@ IL_019b:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1226>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1355>
 		int32_t L_76 = V_9;
 		V_9 = ((int32_t)il2cpp_codegen_add(L_76, 1));
 	}
 
 IL_01a9:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1226>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1355>
 		int32_t L_77 = V_9;
 		int32_t L_78 = V_2;
 		if ((((int32_t)L_77) <= ((int32_t)((int32_t)il2cpp_codegen_add(L_78, 1)))))
@@ -25470,42 +26131,42 @@ IL_01a9:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1241>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1370>
 		Mesh_t6D9C539763A09BC2B12AEAEF36F6DFFC98AE63D4* L_79 = __this->___lineMesh;
 		NullCheck(L_79);
 		Mesh_Clear_m0F95397EA143D31AD0B4D332E8C6FA25A7957BC0(L_79, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1242>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1371>
 		Mesh_t6D9C539763A09BC2B12AEAEF36F6DFFC98AE63D4* L_80 = __this->___lineMesh;
 		List_1_t77B94703E05C519A9010DD0614F757F974E1CD8B* L_81 = __this->___lv;
 		NullCheck(L_80);
 		Mesh_SetVertices_mCE01139EEEC3D10B4A6CEA1749FD84DABC53599E(L_80, L_81, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1243>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1372>
 		Mesh_t6D9C539763A09BC2B12AEAEF36F6DFFC98AE63D4* L_82 = __this->___lineMesh;
 		List_1_t242CDEAEC9C92000DA96982CDB9D592DDE2AADAF* L_83 = __this->___lc;
 		NullCheck(L_82);
 		Mesh_SetColors_mFAEC82E4387D571C7B5D9E46D0D70D35BEFE76C9(L_82, L_83, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1244>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1373>
 		Mesh_t6D9C539763A09BC2B12AEAEF36F6DFFC98AE63D4* L_84 = __this->___lineMesh;
 		List_1_t05915E9237850A58106982B7FE4BC5DA4E872E73* L_85 = __this->___li;
 		NullCheck(L_84);
 		Mesh_SetIndices_m3003467024383DDFAC5E8FE4EC47E78AF1D31A92(L_84, L_85, 3, 0, (bool)1, 0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1245>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1374>
 		Mesh_t6D9C539763A09BC2B12AEAEF36F6DFFC98AE63D4* L_86 = __this->___lineMesh;
 		NullCheck(L_86);
 		Mesh_RecalculateBounds_mA9B293F57C6CD298AE2D2DB19061FC23B05AB90B(L_86, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1247>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1376>
 		List_1_t77B94703E05C519A9010DD0614F757F974E1CD8B* L_87 = __this->___cv;
 		NullCheck(L_87);
 		List_1_Clear_m455780C5A45049F9BDC25EAD3BA10A681D16385D_inline(L_87, List_1_Clear_m455780C5A45049F9BDC25EAD3BA10A681D16385D_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1247>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1376>
 		List_1_t242CDEAEC9C92000DA96982CDB9D592DDE2AADAF* L_88 = __this->___cc;
 		NullCheck(L_88);
 		List_1_Clear_mE5CCE3E4C785E8D9A9482D1E9D78F42472075F81_inline(L_88, List_1_Clear_mE5CCE3E4C785E8D9A9482D1E9D78F42472075F81_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1247>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1376>
 		List_1_t05915E9237850A58106982B7FE4BC5DA4E872E73* L_89 = __this->___ci;
 		NullCheck(L_89);
 		List_1_Clear_mF6795DE5F49C1D0B91D6A0955F448B22970D67A9_inline(L_89, List_1_Clear_mF6795DE5F49C1D0B91D6A0955F448B22970D67A9_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1248>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1377>
 		bool L_90 = ___9_valid;
 		if (L_90)
 		{
@@ -25527,117 +26188,117 @@ IL_022d:
 IL_0233:
 	{
 		V_5 = G_B12_0;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1249>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1378>
 		float L_93 = V_1;
 		V_6 = ((float)il2cpp_codegen_multiply(L_93, (0.0399999991f)));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1250>
-		U3CU3Ec__DisplayClass164_0_t69951560DD6C65EB912DE765E5663ADC358CD2C2 L_94 = V_0;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1379>
+		U3CU3Ec__DisplayClass171_0_tDCA87F881D66AA59FC34F8AF068D809278E04500 L_94 = V_0;
 		float L_95 = L_94.___aC;
 		int32_t L_96 = ___7_nu;
 		float L_97 = V_1;
 		V_7 = ((float)il2cpp_codegen_subtract(L_95, ((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_multiply(((float)L_96), L_97)), (0.5f)))));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1251>
-		U3CU3Ec__DisplayClass164_0_t69951560DD6C65EB912DE765E5663ADC358CD2C2 L_98 = V_0;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1380>
+		U3CU3Ec__DisplayClass171_0_tDCA87F881D66AA59FC34F8AF068D809278E04500 L_98 = V_0;
 		float L_99 = L_98.___bC;
 		int32_t L_100 = ___8_nv;
 		float L_101 = V_1;
 		V_8 = ((float)il2cpp_codegen_subtract(L_99, ((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_multiply(((float)L_100), L_101)), (0.5f)))));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1253>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1382>
 		V_15 = 0;
 		goto IL_03b3;
 	}
 
 IL_026e:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1254>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1383>
 		V_16 = 0;
 		goto IL_03a4;
 	}
 
 IL_0276:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1256>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1385>
 		float L_102 = V_7;
 		int32_t L_103 = V_15;
 		float L_104 = V_1;
 		float L_105 = V_6;
 		V_17 = ((float)il2cpp_codegen_add(((float)il2cpp_codegen_add(L_102, ((float)il2cpp_codegen_multiply(((float)L_103), L_104)))), L_105));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1256>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1385>
 		float L_106 = V_7;
 		int32_t L_107 = V_15;
 		float L_108 = V_1;
 		float L_109 = V_6;
 		V_18 = ((float)il2cpp_codegen_subtract(((float)il2cpp_codegen_add(L_106, ((float)il2cpp_codegen_multiply(((float)((int32_t)il2cpp_codegen_add(L_107, 1))), L_108)))), L_109));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1257>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1386>
 		float L_110 = V_8;
 		int32_t L_111 = V_16;
 		float L_112 = V_1;
 		float L_113 = V_6;
 		V_19 = ((float)il2cpp_codegen_add(((float)il2cpp_codegen_add(L_110, ((float)il2cpp_codegen_multiply(((float)L_111), L_112)))), L_113));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1257>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1386>
 		float L_114 = V_8;
 		int32_t L_115 = V_16;
 		float L_116 = V_1;
 		float L_117 = V_6;
 		V_20 = ((float)il2cpp_codegen_subtract(((float)il2cpp_codegen_add(L_114, ((float)il2cpp_codegen_multiply(((float)((int32_t)il2cpp_codegen_add(L_115, 1))), L_116)))), L_117));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1259>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1388>
 		List_1_t77B94703E05C519A9010DD0614F757F974E1CD8B* L_118 = __this->___cv;
 		NullCheck(L_118);
 		int32_t L_119;
 		L_119 = List_1_get_Count_m46EEFFA770BE665EA0CB3A5332E941DA4B3C1D37_inline(L_118, List_1_get_Count_m46EEFFA770BE665EA0CB3A5332E941DA4B3C1D37_RuntimeMethod_var);
 		V_21 = L_119;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1260>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1389>
 		List_1_t77B94703E05C519A9010DD0614F757F974E1CD8B* L_120 = __this->___cv;
 		float L_121 = V_17;
 		float L_122 = V_19;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_123;
-		L_123 = GridPlacer_U3CDrawGridU3Eg__PU7C164_0_m514397DCE5C4466AB1B8CDD1AC5A82509BFCB642(__this, L_121, L_122, (0.0299999993f), (&V_0), NULL);
+		L_123 = GridPlacer_U3CDrawGridU3Eg__PU7C171_0_m510C8906483F706756EF97B656243C188287888D(__this, L_121, L_122, (0.0299999993f), (&V_0), NULL);
 		NullCheck(L_120);
 		List_1_Add_m79E50C4F592B1703F4B76A8BE7B4855515460CA1_inline(L_120, L_123, List_1_Add_m79E50C4F592B1703F4B76A8BE7B4855515460CA1_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1260>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1389>
 		List_1_t77B94703E05C519A9010DD0614F757F974E1CD8B* L_124 = __this->___cv;
 		float L_125 = V_18;
 		float L_126 = V_19;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_127;
-		L_127 = GridPlacer_U3CDrawGridU3Eg__PU7C164_0_m514397DCE5C4466AB1B8CDD1AC5A82509BFCB642(__this, L_125, L_126, (0.0299999993f), (&V_0), NULL);
+		L_127 = GridPlacer_U3CDrawGridU3Eg__PU7C171_0_m510C8906483F706756EF97B656243C188287888D(__this, L_125, L_126, (0.0299999993f), (&V_0), NULL);
 		NullCheck(L_124);
 		List_1_Add_m79E50C4F592B1703F4B76A8BE7B4855515460CA1_inline(L_124, L_127, List_1_Add_m79E50C4F592B1703F4B76A8BE7B4855515460CA1_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1261>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1390>
 		List_1_t77B94703E05C519A9010DD0614F757F974E1CD8B* L_128 = __this->___cv;
 		float L_129 = V_18;
 		float L_130 = V_20;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_131;
-		L_131 = GridPlacer_U3CDrawGridU3Eg__PU7C164_0_m514397DCE5C4466AB1B8CDD1AC5A82509BFCB642(__this, L_129, L_130, (0.0299999993f), (&V_0), NULL);
+		L_131 = GridPlacer_U3CDrawGridU3Eg__PU7C171_0_m510C8906483F706756EF97B656243C188287888D(__this, L_129, L_130, (0.0299999993f), (&V_0), NULL);
 		NullCheck(L_128);
 		List_1_Add_m79E50C4F592B1703F4B76A8BE7B4855515460CA1_inline(L_128, L_131, List_1_Add_m79E50C4F592B1703F4B76A8BE7B4855515460CA1_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1261>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1390>
 		List_1_t77B94703E05C519A9010DD0614F757F974E1CD8B* L_132 = __this->___cv;
 		float L_133 = V_17;
 		float L_134 = V_20;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_135;
-		L_135 = GridPlacer_U3CDrawGridU3Eg__PU7C164_0_m514397DCE5C4466AB1B8CDD1AC5A82509BFCB642(__this, L_133, L_134, (0.0299999993f), (&V_0), NULL);
+		L_135 = GridPlacer_U3CDrawGridU3Eg__PU7C171_0_m510C8906483F706756EF97B656243C188287888D(__this, L_133, L_134, (0.0299999993f), (&V_0), NULL);
 		NullCheck(L_132);
 		List_1_Add_m79E50C4F592B1703F4B76A8BE7B4855515460CA1_inline(L_132, L_135, List_1_Add_m79E50C4F592B1703F4B76A8BE7B4855515460CA1_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1262>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1391>
 		V_22 = 0;
 		goto IL_0343;
 	}
 
 IL_0330:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1262>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1391>
 		List_1_t242CDEAEC9C92000DA96982CDB9D592DDE2AADAF* L_136 = __this->___cc;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_137 = V_5;
 		NullCheck(L_136);
 		List_1_Add_m4EA3769821DBDED34CA0EBACD784AC6C1A536C1A_inline(L_136, L_137, List_1_Add_m4EA3769821DBDED34CA0EBACD784AC6C1A536C1A_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1262>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1391>
 		int32_t L_138 = V_22;
 		V_22 = ((int32_t)il2cpp_codegen_add(L_138, 1));
 	}
 
 IL_0343:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1262>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1391>
 		int32_t L_139 = V_22;
 		if ((((int32_t)L_139) < ((int32_t)4)))
 		{
@@ -25645,44 +26306,44 @@ IL_0343:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1263>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1392>
 		List_1_t05915E9237850A58106982B7FE4BC5DA4E872E73* L_140 = __this->___ci;
 		int32_t L_141 = V_21;
 		NullCheck(L_140);
 		List_1_Add_m0248A96C5334E9A93E6994B7780478BCD994EA3D_inline(L_140, L_141, List_1_Add_m0248A96C5334E9A93E6994B7780478BCD994EA3D_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1263>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1392>
 		List_1_t05915E9237850A58106982B7FE4BC5DA4E872E73* L_142 = __this->___ci;
 		int32_t L_143 = V_21;
 		NullCheck(L_142);
 		List_1_Add_m0248A96C5334E9A93E6994B7780478BCD994EA3D_inline(L_142, ((int32_t)il2cpp_codegen_add(L_143, 1)), List_1_Add_m0248A96C5334E9A93E6994B7780478BCD994EA3D_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1263>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1392>
 		List_1_t05915E9237850A58106982B7FE4BC5DA4E872E73* L_144 = __this->___ci;
 		int32_t L_145 = V_21;
 		NullCheck(L_144);
 		List_1_Add_m0248A96C5334E9A93E6994B7780478BCD994EA3D_inline(L_144, ((int32_t)il2cpp_codegen_add(L_145, 2)), List_1_Add_m0248A96C5334E9A93E6994B7780478BCD994EA3D_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1264>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1393>
 		List_1_t05915E9237850A58106982B7FE4BC5DA4E872E73* L_146 = __this->___ci;
 		int32_t L_147 = V_21;
 		NullCheck(L_146);
 		List_1_Add_m0248A96C5334E9A93E6994B7780478BCD994EA3D_inline(L_146, L_147, List_1_Add_m0248A96C5334E9A93E6994B7780478BCD994EA3D_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1264>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1393>
 		List_1_t05915E9237850A58106982B7FE4BC5DA4E872E73* L_148 = __this->___ci;
 		int32_t L_149 = V_21;
 		NullCheck(L_148);
 		List_1_Add_m0248A96C5334E9A93E6994B7780478BCD994EA3D_inline(L_148, ((int32_t)il2cpp_codegen_add(L_149, 2)), List_1_Add_m0248A96C5334E9A93E6994B7780478BCD994EA3D_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1264>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1393>
 		List_1_t05915E9237850A58106982B7FE4BC5DA4E872E73* L_150 = __this->___ci;
 		int32_t L_151 = V_21;
 		NullCheck(L_150);
 		List_1_Add_m0248A96C5334E9A93E6994B7780478BCD994EA3D_inline(L_150, ((int32_t)il2cpp_codegen_add(L_151, 3)), List_1_Add_m0248A96C5334E9A93E6994B7780478BCD994EA3D_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1254>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1383>
 		int32_t L_152 = V_16;
 		V_16 = ((int32_t)il2cpp_codegen_add(L_152, 1));
 	}
 
 IL_03a4:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1254>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1383>
 		int32_t L_153 = V_16;
 		int32_t L_154 = ___8_nv;
 		if ((((int32_t)L_153) < ((int32_t)L_154)))
@@ -25691,14 +26352,14 @@ IL_03a4:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1253>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1382>
 		int32_t L_155 = V_15;
 		V_15 = ((int32_t)il2cpp_codegen_add(L_155, 1));
 	}
 
 IL_03b3:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1253>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1382>
 		int32_t L_156 = V_15;
 		int32_t L_157 = ___7_nu;
 		if ((((int32_t)L_156) < ((int32_t)L_157)))
@@ -25707,42 +26368,42 @@ IL_03b3:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1267>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1396>
 		Mesh_t6D9C539763A09BC2B12AEAEF36F6DFFC98AE63D4* L_158 = __this->___cellMesh;
 		NullCheck(L_158);
 		Mesh_Clear_m0F95397EA143D31AD0B4D332E8C6FA25A7957BC0(L_158, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1268>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1397>
 		Mesh_t6D9C539763A09BC2B12AEAEF36F6DFFC98AE63D4* L_159 = __this->___cellMesh;
 		List_1_t77B94703E05C519A9010DD0614F757F974E1CD8B* L_160 = __this->___cv;
 		NullCheck(L_159);
 		Mesh_SetVertices_mCE01139EEEC3D10B4A6CEA1749FD84DABC53599E(L_159, L_160, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1269>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1398>
 		Mesh_t6D9C539763A09BC2B12AEAEF36F6DFFC98AE63D4* L_161 = __this->___cellMesh;
 		List_1_t242CDEAEC9C92000DA96982CDB9D592DDE2AADAF* L_162 = __this->___cc;
 		NullCheck(L_161);
 		Mesh_SetColors_mFAEC82E4387D571C7B5D9E46D0D70D35BEFE76C9(L_161, L_162, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1270>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1399>
 		Mesh_t6D9C539763A09BC2B12AEAEF36F6DFFC98AE63D4* L_163 = __this->___cellMesh;
 		List_1_t05915E9237850A58106982B7FE4BC5DA4E872E73* L_164 = __this->___ci;
 		NullCheck(L_163);
 		Mesh_SetTriangles_mD495DA0B00DB0E60A2B7B500D644F4470C1D61DB(L_163, L_164, 0, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1271>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1400>
 		Mesh_t6D9C539763A09BC2B12AEAEF36F6DFFC98AE63D4* L_165 = __this->___cellMesh;
 		NullCheck(L_165);
 		Mesh_RecalculateBounds_mA9B293F57C6CD298AE2D2DB19061FC23B05AB90B(L_165, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1273>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1402>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_166 = __this->___lineObj;
 		NullCheck(L_166);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_166, (bool)1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1274>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1403>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_167 = __this->___cellObj;
 		NullCheck(L_167);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_167, (bool)1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1275>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1404>
 		return;
 	}
 }
-// Method Definition Index: 104319
+// Method Definition Index: 104323
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_SetGhostColor_mA0E0C50C1C9B814C3EC0CD99221D389D6DFBE955 (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___0_c, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -25756,7 +26417,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_SetGhostColor_mA0E0C50C1C9B81
 	MaterialU5BU5D_t2B1D11C42DB07A4400C0535F92DBB87A2E346D3D* V_2 = NULL;
 	int32_t V_3 = 0;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1279>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1408>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_0 = __this->___ghost;
 		NullCheck(L_0);
 		RendererU5BU5D_t32FDD782F67917B2291EA4FF242719877440A02A* L_1;
@@ -25768,13 +26429,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_SetGhostColor_mA0E0C50C1C9B81
 
 IL_0010:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1279>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1408>
 		RendererU5BU5D_t32FDD782F67917B2291EA4FF242719877440A02A* L_2 = V_0;
 		int32_t L_3 = V_1;
 		NullCheck(L_2);
 		int32_t L_4 = L_3;
 		Renderer_t320575F223BCB177A982E5DDB5DB19FAA89E7FBF* L_5 = (L_2)->GetAt(static_cast<il2cpp_array_size_t>(L_4));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1280>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1409>
 		NullCheck(L_5);
 		MaterialU5BU5D_t2B1D11C42DB07A4400C0535F92DBB87A2E346D3D* L_6;
 		L_6 = Renderer_get_materials_m43D33328432700524EAEAB093C67AE5689976118(L_5, NULL);
@@ -25785,13 +26446,13 @@ IL_0010:
 
 IL_001d:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1280>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1409>
 		MaterialU5BU5D_t2B1D11C42DB07A4400C0535F92DBB87A2E346D3D* L_7 = V_2;
 		int32_t L_8 = V_3;
 		NullCheck(L_7);
 		int32_t L_9 = L_8;
 		Material_t18053F08F347D0DCA5E1140EC7EC4533DD8A14E3* L_10 = (L_7)->GetAt(static_cast<il2cpp_array_size_t>(L_9));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1281>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1410>
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_11 = ___0_c;
 		NullCheck(L_10);
 		Material_set_color_m5C32DEBB215FF9EE35E7B575297D8C2F29CC2A2D(L_10, L_11, NULL);
@@ -25801,7 +26462,7 @@ IL_001d:
 
 IL_002a:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1280>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1409>
 		int32_t L_13 = V_3;
 		MaterialU5BU5D_t2B1D11C42DB07A4400C0535F92DBB87A2E346D3D* L_14 = V_2;
 		NullCheck(L_14);
@@ -25817,7 +26478,7 @@ IL_002a:
 
 IL_0034:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1279>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1408>
 		int32_t L_16 = V_1;
 		RendererU5BU5D_t32FDD782F67917B2291EA4FF242719877440A02A* L_17 = V_0;
 		NullCheck(L_17);
@@ -25827,11 +26488,11 @@ IL_0034:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1282>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1411>
 		return;
 	}
 }
-// Method Definition Index: 104320
+// Method Definition Index: 104324
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_SetLayerRecursive_m01B2348C1CF2848DDC6E16ED65AC47D17519129C (GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* ___0_go, int32_t ___1_layer, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -25845,12 +26506,12 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_SetLayerRecursive_m01B2348C1C
 	RuntimeObject* V_0 = NULL;
 	RuntimeObject* V_1 = NULL;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1286>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1415>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_0 = ___0_go;
 		int32_t L_1 = ___1_layer;
 		NullCheck(L_0);
 		GameObject_set_layer_m6E1AF478A2CC86BD222B96317BEB78B7D89B18D0(L_0, L_1, NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1287>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1416>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_2 = ___0_go;
 		NullCheck(L_2);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_3;
@@ -25895,12 +26556,12 @@ IL_0045:
 
 IL_0015_1:
 			{
-				//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1287>
+				//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1416>
 				RuntimeObject* L_8 = V_0;
 				NullCheck(L_8);
 				RuntimeObject* L_9;
 				L_9 = InterfaceFuncInvoker0< RuntimeObject* >::Invoke(1, IEnumerator_t7B609C2FFA6EB5167D9C62A0C32A21DE2F666DAA_il2cpp_TypeInfo_var, L_8);
-				//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1287>
+				//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1416>
 				NullCheck(((Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1*)CastclassClass((RuntimeObject*)L_9, Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1_il2cpp_TypeInfo_var)));
 				GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_10;
 				L_10 = Component_get_gameObject_m57AEFBB14DB39EC476F740BA000E170355DE691B(((Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1*)CastclassClass((RuntimeObject*)L_9, Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1_il2cpp_TypeInfo_var)), NULL);
@@ -25910,7 +26571,7 @@ IL_0015_1:
 
 IL_002b_1:
 			{
-				//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1287>
+				//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1416>
 				RuntimeObject* L_12 = V_0;
 				NullCheck(L_12);
 				bool L_13;
@@ -25932,15 +26593,15 @@ IL_002b_1:
 
 IL_0046:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1288>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1417>
 		return;
 	}
 }
-// Method Definition Index: 104321
+// Method Definition Index: 104325
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t GridPlacer_LayerFromMask_mA6618F1824DB9716DF4EC3D6438726D6D3A2B625 (LayerMask_t97CB6BDADEDC3D6423C7BCFEA7F86DA2EC6241DB ___0_mask, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1290>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1419>
 		int32_t L_0;
 		L_0 = LayerMask_get_value_m70CBE32210A1F0FD4ECB850285DA90ED57B87974((&___0_mask), NULL);
 		float L_1;
@@ -25950,7 +26611,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t GridPlacer_LayerFromMask_mA6618F1824D
 		return L_2;
 	}
 }
-// Method Definition Index: 104322
+// Method Definition Index: 104326
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer__ctor_m3CC8758B46033E9B967717A0570E039194D9AE1C (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -26036,32 +26697,32 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer__ctor_m3CC8758B46033E9B967717
 		List_1__ctor_mCAC15722815047E0ACE4C1EB9B9C8E2D073A2996(L_5, List_1__ctor_mCAC15722815047E0ACE4C1EB9B9C8E2D073A2996_RuntimeMethod_var);
 		__this->___highlights = L_5;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___highlights), (void*)L_5);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:105>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:119>
 		List_1_t77B94703E05C519A9010DD0614F757F974E1CD8B* L_6 = (List_1_t77B94703E05C519A9010DD0614F757F974E1CD8B*)il2cpp_codegen_object_new(List_1_t77B94703E05C519A9010DD0614F757F974E1CD8B_il2cpp_TypeInfo_var);
 		List_1__ctor_mC54E2BCBE43279A96FC082F5CDE2D76388BD8F9C(L_6, List_1__ctor_mC54E2BCBE43279A96FC082F5CDE2D76388BD8F9C_RuntimeMethod_var);
 		__this->___lv = L_6;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___lv), (void*)L_6);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:106>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:120>
 		List_1_t242CDEAEC9C92000DA96982CDB9D592DDE2AADAF* L_7 = (List_1_t242CDEAEC9C92000DA96982CDB9D592DDE2AADAF*)il2cpp_codegen_object_new(List_1_t242CDEAEC9C92000DA96982CDB9D592DDE2AADAF_il2cpp_TypeInfo_var);
 		List_1__ctor_mE1298EFE02E4CF09A9513D04C6D0FE12C4A5A96D(L_7, List_1__ctor_mE1298EFE02E4CF09A9513D04C6D0FE12C4A5A96D_RuntimeMethod_var);
 		__this->___lc = L_7;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___lc), (void*)L_7);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:107>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:121>
 		List_1_t05915E9237850A58106982B7FE4BC5DA4E872E73* L_8 = (List_1_t05915E9237850A58106982B7FE4BC5DA4E872E73*)il2cpp_codegen_object_new(List_1_t05915E9237850A58106982B7FE4BC5DA4E872E73_il2cpp_TypeInfo_var);
 		List_1__ctor_m17F501B5A5C289ECE1B4F3D6EBF05DFA421433F8(L_8, List_1__ctor_m17F501B5A5C289ECE1B4F3D6EBF05DFA421433F8_RuntimeMethod_var);
 		__this->___li = L_8;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___li), (void*)L_8);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:108>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:122>
 		List_1_t77B94703E05C519A9010DD0614F757F974E1CD8B* L_9 = (List_1_t77B94703E05C519A9010DD0614F757F974E1CD8B*)il2cpp_codegen_object_new(List_1_t77B94703E05C519A9010DD0614F757F974E1CD8B_il2cpp_TypeInfo_var);
 		List_1__ctor_mC54E2BCBE43279A96FC082F5CDE2D76388BD8F9C(L_9, List_1__ctor_mC54E2BCBE43279A96FC082F5CDE2D76388BD8F9C_RuntimeMethod_var);
 		__this->___cv = L_9;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___cv), (void*)L_9);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:109>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:123>
 		List_1_t242CDEAEC9C92000DA96982CDB9D592DDE2AADAF* L_10 = (List_1_t242CDEAEC9C92000DA96982CDB9D592DDE2AADAF*)il2cpp_codegen_object_new(List_1_t242CDEAEC9C92000DA96982CDB9D592DDE2AADAF_il2cpp_TypeInfo_var);
 		List_1__ctor_mE1298EFE02E4CF09A9513D04C6D0FE12C4A5A96D(L_10, List_1__ctor_mE1298EFE02E4CF09A9513D04C6D0FE12C4A5A96D_RuntimeMethod_var);
 		__this->___cc = L_10;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___cc), (void*)L_10);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:110>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:124>
 		List_1_t05915E9237850A58106982B7FE4BC5DA4E872E73* L_11 = (List_1_t05915E9237850A58106982B7FE4BC5DA4E872E73*)il2cpp_codegen_object_new(List_1_t05915E9237850A58106982B7FE4BC5DA4E872E73_il2cpp_TypeInfo_var);
 		List_1__ctor_m17F501B5A5C289ECE1B4F3D6EBF05DFA421433F8(L_11, List_1__ctor_m17F501B5A5C289ECE1B4F3D6EBF05DFA421433F8_RuntimeMethod_var);
 		__this->___ci = L_11;
@@ -26070,8 +26731,8 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer__ctor_m3CC8758B46033E9B967717
 		return;
 	}
 }
-// Method Definition Index: 104323
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 GridPlacer_U3CDrawGridU3Eg__PU7C164_0_m514397DCE5C4466AB1B8CDD1AC5A82509BFCB642 (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, float ___0_pa, float ___1_pb, float ___2_lift, U3CU3Ec__DisplayClass164_0_t69951560DD6C65EB912DE765E5663ADC358CD2C2* ___3_p, const RuntimeMethod* method) 
+// Method Definition Index: 104327
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 GridPlacer_U3CDrawGridU3Eg__PU7C171_0_m510C8906483F706756EF97B656243C188287888D (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, float ___0_pa, float ___1_pb, float ___2_lift, U3CU3Ec__DisplayClass171_0_tDCA87F881D66AA59FC34F8AF068D809278E04500* ___3_p, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
@@ -26082,24 +26743,24 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A
 	Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 V_0;
 	memset((&V_0), 0, sizeof(V_0));
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1198>
-		U3CU3Ec__DisplayClass164_0_t69951560DD6C65EB912DE765E5663ADC358CD2C2* L_0 = ___3_p;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1327>
+		U3CU3Ec__DisplayClass171_0_tDCA87F881D66AA59FC34F8AF068D809278E04500* L_0 = ___3_p;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_1 = L_0->___surf;
-		U3CU3Ec__DisplayClass164_0_t69951560DD6C65EB912DE765E5663ADC358CD2C2* L_2 = ___3_p;
+		U3CU3Ec__DisplayClass171_0_tDCA87F881D66AA59FC34F8AF068D809278E04500* L_2 = ___3_p;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_3 = L_2->___U;
 		float L_4 = ___0_pa;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_5;
 		L_5 = Vector3_op_Multiply_m87BA7C578F96C8E49BB07088DAAC4649F83B0353_inline(L_3, L_4, NULL);
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_6;
 		L_6 = Vector3_op_Addition_m78C0EC70CB66E8DCAC225743D82B268DAEE92067_inline(L_1, L_5, NULL);
-		U3CU3Ec__DisplayClass164_0_t69951560DD6C65EB912DE765E5663ADC358CD2C2* L_7 = ___3_p;
+		U3CU3Ec__DisplayClass171_0_tDCA87F881D66AA59FC34F8AF068D809278E04500* L_7 = ___3_p;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_8 = L_7->___V;
 		float L_9 = ___1_pb;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_10;
 		L_10 = Vector3_op_Multiply_m87BA7C578F96C8E49BB07088DAAC4649F83B0353_inline(L_8, L_9, NULL);
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_11;
 		L_11 = Vector3_op_Addition_m78C0EC70CB66E8DCAC225743D82B268DAEE92067_inline(L_6, L_10, NULL);
-		U3CU3Ec__DisplayClass164_0_t69951560DD6C65EB912DE765E5663ADC358CD2C2* L_12 = ___3_p;
+		U3CU3Ec__DisplayClass171_0_tDCA87F881D66AA59FC34F8AF068D809278E04500* L_12 = ___3_p;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_13 = L_12->___Nout;
 		float L_14 = ___2_lift;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_15;
@@ -26107,8 +26768,8 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_16;
 		L_16 = Vector3_op_Addition_m78C0EC70CB66E8DCAC225743D82B268DAEE92067_inline(L_11, L_15, NULL);
 		V_0 = L_16;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1199>
-		U3CU3Ec__DisplayClass164_0_t69951560DD6C65EB912DE765E5663ADC358CD2C2* L_17 = ___3_p;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1328>
+		U3CU3Ec__DisplayClass171_0_tDCA87F881D66AA59FC34F8AF068D809278E04500* L_17 = ___3_p;
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_18 = L_17->___space;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_19;
@@ -26125,7 +26786,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A
 
 IL_004f:
 	{
-		U3CU3Ec__DisplayClass164_0_t69951560DD6C65EB912DE765E5663ADC358CD2C2* L_21 = ___3_p;
+		U3CU3Ec__DisplayClass171_0_tDCA87F881D66AA59FC34F8AF068D809278E04500* L_21 = ___3_p;
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_22 = L_21->___space;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_23 = V_0;
 		NullCheck(L_22);
@@ -26134,49 +26795,49 @@ IL_004f:
 		return L_24;
 	}
 }
-// Method Definition Index: 104324
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED0260B9591F440C1F GridPlacer_U3CDrawGridU3Eg__FadeU7C164_1_m66B92CD0A4346B8F29FECE2A9326046EC84A1846 (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, float ___0_pa, float ___1_pb, U3CU3Ec__DisplayClass164_0_t69951560DD6C65EB912DE765E5663ADC358CD2C2* ___2_p, const RuntimeMethod* method) 
+// Method Definition Index: 104328
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED0260B9591F440C1F GridPlacer_U3CDrawGridU3Eg__FadeU7C171_1_m15EFABB3E9DC543CC93BB285DCE85884DABBACB9 (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, float ___0_pa, float ___1_pb, U3CU3Ec__DisplayClass171_0_tDCA87F881D66AA59FC34F8AF068D809278E04500* ___2_p, const RuntimeMethod* method) 
 {
 	float V_0 = 0.0f;
 	Color_tD001788D726C3A7F1379BEED0260B9591F440C1F V_1;
 	memset((&V_1), 0, sizeof(V_1));
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1208>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1337>
 		float L_0 = ___0_pa;
-		U3CU3Ec__DisplayClass164_0_t69951560DD6C65EB912DE765E5663ADC358CD2C2* L_1 = ___2_p;
+		U3CU3Ec__DisplayClass171_0_tDCA87F881D66AA59FC34F8AF068D809278E04500* L_1 = ___2_p;
 		float L_2 = L_1->___aC;
 		float L_3 = ___0_pa;
-		U3CU3Ec__DisplayClass164_0_t69951560DD6C65EB912DE765E5663ADC358CD2C2* L_4 = ___2_p;
+		U3CU3Ec__DisplayClass171_0_tDCA87F881D66AA59FC34F8AF068D809278E04500* L_4 = ___2_p;
 		float L_5 = L_4->___aC;
 		float L_6 = ___1_pb;
-		U3CU3Ec__DisplayClass164_0_t69951560DD6C65EB912DE765E5663ADC358CD2C2* L_7 = ___2_p;
+		U3CU3Ec__DisplayClass171_0_tDCA87F881D66AA59FC34F8AF068D809278E04500* L_7 = ___2_p;
 		float L_8 = L_7->___bC;
 		float L_9 = ___1_pb;
-		U3CU3Ec__DisplayClass164_0_t69951560DD6C65EB912DE765E5663ADC358CD2C2* L_10 = ___2_p;
+		U3CU3Ec__DisplayClass171_0_tDCA87F881D66AA59FC34F8AF068D809278E04500* L_10 = ___2_p;
 		float L_11 = L_10->___bC;
 		float L_12;
 		L_12 = sqrtf(((float)il2cpp_codegen_add(((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_subtract(L_0, L_2)), ((float)il2cpp_codegen_subtract(L_3, L_5)))), ((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_subtract(L_6, L_8)), ((float)il2cpp_codegen_subtract(L_9, L_11)))))));
 		V_0 = L_12;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1209>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1338>
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_13 = __this->___gridLineColor;
 		V_1 = L_13;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1210>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1339>
 		float* L_14 = (float*)(&(&V_1)->___a);
 		float* L_15 = L_14;
 		float L_16 = *((float*)L_15);
 		float L_17 = V_0;
-		U3CU3Ec__DisplayClass164_0_t69951560DD6C65EB912DE765E5663ADC358CD2C2* L_18 = ___2_p;
+		U3CU3Ec__DisplayClass171_0_tDCA87F881D66AA59FC34F8AF068D809278E04500* L_18 = ___2_p;
 		float L_19 = L_18->___maxDist;
 		float L_20;
 		L_20 = Mathf_Clamp01_mA7E048DBDA832D399A581BE4D6DED9FA44CE0F14_inline(((float)il2cpp_codegen_subtract((1.0f), ((float)(L_17/L_19)))), NULL);
 		*((float*)L_15) = (float)((float)il2cpp_codegen_multiply(L_16, L_20));
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1211>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1340>
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_21 = V_1;
 		return L_21;
 	}
 }
-// Method Definition Index: 104325
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_U3CDrawGridU3Eg__SegU7C164_2_m919E1BE44B9B44A40A41EF0B0772C4D7F74B6192 (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___0_p0, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___1_c0, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___2_p1, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___3_c1, U3CU3Ec__DisplayClass164_0_t69951560DD6C65EB912DE765E5663ADC358CD2C2* ___4_p, const RuntimeMethod* method) 
+// Method Definition Index: 104329
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_U3CDrawGridU3Eg__SegU7C171_2_m88C1568499DFF990FC5C36528C42054B58894091 (GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* __this, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___0_p0, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___1_c0, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___2_p1, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___3_c1, U3CU3Ec__DisplayClass171_0_tDCA87F881D66AA59FC34F8AF068D809278E04500* ___4_p, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
@@ -26189,43 +26850,43 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_U3CDrawGridU3Eg__SegU7C164_2_
 	}
 	int32_t V_0 = 0;
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1216>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1345>
 		List_1_t77B94703E05C519A9010DD0614F757F974E1CD8B* L_0 = __this->___lv;
 		NullCheck(L_0);
 		int32_t L_1;
 		L_1 = List_1_get_Count_m46EEFFA770BE665EA0CB3A5332E941DA4B3C1D37_inline(L_0, List_1_get_Count_m46EEFFA770BE665EA0CB3A5332E941DA4B3C1D37_RuntimeMethod_var);
 		V_0 = L_1;
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1217>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1346>
 		List_1_t77B94703E05C519A9010DD0614F757F974E1CD8B* L_2 = __this->___lv;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_3 = ___0_p0;
 		NullCheck(L_2);
 		List_1_Add_m79E50C4F592B1703F4B76A8BE7B4855515460CA1_inline(L_2, L_3, List_1_Add_m79E50C4F592B1703F4B76A8BE7B4855515460CA1_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1217>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1346>
 		List_1_t77B94703E05C519A9010DD0614F757F974E1CD8B* L_4 = __this->___lv;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_5 = ___2_p1;
 		NullCheck(L_4);
 		List_1_Add_m79E50C4F592B1703F4B76A8BE7B4855515460CA1_inline(L_4, L_5, List_1_Add_m79E50C4F592B1703F4B76A8BE7B4855515460CA1_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1218>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1347>
 		List_1_t242CDEAEC9C92000DA96982CDB9D592DDE2AADAF* L_6 = __this->___lc;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_7 = ___1_c0;
 		NullCheck(L_6);
 		List_1_Add_m4EA3769821DBDED34CA0EBACD784AC6C1A536C1A_inline(L_6, L_7, List_1_Add_m4EA3769821DBDED34CA0EBACD784AC6C1A536C1A_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1218>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1347>
 		List_1_t242CDEAEC9C92000DA96982CDB9D592DDE2AADAF* L_8 = __this->___lc;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_9 = ___3_c1;
 		NullCheck(L_8);
 		List_1_Add_m4EA3769821DBDED34CA0EBACD784AC6C1A536C1A_inline(L_8, L_9, List_1_Add_m4EA3769821DBDED34CA0EBACD784AC6C1A536C1A_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1219>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1348>
 		List_1_t05915E9237850A58106982B7FE4BC5DA4E872E73* L_10 = __this->___li;
 		int32_t L_11 = V_0;
 		NullCheck(L_10);
 		List_1_Add_m0248A96C5334E9A93E6994B7780478BCD994EA3D_inline(L_10, L_11, List_1_Add_m0248A96C5334E9A93E6994B7780478BCD994EA3D_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1219>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1348>
 		List_1_t05915E9237850A58106982B7FE4BC5DA4E872E73* L_12 = __this->___li;
 		int32_t L_13 = V_0;
 		NullCheck(L_12);
 		List_1_Add_m0248A96C5334E9A93E6994B7780478BCD994EA3D_inline(L_12, ((int32_t)il2cpp_codegen_add(L_13, 1)), List_1_Add_m0248A96C5334E9A93E6994B7780478BCD994EA3D_RuntimeMethod_var);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1220>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:1349>
 		return;
 	}
 }
@@ -26237,7 +26898,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GridPlacer_U3CDrawGridU3Eg__SegU7C164_2_
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 104326
+// Method Definition Index: 104330
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HighlightState__ctor_m141C8EB22C88DEECB8FB3FE782F60F23FC9CBD60 (HighlightState_tA7F83FB433D73B917CE005C596C736DF0D7A7787* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -26254,6 +26915,15 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HighlightState__ctor_m141C8EB22C88DEECB8
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
+// Method Definition Index: 104331
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void DeletePanelConfirmPayload__ctor_m7FD28688682D58286DF71BF59D232E7AD52F73E2 (DeletePanelConfirmPayload_tCB6D312A1A7120AD2011853B480B19EE2D85B7D9* __this, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	{
+		Object__ctor_mE837C6B9FA8C6D5D109F4B2EC885D79919AC0EA2(__this, NULL);
+		return;
+	}
+}
 #ifdef __clang__
 #pragma clang diagnostic pop
 #endif
@@ -26262,8 +26932,16 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void HighlightState__ctor_m141C8EB22C88DEECB8
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 104327
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CFlashInvalidU3Ed__119__ctor_m32B7B6827E70A9D967C906EAF2F8FAA8E006D62A (U3CFlashInvalidU3Ed__119_t2033DDCCECD2EF68E082E22E5C9E489CDE009B67* __this, int32_t ___0_U3CU3E1__state, const RuntimeMethod* method) 
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+// Method Definition Index: 104332
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CFlashInvalidU3Ed__122__ctor_m55ECA3E30B9990B6EBFEB88F787B5EAE86C942FE (U3CFlashInvalidU3Ed__122_t9EB334F966CE52CE59C5D5879937F97526D71C32* __this, int32_t ___0_U3CU3E1__state, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
 	{
@@ -26273,16 +26951,16 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CFlashInvalidU3Ed__119__ctor_m32B7B682
 		return;
 	}
 }
-// Method Definition Index: 104328
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CFlashInvalidU3Ed__119_System_IDisposable_Dispose_mBA06321EEE6D8A3DF774BB9F529EC9A7C3B667FB (U3CFlashInvalidU3Ed__119_t2033DDCCECD2EF68E082E22E5C9E489CDE009B67* __this, const RuntimeMethod* method) 
+// Method Definition Index: 104333
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CFlashInvalidU3Ed__122_System_IDisposable_Dispose_m4F85116C65BC3AC0895340F8C425E342FE518170 (U3CFlashInvalidU3Ed__122_t9EB334F966CE52CE59C5D5879937F97526D71C32* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
 	{
 		return;
 	}
 }
-// Method Definition Index: 104329
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CFlashInvalidU3Ed__119_MoveNext_m2E2AC05C6CA54B8D5989BB7847B318F2D3970E51 (U3CFlashInvalidU3Ed__119_t2033DDCCECD2EF68E082E22E5C9E489CDE009B67* __this, const RuntimeMethod* method) 
+// Method Definition Index: 104334
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CFlashInvalidU3Ed__122_MoveNext_m33E924FB4F545E87B8F54004BCEFE06AF0E39ECB (U3CFlashInvalidU3Ed__122_t9EB334F966CE52CE59C5D5879937F97526D71C32* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
@@ -26318,7 +26996,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CFlashInvalidU3Ed__119_MoveNext_m2E2AC
 IL_0017:
 	{
 		__this->___U3CU3E1__state = (-1);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:398>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:412>
 		GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* L_4 = V_1;
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_5 = __this->___po;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_6;
@@ -26326,7 +27004,7 @@ IL_0017:
 		Color__ctor_mCD6889CDE39F18704CD6EA8E2EFBFA48BA3E13B0_inline((&L_6), (1.0f), (0.200000003f), (0.200000003f), NULL);
 		NullCheck(L_4);
 		GridPlacer_ApplyHighlight_mE12A09F12018256087DA1201F5C85B7CA9EDC27D(L_4, L_5, L_6, (0.699999988f), NULL);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:399>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:413>
 		WaitForSeconds_tF179DF251655B8DF044952E70A60DF4B358A3DD3* L_7 = (WaitForSeconds_tF179DF251655B8DF044952E70A60DF4B358A3DD3*)il2cpp_codegen_object_new(WaitForSeconds_tF179DF251655B8DF044952E70A60DF4B358A3DD3_il2cpp_TypeInfo_var);
 		WaitForSeconds__ctor_m579F95BADEDBAB4B3A7E302C6EE3995926EF2EFC(L_7, (0.300000012f), NULL);
 		__this->___U3CU3E2__current = L_7;
@@ -26338,7 +27016,7 @@ IL_0017:
 IL_005c:
 	{
 		__this->___U3CU3E1__state = (-1);
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:400>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:414>
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_8 = __this->___po;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_9;
@@ -26362,7 +27040,7 @@ IL_005c:
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:400>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:414>
 		GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* L_14 = V_1;
 		PlaceableObject_t2A84406E00F309D8056BF2D19AD9130F282BF035* L_15 = __this->___po;
 		GridPlacer_t253D495092AF5C88A907F41DAC90BDA5FE70A5A0* L_16 = V_1;
@@ -26374,12 +27052,12 @@ IL_005c:
 
 IL_009b:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:401>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/GridPlacer.cs:415>
 		return (bool)0;
 	}
 }
-// Method Definition Index: 104330
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CFlashInvalidU3Ed__119_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_mB78B1F300B4D95ADD29CFDC2439D068DE061C182 (U3CFlashInvalidU3Ed__119_t2033DDCCECD2EF68E082E22E5C9E489CDE009B67* __this, const RuntimeMethod* method) 
+// Method Definition Index: 104335
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CFlashInvalidU3Ed__122_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_mF418C65420DFDEDDB40DC8A0F14CB56AF6A1F384 (U3CFlashInvalidU3Ed__122_t9EB334F966CE52CE59C5D5879937F97526D71C32* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
 	{
@@ -26387,18 +27065,18 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CFlashInvalidU3Ed__119_Syste
 		return L_0;
 	}
 }
-// Method Definition Index: 104331
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CFlashInvalidU3Ed__119_System_Collections_IEnumerator_Reset_m2034C1E4689FE61D72B976794E2860032373228F (U3CFlashInvalidU3Ed__119_t2033DDCCECD2EF68E082E22E5C9E489CDE009B67* __this, const RuntimeMethod* method) 
+// Method Definition Index: 104336
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CFlashInvalidU3Ed__122_System_Collections_IEnumerator_Reset_m3DEC4CBC228CC76A31D97078C08DE3B9FA9227A4 (U3CFlashInvalidU3Ed__122_t9EB334F966CE52CE59C5D5879937F97526D71C32* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
 	{
 		NotSupportedException_t1429765983D409BD2986508963C98D214E4EBF4A* L_0 = (NotSupportedException_t1429765983D409BD2986508963C98D214E4EBF4A*)il2cpp_codegen_object_new(((RuntimeClass*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&NotSupportedException_t1429765983D409BD2986508963C98D214E4EBF4A_il2cpp_TypeInfo_var)));
 		NotSupportedException__ctor_m1398D0CDE19B36AA3DE9392879738C1EA2439CDF(L_0, NULL);
-		IL2CPP_RAISE_MANAGED_EXCEPTION(L_0, ((RuntimeMethod*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&U3CFlashInvalidU3Ed__119_System_Collections_IEnumerator_Reset_m2034C1E4689FE61D72B976794E2860032373228F_RuntimeMethod_var)));
+		IL2CPP_RAISE_MANAGED_EXCEPTION(L_0, ((RuntimeMethod*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&U3CFlashInvalidU3Ed__122_System_Collections_IEnumerator_Reset_m3DEC4CBC228CC76A31D97078C08DE3B9FA9227A4_RuntimeMethod_var)));
 	}
 }
-// Method Definition Index: 104332
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CFlashInvalidU3Ed__119_System_Collections_IEnumerator_get_Current_m0EBFC99E387A76BC2804A408AC5FA4D1BE3AAC22 (U3CFlashInvalidU3Ed__119_t2033DDCCECD2EF68E082E22E5C9E489CDE009B67* __this, const RuntimeMethod* method) 
+// Method Definition Index: 104337
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CFlashInvalidU3Ed__122_System_Collections_IEnumerator_get_Current_m5264BBD8FF2833F345CFDF95AFBB5D5A90852222 (U3CFlashInvalidU3Ed__122_t9EB334F966CE52CE59C5D5879937F97526D71C32* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
 	{
@@ -26414,7 +27092,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CFlashInvalidU3Ed__119_Syste
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 104333
+// Method Definition Index: 104338
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void SpotlightDimOverlay_Configure_m9FFDF25DFAB72472C1815EFC4C139A21FBA42455 (SpotlightDimOverlay_t6BD527AE022C565BB97BBB826338D91DB60179C8* __this, RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* ___0_canvasRect, const RuntimeMethod* method) 
 {
 	{
@@ -26426,7 +27104,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void SpotlightDimOverlay_Configure_m9FFDF25DF
 		return;
 	}
 }
-// Method Definition Index: 104334
+// Method Definition Index: 104339
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void SpotlightDimOverlay_SetHole_mAA680D42E7E82E23713548A8ED6AE4132D2A58FE (SpotlightDimOverlay_t6BD527AE022C565BB97BBB826338D91DB60179C8* __this, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_minCanvas, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___1_maxCanvas, float ___2_radius, bool ___3_allowPassThrough, const RuntimeMethod* method) 
 {
 	{
@@ -26446,7 +27124,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void SpotlightDimOverlay_SetHole_mAA680D42E7E
 		return;
 	}
 }
-// Method Definition Index: 104335
+// Method Definition Index: 104340
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool SpotlightDimOverlay_IsRaycastLocationValid_mE37D0EDC47A8DB7BCEE6876AD9DC930B0A1F5112 (SpotlightDimOverlay_t6BD527AE022C565BB97BBB826338D91DB60179C8* __this, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_sp, Camera_tA92CC927D7439999BC82DBEDC0AA45B470F9E184* ___1_eventCamera, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -26617,7 +27295,7 @@ IL_002b:
 		return (bool)((((float)((float)il2cpp_codegen_subtract(((float)il2cpp_codegen_add(L_53, L_59)), L_60))) > ((float)(0.0f)))? 1 : 0);
 	}
 }
-// Method Definition Index: 104336
+// Method Definition Index: 104341
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void SpotlightDimOverlay__ctor_mDA972A808BD0391113B9AE8B8DB3D0816D5F32DD (SpotlightDimOverlay_t6BD527AE022C565BB97BBB826338D91DB60179C8* __this, const RuntimeMethod* method) 
 {
 	{
@@ -26635,7 +27313,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void SpotlightDimOverlay__ctor_mDA972A808BD03
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 104337
+// Method Definition Index: 104342
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* InteractiveSpotlightGuide_get_Instance_m22831CA29B82D7132CB9DA4EC17A45D97C95385A (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -26651,7 +27329,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR InteractiveSpotlightGuide_t32F2CF5398E265660A
 		return L_0;
 	}
 }
-// Method Definition Index: 104338
+// Method Definition Index: 104343
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_set_Instance_m41DC85CC13C2D84034FC79FBB8168573BC8B8606 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* ___0_value, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -26669,7 +27347,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_set_Instance_m
 		return;
 	}
 }
-// Method Definition Index: 104339
+// Method Definition Index: 104344
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool InteractiveSpotlightGuide_get_IsActive_m0A709CC383059E4A859078B69FECC723F17C5DDE (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -26706,7 +27384,7 @@ IL_0018:
 		return (bool)0;
 	}
 }
-// Method Definition Index: 104340
+// Method Definition Index: 104345
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_Attach_m3E46B11223AC64AF43A1DD98C4336E1964992F1F (MonoBehaviour_t532A11E69716D348D8AA7F854AFCBFCB8AD17F71* ___0_host, bool ___1_editorScene, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -26775,7 +27453,7 @@ IL_0026:
 		return;
 	}
 }
-// Method Definition Index: 104341
+// Method Definition Index: 104346
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_StartTourFromExternal_m708ACC476FFA591BEEEA88F7226386A320C38177 (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -26813,7 +27491,7 @@ IL_0017:
 		return;
 	}
 }
-// Method Definition Index: 104342
+// Method Definition Index: 104347
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_StopTourFromExternal_mCF948B59E432CC3FAEB577B81AE89EE4F7F4CFF1 (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -26851,7 +27529,7 @@ IL_0017:
 		return;
 	}
 }
-// Method Definition Index: 104343
+// Method Definition Index: 104348
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool InteractiveSpotlightGuide_IsInfoButtonName_m2722E30226E75AC6FD58DF9B8BA3679A3C83EACA (String_t* ___0_name, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -26884,7 +27562,7 @@ IL_001b:
 		return (bool)1;
 	}
 }
-// Method Definition Index: 104344
+// Method Definition Index: 104349
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* InteractiveSpotlightGuide_GetExistingInfoIconSprite_mBB9BE30A876A0B4388ACE7FDA1E310A537F418DD (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -27153,7 +27831,7 @@ IL_00d1:
 		return L_49;
 	}
 }
-// Method Definition Index: 104345
+// Method Definition Index: 104350
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_Awake_m4CFA540033CD87D69B93B6D39238B05062F1E8A6 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -27170,7 +27848,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_Awake_m4CFA540
 		return;
 	}
 }
-// Method Definition Index: 104346
+// Method Definition Index: 104351
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_Start_m3156E6D6095E114297AB3B479B71D832607B2C05 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -27297,7 +27975,7 @@ IL_0087:
 		return;
 	}
 }
-// Method Definition Index: 104347
+// Method Definition Index: 104352
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_OnDestroy_mF1F54CBBD0CE09D00181CA6821B9F3538DBF756D (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -27384,7 +28062,7 @@ IL_0053:
 		return;
 	}
 }
-// Method Definition Index: 104348
+// Method Definition Index: 104353
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_InitTheme_m1B883D6B5D14F723980A764C4E670186F4517277 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -27548,7 +28226,7 @@ IL_00f5:
 		return;
 	}
 }
-// Method Definition Index: 104349
+// Method Definition Index: 104354
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_CacheFont_m462E2FBC9AF0BB40017A0FC218A4599E0FCA03B3 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -27603,7 +28281,7 @@ IL_002a:
 		return;
 	}
 }
-// Method Definition Index: 104350
+// Method Definition Index: 104355
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_HookExistingInfoButton_mC5C5A92BA62E578D6FA8A2FD04C33E958D19322E (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -27985,7 +28663,7 @@ IL_01cb:
 		return;
 	}
 }
-// Method Definition Index: 104351
+// Method Definition Index: 104356
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_BuildOverlayCanvas_mD7495AE840DA074DE13C3F405D1F70482FA5205D (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -28118,7 +28796,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_BuildOverlayCa
 		return;
 	}
 }
-// Method Definition Index: 104352
+// Method Definition Index: 104357
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_BuildTourOverlay_mCEBF95BFC075FD534BE92E671819B6D6CFCECB8D (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -29215,7 +29893,7 @@ IL_0939:
 		return;
 	}
 }
-// Method Definition Index: 104353
+// Method Definition Index: 104358
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_CreateDimOverlay_m61B70355CEA41B2580379CC36402BA2E313086BB (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* ___0_parent, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -29363,7 +30041,7 @@ IL_0102:
 		return;
 	}
 }
-// Method Definition Index: 104354
+// Method Definition Index: 104359
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_StartTour_m0EAB793418862D67F125217A96FEFF1B80ACC43E (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -29451,7 +30129,7 @@ IL_003b:
 		return;
 	}
 }
-// Method Definition Index: 104355
+// Method Definition Index: 104360
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_StopTour_mB425D78E8D67C0D33C411A3E33275E65611344CC (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -29559,7 +30237,7 @@ IL_0073:
 		return;
 	}
 }
-// Method Definition Index: 104356
+// Method Definition Index: 104361
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_RestoreInputLocks_mCA05E8C4DCA0C60AB2DDF40BD7825DF23DF7B2D4 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -29580,7 +30258,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_RestoreInputLo
 		return;
 	}
 }
-// Method Definition Index: 104357
+// Method Definition Index: 104362
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_NextStep_m99F45BDC407A35F8F88187DC42A0B3A993D8CC75 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -29617,7 +30295,7 @@ IL_001c:
 		return;
 	}
 }
-// Method Definition Index: 104358
+// Method Definition Index: 104363
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_PrevStep_m29A03DAFBF49C3702A4D069E91073B362B8C43DF (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
@@ -29640,7 +30318,7 @@ IL_0017:
 		return;
 	}
 }
-// Method Definition Index: 104359
+// Method Definition Index: 104364
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_BuildStepsForCurrentContext_m42B05C7B1596A92A752D59E9941BF0316374F637 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -31852,7 +32530,7 @@ IL_10c5:
 		return;
 	}
 }
-// Method Definition Index: 104360
+// Method Definition Index: 104365
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_RebuildStepDots_mA7F8DA2424985B868EAA51878F286668C130EF4F (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -32030,7 +32708,7 @@ IL_00cf:
 		return;
 	}
 }
-// Method Definition Index: 104361
+// Method Definition Index: 104366
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_ApplyStep_mED6B1D5EF13D6C9B732AE07D591287C136279B7A (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, int32_t ___0_index, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -32429,7 +33107,7 @@ IL_01f4:
 		return;
 	}
 }
-// Method Definition Index: 104362
+// Method Definition Index: 104367
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_Update_m8A1E77E74B78B1AAB1C53EC735D11E4BE674A108 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -32681,7 +33359,7 @@ IL_0102:
 		return;
 	}
 }
-// Method Definition Index: 104363
+// Method Definition Index: 104368
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_ComputeTargetRectInCanvas_mF9D95DB56C9D5A3AB587EE54421DB000E9094C7A (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* ___0_step, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7* ___1_minOut, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7* ___2_maxOut, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -33013,7 +33691,7 @@ IL_01ea:
 		return;
 	}
 }
-// Method Definition Index: 104364
+// Method Definition Index: 104369
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_ApplyCutoutAndTooltip_m1CC97AF43CE3BD393EFCD811AE118C20D849CFA0 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_min, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___1_max, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -33462,7 +34140,7 @@ IL_0379:
 		return;
 	}
 }
-// Method Definition Index: 104365
+// Method Definition Index: 104370
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_AnimateSpotlightAndGesture_m6D994508DF2CCAEEC17AABBED216D8BCA63DD076 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, TourStep_t1585819949C61655C10D06E646FBA3AD7B45285D* ___0_step, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -33786,7 +34464,7 @@ IL_0271:
 		return;
 	}
 }
-// Method Definition Index: 104366
+// Method Definition Index: 104371
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* InteractiveSpotlightGuide_CreateRect_mA00A20058C995ED109C1F8BC6F0A22774EB8DEFE (String_t* ___0_name, Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* ___1_parent, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___2_anchorMin, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___3_anchorMax, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___4_pivot, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___5_anchoredPos, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -33854,7 +34532,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR GameObject_t76FEDD663AB33C991A9C9A23129337651
 		return L_9;
 	}
 }
-// Method Definition Index: 104367
+// Method Definition Index: 104372
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR TextMeshProUGUI_t101091AF4B578BB534C92E9D1EEAF0611636D957* InteractiveSpotlightGuide_CreateLabel_m17E258E973600F80DF42FE225A33ABEF85663E4C (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, String_t* ___0_name, Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* ___1_parent, String_t* ___2_text, float ___3_fontSize, int32_t ___4_style, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___5_color, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -33957,7 +34635,7 @@ IL_0060:
 		return L_27;
 	}
 }
-// Method Definition Index: 104368
+// Method Definition Index: 104373
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_SetLayerRecursive_m70335CC14750C5860262D2C9D2CD551FDA1B0CFA (GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* ___0_go, int32_t ___1_layer, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -34082,7 +34760,7 @@ IL_0050:
 		return;
 	}
 }
-// Method Definition Index: 104369
+// Method Definition Index: 104374
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* InteractiveSpotlightGuide_CreateCircleSprite_mCBF37C9F21DEEA25AD6D7233E0E03346C081EC98 (int32_t ___0_size, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -34223,7 +34901,7 @@ IL_009c:
 		return L_39;
 	}
 }
-// Method Definition Index: 104370
+// Method Definition Index: 104375
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* InteractiveSpotlightGuide_CreateRoundedRectSprite_mF676C3A67AE29196E2D91AA5AB5C670971FAD423 (int32_t ___0_size, int32_t ___1_radius, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -34389,7 +35067,7 @@ IL_00ee:
 		return L_57;
 	}
 }
-// Method Definition Index: 104371
+// Method Definition Index: 104376
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* InteractiveSpotlightGuide_CreateRoundedOutlineSprite_m610FADFAD587213AD3D78B238617086E74142A61 (int32_t ___0_size, int32_t ___1_radius, int32_t ___2_thickness, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -34607,7 +35285,7 @@ IL_0131:
 		return L_80;
 	}
 }
-// Method Definition Index: 104372
+// Method Definition Index: 104377
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide__ctor_m9A0B5862374247CC2100DB2B8F489075E7DA0B90 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -34643,7 +35321,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide__ctor_m9A0B586
 		return;
 	}
 }
-// Method Definition Index: 104373
+// Method Definition Index: 104378
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide__cctor_m251D3E1A43381A61CB9720A04BF9CA2FC18B87F0 (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -34676,7 +35354,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide__cctor_m251D3E
 		return;
 	}
 }
-// Method Definition Index: 104374
+// Method Definition Index: 104379
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__84_0_m8832BEAF220003470A98BC7E6091A65C38E703B9 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
@@ -34687,7 +35365,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsF
 		return;
 	}
 }
-// Method Definition Index: 104375
+// Method Definition Index: 104380
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__84_1_mA91657D8D6F9E965AC3AAFFFFBE0A999F7B6D0AC (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
@@ -34699,7 +35377,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 		return L_1;
 	}
 }
-// Method Definition Index: 104376
+// Method Definition Index: 104381
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__84_2_m4DD6FD6CCAFC8FD1D7AF033D566DF6642F3A22A3 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
@@ -34710,7 +35388,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsF
 		return;
 	}
 }
-// Method Definition Index: 104377
+// Method Definition Index: 104382
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__84_3_m34B03E0783ABA507F842FD62563A557E16675900 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
@@ -34722,7 +35400,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 		return L_1;
 	}
 }
-// Method Definition Index: 104378
+// Method Definition Index: 104383
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__84_4_mDAD0679E07B7DFE6D3E1C77B479B3F932B919A76 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
@@ -34733,7 +35411,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsF
 		return;
 	}
 }
-// Method Definition Index: 104379
+// Method Definition Index: 104384
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__84_5_mE31A4B63BA8E86CBE0383DB743FDC2765AEC4678 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
@@ -34745,7 +35423,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 		return L_1;
 	}
 }
-// Method Definition Index: 104380
+// Method Definition Index: 104385
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__84_6_m19593D8C94A7E68C2F747645AA8F5C10962DC8B7 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
@@ -34756,7 +35434,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsF
 		return;
 	}
 }
-// Method Definition Index: 104381
+// Method Definition Index: 104386
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__84_7_mCCFA3EA719EFFC72B4A48F329DF4C277911C1DF6 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
@@ -34768,7 +35446,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 		return L_1;
 	}
 }
-// Method Definition Index: 104382
+// Method Definition Index: 104387
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__84_8_m03FEE0DA25E7DE179B8191A79DE31E1FBF478478 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
@@ -34779,7 +35457,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsF
 		return;
 	}
 }
-// Method Definition Index: 104383
+// Method Definition Index: 104388
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__84_9_m36BCFB8DFC86CB2DF4479C17D3E91E0CAE40AA6F (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
@@ -34791,7 +35469,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 		return L_1;
 	}
 }
-// Method Definition Index: 104384
+// Method Definition Index: 104389
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__84_10_mB792BEA080EA6FD8487D3837208AEE0CCA92473B (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
@@ -34802,7 +35480,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsF
 		return;
 	}
 }
-// Method Definition Index: 104385
+// Method Definition Index: 104390
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__84_11_m5505B4B78DE59AC5DE4662AD74176CCBA9250B67 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
@@ -34814,7 +35492,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 		return L_1;
 	}
 }
-// Method Definition Index: 104386
+// Method Definition Index: 104391
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__84_12_mA0D5161577D1E096E71CA5287892260021647766 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
@@ -34825,7 +35503,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsF
 		return;
 	}
 }
-// Method Definition Index: 104387
+// Method Definition Index: 104392
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__84_13_m314ECA43C7F2CFB08ED40440BBB226087696DE2E (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
@@ -34837,7 +35515,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 		return L_1;
 	}
 }
-// Method Definition Index: 104388
+// Method Definition Index: 104393
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__84_14_m2BE2DA6361C3DA75A4F1115197C61EB7B0CA806C (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
@@ -34848,7 +35526,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsF
 		return;
 	}
 }
-// Method Definition Index: 104389
+// Method Definition Index: 104394
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__84_15_mA9EE70DA321948363EA7D50DFC1EA39A31EC0688 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
@@ -34860,7 +35538,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 		return L_1;
 	}
 }
-// Method Definition Index: 104390
+// Method Definition Index: 104395
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__84_16_mDD2059ABFAE0B6E6301D361B6F2C483E366504E0 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
@@ -34871,7 +35549,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsF
 		return;
 	}
 }
-// Method Definition Index: 104391
+// Method Definition Index: 104396
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__84_17_mBA09571D650FFF6318CA97871FBB1FA50948076C (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
@@ -34883,7 +35561,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 		return L_1;
 	}
 }
-// Method Definition Index: 104392
+// Method Definition Index: 104397
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__84_18_m90E4C0A3A486C660D791C74CFB9A8A910B75B4A7 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
@@ -34894,7 +35572,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsF
 		return;
 	}
 }
-// Method Definition Index: 104393
+// Method Definition Index: 104398
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__84_19_mC4BC19CEA90093EDB65A23A7D11B183AD3FE512A (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -34932,7 +35610,7 @@ IL_0015:
 		return L_5;
 	}
 }
-// Method Definition Index: 104394
+// Method Definition Index: 104399
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__84_20_m02287FDA237247C3674E86A1E53E4866B9C33D14 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
@@ -34943,7 +35621,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsF
 		return;
 	}
 }
-// Method Definition Index: 104395
+// Method Definition Index: 104400
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__84_21_mD6784A60DD7734C00718C4335CBCF8EFF2690F89 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -34981,7 +35659,7 @@ IL_0015:
 		return L_5;
 	}
 }
-// Method Definition Index: 104396
+// Method Definition Index: 104401
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__84_22_m2D8B299E07B80D6129147B7E56DF938A30EF0987 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
@@ -34992,7 +35670,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsF
 		return;
 	}
 }
-// Method Definition Index: 104397
+// Method Definition Index: 104402
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__84_23_m30D6A73254ACFB6FC77FDD3164347B4182C83422 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
@@ -35003,7 +35681,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsF
 		return;
 	}
 }
-// Method Definition Index: 104398
+// Method Definition Index: 104403
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__84_24_mD31FD6312DA45984D43F91040C43FAD127B03FF0 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -35041,7 +35719,7 @@ IL_0015:
 		return L_5;
 	}
 }
-// Method Definition Index: 104399
+// Method Definition Index: 104404
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__84_25_mF398C978982B9549FE770B5CCDD0DC35BC97AEAE (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
@@ -35052,7 +35730,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsF
 		return;
 	}
 }
-// Method Definition Index: 104400
+// Method Definition Index: 104405
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__84_26_m2B1E731548BDB5D7650B0FC824A834A9C064E73A (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
@@ -35063,7 +35741,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsF
 		return;
 	}
 }
-// Method Definition Index: 104401
+// Method Definition Index: 104406
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__84_27_mFCE2AB981CB3CECE1C681DDA4B465A8EA084D7A7 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -35101,7 +35779,7 @@ IL_0015:
 		return L_5;
 	}
 }
-// Method Definition Index: 104402
+// Method Definition Index: 104407
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__84_28_mE3772A0F35D2F274D957186D41707C827CFB1C0E (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
@@ -35112,7 +35790,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsF
 		return;
 	}
 }
-// Method Definition Index: 104403
+// Method Definition Index: 104408
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__84_29_mF07A0AF69F5DB1372DFB1C966B69832E18D3A340 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
@@ -35123,7 +35801,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 		return L_1;
 	}
 }
-// Method Definition Index: 104404
+// Method Definition Index: 104409
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__84_30_m323E0F54047EFA411D3101EEA852C4F53AA6855B (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
@@ -35134,7 +35812,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsF
 		return;
 	}
 }
-// Method Definition Index: 104405
+// Method Definition Index: 104410
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__84_31_mFE70AFD737D3D880951CD260A6F685D3D76FBDFA (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	{
@@ -35145,7 +35823,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_U3CBuildStepsF
 		return;
 	}
 }
-// Method Definition Index: 104406
+// Method Definition Index: 104411
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__84_32_m51A54B3FAF4CB212C3B48ABE0506813CD4012BAC (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -35183,7 +35861,7 @@ IL_0015:
 		return L_5;
 	}
 }
-// Method Definition Index: 104407
+// Method Definition Index: 104412
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__84_34_mCDBDE54831D737D8F88DD43EC9324E2B56928EC9 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -35203,7 +35881,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 		return L_2;
 	}
 }
-// Method Definition Index: 104408
+// Method Definition Index: 104413
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__84_35_mC9F0B61BB2B8DE0F2ACE7C990EE4E93F15616F99 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -35223,7 +35901,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 		return L_2;
 	}
 }
-// Method Definition Index: 104409
+// Method Definition Index: 104414
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__84_36_m7196948F4B3D3B6E0C4E5054D5C659906EC51E3C (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -35243,7 +35921,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 		return L_2;
 	}
 }
-// Method Definition Index: 104410
+// Method Definition Index: 104415
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__84_37_m989D25AD1963DF232C5F5F6B46F54C3193F8E361 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -35263,7 +35941,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 		return L_2;
 	}
 }
-// Method Definition Index: 104411
+// Method Definition Index: 104416
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__84_38_m9AD067A2B0C3748DF9316D19370A4835072C9B9F (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -35305,7 +35983,7 @@ IL_0015:
 		return L_5;
 	}
 }
-// Method Definition Index: 104412
+// Method Definition Index: 104417
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__84_39_mEDC697087AD4441DBD9AD7E742ABE6E712015C5F (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -35325,7 +36003,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E5896
 		return L_2;
 	}
 }
-// Method Definition Index: 104413
+// Method Definition Index: 104418
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__84_40_m1DB7237C5CCB46BAF74EAC52A75D099EDDC3AE13 (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -35367,7 +36045,7 @@ IL_0015:
 		return L_5;
 	}
 }
-// Method Definition Index: 104414
+// Method Definition Index: 104419
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* InteractiveSpotlightGuide_U3CBuildStepsForCurrentContextU3Eb__84_41_mF7C1F3CF6ADF55E32D27E7E34F6A0869BD5E7EAA (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -35399,7 +36077,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool CameraController_get_IsFirst
 		return L_0;
 	}
 }
-// Method Definition Index: 104890
+// Method Definition Index: 104896
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR ButtonClickedEvent_t8EA72E90B3BD1392FB3B3EF167D5121C23569E4C* Button_get_onClick_m701712A7F7F000CC80D517C4510697E15722C35C_inline (Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* __this, const RuntimeMethod* method) 
 {
 	{
@@ -35458,7 +36136,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED02
 		return L_0;
 	}
 }
-// Method Definition Index: 104438
+// Method Definition Index: 104443
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR String_t* NativeBridge_get_BannerUri_m4562BD046A60E4C626277386B1FDEF47D46C8DFA_inline (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -35474,7 +36152,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR String_t* NativeBridge_get_Banner
 		return L_0;
 	}
 }
-// Method Definition Index: 104448
+// Method Definition Index: 104453
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR String_t* NativeBridge_get_RoomId_mDEA02D2D62030DAED7C39A467C425E9C48AEA565_inline (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -35490,7 +36168,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR String_t* NativeBridge_get_RoomId
 		return L_0;
 	}
 }
-// Method Definition Index: 104760
+// Method Definition Index: 104766
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR RoomTemplate_t1AEFA18BBF8DB68D540E327CC55C0CF0EFB577DF* RoomTemplate_get_Current_m070E1D2485998DACBEFA64129E68CD8B9DF10AC0_inline (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -35523,7 +36201,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR PlaceableObject_t2A84406E00F309D8
 		return L_0;
 	}
 }
-// Method Definition Index: 104434
+// Method Definition Index: 104439
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR String_t* NativeBridge_get_Title_m12EA0EFA64D79C91D4E5572FE8EBCC01FC5ED44A_inline (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -35548,7 +36226,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR OnChangeEvent_tDBB13012ABF81899E4
 		return L_0;
 	}
 }
-// Method Definition Index: 104436
+// Method Definition Index: 104441
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR String_t* NativeBridge_get_Description_m66EFBF6B3A970570D7F7D370705079C48F66DAAE_inline (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -35564,7 +36242,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR String_t* NativeBridge_get_Descri
 		return L_0;
 	}
 }
-// Method Definition Index: 104460
+// Method Definition Index: 104465
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool NativeBridge_get_PendingKaryaIsVideo_m72C46B6137B89646024C2AAEEB64630371D66BEC_inline (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -35668,7 +36346,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR TMP_FontAsset_t923BF2F78D7C5AC363
 		return L_0;
 	}
 }
-// Method Definition Index: 105959
+// Method Definition Index: 105965
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Graphic_tCBFCA4585A19E2B75465AECFEAC43F4016BF7931* Selectable_get_targetGraphic_m659A2940226EC644AAFC2D5CCC326ABEE6384388_inline (Selectable_t3251808068A17B8E92FB33590A4C2FA66D456712* __this, const RuntimeMethod* method) 
 {
 	{
@@ -35813,7 +36491,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR int32_t String_get_Length_m42625D
 		return L_0;
 	}
 }
-// Method Definition Index: 104440
+// Method Definition Index: 104445
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR String_t* NativeBridge_get_Tipe_m5086A3CA0BDBA59BF495E071D69091E819B55790_inline (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -35943,7 +36621,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D
 		return L_2;
 	}
 }
-// Method Definition Index: 104432
+// Method Definition Index: 104437
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR String_t* NativeBridge_get_ApiBaseUrl_m7346D0B13735C8E6FCB7291FD76541049DA464CF_inline (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -35959,7 +36637,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR String_t* NativeBridge_get_ApiBas
 		return L_0;
 	}
 }
-// Method Definition Index: 104430
+// Method Definition Index: 104435
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR String_t* NativeBridge_get_AuthToken_m26025EE9CBBDDC68F3A319E407C56C552B5A6313_inline (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -36357,7 +37035,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool GridPlacer_get_CameraLocked_
 		return L_0;
 	}
 }
-// Method Definition Index: 106494
+// Method Definition Index: 106500
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void PointerEventData_set_position_m66E8DFE693F550372E6B085C6E2F887FDB092FAA_inline (PointerEventData_t9670F3C7D823CCB738A1604C72A1EB90292396FB* __this, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -36367,7 +37045,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void PointerEventData_set_positio
 		return;
 	}
 }
-// Method Definition Index: 106796
+// Method Definition Index: 106802
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* RaycastResult_get_gameObject_m77014B442B9E2D10F2CC3AEEDC07AA95CDE1E2F1_inline (RaycastResult_tEC6A7B7CABA99C386F054F01E498AEC426CF8023* __this, const RuntimeMethod* method) 
 {
 	{
@@ -37134,7 +37812,7 @@ IL_001d:
 		return L_9;
 	}
 }
-// Method Definition Index: 104337
+// Method Definition Index: 104342
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* InteractiveSpotlightGuide_get_Instance_m22831CA29B82D7132CB9DA4EC17A45D97C95385A_inline (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -37150,7 +37828,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR InteractiveSpotlightGuide_t32F2CF
 		return L_0;
 	}
 }
-// Method Definition Index: 105196
+// Method Definition Index: 105202
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* Image_get_sprite_mB2AA377708722E100574F6F75BC102513BB3BCB1_inline (Image_tBC1D03F63BF71132E9A5E472B8742F172A011E7E* __this, const RuntimeMethod* method) 
 {
 	{
@@ -37159,7 +37837,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Sprite_tAFF74BC83CD68037494CB0B4F
 		return L_0;
 	}
 }
-// Method Definition Index: 104338
+// Method Definition Index: 104343
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_set_Instance_m41DC85CC13C2D84034FC79FBB8168573BC8B8606_inline (InteractiveSpotlightGuide_t32F2CF5398E265660AC8D4E3E175B84FF3AE2DD8* ___0_value, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -37177,7 +37855,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void InteractiveSpotlightGuide_se
 		return;
 	}
 }
-// Method Definition Index: 105488
+// Method Definition Index: 105494
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void CanvasScaler_set_uiScaleMode_m064C83FFA35E2AED4E9FA7D5EC1AD19630D8FC2A_inline (CanvasScaler_t3BC095205EAD308CF3EAC27136A73387AC32FC3B* __this, int32_t ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -37188,7 +37866,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void CanvasScaler_set_uiScaleMode
 		return;
 	}
 }
-// Method Definition Index: 105498
+// Method Definition Index: 105504
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void CanvasScaler_set_matchWidthOrHeight_m44635DC3E4424255C312814C325A48E37E6B6E30_inline (CanvasScaler_t3BC095205EAD308CF3EAC27136A73387AC32FC3B* __this, float ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -37199,7 +37877,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void CanvasScaler_set_matchWidthO
 		return;
 	}
 }
-// Method Definition Index: 104333
+// Method Definition Index: 104338
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void SpotlightDimOverlay_Configure_m9FFDF25DFAB72472C1815EFC4C139A21FBA42455_inline (SpotlightDimOverlay_t6BD527AE022C565BB97BBB826338D91DB60179C8* __this, RectTransform_t6C5DA5E41A89E0F488B001E45E58963480E543A5* ___0_canvasRect, const RuntimeMethod* method) 
 {
 	{
@@ -37218,7 +37896,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Action_Invoke_m7126A54DACA72
 	typedef void (*FunctionPointerType) (RuntimeObject*, const RuntimeMethod*);
 	((FunctionPointerType)__this->___invoke_impl)((Il2CppObject*)__this->___method_code, reinterpret_cast<RuntimeMethod*>(__this->___method));
 }
-// Method Definition Index: 104838
+// Method Definition Index: 104844
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 VirtualJoystick_get_Value_mBB931E666E51283C0094E3121E223F2EA21B015C_inline (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
