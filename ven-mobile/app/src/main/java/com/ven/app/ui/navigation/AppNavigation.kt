@@ -171,6 +171,11 @@ fun AppNavHost(
                 ForgotPasswordEvent.NavigateToResetPassword -> {
                     navController.navigate(Screen.ResetPassword.route)
                 }
+                ForgotPasswordEvent.NavigateBackToVerifyOtp -> {
+                    if (!navController.popBackStack(Screen.VerifyOtp.route, inclusive = false)) {
+                        navController.navigate(Screen.VerifyOtp.route)
+                    }
+                }
                 ForgotPasswordEvent.NavigateToLogin -> {
                     navController.navigate(Screen.Login.route) {
                         popUpTo(Screen.Login.route) { inclusive = true }
@@ -281,6 +286,7 @@ fun AppNavHost(
                     navController.navigate(Screen.Register.route)
                 },
                 onForgotPassword = {
+                    forgotViewModel.resetFlow()
                     navController.navigate(Screen.ForgotPassword.route)
                 },
             )
@@ -356,6 +362,7 @@ fun AppNavHost(
                 onConfirmPasswordChange = forgotViewModel::onConfirmPasswordChange,
                 onResetClick = { forgotViewModel.resetPassword(toHome = false) },
                 onBackClick = { navController.popBackStack() },
+                onResendOtpClick = forgotViewModel::resendOtpFromResetScreen,
             )
         }
 

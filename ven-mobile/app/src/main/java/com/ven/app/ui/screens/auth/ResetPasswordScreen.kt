@@ -53,6 +53,7 @@ fun ResetPasswordScreen(
     onResetClick: () -> Unit,
     onBackClick: () -> Unit,
     modifier: Modifier = Modifier,
+    onResendOtpClick: () -> Unit = {},
 ) {
     val colors = VexTheme.colors
 
@@ -155,6 +156,17 @@ fun ResetPasswordScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(top = VexSpace.s2),
+                    )
+                }
+
+                if (state.isOtpSessionInvalidOnReset) {
+                    Spacer(modifier = Modifier.height(VexSpace.s4))
+                    VexButton(
+                        text = stringResource(R.string.reset_password_otp_expired_resend),
+                        onClick = onResendOtpClick,
+                        variant = VexButtonVariant.Outline,
+                        loading = state.isResendingOtp,
+                        enabled = !state.isLoading && !state.isResendingOtp,
                     )
                 }
             }

@@ -25,7 +25,7 @@
   <tr>
     <td align="center"><a href="ven-mobile/unityLibrary/"><img src="https://img.shields.io/badge/3D%20%26%20Multiplayer-Unity%206%20%7C%20Edgegap-111827?style=for-the-badge&logo=unity&logoColor=white" alt="Unity 6 & Edgegap" /></a></td>
     <td align="center"><a href="backend-api/backend/"><img src="https://img.shields.io/badge/AI%20Assistant-Google%20Gemini-8E75C2?style=for-the-badge&logo=google&logoColor=white" alt="Google Gemini" /></a></td>
-    <td align="center"><a href="#-pengujian-otomatis-automated-testing"><img src="https://img.shields.io/badge/Tests-325%20Passing%20(185%20BE%20%7C%20140%20App)-22C55E?style=for-the-badge&logo=checkmarx&logoColor=white" alt="Tests" /></a></td>
+    <td align="center"><a href="#-pengujian-otomatis-automated-testing"><img src="https://img.shields.io/badge/Tests-333%20Passing%20(188%20BE%20%7C%20145%20App)-22C55E?style=for-the-badge&logo=checkmarx&logoColor=white" alt="Tests" /></a></td>
   </tr>
 </table>
 
@@ -48,7 +48,7 @@
 
 | 🧪 Automated Tests | 🗄️ Basis Data & API | 🛡️ Standar Keamanan | 🎮 Pengalaman 3D Real-Time |
 |:---:|:---:|:---:|:---:|
-| **325 Tests Passing**<br/>`185` PHPUnit · `140` Android | **122 Routes · 20 Migrasi**<br/>MySQL 8.4 Multi-Role | **7 Pilar Audit DB**<br/>AES-256-GCM · Least Privilege | **Unity 6 + Edgegap**<br/>Multiplayer UDP · Vivox/LiveKit |
+| **333 Tests Passing**<br/>`188` PHPUnit · `145` Android | **123 Routes · 20 Migrasi**<br/>MySQL 8.4 Multi-Role | **7 Pilar Audit DB**<br/>AES-256-GCM · Least Privilege | **Unity 6 + Edgegap**<br/>Multiplayer UDP · Vivox/LiveKit |
 
 </div>
 
@@ -447,7 +447,7 @@ Integritas sistem VEN diuji secara berkala untuk memastikan reliabilitas tinggi 
 cd backend-api/backend
 php artisan test
 ```
-> ✅ **Status: 185 test — 185 lulus, 1067 assertion (100% lulus, 0 galat)** — termasuk 185 test method pada `ven_testing` (strict mode).
+> ✅ **Status: 188 test — 188 lulus, 1095 assertion (100% lulus, 0 galat)** — termasuk 188 test method pada `ven_testing` (strict mode).
 
 > ⚠️ Pengujian wajib menggunakan database `ven_testing`; dilarang mengarahkan test ke database aplikasi `ven`.
 
@@ -456,7 +456,7 @@ php artisan test
 cd ven-mobile
 .\gradlew.bat testDebugUnitTest
 ```
-> ✅ **Status: 140 test — 140 lulus (25 suite, 100% lulus, 0 galat)** — mencakup ViewModel, UiState, navigasi, & logika utilitas.
+> ✅ **Status: 145 test — 145 lulus (25 suite, 100% lulus, 0 galat)** — mencakup ViewModel, UiState, navigasi, & logika utilitas.
 
 ### 3. Build & Smoke Test
 ```powershell

@@ -41,6 +41,38 @@ data class ResetKataSandiRequest(
     val kataSandi: String
 )
 
+data class VerifikasiOtpLupaKataSandiRequest(
+    @SerializedName("email")
+    val email: String,
+
+    @SerializedName("otp")
+    val otp: String,
+)
+
+data class ForgotOtpData(
+    @SerializedName("cooldown_detik")
+    val cooldownDetik: Int = 60,
+
+    @SerializedName("berlaku_menit")
+    val berlakuMenit: Int = 10,
+)
+
+data class ForgotOtpResult(
+    val message: String,
+    val cooldownDetik: Int = 60,
+    val berlakuMenit: Int = 10,
+)
+
+data class VerifyForgotOtpData(
+    @SerializedName("sisa_berlaku_detik")
+    val sisaBerlakuDetik: Int = 600,
+)
+
+class OtpCooldownException(
+    val sisaDetik: Int,
+    override val message: String,
+) : Exception(message)
+
 interface ApiLoginService {
 
     @POST("auth/masuk")
@@ -62,7 +94,17 @@ interface ApiLoginService {
     @POST("auth/lupa-kata-sandi")
     suspend fun lupaKataSandi(
         @Body request: KirimOtpRequest
-    ): Response<ApiResponse<Any>>
+    ): Response<ApiResponse<ForgotOtpData>>
+
+    @POST("auth/lupa-kata-sandi/kirim-ulang")
+    suspend fun kirimUlangOtpLupaKataSandi(
+        @Body request: KirimOtpRequest
+    ): Response<ApiResponse<ForgotOtpData>>
+
+    @POST("auth/lupa-kata-sandi/verifikasi-otp")
+    suspend fun verifikasiOtpLupaKataSandi(
+        @Body request: VerifikasiOtpLupaKataSandiRequest
+    ): Response<ApiResponse<VerifyForgotOtpData>>
 
     @POST("auth/reset-kata-sandi")
     suspend fun resetKataSandi(
@@ -192,19 +234,76 @@ object ApiLogin {
         }
     }
 
-    suspend fun lupaKataSandi(email: String): Result<String> {
+    suspend fun lupaKataSandi(email: String): Result<ForgotOtpResult> =
+        requestForgotOtp(
+            call = { service.lupaKataSandi(KirimOtpRequest(email = email.trim())) },
+            defaultMessage = "Jika email terdaftar, kode verifikasi telah dikirim.",
+        )
+
+    suspend fun kirimUlangOtpLupaKataSandi(email: String): Result<ForgotOtpResult> =
+        requestForgotOtp(
+            call = { service.kirimUlangOtpLupaKataSandi(KirimOtpRequest(email = email.trim())) },
+            defaultMessage = "Kode verifikasi baru telah dikirim ke email Anda.",
+        )
+
+    suspend fun verifikasiOtpLupaKataSandi(email: String, otp: String): Result<Int> {
         return try {
-            val response = service.lupaKataSandi(KirimOtpRequest(email = email.trim()))
+            val response = service.verifikasiOtpLupaKataSandi(
+                VerifikasiOtpLupaKataSandiRequest(
+                    email = email.trim(),
+                    otp = otp.trim(),
+                ),
+            )
             if (response.isSuccessful) {
-                val message = response.body()?.message ?: "Jika email terdaftar, kode verifikasi telah dikirim."
-                Result.success(message)
+                val remainingSeconds = (response.body()?.data?.sisaBerlakuDetik ?: 600).coerceAtLeast(1)
+                Result.success(remainingSeconds)
             } else {
-                val errorMsg = ApiClient.parseError(response.errorBody()?.string())
-                Result.failure(Exception(errorMsg))
+                val errorMsg = ApiClient.parseError(response.errorBody()?.string(), response.code())
+                Result.failure(ApiHttpException(response.code(), errorMsg))
             }
         } catch (e: Exception) {
-            Result.failure(Exception(e.localizedMessage ?: "Gagal terhubung ke server"))
+            Result.failure(Exception(ApiClient.formatNetworkError(e)))
         }
+    }
+
+    private suspend fun requestForgotOtp(
+        call: suspend () -> Response<ApiResponse<ForgotOtpData>>,
+        defaultMessage: String,
+    ): Result<ForgotOtpResult> {
+        return try {
+            val response = call()
+            if (response.isSuccessful) {
+                val body = response.body()
+                val data = body?.data
+                Result.success(
+                    ForgotOtpResult(
+                        message = body?.message?.takeIf { it.isNotBlank() } ?: defaultMessage,
+                        cooldownDetik = (data?.cooldownDetik ?: 60).coerceAtLeast(1),
+                        berlakuMenit = (data?.berlakuMenit ?: 10).coerceAtLeast(1),
+                    ),
+                )
+            } else {
+                val rawBody = response.errorBody()?.string()
+                val errorMsg = ApiClient.parseError(rawBody, response.code())
+                if (response.code() == 429) {
+                    parseCooldownSeconds(rawBody)?.let { sisaDetik ->
+                        return Result.failure(OtpCooldownException(sisaDetik, errorMsg))
+                    }
+                }
+                Result.failure(ApiHttpException(response.code(), errorMsg))
+            }
+        } catch (e: Exception) {
+            Result.failure(Exception(ApiClient.formatNetworkError(e)))
+        }
+    }
+
+    private fun parseCooldownSeconds(rawBody: String?): Int? {
+        if (rawBody.isNullOrBlank()) return null
+        return runCatching {
+            val root = JsonParser.parseString(rawBody).asJsonObject
+            val data = root.getAsJsonObject("data") ?: return@runCatching null
+            data.get("sisa_detik")?.takeIf { !it.isJsonNull }?.asInt?.takeIf { it > 0 }
+        }.getOrNull()
     }
 
     suspend fun resetKataSandi(email: String, otp: String, kataSandiBaru: String): Result<String> {
@@ -219,11 +318,11 @@ object ApiLogin {
                 val message = response.body()?.message ?: "Kata sandi berhasil diubah."
                 Result.success(message)
             } else {
-                val errorMsg = ApiClient.parseError(response.errorBody()?.string())
-                Result.failure(Exception(errorMsg))
+                val errorMsg = ApiClient.parseError(response.errorBody()?.string(), response.code())
+                Result.failure(ApiHttpException(response.code(), errorMsg))
             }
         } catch (e: Exception) {
-            Result.failure(Exception(e.localizedMessage ?: "Gagal terhubung ke server"))
+            Result.failure(Exception(ApiClient.formatNetworkError(e)))
         }
     }
 }
