@@ -1,4 +1,4 @@
-# AI Agent Rules - VEN (Virtual Exhibition Navigator)
+# AI Agent Rules - VEN (Value Exchange Network)
 
 Dokumen ini memuat panduan utama bagi AI Coding Agent dalam mengembangkan dan memelihara ekosistem VEN (Backend Laravel, Mobile Android, & Unity 3D Library).
 

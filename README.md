@@ -1,41 +1,94 @@
 <div align="center">
 
-# 🏛️ VEN — Value Exhibition Network
+# 🏛️ VEN — Value Exchange Network
 
-### *The Next-Generation Digital Art & 3D Value Gallery Ecosystem*
+### *The Next-Generation Digital Art & 3D Virtual Gallery Ecosystem*
 
-[![Android](https://img.shields.io/badge/Android-Kotlin%20%7C%20Jetpack%20Compose-3DDC84?style=for-the-badge&logo=android&logoColor=white)](ven-mobile/)
-[![Backend](https://img.shields.io/badge/Backend-Laravel%2013%20%7C%20PHP%208.3-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)](backend-api/backend/)
-[![Database](https://img.shields.io/badge/Database-MySQL%208.4%20Multi--Role-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](backend-api/backend/)
-[![AI Integration](https://img.shields.io/badge/AI%20Assistant-Google%20Gemini-8E75C2?style=for-the-badge&logo=google&logoColor=white)](backend-api/backend/)
-[![3D Viewer](https://img.shields.io/badge/3D%20Viewer-Unity%20%7C%20il2cpp-000000?style=for-the-badge&logo=unity&logoColor=white)](ven-mobile/unityLibrary/)
-[![UI Design](https://img.shields.io/badge/Design-Material%203%20%7C%20Tailwind%20v4-38B2AC?style=for-the-badge&logo=tailwindcss&logoColor=white)](ven-mobile/docs/DESIGN.md)
-[![Backend Tests](https://img.shields.io/badge/Tests%20Backend-185%20passing-brightgreen?style=for-the-badge&logo=checkmark&logoColor=white)](#-pengujian-otomatis-automated-testing)
-[![Android Tests](https://img.shields.io/badge/Tests%20Android-140%20passing-brightgreen?style=for-the-badge&logo=checkmark&logoColor=white)](#-pengujian-otomatis-automated-testing)
+<!-- Live GitHub Repository Stats Grid -->
+<table>
+  <tr>
+    <td align="center"><a href="https://github.com/fajpras/VEN"><img src="https://img.shields.io/github/repo-size/fajpras/VEN?style=for-the-badge&logo=github&color=6366F1" alt="Repo Size" /></a></td>
+    <td align="center"><a href="https://github.com/fajpras/VEN"><img src="https://img.shields.io/github/languages/code-size/fajpras/VEN?style=for-the-badge&logo=files&color=F59E0B" alt="Code Size" /></a></td>
+    <td align="center"><a href="https://github.com/fajpras/VEN/graphs/contributors"><img src="https://img.shields.io/github/contributors/fajpras/VEN?style=for-the-badge&logo=github&color=10B981" alt="Contributors" /></a></td>
+    <td align="center"><a href="https://github.com/fajpras/VEN/commits/main"><img src="https://img.shields.io/github/last-commit/fajpras/VEN?style=for-the-badge&logo=git&color=0EA5E9" alt="Last Commit" /></a></td>
+    <td align="center"><a href="https://github.com/fajpras/VEN"><img src="https://img.shields.io/github/languages/top/fajpras/VEN?style=for-the-badge&color=8B5CF6" alt="Top Language" /></a></td>
+  </tr>
+</table>
+
+<!-- Tech Stack & Quality Gates Grid -->
+<table>
+  <tr>
+    <td align="center"><a href="ven-mobile/"><img src="https://img.shields.io/badge/Android-Kotlin%20%7C%20Compose-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android" /></a></td>
+    <td align="center"><a href="backend-api/backend/"><img src="https://img.shields.io/badge/Backend-Laravel%2013%20%7C%20PHP%208.3-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Backend" /></a></td>
+    <td align="center"><a href="backend-api/backend/"><img src="https://img.shields.io/badge/Database-MySQL%208.4%20Multi--Role-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="Database" /></a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="ven-mobile/unityLibrary/"><img src="https://img.shields.io/badge/3D%20%26%20Multiplayer-Unity%206%20%7C%20Edgegap-111827?style=for-the-badge&logo=unity&logoColor=white" alt="Unity 6 & Edgegap" /></a></td>
+    <td align="center"><a href="backend-api/backend/"><img src="https://img.shields.io/badge/AI%20Assistant-Google%20Gemini-8E75C2?style=for-the-badge&logo=google&logoColor=white" alt="Google Gemini" /></a></td>
+    <td align="center"><a href="#-pengujian-otomatis-automated-testing"><img src="https://img.shields.io/badge/Tests-325%20Passing%20(185%20BE%20%7C%20140%20App)-22C55E?style=for-the-badge&logo=checkmarx&logoColor=white" alt="Tests" /></a></td>
+  </tr>
+</table>
+
+<br/>
 
 <p align="center">
-  <b>VEN (Value Exhibition Network)</b> adalah ekosistem pameran seni dan galeri 3D digital interaktif yang menjembatani seniman, desainer, kurator, dan pengunjung dalam ruang pameran imersif. Memadukan aplikasi native <b>Android (Jetpack Compose)</b> dengan backend RESTful API berkinerja tinggi berbasis <b>Laravel 13</b>, arsitektur basis data <i>Least Privilege</i>, audit keamanan berlapis (backend & mobile), serta integrasi kecerdasan buatan <b>Google Gemini</b>.
+  <b>VEN (Value Exchange Network)</b> adalah ekosistem pameran seni dan galeri 3D digital interaktif yang menjembatani seniman, desainer, kurator, dan pengunjung dalam ruang pameran imersif. Memadukan aplikasi native <b>Android (Jetpack Compose)</b>, <b>Unity 6 3D Multiplayer (Edgegap + Vivox/LiveKit)</b>, backend RESTful API berkinerja tinggi berbasis <b>Laravel 13</b>, arsitektur basis data <i>Least Privilege</i>, audit keamanan berlapis (backend & mobile), serta integrasi kecerdasan buatan <b>Google Gemini</b>.
+</p>
+
+<p align="center">
+  <a href="#-tentang-ven"><b>Tentang</b></a> •
+  <a href="#️-arsitektur-sistem"><b>Arsitektur</b></a> •
+  <a href="#-fitur-utama"><b>Fitur Utama</b></a> •
+  <a href="#-panduan-memulai-cepat-getting-started"><b>Setup Cepat</b></a> •
+  <a href="#-pengujian-otomatis-automated-testing"><b>Pengujian</b></a> •
+  <a href="#-tim-pengembang--kontributor"><b>Tim & Kontributor</b></a>
 </p>
 
 ---
 
+| 🧪 Automated Tests | 🗄️ Basis Data & API | 🛡️ Standar Keamanan | 🎮 Pengalaman 3D Real-Time |
+|:---:|:---:|:---:|:---:|
+| **325 Tests Passing**<br/>`185` PHPUnit · `140` Android | **122 Routes · 20 Migrasi**<br/>MySQL 8.4 Multi-Role | **7 Pilar Audit DB**<br/>AES-256-GCM · Least Privilege | **Unity 6 + Edgegap**<br/>Multiplayer UDP · Vivox/LiveKit |
+
 </div>
 
-## 📑 Daftar Isi
+<details>
+<summary><b>📑 Daftar Isi Lengkap (Klik untuk membuka)</b></summary>
 
-- [💡 Tentang VEN](#-tentang-ven)
-- [🏛️ Arsitektur Sistem](#️-arsitektur-sistem)
-- [✨ Fitur Utama](#-fitur-utama)
-  - [1. Mobile Client (Android Native)](#1-mobile-client-android-native)
-  - [2. Backend API & Admin Web Panel](#2-backend-api--admin-web-panel)
-  - [3. Keamanan Berlapis: 7 Pilar Audit DB & Hardening Mobile](#3-keamanan-berlapis-7-pilar-audit-db--hardening-mobile)
-- [📁 Struktur Repositori](#-struktur-repositori)
-- [🚀 Panduan Memulai Cepat (Getting Started)](#-panduan-memulai-cepat-getting-started)
-- [🧰 Perintah Artisan VEN (Backend)](#-perintah-artisan-ven-backend)
-- [🧪 Pengujian Otomatis (Automated Testing)](#-pengujian-otomatis-automated-testing)
-- [📊 Status Proyek & Dokumentasi](#-status-proyek--dokumentasi)
-- [🛠️ Standar Pengembangan & Git Workflow](#️-standar-pengembangan--git-workflow)
-- [📄 Lisensi & Hak Cipta](#-lisensi--hak-cipta)
+- [🏛️ VEN — Value Exchange Network](#️-ven--value-exchange-network)
+    - [*The Next-Generation Digital Art \& 3D Virtual Gallery Ecosystem*](#the-next-generation-digital-art--3d-virtual-gallery-ecosystem)
+  - [💡 Tentang VEN](#-tentang-ven)
+  - [🏛️ Arsitektur Sistem](#️-arsitektur-sistem)
+  - [✨ Fitur Utama](#-fitur-utama)
+    - [1. Mobile Client (Android Native)](#1-mobile-client-android-native)
+    - [2. Backend API \& Admin Web Panel](#2-backend-api--admin-web-panel)
+    - [3. Keamanan Berlapis: 7 Pilar Audit DB \& Hardening Mobile](#3-keamanan-berlapis-7-pilar-audit-db--hardening-mobile)
+      - [🗄️ Backend — 7 Pilar Kepatuhan Audit Keamanan Basis Data](#️-backend--7-pilar-kepatuhan-audit-keamanan-basis-data)
+      - [📱 Mobile Client — Hardening Keamanan Aplikasi](#-mobile-client--hardening-keamanan-aplikasi)
+  - [📁 Struktur Repositori](#-struktur-repositori)
+  - [🚀 Panduan Memulai Cepat (Getting Started)](#-panduan-memulai-cepat-getting-started)
+    - [Prasyarat Sistem](#prasyarat-sistem)
+    - [Langkah Setup Backend \& Database](#langkah-setup-backend--database)
+    - [Setup Manual (setara, per langkah)](#setup-manual-setara-per-langkah)
+    - [Verifikasi Setelah Setup](#verifikasi-setelah-setup)
+    - [Troubleshooting Setup](#troubleshooting-setup)
+    - [Langkah Menjalankan Mobile App](#langkah-menjalankan-mobile-app)
+  - [🧰 Perintah Artisan VEN (Backend)](#-perintah-artisan-ven-backend)
+  - [🧪 Pengujian Otomatis (Automated Testing)](#-pengujian-otomatis-automated-testing)
+    - [1. Backend API \& Keamanan Database (PHPUnit)](#1-backend-api--keamanan-database-phpunit)
+    - [2. Android Mobile Client (Gradle Unit Test)](#2-android-mobile-client-gradle-unit-test)
+    - [3. Build \& Smoke Test](#3-build--smoke-test)
+    - [4. Postman API Suite](#4-postman-api-suite)
+    - [5. Validasi Live Multiplayer 2 Akun (Laravel + Edgegap + Unity Netcode)](#5-validasi-live-multiplayer-2-akun-laravel--edgegap--unity-netcode)
+      - [Tangkapan Layar Menghadap Pengguna Lain (`rakapratama`)](#tangkapan-layar-menghadap-pengguna-lain-rakapratama)
+      - [Ringkasan Teknis Pengujian](#ringkasan-teknis-pengujian)
+  - [📊 Status Proyek \& Dokumentasi](#-status-proyek--dokumentasi)
+  - [🛠️ Standar Pengembangan \& Git Workflow](#️-standar-pengembangan--git-workflow)
+  - [👥 Tim Pengembang \& Kontributor](#-tim-pengembang--kontributor)
+    - [✨ Kontributor GitHub](#-kontributor-github)
+  - [📄 Lisensi \& Hak Cipta](#-lisensi--hak-cipta)
+
+</details>
 
 ---
 
@@ -45,7 +98,7 @@ Platform **VEN** dirancang untuk mendemokratisasi akses karya seni, desain grafi
 
 | Peran | Kemampuan |
 |:---:|---|
-| 🎨 **Kreator** | Mempublikasikan karya poster 2D maupun merancang ruang pameran 3D (*Value Exhibit*) lengkap dengan penataan furnitur dan pencahayaan. |
+| 🎨 **Kreator** | Mempublikasikan karya poster 2D maupun video, serta merancang ruang pameran 3D interaktif lengkap dengan penataan panel karya, furnitur, dan warna dinding. |
 | 👥 **Pengunjung** | Menjelajahi galeri pameran secara virtual, melihat detail karya, mengajukan jadwal pertemuan (*Request Meeting*), dan berkonsultasi dengan asisten kurator AI cerdas. |
 | 🛡️ **Administrator & Kurator** | Mengelola dasbor terpusat untuk memoderasi karya, memverifikasi kepatuhan konten pameran, mengaudit log aktivitas sistem, dan menjatuhkan sanksi akun secara *real-time*. |
 
@@ -69,25 +122,34 @@ graph TD
         Scheduler["⏱️ Artisan Scheduler & Daemon Workers"]
     end
 
-    subgraph "AI & External Services"
+    subgraph "AI, Realtime & External Services"
         Gemini["✨ Google AI Studio<br/>(Gemini API)"]
-        Storage["📁 Storage Disk<br/>(Banners, 3D Models, Thumbnails)"]
+        Edgegap["🌐 Edgegap Dedicated Server<br/>(Unity Headless UDP Multiplayer)"]
+        Voice["🎙️ Unity Vivox / LiveKit<br/>(Voice Chat Publik & Privat)"]
+        FCM["🔔 Firebase Cloud Messaging<br/>(HTTP v1 Push Notification)"]
+        Storage["📁 Storage Disk<br/>(Banners, 3D Models, Media)"]
     end
 
     subgraph "Security & Multi-Role Database Layer"
-        DB_User[("👤 mysql_user<br/>(DML Terbatas / Publik)")]
+        DB_App[("🔑 mysql / ven (APP)<br/>(Auth, OTP, Token & Audit Log)")]
+        DB_User[("👤 mysql_user<br/>(DML Bisnis Pengguna)")]
         DB_Admin[("🛡️ mysql_admin<br/>(Moderasi & Audit Log)")]
         DB_DBA[("⚙️ mysql_dba<br/>(DDL, Migrasi, Backup & Recovery)")]
     end
 
     MA -->|"JSON HTTP / Bearer Token<br/>(HTTPS-only pada release)"| LB
-    MA -->|"RoomDto via UnityBridge"| UA
-    UA -->|"room-dto API"| LB
+    MA -->|"RoomDto & JSON v1 via UnityBridge"| UA
+    UA -->|"room-dto & room-server API"| LB
+    UA <-->|"UDP Netcode"| Edgegap
+    UA <-->|"Audio Stream"| Voice
     WA -->|"Session HTTP / CSRF"| LB
     LB --> Sanctum
     LB --> Scheduler
     LB -->|"Chat Curate & Recs"| Gemini
+    LB -->|"Auto-Deploy On-Demand"| Edgegap
+    LB -->|"Push Notif"| FCM
     LB -->|"Asset Management"| Storage
+    LB -->|"Auth & Log"| DB_App
     LB -->|"Query Pengguna"| DB_User
     LB -->|"Moderasi & Log Sistem"| DB_Admin
     Scheduler -->|"Midnight Backup & Verifikasi"| DB_DBA
@@ -111,17 +173,16 @@ Dibangun menggunakan **Kotlin** dan **Jetpack Compose** dengan pendekatan *Unidi
   * Grid eksplorasi 3 kolom dengan *Memory LRU Cache* (0ms) dan *Disk Cache* ter-downsample (360x480).
   * Pencarian terpadu dengan *debounce* instan: tab *For You, Accounts, Posts,* dan *Exhibits*.
   * Filter modal kategori dinamis berbasis *Bottom Sheet*.
-* 🏛️ **3D Exhibition Editor & Viewer**:
-  * Pembuatan ruang pameran virtual interaktif: checklist persiapan, penamaan, pemilihan template ruang, penempatan objek/furnitur, dan kontrol palet warna.
-  * Viewer pameran 3D berbasis **Unity** (proses `:unity` ter-embed) dengan penyambutan data ruangan *real-time* dari API (`room-dto`).
-* 📅 **Jadwal Pertemuan (Schedule & Request Meeting — UC-17)**:
-  * Pengajuan, peninjauan, dan konfirmasi jadwal temu kurator/seniman dalam 4 tab: *Approved, Waiting, Requests,* dan *History*.
-  * Kalender pemilih tanggal dinamis + input jam/menit AM-PM, validasi jadwal lampau, dan catatan pertemuan.
+* 🏛️ **3D Exhibition Editor, Viewer & Multiplayer (Unity 6 + Edgegap)**:
+  * Pembuatan ruang pameran virtual interaktif (Small 9, Medium 14, Big 21, Event 60): modal detail native Kotlin (`Aa`), pemilihan template ruang, penempatan panel karya/furnitur, dan kontrol warna dinding.
+  * Viewer pameran 3D berbasis **Unity 6** (proses `:unity` ter-embed) dengan data ruangan *real-time* (`room-dto`), *pinch-to-zoom* detail karya, katalog teleportasi, **Multiplayer real-time via Edgegap**, dan **Voice Chat** (presentasi host & ruang privat via Vivox/LiveKit).
+* 📅 **Jadwal Pertemuan & Ruang Privat (Schedule & Request Meeting — UC-17)**:
+  * Pengajuan, peninjauan, persetujuan/penolakan, dan pembatalan jadwal ruang privat dalam 4 tab: *Approved, Waiting, Requests,* dan *History* dengan **format waktu 24 jam lokal** (UTC ISO-8601).
+  * Akses ruang privat terverifikasi melalui token sesi pendek (`sesi_ruangan_tokens`) dan notifikasi push **FCM HTTP v1**.
 * 🤖 **Asisten Cerdas AI (Gemini Assistant)**:
-  * Panel drawer interaktif untuk tanya jawab seputar karya seni dan kurasi pameran, dengan riwayat chat persisten dan hapus percakapan per item.
-* 🌗 **Theme Engine (Dark & Light Mode) & Multi-Bahasa (EN/ID)**:
-  * Palet desain kustom (`VexColors`) dengan design token lengkap — warna, spacing, radius, tipografi, dan motion — dioptimalkan untuk **Dark Mode** elegan yang menonjolkan estetika karya seni.
-  * Seluruh antarmuka tersedia dalam dua bahasa (*English* & *Bahasa Indonesia*) dengan pemilihan bahasa di pengaturan.
+  * Panel drawer interaktif dengan pengetahuan dasar ekosistem **VEN (Value Exchange Network)**, grounding data karya/pameran publik, kartu tautan rekomendasi klik-langsung, serta riwayat chat terisolasi per akun.
+* 👥 **Multi-Akun (Account Switcher), Theme Engine & Multi-Bahasa (EN/ID)**:
+  * Perpindahan antar akun tersimpan tanpa logout akun lain, palet kustom (`VexColors`) Dark & Light Mode dengan status bar adaptif, serta lokalisasi penuh **English (default) & Bahasa Indonesia**.
 
 ---
 
@@ -379,7 +440,7 @@ Dua hal yang paling sering salah:
 
 ## 🧪 Pengujian Otomatis (Automated Testing)
 
-Integritas sistem VEN diuji secara berkala untuk memastikan reliabilitas tinggi — hasil verifikasi terakhir: **6 Desember 2026**.
+Integritas sistem VEN diuji secara berkala untuk memastikan reliabilitas tinggi — hasil verifikasi terakhir: **7 Desember 2026** (termasuk konsolidasi **20 file migrasi bersih** `000001`–`000018` & `ven:initialize-db --fresh`).
 
 ### 1. Backend API & Keamanan Database (PHPUnit)
 ```powershell
@@ -402,7 +463,7 @@ cd ven-mobile
 cd ven-mobile
 .\gradlew.bat assembleDebug
 ```
-> ✅ **Status: BUILD SUCCESSFUL** — APK debug (~126 MB) tersedia di `app/build/outputs/apk/debug/`.
+> ✅ **Status: BUILD SUCCESSFUL** — APK debug (~87,7 MB, filter ABI `arm64-v8a`) tersedia di `app/build/outputs/apk/debug/`.
 
 ### 4. Postman API Suite
 Koleksi lengkap pengujian endpoint API dan verifikasi 7 pilar kepatuhan database tersedia di folder [`postman/`](postman/) siap diimpor ke Postman.
@@ -410,7 +471,7 @@ Koleksi lengkap pengujian endpoint API dan verifikasi 7 pilar kepatuhan database
 ### 5. Validasi Live Multiplayer 2 Akun (Laravel + Edgegap + Unity Netcode)
 
 > [!TIP]
-> Kedua akun (`fajrinur123` di emulator Android & `rakapratama` pada sesi kedua) otomatis mendapatkan instance dedicated server Edgegap yang sama (`request_id: c4c83afc72ef` — `34.0.79.203:31552` UDP) dari endpoint `POST /api/room-server/13` dan tersinkronisasi real-time di dalam ruang pameran `#13`.
+> Kedua akun (`fajri` di emulator Android & `rakapratama` pada sesi kedua) otomatis mendapatkan instance dedicated server Edgegap yang sama (`request_id: c4c83afc72ef` — `34.0.79.203:31552` UDP) dari endpoint `POST /api/room-server/13` dan tersinkronisasi real-time di dalam ruang pameran `#13`.
 
 #### Tangkapan Layar Menghadap Pengguna Lain (`rakapratama`)
 
@@ -422,7 +483,7 @@ Koleksi lengkap pengujian endpoint API dan verifikasi 7 pilar kepatuhan database
 
 | Komponen | Hasil Aktual |
 | --- | --- |
-| **Akun 1 (Android `emulator-5554`)** | `fajrinur123` — masuk Pameran `#13` (*Cyber Security Expo*) |
+| **Akun 1 (Android `emulator-5554`)** | `fajri` — masuk Pameran `#13` (*Cyber Security Expo*) |
 | **Akun 2 (Client Kedua)** | `rakapratama` — masuk Pameran `#13` yang sama |
 | **Provisioning Backend** | [RoomServerController.php](backend-api/backend/app/Http/Controllers/Pengguna/RoomServerController.php) & [LayananEdgegapServer.php](backend-api/backend/app/Services/Edgegap/LayananEdgegapServer.php) memakai ulang `request_id: c4c83afc72ef` |
 | **Dedicated Server Edgegap** | Versi `26.11.25-00.35.24-UTC` (`34.0.79.203:31552` UDP, `Status.READY`) |
@@ -452,11 +513,65 @@ Koleksi lengkap pengujian endpoint API dan verifikasi 7 pilar kepatuhan database
 
 ---
 
+## 👥 Tim Pengembang & Kontributor
+
+Dikembangkan oleh **Tim Pengembang VEN** menggunakan pendekatan kolaborasi lintas domain (Backend, Mobile Android, Unity 3D, UI/UX, & QA).
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <a href="https://github.com/fajpras"><img src="https://github.com/fajpras.png?size=80" width="64" style="border-radius:50%" alt="@fajpras" /><br/><b>@fajpras</b></a><br/>
+      <sub>Backend Laravel · DB Multi-Role · Unity 3D · Edgegap &amp; DevOps</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://github.com/wvndy"><img src="https://github.com/wvndy.png?size=80" width="64" style="border-radius:50%" alt="@wvndy" /><br/><b>@wvndy</b></a><br/>
+      <sub>Google OAuth · Enkripsi AES-256-GCM · Gemini AI &amp; Keamanan</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://github.com/daffarwesa"><img src="https://github.com/daffarwesa.png?size=80" width="64" style="border-radius:50%" alt="@daffarwesa" /><br/><b>@daffarwesa</b></a><br/>
+      <sub>Mobile Android (Jetpack Compose) &amp; Alur Autentikasi</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <a href="https://github.com/humayra19"><img src="https://github.com/humayra19.png?size=80" width="64" style="border-radius:50%" alt="@humayra19" /><br/><b>@humayra19</b></a><br/>
+      <sub>UI/UX Design · Antarmuka Mobile &amp; Dokumentasi</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://github.com/achel-silitonga"><img src="https://github.com/achel-silitonga.png?size=80" width="64" style="border-radius:50%" alt="@achel-silitonga" /><br/><b>@achel-silitonga</b></a><br/>
+      <sub>Antarmuka Mobile · Pengujian (QA) &amp; Dokumentasi</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://github.com/fajpras/VEN/graphs/contributors"><b>3D &amp; QA Contributor</b></a><br/>
+      <sub>Aset 3D Unity · Pengujian &amp; Pendukung Pengembangan</sub>
+    </td>
+  </tr>
+</table>
+
+### ✨ Kontributor GitHub
+
+<div align="center">
+
+<a href="https://github.com/fajpras/VEN/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=fajpras/VEN&columns=6" alt="Kontributor Repositori VEN" />
+</a>
+
+<br/><br/>
+
+[![Commit Activity](https://img.shields.io/github/commit-activity/m/fajpras/VEN?style=flat-square&logo=github&color=6366F1)](https://github.com/fajpras/VEN/graphs/commit-activity)
+[![Stars](https://img.shields.io/github/stars/fajpras/VEN?style=flat-square&logo=github&color=F59E0B)](https://github.com/fajpras/VEN/stargazers)
+[![Forks](https://img.shields.io/github/forks/fajpras/VEN?style=flat-square&logo=github&color=10B981)](https://github.com/fajpras/VEN/network/members)
+[![Issues](https://img.shields.io/github/issues/fajpras/VEN?style=flat-square&logo=github&color=EF4444)](https://github.com/fajpras/VEN/issues)
+
+</div>
+
+---
+
 ## 📄 Lisensi & Hak Cipta
 
-Hak Cipta © 2026 Tim Pengembang **VEN (Value Exhibition Network)**.  
+Hak Cipta © 2026 Tim Pengembang **VEN (Value Exchange Network)**.
 Seluruh hak cipta dilindungi undang-undang.
 
 <div align="center">
-  <sub>Dibangun dengan 💜 oleh Tim VEN</sub>
+  <sub>Dibangun dengan 💜 oleh Tim Pengembang VEN</sub>
 </div>

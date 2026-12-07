@@ -1,4 +1,5 @@
 <?php
+
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -8,7 +9,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('pameran', function (Blueprint $table) {
-            $table->bigIncrements('id_pameran');
+            $table->uuid('id_pameran')->primary();
             $table->uuid('id_pengguna')->index();
             $table->foreign('id_pengguna')->references('id_pengguna')->on('pengguna')->restrictOnDelete();
             $table->unsignedBigInteger('id_model')->index();
@@ -22,5 +23,9 @@ return new class extends Migration
             $table->timestamp('deleted_at')->nullable();
         });
     }
-    public function down(): void { Schema::dropIfExists('pameran'); }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('pameran');
+    }
 };

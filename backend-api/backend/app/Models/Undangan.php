@@ -42,7 +42,7 @@ class Undangan extends Model
             'dibatalkan_pada'        => 'datetime',
             'kadaluarsa_pada'        => 'datetime',
             'pengingat_dikirim_pada' => 'datetime',
-            'timestamp'              => 'datetime',
+            'created_at'             => 'datetime',
         ];
     }
 
