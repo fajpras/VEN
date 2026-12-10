@@ -244,7 +244,6 @@ class CreatePostViewModel(
     }
 
     fun onContentTypeSelected(type: CreateContentType) {
-        _uiState.update { it.copy(selectedContentType = type) }
         if (type == CreateContentType.Exhibit) {
             viewModelScope.launch {
                 _events.send(CreatePostEvent.SwitchToExhibit)

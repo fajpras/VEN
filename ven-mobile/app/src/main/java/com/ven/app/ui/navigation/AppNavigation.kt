@@ -33,7 +33,6 @@ import com.ven.app.data.preference.AppLanguage
 import com.ven.app.data.preference.OnboardingPreferences
 import com.ven.app.data.preference.ThemePreferences
 import com.ven.app.ui.components.feature.AccountSwitcherBottomSheet
-import com.ven.app.ui.components.feature.CreateOptionsBottomSheet
 import com.ven.app.ui.screens.ai.AiChatScreen
 import com.ven.app.ui.screens.ai.AiChatViewModel
 import com.ven.app.ui.screens.auth.ForgotPasswordEvent
@@ -399,9 +398,6 @@ fun AppNavHost(
                 onNavigateToCreatePost = {
                     navController.navigate(Screen.CreatePost.route)
                 },
-                onNavigateToCreateExhibit = {
-                    navController.navigate(Screen.CreateExhibit.route)
-                },
                 onNavigateToExhibitEditor = { id ->
                     navController.navigate(Screen.CreateExhibitEditor.createRoute(id.ifBlank { "template01" }))
                 },
@@ -532,6 +528,7 @@ fun AppNavHost(
                     navController.popBackStack()
                 },
                 onNavigateToPost = {
+                    createExhibitViewModel.clearTemporaryData()
                     navController.navigate(Screen.CreatePost.route) {
                         popUpTo(Screen.CreateExhibit.route) { inclusive = true }
                         launchSingleTop = true
@@ -584,6 +581,7 @@ fun AppNavHost(
                     }
                 },
                 onNavigateToPost = {
+                    createExhibitViewModel.clearTemporaryData()
                     navController.navigate(Screen.CreatePost.route) {
                         popUpTo(Screen.CreateExhibit.route) { inclusive = true }
                         launchSingleTop = true
@@ -1019,7 +1017,6 @@ fun MainHomeScreen(
     onNavigateToSettings: () -> Unit = {},
     onNavigateToPostsFeed: (postId: String, userId: String) -> Unit = { _, _ -> },
     onNavigateToCreatePost: () -> Unit = {},
-    onNavigateToCreateExhibit: () -> Unit = {},
     onNavigateToExhibitEditor: (templateIdOrExhibitId: String) -> Unit = {},
     onNavigateToEditExhibit: (exhibitId: String) -> Unit = {},
     onNavigateToEditExhibit3d: (exhibitId: String, title: String) -> Unit = { _, _ -> },
@@ -1039,7 +1036,6 @@ fun MainHomeScreen(
     var lastExploreTapTime by remember { mutableStateOf(0L) }
     val profileState by profileViewModel.uiState.collectAsStateWithLifecycle()
     val liveHomeState by homeViewModel.uiState.collectAsStateWithLifecycle()
-    var isCreateSheetOpen by remember { mutableStateOf(false) }
     var unreadNotifications by remember { mutableStateOf(0) }
 
     val refreshUnreadNotifications: () -> Unit = {
@@ -1098,21 +1094,7 @@ fun MainHomeScreen(
     }
 
     val handleCreateClick = {
-        isCreateSheetOpen = true
-    }
-
-    if (isCreateSheetOpen) {
-        CreateOptionsBottomSheet(
-            onDismissRequest = { isCreateSheetOpen = false },
-            onCreatePostClick = {
-                isCreateSheetOpen = false
-                onNavigateToCreatePost()
-            },
-            onCreateExhibitClick = {
-                isCreateSheetOpen = false
-                onNavigateToCreateExhibit()
-            },
-        )
+        onNavigateToCreatePost()
     }
 
     Crossfade(
