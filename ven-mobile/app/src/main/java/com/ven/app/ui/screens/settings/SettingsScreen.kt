@@ -17,6 +17,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.ven.app.R
 import com.ven.app.ui.components.layout.VexTopBar
+import com.ven.app.ui.components.ui.VexFeedbackBannerSlot
+import com.ven.app.ui.components.ui.VexFeedbackTone
 import com.ven.app.ui.components.ui.VexListRow
 import com.ven.app.ui.components.ui.VexPopup
 import com.ven.app.ui.components.ui.VexPopupTone
@@ -46,6 +48,9 @@ fun SettingsScreen(
     onNavigateToHelp: () -> Unit,
     onLogoutConfirmed: () -> Unit,
     modifier: Modifier = Modifier,
+    isLoggingOut: Boolean = false,
+    logoutError: String? = null,
+    onDismissLogoutError: () -> Unit = {},
     successPopup: SettingsSuccessPopup? = null,
     onDismissSuccessPopup: () -> Unit = {},
     onSwitchAccountClick: (() -> Unit)? = null,
@@ -142,17 +147,24 @@ fun SettingsScreen(
                 icon = R.drawable.ic_settings_logout,
                 label = stringResource(R.string.settings_item_logout),
                 isDanger = true,
-                onClick = { showLogoutDialog = true },
+                onClick = {
+                    onDismissLogoutError()
+                    showLogoutDialog = true
+                },
             )
         }
 
         if (showLogoutDialog) {
             LogoutConfirmationDialog(
-                onConfirm = {
-                    showLogoutDialog = false
-                    onLogoutConfirmed()
+                isLoading = isLoggingOut,
+                errorMessage = logoutError,
+                onConfirm = onLogoutConfirmed,
+                onDismiss = {
+                    if (!isLoggingOut) {
+                        onDismissLogoutError()
+                        showLogoutDialog = false
+                    }
                 },
-                onDismiss = { showLogoutDialog = false },
             )
         }
 
@@ -181,6 +193,8 @@ fun LogoutConfirmationDialog(
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
+    isLoading: Boolean = false,
+    errorMessage: String? = null,
 ) {
     VexPopup(
         onDismissRequest = onDismiss,
@@ -191,7 +205,18 @@ fun LogoutConfirmationDialog(
         message = stringResource(R.string.settings_logout_dialog_msg),
         confirmText = stringResource(R.string.settings_logout_confirm),
         dismissText = stringResource(R.string.settings_logout_cancel),
+        isLoading = isLoading,
         onConfirm = onConfirm,
+        content = if (!errorMessage.isNullOrBlank()) {
+            {
+                VexFeedbackBannerSlot(
+                    message = errorMessage,
+                    tone = VexFeedbackTone.Error,
+                )
+            }
+        } else {
+            null
+        },
     )
 }
 

@@ -1269,7 +1269,9 @@ Ditampilkan saat pengguna mengetik/menjalankan kueri (contoh wireframe: `"vex"`)
   - Menekan tombol memicu proses pengiriman token OTP dan kembali ke halaman Settings/Verify.
 
 ### 8.10.1 Privacy Policy & Help
-- Halaman placeholder minimal (`SettingsPlaceholderScreen`) dengan `VexTopBar.Back` dan pesan status "Coming Soon" netral, memastikan navigasi bebas dead-link.
+- **Privacy Policy (`SettingsPrivacyScreen`):** `VexTopBar.Back` berjudul **"Privacy policy"**. Isi dapat digulir dengan padding horizontal `VexSpace.s6`: judul kebijakan (`titleLarge`), tanggal pembaruan (`bodySmall`, `textMuted`), `HorizontalDivider` 1 dp (`border`), paragraf pengantar (`bodyMedium`, line-height 21 sp, `textSecondary`), lalu 10 seksi bernomor (`titleSmall` SemiBold) berisi paragraf dan/atau daftar berpoin (bullet `\u2022` pada kolom `VexSpace.s4`). Seksi penutup "Contact us" diakhiri `VexButton` varian `Outline` berikon `ic_settings_email` yang membuka aplikasi surel ke alamat dukungan.
+- **Help (`SettingsHelpScreen`):** `VexTopBar.Back` berjudul **"Help"**. Isi dapat digulir: pengantar, seksi **"Frequently asked questions"** berupa 8 item akordeon (chevron `ic_action_chevron_down` berputar 180° saat terbuka, jawaban `AnimatedVisibility`), `HorizontalDivider` antar item, seksi **"Quick actions"** (`VexListRow` menuju Ubah kata sandi / Ubah email / Status akun), serta kartu kontak (`surface`, `VexRadius.lg`, border 1 dp) dengan tombol surel.
+- **Konten & i18n:** seluruh teks berada di `strings.xml` EN/ID dengan paritas **655/655 key**; alamat dukungan dipusatkan di `SettingsSupport.EMAIL` (`halo@ven.app`) sehingga cukup diganti di satu tempat bila alamat resmi berubah.
 
 ### 8.11 Forgot Password (Dark Mode) `[OBSERVED: Figma node 4372:689]`
 - **Kerangka Halaman:** `SubPage` (Top bar dengan tombol kembali + form + tombol CTA menempel di bawah). Latar belakang kanvas `#1F1F1F`.

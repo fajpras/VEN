@@ -397,12 +397,15 @@ object ImageCacheManager {
     }
 
     /**
-     * Memetakan localhost/127.0.0.1 ke host loopback emulator 10.0.2.2.
+     * Memetakan localhost/127.0.0.1 ke host loopback emulator 10.0.2.2 hanya jika
+     * BASE_URL aplikasi memang memakai 10.0.2.2; bila memakai 127.0.0.1 (adb reverse),
+     * pertahankan host asli agar HMAC signed URL `/api/karya/{id}/berkas` tetap valid.
      */
     fun resolveNetworkUrl(url: String): String {
+        val useEmulatorHost = apiOrigin.contains("10.0.2.2")
         return when {
-            url.contains("localhost") -> url.replace("localhost", "10.0.2.2")
-            url.contains("127.0.0.1") -> url.replace("127.0.0.1", "10.0.2.2")
+            useEmulatorHost && url.contains("localhost") -> url.replace("localhost", "10.0.2.2")
+            useEmulatorHost && url.contains("127.0.0.1") -> url.replace("127.0.0.1", "10.0.2.2")
             url.startsWith("http://") || url.startsWith("https://") -> url
             url.startsWith("/") -> apiOrigin + url
             else -> "$apiOrigin/storage/" + url.removePrefix("storage/")

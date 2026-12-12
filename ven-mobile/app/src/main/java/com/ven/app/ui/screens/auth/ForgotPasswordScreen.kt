@@ -27,6 +27,8 @@ import com.ven.app.ui.components.layout.VexTopBar
 import com.ven.app.ui.components.ui.VexButton
 import com.ven.app.ui.components.ui.VexButtonShape
 import com.ven.app.ui.components.ui.VexButtonVariant
+import com.ven.app.ui.components.ui.VexFeedbackBannerSlot
+import com.ven.app.ui.components.ui.VexFeedbackTone
 import com.ven.app.ui.components.ui.VexTextField
 import com.ven.app.ui.components.ui.VexTextFieldVariant
 import com.ven.app.ui.theme.ThemeMode
@@ -74,18 +76,26 @@ fun ForgotPasswordScreen(
                 )
 
                 val emailInvalid = state.email.isNotEmpty() && !state.isEmailValid
+                val emailErrorText = state.emailError
+                    ?: if (emailInvalid) stringResource(R.string.register_error_email) else ""
+
                 VexTextField(
                     value = state.email,
                     onValueChange = onEmailChange,
                     placeholder = stringResource(R.string.forgot_password_email_hint),
                     variant = VexTextFieldVariant.Boxed,
-                    isError = emailInvalid || state.errorMessage != null,
-                    errorMessage = state.errorMessage
-                        ?: if (emailInvalid) stringResource(R.string.register_error_email) else "",
+                    isError = emailErrorText.isNotEmpty(),
+                    errorMessage = emailErrorText,
                     keyboardOptions = KeyboardOptions(
                         keyboardType = KeyboardType.Email,
                         imeAction = ImeAction.Done,
                     ),
+                )
+
+                VexFeedbackBannerSlot(
+                    message = state.errorMessage,
+                    tone = VexFeedbackTone.Error,
+                    modifier = Modifier.padding(top = VexSpace.s4),
                 )
             }
 

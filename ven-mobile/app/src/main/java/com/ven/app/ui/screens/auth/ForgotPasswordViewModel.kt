@@ -7,6 +7,7 @@ import com.ven.app.R
 import com.ven.app.core.localization.AppStrings
 import com.ven.app.data.api.ApiHttpException
 import com.ven.app.data.api.ApiLogin
+import com.ven.app.data.api.ApiValidationException
 import com.ven.app.data.api.ForgotOtpResult
 import com.ven.app.data.api.OtpCooldownException
 import kotlinx.coroutines.Job
@@ -32,6 +33,7 @@ data class ForgotPasswordUiState(
     val isResendingOtp: Boolean = false,
     val isOtpSessionInvalidOnReset: Boolean = false,
     val infoMessage: String? = null,
+    val emailError: String? = null,
     val errorMessage: String? = null,
 ) {
     val isEmailValid: Boolean get() = EMAIL_REGEX.matches(email.trim())
@@ -75,7 +77,7 @@ class ForgotPasswordViewModel internal constructor(
     private var expiryJob: Job? = null
 
     fun onEmailChange(value: String) {
-        _uiState.update { it.copy(email = value, errorMessage = null, infoMessage = null) }
+        _uiState.update { it.copy(email = value, emailError = null, errorMessage = null, infoMessage = null) }
     }
 
     fun onOtpChange(value: String) {
@@ -102,7 +104,8 @@ class ForgotPasswordViewModel internal constructor(
         if (!state.isEmailValid) {
             _uiState.update {
                 it.copy(
-                    errorMessage = localizedString(R.string.register_error_email, "Format email tidak valid"),
+                    emailError = localizedString(R.string.register_error_email, "Format email tidak valid"),
+                    errorMessage = null,
                     infoMessage = null,
                 )
             }
@@ -110,7 +113,7 @@ class ForgotPasswordViewModel internal constructor(
         }
 
         viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true, errorMessage = null, infoMessage = null) }
+            _uiState.update { it.copy(isLoading = true, emailError = null, errorMessage = null, infoMessage = null) }
 
             val result = sendOtpRequest(state.email)
 
@@ -122,6 +125,7 @@ class ForgotPasswordViewModel internal constructor(
                         isOtpExpired = false,
                         isOtpSessionInvalidOnReset = false,
                         infoMessage = otpResult.message,
+                        emailError = null,
                         errorMessage = null,
                     )
                 }
@@ -132,11 +136,21 @@ class ForgotPasswordViewModel internal constructor(
                 if (exception is OtpCooldownException) {
                     startCooldownTimer(exception.sisaDetik)
                 }
+                val apiEx = exception as? ApiValidationException
+                val emailFieldErr = apiEx?.fieldError("email")
                 _uiState.update {
                     it.copy(
                         isLoading = false,
                         infoMessage = null,
-                        errorMessage = exception.message ?: "Gagal mengirim kode verifikasi",
+                        emailError = emailFieldErr,
+                        errorMessage = if (emailFieldErr != null) {
+                            null
+                        } else {
+                            exception.message ?: localizedString(
+                                R.string.settings_email_error_send_otp,
+                                "Failed to send verification code.",
+                            )
+                        },
                     )
                 }
             }
@@ -197,7 +211,10 @@ class ForgotPasswordViewModel internal constructor(
                     it.copy(
                         isResendingOtp = false,
                         infoMessage = null,
-                        errorMessage = exception.message ?: "Gagal mengirim ulang kode",
+                        errorMessage = exception.message ?: localizedString(
+                            R.string.settings_email_error_resend_otp,
+                            "Failed to resend verification code.",
+                        ),
                     )
                 }
             }
@@ -248,7 +265,10 @@ class ForgotPasswordViewModel internal constructor(
                 startOtpExpiryTimer(remainingSeconds)
                 _events.send(ForgotPasswordEvent.NavigateToResetPassword)
             }.onFailure { exception ->
-                val message = exception.message?.takeIf { it.isNotBlank() } ?: "Kode OTP tidak valid"
+                val message = exception.message?.takeIf { it.isNotBlank() } ?: localizedString(
+                    R.string.error_otp_invalid,
+                    "Invalid verification code.",
+                )
                 val expired = isExpiredOtpMessage(message)
                 _uiState.update {
                     it.copy(
@@ -282,7 +302,10 @@ class ForgotPasswordViewModel internal constructor(
                     else ForgotPasswordEvent.NavigateToLogin
                 )
             }.onFailure { exception ->
-                val message = exception.message?.takeIf { it.isNotBlank() } ?: "Gagal mengubah kata sandi"
+                val message = exception.message?.takeIf { it.isNotBlank() } ?: localizedString(
+                    R.string.error_generic_unexpected,
+                    "Failed to reset password.",
+                )
                 val isOtpSessionError = (exception as? ApiHttpException)?.statusCode == 422 ||
                     isOtpErrorMessage(message)
                 val expired = isExpiredOtpMessage(message)

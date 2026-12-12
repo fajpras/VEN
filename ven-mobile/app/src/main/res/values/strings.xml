@@ -600,4 +600,131 @@
     <string name="schedule_cancel_session">Cancel Session</string>
     <string name="schedule_error_enter_room">Failed to enter private room.</string>
     <string name="notifications_error_load">Failed to load notifications.</string>
+
+    <!-- Specific Form & API Error Fallbacks (EN) -->
+    <string name="error_email_required">Email address is required.</string>
+    <string name="error_email_already_registered">This email is already registered. Please use another email or sign in.</string>
+    <string name="error_email_not_registered">This email is not registered.</string>
+    <string name="error_google_already_registered">This Google account is already registered. Please sign in.</string>
+    <string name="error_google_not_registered">This Google account is not registered yet. Please register first.</string>
+    <string name="error_logout_offline">Cannot log out without an internet connection. Please check your internet and try again.</string>
+    <string name="error_username_required">Username is required.</string>
+    <string name="error_username_already_taken">This username is already taken. Please choose another username.</string>
+    <string name="error_identifier_required">Email or username is required.</string>
+    <string name="error_password_required">Password is required.</string>
+    <string name="error_password_weak">Password does not meet all security requirements yet.</string>
+    <string name="error_current_password_required">Current password is required.</string>
+    <string name="error_current_password_wrong">Current password is incorrect.</string>
+    <string name="error_confirm_password_required">Please confirm your password.</string>
+    <string name="error_otp_length">Verification code must be 6 digits.</string>
+    <string name="error_otp_invalid">Verification code is invalid or has expired. Please request a new code.</string>
+    <string name="error_invalid_credentials">Email/username or password is incorrect. Please check and try again.</string>
+    <string name="error_account_not_found">Account not found. Please check your email or username.</string>
+    <string name="error_login_failed">Sign in failed. Please check your credentials and try again.</string>
+    <string name="error_google_signin_failed">Unable to sign in with Google. Please try again.</string>
+    <string name="error_google_signin_cancelled">Google sign-in was cancelled.</string>
+    <string name="error_google_register_failed">Unable to register with Google. Please try again.</string>
+    <string name="error_register_failed">Registration failed. Please check your details and try again.</string>
+    <string name="error_send_otp_failed">Failed to send verification code. Please try again.</string>
+    <string name="error_resend_otp_failed">Failed to resend verification code. Please try again.</string>
+    <string name="error_change_password_failed">Failed to change password. Please try again.</string>
+    <string name="error_save_profile_failed">Failed to save profile changes. Please try again.</string>
+    <string name="error_load_interests_failed">Failed to load interest categories. Please try again.</string>
+    <string name="error_phone_invalid">Phone number format is invalid. Use 10–15 digits.</string>
+    <string name="error_profanity_detected">Input contains inappropriate words. Please revise your text.</string>
+    <string name="error_http_400">Invalid request data. Please review your input and try again.</string>
+    <string name="error_http_401">Invalid credentials or your session has expired. Please sign in again.</string>
+    <string name="error_http_403">You do not have permission to perform this action.</string>
+    <string name="error_http_404">The requested data or service could not be found.</string>
+    <string name="error_http_409">This data is already registered or conflicts with an existing record.</string>
+    <string name="error_http_413">File size is too large. Please choose a smaller file (max 50 MB).</string>
+    <string name="error_http_422">Some fields are invalid. Please check the highlighted inputs.</string>
+    <string name="error_http_429">Too many attempts. Please wait a moment before trying again.</string>
+    <string name="error_http_5xx">Server is temporarily unavailable. Please try again shortly.</string>
+    <string name="error_network_timeout">Connection timed out. Please check your internet and try again.</string>
+    <string name="error_network_offline">Unable to reach the server. Please check your internet connection.</string>
+    <string name="error_network_ssl">Secure connection failed. Please check your device date and network.</string>
+    <string name="error_network_generic">A network error occurred. Please check your connection and try again.</string>
+    <string name="error_generic_unexpected">Something went wrong. Please try again.</string>
+
+    <!-- Privacy Policy & Help Strings -->
+    <string name="privacy_header_title">VEN Privacy Policy</string>
+    <string name="privacy_last_updated">Last updated: 11 December 2026</string>
+    <string name="privacy_intro">VEN (Value Exchange Network) is a digital art exhibition and 3D gallery platform. This policy explains what data we collect when you use the VEN app, how that data is used and protected, and the rights you have over your data. By creating an account or using the app, you agree to the practices described here.</string>
+
+    <string name="privacy_data_title">Data we collect</string>
+    <string name="privacy_data_body">We only collect data that is required to run the exhibition platform and to keep your account secure.</string>
+    <string name="privacy_data_bullet_account">Account data: name, display name, email, phone number (optional), profile photo, and profile description.</string>
+    <string name="privacy_data_bullet_auth">Authentication data: your password stored only as a hash, email verification codes (OTP), and your Google ID when you sign in with Google.</string>
+    <string name="privacy_data_bullet_content">Content you create: artworks, exhibitions, 3D rooms, posts, discussion messages, and meeting requests.</string>
+    <string name="privacy_data_bullet_voice">Voice data: microphone audio is processed only while you turn the microphone on in a private room or as an exhibition owner.</string>
+    <string name="privacy_data_bullet_technical">Technical data: notification token (FCM), activity and security logs (time, endpoint, IP address, device), plus your theme and language preferences.</string>
+
+    <string name="privacy_use_title">How we use your data</string>
+    <string name="privacy_use_bullet_account">Creating and managing your account, verifying email, and resetting your password.</string>
+    <string name="privacy_use_bullet_showcase">Showing your profile, artworks, and exhibitions to other users according to your privacy settings.</string>
+    <string name="privacy_use_bullet_rooms">Running 3D exhibition rooms, discussions, and real-time voice calls.</string>
+    <string name="privacy_use_bullet_ai">Providing the AI assistant, which answers questions based on the context you send.</string>
+    <string name="privacy_use_bullet_notification">Sending notifications about invitations, meeting requests, and account activity.</string>
+    <string name="privacy_use_bullet_security">Protecting the platform: detecting abuse, limiting sign-in attempts, and auditing access.</string>
+
+    <string name="privacy_basis_title">Legal basis</string>
+    <string name="privacy_basis_body">We process personal data based on your consent, the performance of the service you request, our legal obligations, and our legitimate interest in keeping the platform secure, in line with Law No. 27 of 2022 on Personal Data Protection.</string>
+
+    <string name="privacy_share_title">Sharing with third parties</string>
+    <string name="privacy_share_body">We do not sell your personal data. We only share what is necessary with service providers that run specific parts of the app:</string>
+    <string name="privacy_share_bullet_google">Google Sign-In, for authentication when you choose to sign in with a Google account.</string>
+    <string name="privacy_share_bullet_gemini">Google Gemini, which receives the questions you type in the AI assistant to generate answers.</string>
+    <string name="privacy_share_bullet_voice">Vivox and LiveKit, which carry voice audio during private rooms and owner-led exhibition rooms.</string>
+    <string name="privacy_share_bullet_edgegap">Edgegap, which hosts the multiplayer servers for 3D exhibition rooms.</string>
+    <string name="privacy_share_bullet_fcm">Firebase Cloud Messaging, which delivers app notifications to your device.</string>
+
+    <string name="privacy_security_title">Storage and security</string>
+    <string name="privacy_security_body">Sensitive credentials such as your Google ID are encrypted with AES-256-GCM and indexed with a blind index; passwords are stored as one-way hashes; database access follows least-privilege roles; and all communication between the app and our servers uses an encrypted connection.</string>
+    <string name="privacy_security_body_breach">No system is completely immune to risk. If a data breach affects your account, we will notify you through the app and the email registered on your account.</string>
+
+    <string name="privacy_retention_title">Retention and deletion</string>
+    <string name="privacy_retention_body">We keep your data while your account is active. Deactivating your account hides your profile from other users without deleting your data, so you can reactivate it by signing in again.</string>
+    <string name="privacy_retention_body_delete">To have your account and its content deleted permanently, send a request from the email registered on your account to the contact address below. Deletion requests are processed within 30 days, except for records we must keep for legal or audit purposes.</string>
+
+    <string name="privacy_rights_title">Your rights</string>
+    <string name="privacy_rights_body">As a data subject, you can:</string>
+    <string name="privacy_rights_bullet_access">Access and update your profile data through Settings &gt; Profile.</string>
+    <string name="privacy_rights_bullet_consent">Withdraw consent for optional processing, such as notifications or the AI assistant, at any time.</string>
+    <string name="privacy_rights_bullet_delete">Request a copy or permanent deletion of your personal data.</string>
+    <string name="privacy_rights_bullet_complaint">File a complaint with us or with the personal data protection authority.</string>
+
+    <string name="privacy_children_title">Children</string>
+    <string name="privacy_children_body">VEN is not intended for children under 13 years old. If we learn that an account belongs to a child under 13, we will deactivate the account and delete the data.</string>
+
+    <string name="privacy_changes_title">Changes to this policy</string>
+    <string name="privacy_changes_body">We may update this policy as the app evolves. The latest version is always available on this page, with the update date shown at the top. If a change significantly affects your rights, we will notify you through the app before it takes effect.</string>
+
+    <string name="privacy_contact_title">Contact us</string>
+    <string name="privacy_contact_body">Questions about this policy or your personal data can be sent to the address below. Include your display name and the account email so we can verify the request.</string>
+    <string name="privacy_contact_mail_subject">VEN Privacy Policy Question</string>
+
+    <string name="help_intro">Find quick answers about exhibitions, voice rooms, and account security. If your question is not covered here, contact our team.</string>
+    <string name="help_faq_title">Frequently asked questions</string>
+    <string name="help_faq_q_create_exhibit">How do I create a 3D exhibition?</string>
+    <string name="help_faq_a_create_exhibit">Open the Create tab, choose Exhibition, and fill in the title, description, and cover image. Arrange the room in the 3D editor, then publish it so other users can visit.</string>
+    <string name="help_faq_q_microphone">Why is my microphone active?</string>
+    <string name="help_faq_a_microphone">The microphone is only used when you join a private room or act as an exhibition owner in a public room. Android shows a privacy indicator while it is on. Turn it off with the microphone button or from the notification.</string>
+    <string name="help_faq_q_otp">I did not receive the verification code.</string>
+    <string name="help_faq_a_otp">Check your spam folder, make sure the email address is correct, and wait 60 seconds before requesting a new code. If it still does not arrive, contact us from the email you registered.</string>
+    <string name="help_faq_q_change_credentials">How do I change my email or password?</string>
+    <string name="help_faq_a_change_credentials">Go to Settings and choose Change email or Change password. Both require a 6-digit verification code sent to your current email before the change is applied.</string>
+    <string name="help_faq_q_account_inactive">Why is my account inactive?</string>
+    <string name="help_faq_a_account_inactive">An account becomes inactive when you deactivate it yourself or when it is suspended for a policy violation. Sign in to reactivate a self-deactivated account, or contact us if you believe a suspension was a mistake.</string>
+    <string name="help_faq_q_data_safety">Is my data safe?</string>
+    <string name="help_faq_a_data_safety">Passwords are stored as hashes, Google credentials are encrypted, and database access follows least-privilege roles. Full details are available in the Privacy policy page.</string>
+    <string name="help_faq_q_report">How do I report a bug or inappropriate content?</string>
+    <string name="help_faq_a_report">Send us the steps to reproduce the issue, the time it happened, and a screenshot if possible. For content reports, include the exhibition or profile name.</string>
+    <string name="help_faq_q_delete_account">How do I delete my account?</string>
+    <string name="help_faq_a_delete_account">To hide your profile immediately, deactivate the account from Settings &gt; Account status. For permanent deletion, email us from the address registered on your account.</string>
+    <string name="help_quick_actions_title">Quick actions</string>
+    <string name="help_contact_title">Still need help?</string>
+    <string name="help_contact_desc">Email us at %1$s with your display name, the account email, and the app version (%2$s) installed on your device so we can help faster.</string>
+    <string name="help_contact_button">Send email</string>
+    <string name="help_contact_mail_subject">VEN Help Request</string>
 </resources>

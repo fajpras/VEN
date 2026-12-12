@@ -13,6 +13,7 @@ fun RegisterRoute(
     onNavigateToOnboarding: () -> Unit,
     onNavigateToHome: () -> Unit,
     onNavigateToLogin: () -> Unit,
+    onBackClick: (() -> Unit)? = null,
     viewModel: RegisterViewModel = viewModel(),
 ) {
     val context = LocalContext.current
@@ -55,5 +56,6 @@ fun RegisterRoute(
         onRegisterClick = viewModel::requestOtpAndOpenDialog,
         onGoogleClick = { viewModel.daftarDenganGoogle(context) },
         onLoginClick = onNavigateToLogin,
+        onBackClick = onBackClick,
     )
 }

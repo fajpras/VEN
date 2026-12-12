@@ -81,6 +81,16 @@ object UnityBridge {
                 resetSessionState()
             } else if (event == "leave_voice") {
                 leaveVoice()
+            } else if (event == "set_mic") {
+                val micOn = runCatching {
+                    val payload = JSONObject(message)
+                    when {
+                        payload.has("micOn") -> payload.optBoolean("micOn", false)
+                        payload.has("mic_on") -> payload.optBoolean("mic_on", false)
+                        else -> false
+                    }
+                }.getOrDefault(false)
+                setVoiceMic(micOn)
             }
 
             onUnityEventListener?.invoke(event, roomId, exhibitionId, message)

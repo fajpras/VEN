@@ -596,4 +596,131 @@
     <string name="schedule_cancel_session">Batalkan Sesi</string>
     <string name="schedule_error_enter_room">Gagal masuk ke ruang privat.</string>
     <string name="notifications_error_load">Gagal memuat notifikasi.</string>
+
+    <!-- Fallback Error Spesifik Form & API (ID) -->
+    <string name="error_email_required">Alamat email wajib diisi.</string>
+    <string name="error_email_already_registered">Email ini sudah terdaftar. Gunakan email lain atau masuk ke akun Anda.</string>
+    <string name="error_email_not_registered">Email ini tidak terdaftar.</string>
+    <string name="error_google_already_registered">Akun Google ini sudah terdaftar. Silakan masuk.</string>
+    <string name="error_google_not_registered">Akun Google ini belum terdaftar. Silakan daftar terlebih dahulu.</string>
+    <string name="error_logout_offline">Tidak dapat keluar saat tidak ada koneksi internet. Periksa internet Anda lalu coba lagi.</string>
+    <string name="error_username_required">Username wajib diisi.</string>
+    <string name="error_username_already_taken">Username ini sudah digunakan. Silakan pilih username lain.</string>
+    <string name="error_identifier_required">Email atau username wajib diisi.</string>
+    <string name="error_password_required">Kata sandi wajib diisi.</string>
+    <string name="error_password_weak">Kata sandi belum memenuhi semua syarat keamanan.</string>
+    <string name="error_current_password_required">Kata sandi saat ini wajib diisi.</string>
+    <string name="error_current_password_wrong">Kata sandi saat ini tidak sesuai.</string>
+    <string name="error_confirm_password_required">Konfirmasi kata sandi wajib diisi.</string>
+    <string name="error_otp_length">Kode verifikasi harus terdiri dari 6 digit.</string>
+    <string name="error_otp_invalid">Kode verifikasi tidak valid atau sudah kedaluwarsa. Silakan minta kode baru.</string>
+    <string name="error_invalid_credentials">Email/username atau kata sandi salah. Periksa kembali data Anda.</string>
+    <string name="error_account_not_found">Akun tidak ditemukan. Periksa kembali email atau username Anda.</string>
+    <string name="error_login_failed">Gagal masuk. Silakan periksa kembali data Anda dan coba lagi.</string>
+    <string name="error_google_signin_failed">Gagal masuk menggunakan akun Google. Silakan coba lagi.</string>
+    <string name="error_google_signin_cancelled">Proses masuk dengan Google dibatalkan.</string>
+    <string name="error_google_register_failed">Gagal mendaftar menggunakan akun Google. Silakan coba lagi.</string>
+    <string name="error_register_failed">Pendaftaran gagal. Periksa kembali data Anda dan coba lagi.</string>
+    <string name="error_send_otp_failed">Gagal mengirim kode verifikasi. Silakan coba lagi.</string>
+    <string name="error_resend_otp_failed">Gagal mengirim ulang kode verifikasi. Silakan coba lagi.</string>
+    <string name="error_change_password_failed">Gagal mengganti kata sandi. Silakan coba lagi.</string>
+    <string name="error_save_profile_failed">Gagal menyimpan perubahan profil. Silakan coba lagi.</string>
+    <string name="error_load_interests_failed">Gagal memuat kategori minat. Silakan coba lagi.</string>
+    <string name="error_phone_invalid">Format nomor HP tidak valid. Gunakan 10–15 digit angka.</string>
+    <string name="error_profanity_detected">Teks mengandung kata yang tidak pantas. Silakan ubah teks Anda.</string>
+    <string name="error_http_400">Data permintaan tidak valid. Periksa kembali isian Anda.</string>
+    <string name="error_http_401">Kredensial tidak valid atau sesi Anda telah berakhir. Silakan masuk kembali.</string>
+    <string name="error_http_403">Anda tidak memiliki izin untuk melakukan tindakan ini.</string>
+    <string name="error_http_404">Data atau layanan yang diminta tidak ditemukan.</string>
+    <string name="error_http_409">Data ini sudah terdaftar atau bentrok dengan data yang sudah ada.</string>
+    <string name="error_http_413">Ukuran berkas terlalu besar. Pilih berkas yang lebih kecil (maks. 50 MB).</string>
+    <string name="error_http_422">Beberapa kolom belum sesuai. Periksa kolom yang ditandai merah.</string>
+    <string name="error_http_429">Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.</string>
+    <string name="error_http_5xx">Server sedang tidak dapat dijangkau sementara. Coba lagi beberapa saat lagi.</string>
+    <string name="error_network_timeout">Koneksi ke server melebihi batas waktu. Periksa internet Anda lalu coba lagi.</string>
+    <string name="error_network_offline">Tidak dapat terhubung ke server. Periksa koneksi internet Anda.</string>
+    <string name="error_network_ssl">Koneksi aman gagal. Periksa tanggal perangkat dan jaringan Anda.</string>
+    <string name="error_network_generic">Terjadi gangguan jaringan. Periksa koneksi Anda lalu coba lagi.</string>
+    <string name="error_generic_unexpected">Terjadi kesalahan yang tidak terduga. Silakan coba lagi.</string>
+
+    <!-- Privacy Policy & Help Strings -->
+    <string name="privacy_header_title">Kebijakan Privasi VEN</string>
+    <string name="privacy_last_updated">Terakhir diperbarui: 11 Desember 2026</string>
+    <string name="privacy_intro">VEN (Value Exchange Network) adalah platform pameran seni dan galeri 3D digital. Kebijakan ini menjelaskan data apa yang kami kumpulkan saat Anda menggunakan aplikasi VEN, bagaimana data tersebut digunakan dan dilindungi, serta hak Anda atas data pribadi Anda. Dengan membuat akun atau menggunakan aplikasi, Anda menyetujui praktik yang dijelaskan di halaman ini.</string>
+
+    <string name="privacy_data_title">Data yang kami kumpulkan</string>
+    <string name="privacy_data_body">Kami hanya mengumpulkan data yang diperlukan untuk menjalankan platform pameran dan menjaga keamanan akun Anda.</string>
+    <string name="privacy_data_bullet_account">Data akun: nama, nama panggilan, email, nomor HP (opsional), foto profil, dan deskripsi profil.</string>
+    <string name="privacy_data_bullet_auth">Data autentikasi: kata sandi yang hanya disimpan dalam bentuk hash, kode verifikasi email (OTP), serta ID Google bila Anda masuk dengan akun Google.</string>
+    <string name="privacy_data_bullet_content">Konten yang Anda buat: karya, pameran, ruangan 3D, postingan, pesan diskusi, dan permintaan pertemuan.</string>
+    <string name="privacy_data_bullet_voice">Data suara: audio mikrofon hanya diproses saat Anda menyalakan mikrofon di ruang privat atau sebagai pemilik pameran.</string>
+    <string name="privacy_data_bullet_technical">Data teknis: token notifikasi (FCM), log aktivitas dan log keamanan (waktu, endpoint, alamat IP, perangkat), serta preferensi tema dan bahasa.</string>
+
+    <string name="privacy_use_title">Cara kami menggunakan data</string>
+    <string name="privacy_use_bullet_account">Membuat dan mengelola akun, memverifikasi email, serta memulihkan kata sandi.</string>
+    <string name="privacy_use_bullet_showcase">Menampilkan profil, karya, dan pameran Anda kepada pengguna lain sesuai pengaturan privasi akun.</string>
+    <string name="privacy_use_bullet_rooms">Menjalankan ruangan pameran 3D, diskusi, dan panggilan suara real-time.</string>
+    <string name="privacy_use_bullet_ai">Menyediakan asisten AI yang menjawab pertanyaan berdasarkan konteks yang Anda kirimkan.</string>
+    <string name="privacy_use_bullet_notification">Mengirim notifikasi tentang undangan, permintaan pertemuan, dan aktivitas akun.</string>
+    <string name="privacy_use_bullet_security">Menjaga keamanan platform: mendeteksi penyalahgunaan, membatasi percobaan masuk, dan mengaudit akses.</string>
+
+    <string name="privacy_basis_title">Dasar pemrosesan</string>
+    <string name="privacy_basis_body">Kami memproses data pribadi berdasarkan persetujuan Anda, pelaksanaan layanan yang Anda minta, kewajiban hukum, dan kepentingan sah kami untuk menjaga keamanan platform, sesuai UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi.</string>
+
+    <string name="privacy_share_title">Berbagi data dengan pihak ketiga</string>
+    <string name="privacy_share_body">Kami tidak menjual data pribadi Anda. Kami hanya membagikan data yang diperlukan kepada penyedia layanan yang menjalankan bagian tertentu dari aplikasi:</string>
+    <string name="privacy_share_bullet_google">Google Sign-In, untuk autentikasi saat Anda memilih masuk dengan akun Google.</string>
+    <string name="privacy_share_bullet_gemini">Google Gemini, yang menerima pertanyaan yang Anda tulis di asisten AI untuk menghasilkan jawaban.</string>
+    <string name="privacy_share_bullet_voice">Vivox dan LiveKit, yang menyalurkan audio suara pada ruang privat dan ruang pameran milik pemilik.</string>
+    <string name="privacy_share_bullet_edgegap">Edgegap, yang menghosting server multiplayer untuk ruangan pameran 3D.</string>
+    <string name="privacy_share_bullet_fcm">Firebase Cloud Messaging, yang mengirimkan notifikasi aplikasi ke perangkat Anda.</string>
+
+    <string name="privacy_security_title">Penyimpanan dan keamanan</string>
+    <string name="privacy_security_body">Kredensial sensitif seperti ID Google dienkripsi dengan AES-256-GCM dan dilengkapi blind index; kata sandi disimpan sebagai hash satu arah; akses basis data mengikuti hak akses minimum (least privilege); dan seluruh komunikasi antara aplikasi dan server memakai koneksi terenkripsi.</string>
+    <string name="privacy_security_body_breach">Tidak ada sistem yang sepenuhnya bebas risiko. Bila terjadi kebocoran data yang berdampak pada akun Anda, kami akan memberi tahu melalui aplikasi dan email yang terdaftar pada akun Anda.</string>
+
+    <string name="privacy_retention_title">Penyimpanan data dan penghapusan</string>
+    <string name="privacy_retention_body">Kami menyimpan data Anda selama akun aktif. Menonaktifkan akun akan menyembunyikan profil Anda dari pengguna lain tanpa menghapus data, sehingga Anda dapat mengaktifkannya kembali dengan masuk.</string>
+    <string name="privacy_retention_body_delete">Untuk menghapus akun beserta kontennya secara permanen, kirim permintaan dari email yang terdaftar pada akun Anda ke alamat kontak di bawah. Permintaan penghapusan diproses dalam 30 hari, kecuali catatan yang wajib kami simpan untuk keperluan hukum atau audit.</string>
+
+    <string name="privacy_rights_title">Hak Anda</string>
+    <string name="privacy_rights_body">Sebagai pemilik data pribadi, Anda dapat:</string>
+    <string name="privacy_rights_bullet_access">Mengakses dan memperbarui data profil melalui Pengaturan &gt; Profil.</string>
+    <string name="privacy_rights_bullet_consent">Menarik persetujuan atas pemrosesan opsional, seperti notifikasi atau asisten AI, kapan saja.</string>
+    <string name="privacy_rights_bullet_delete">Meminta salinan atau penghapusan permanen data pribadi Anda.</string>
+    <string name="privacy_rights_bullet_complaint">Mengajukan keluhan kepada kami atau kepada otoritas pelindungan data pribadi.</string>
+
+    <string name="privacy_children_title">Privasi anak</string>
+    <string name="privacy_children_body">VEN tidak ditujukan untuk anak di bawah 13 tahun. Bila kami mengetahui bahwa sebuah akun milik anak di bawah 13 tahun, kami akan menonaktifkan akun tersebut dan menghapus datanya.</string>
+
+    <string name="privacy_changes_title">Perubahan kebijakan</string>
+    <string name="privacy_changes_body">Kami dapat memperbarui kebijakan ini seiring perkembangan aplikasi. Versi terbaru selalu tersedia di halaman ini dengan tanggal pembaruan di bagian atas. Bila perubahan berdampak signifikan pada hak Anda, kami akan memberi tahu melalui aplikasi sebelum perubahan berlaku.</string>
+
+    <string name="privacy_contact_title">Hubungi kami</string>
+    <string name="privacy_contact_body">Pertanyaan tentang kebijakan ini atau data pribadi Anda dapat dikirim ke alamat di bawah. Sertakan nama panggilan dan email akun agar kami dapat memverifikasi permintaan.</string>
+    <string name="privacy_contact_mail_subject">Pertanyaan Kebijakan Privasi VEN</string>
+
+    <string name="help_intro">Temukan jawaban cepat tentang pameran, ruang suara, dan keamanan akun. Bila pertanyaan Anda belum terjawab, hubungi tim kami.</string>
+    <string name="help_faq_title">Pertanyaan yang sering diajukan</string>
+    <string name="help_faq_q_create_exhibit">Bagaimana cara membuat pameran 3D?</string>
+    <string name="help_faq_a_create_exhibit">Buka tab Buat, pilih Pameran, lalu isi judul, deskripsi, dan gambar sampul. Atur ruangan di editor 3D, kemudian terbitkan agar pengguna lain dapat berkunjung.</string>
+    <string name="help_faq_q_microphone">Mengapa mikrofon saya aktif?</string>
+    <string name="help_faq_a_microphone">Mikrofon hanya digunakan saat Anda masuk ruang privat atau berperan sebagai pemilik pameran di ruang umum. Android menampilkan indikator privasi selama mikrofon aktif. Matikan melalui tombol mikrofon atau dari notifikasi.</string>
+    <string name="help_faq_q_otp">Kode verifikasi tidak saya terima.</string>
+    <string name="help_faq_a_otp">Periksa folder spam, pastikan alamat email sudah benar, dan tunggu 60 detik sebelum meminta kode baru. Bila kode tetap tidak masuk, hubungi kami dari email yang Anda daftarkan.</string>
+    <string name="help_faq_q_change_credentials">Bagaimana cara mengubah email atau kata sandi?</string>
+    <string name="help_faq_a_change_credentials">Buka Pengaturan lalu pilih Ubah email atau Ubah kata sandi. Keduanya memerlukan kode verifikasi 6 digit yang dikirim ke email Anda saat ini sebelum perubahan diterapkan.</string>
+    <string name="help_faq_q_account_inactive">Mengapa akun saya tidak aktif?</string>
+    <string name="help_faq_a_account_inactive">Akun menjadi tidak aktif saat Anda menonaktifkannya sendiri atau saat akun ditangguhkan karena pelanggaran ketentuan. Masuk kembali untuk mengaktifkan akun yang Anda nonaktifkan, atau hubungi kami bila Anda menilai penangguhan tersebut keliru.</string>
+    <string name="help_faq_q_data_safety">Apakah data saya aman?</string>
+    <string name="help_faq_a_data_safety">Kata sandi disimpan sebagai hash, kredensial Google dienkripsi, dan akses basis data mengikuti hak akses minimum. Rincian lengkap tersedia di halaman Kebijakan privasi.</string>
+    <string name="help_faq_q_report">Bagaimana cara melaporkan bug atau konten yang tidak pantas?</string>
+    <string name="help_faq_a_report">Kirimkan langkah untuk mereproduksi masalah, waktu kejadian, dan tangkapan layar bila ada. Untuk laporan konten, sertakan nama pameran atau profil yang dimaksud.</string>
+    <string name="help_faq_q_delete_account">Bagaimana cara menghapus akun?</string>
+    <string name="help_faq_a_delete_account">Untuk segera menyembunyikan profil, nonaktifkan akun dari Pengaturan &gt; Status akun. Untuk penghapusan permanen, kirim email kepada kami dari alamat yang terdaftar pada akun Anda.</string>
+    <string name="help_quick_actions_title">Tindakan cepat</string>
+    <string name="help_contact_title">Masih butuh bantuan?</string>
+    <string name="help_contact_desc">Kirim email ke %1$s dengan nama panggilan, email akun, dan versi aplikasi (%2$s) yang terpasang agar kami dapat membantu lebih cepat.</string>
+    <string name="help_contact_button">Kirim email</string>
+    <string name="help_contact_mail_subject">Permintaan Bantuan VEN</string>
 </resources>

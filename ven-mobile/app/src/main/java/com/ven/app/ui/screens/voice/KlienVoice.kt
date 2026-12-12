@@ -1,9 +1,13 @@
 package com.ven.app.ui.screens.voice
 
 import android.content.Context
+import android.media.AudioManager
+import android.util.Log
 import io.livekit.android.LiveKit
 import io.livekit.android.events.RoomEvent
 import io.livekit.android.room.Room
+import io.livekit.android.room.track.LocalAudioTrack
+import io.livekit.android.room.track.Track
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.mapNotNull
 
@@ -65,20 +69,53 @@ class KlienVoiceLivekit(context: Context) : KlienVoice {
         val ruang = LiveKit.create(appContext)
         room = ruang
         ruang.connect(url, token)
+        setAudioManagerMicMute(muted = false)
         ruang.localParticipant.setMicrophoneEnabled(true)
         micEnabled = true
     }
 
     override suspend fun setMicAktif(aktif: Boolean) {
         micEnabled = aktif
-        room?.localParticipant?.setMicrophoneEnabled(aktif)
+        // Mute/unmute di level OS Audio HAL sekaligus agar tidak ada kebocoran suara saat mute
+        setAudioManagerMicMute(muted = !aktif)
+        val lp = room?.localParticipant ?: return
+        val ok = runCatching { lp.setMicrophoneEnabled(aktif) }
+            .onFailure { e -> Log.w(TAG, "setMicrophoneEnabled($aktif) gagal: ${e.message}") }
+            .getOrDefault(false)
+        // Pastikan LocalAudioTrack yang sudah terpublikasi juga benar-benar mengikuti state enabled
+        runCatching {
+            val pub = lp.getTrackPublication(Track.Source.MICROPHONE)
+            val audioTrack = pub?.track as? LocalAudioTrack
+            if (audioTrack != null && audioTrack.enabled != aktif) {
+                audioTrack.enabled = aktif
+            }
+        }.onFailure { e ->
+            Log.w(TAG, "Sinkronisasi LocalAudioTrack.enabled=$aktif gagal: ${e.message}")
+        }
+        Log.d(TAG, "setMicAktif($aktif) -> sdkResult=$ok, isMicEnabled=${lp.isMicrophoneEnabled}")
     }
 
     override suspend fun putuskan() {
         micEnabled = false
+        setAudioManagerMicMute(muted = false)
         room?.disconnect()
         room?.release()
         room = null
+    }
+
+    private fun setAudioManagerMicMute(muted: Boolean) {
+        runCatching {
+            val audioManager = appContext.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
+            if (audioManager != null) {
+                audioManager.isMicrophoneMute = muted
+            }
+        }.onFailure { e ->
+            Log.w(TAG, "Gagal set AudioManager.isMicrophoneMute=$muted: ${e.message}")
+        }
+    }
+
+    companion object {
+        private const val TAG = "KlienVoiceLivekit"
     }
 
     override fun jumlahPeserta(): Int = 1 + (room?.remoteParticipants?.size ?: 0)

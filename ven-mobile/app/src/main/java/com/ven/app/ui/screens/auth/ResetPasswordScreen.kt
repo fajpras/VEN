@@ -30,6 +30,8 @@ import com.ven.app.R
 import com.ven.app.ui.components.layout.VexTopBar
 import com.ven.app.ui.components.ui.VexButton
 import com.ven.app.ui.components.ui.VexButtonVariant
+import com.ven.app.ui.components.ui.VexFeedbackBannerSlot
+import com.ven.app.ui.components.ui.VexFeedbackTone
 import com.ven.app.ui.components.ui.VexPasswordField
 import com.ven.app.ui.components.ui.VexTextFieldVariant
 import com.ven.app.ui.theme.ThemeMode
@@ -96,7 +98,6 @@ fun ResetPasswordScreen(
                     modifier = Modifier.padding(bottom = VexSpace.s2),
                 )
 
-                val hasFormError = state.errorMessage != null
                 val passwordWeak = state.newPassword.isNotEmpty() && !state.isPasswordStrong
                 val confirmMismatch = state.confirmPassword.isNotEmpty() && !state.isPasswordMatch
 
@@ -105,7 +106,8 @@ fun ResetPasswordScreen(
                     onValueChange = onNewPasswordChange,
                     placeholder = stringResource(R.string.reset_password_new_label),
                     variant = VexTextFieldVariant.Boxed,
-                    isError = passwordWeak || hasFormError,
+                    isError = passwordWeak,
+                    errorMessage = if (passwordWeak) stringResource(R.string.error_password_weak) else "",
                     keyboardOptions = KeyboardOptions(
                         keyboardType = KeyboardType.Password,
                         imeAction = ImeAction.Next,
@@ -140,7 +142,7 @@ fun ResetPasswordScreen(
                     onValueChange = onConfirmPasswordChange,
                     placeholder = stringResource(R.string.reset_password_confirm_label),
                     variant = VexTextFieldVariant.Boxed,
-                    isError = confirmMismatch || hasFormError,
+                    isError = confirmMismatch,
                     errorMessage = if (confirmMismatch) stringResource(R.string.register_error_confirm) else "",
                     keyboardOptions = KeyboardOptions(
                         keyboardType = KeyboardType.Password,
@@ -148,16 +150,11 @@ fun ResetPasswordScreen(
                     ),
                 )
 
-                state.errorMessage?.let {
-                    Text(
-                        text = it,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = colors.danger,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = VexSpace.s2),
-                    )
-                }
+                VexFeedbackBannerSlot(
+                    message = state.errorMessage,
+                    tone = VexFeedbackTone.Error,
+                    modifier = Modifier.padding(top = VexSpace.s4),
+                )
 
                 if (state.isOtpSessionInvalidOnReset) {
                     Spacer(modifier = Modifier.height(VexSpace.s4))

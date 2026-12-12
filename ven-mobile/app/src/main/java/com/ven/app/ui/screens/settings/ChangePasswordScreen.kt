@@ -28,6 +28,8 @@ import com.ven.app.ui.components.layout.VexBottomActionBar
 import com.ven.app.ui.components.layout.VexTopBar
 import com.ven.app.ui.components.ui.VexButton
 import com.ven.app.ui.components.ui.VexButtonVariant
+import com.ven.app.ui.components.ui.VexFeedbackBannerSlot
+import com.ven.app.ui.components.ui.VexFeedbackTone
 import com.ven.app.ui.components.ui.VexPasswordField
 import com.ven.app.ui.components.ui.VexTextFieldVariant
 import com.ven.app.ui.screens.auth.PasswordValidator
@@ -84,9 +86,19 @@ fun ChangePasswordScreen(
                 .padding(horizontal = VexSpace.s6, vertical = VexSpace.s5)
                 .padding(bottom = VexSpace.s8),
         ) {
-            val hasFormError = state.errorMessage != null
             val newPasswordWeak = state.kataSandi.isNotEmpty() && !state.isPasswordStrong
             val confirmMismatch = state.konfirmasiKataSandi.isNotEmpty() && !state.isPasswordMatch
+            val newPasswordError = when {
+                state.isSameAsCurrent -> stringResource(R.string.settings_change_password_same_as_current)
+                newPasswordWeak -> stringResource(R.string.error_password_weak)
+                !state.newPasswordError.isNullOrBlank() -> state.newPasswordError
+                else -> ""
+            }
+            val confirmError = when {
+                confirmMismatch -> stringResource(R.string.register_error_confirm)
+                !state.confirmPasswordError.isNullOrBlank() -> state.confirmPasswordError
+                else -> ""
+            }
 
             VexPasswordField(
                 value = state.kataSandiSaatIni,
@@ -94,7 +106,8 @@ fun ChangePasswordScreen(
                 variant = VexTextFieldVariant.Boxed,
                 placeholder = "",
                 label = stringResource(R.string.settings_current_password_label),
-                isError = hasFormError,
+                isError = !state.currentPasswordError.isNullOrBlank(),
+                errorMessage = state.currentPasswordError.orEmpty(),
                 keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Password,
                     imeAction = ImeAction.Next,
@@ -109,8 +122,8 @@ fun ChangePasswordScreen(
                 variant = VexTextFieldVariant.Boxed,
                 placeholder = "",
                 label = stringResource(R.string.settings_new_password_label),
-                isError = state.isSameAsCurrent || newPasswordWeak || hasFormError,
-                errorMessage = if (state.isSameAsCurrent) stringResource(R.string.settings_change_password_same_as_current) else "",
+                isError = newPasswordError.isNotEmpty(),
+                errorMessage = newPasswordError,
                 keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Password,
                     imeAction = ImeAction.Next,
@@ -134,23 +147,19 @@ fun ChangePasswordScreen(
                 variant = VexTextFieldVariant.Boxed,
                 placeholder = "",
                 label = stringResource(R.string.settings_confirm_password_label),
-                isError = confirmMismatch || hasFormError,
-                errorMessage = if (confirmMismatch) stringResource(R.string.register_error_confirm) else "",
+                isError = confirmError.isNotEmpty(),
+                errorMessage = confirmError,
                 keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Password,
                     imeAction = ImeAction.Done,
                 ),
             )
 
-            state.errorMessage?.let {
-                Spacer(modifier = Modifier.height(VexSpace.s3))
-                Text(
-                    text = it,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = colors.danger,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
+            VexFeedbackBannerSlot(
+                message = state.errorMessage,
+                tone = VexFeedbackTone.Error,
+                modifier = Modifier.padding(top = VexSpace.s4),
+            )
         }
     }
 }

@@ -37,6 +37,8 @@ import com.ven.app.ui.components.layout.VexTopBar
 import com.ven.app.ui.components.ui.OtpInput
 import com.ven.app.ui.components.ui.VexButton
 import com.ven.app.ui.components.ui.VexButtonVariant
+import com.ven.app.ui.components.ui.VexFeedbackBannerSlot
+import com.ven.app.ui.components.ui.VexFeedbackTone
 import com.ven.app.ui.theme.ThemeMode
 import com.ven.app.ui.theme.VexRadius
 import com.ven.app.ui.theme.VexSpace
@@ -133,14 +135,11 @@ fun VerifyEmailScreen(
             // Banner status tunggal (error diprioritaskan; tidak pernah tampil dobel dengan info)
             val feedbackMessage = state.errorMessage ?: state.infoMessage
             val isFeedbackError = state.errorMessage != null
-            if (!feedbackMessage.isNullOrBlank()) {
-                Spacer(modifier = Modifier.height(VexSpace.s4))
-                FeedbackBanner(
-                    message = feedbackMessage,
-                    accentColor = if (isFeedbackError) colors.danger else colors.success,
-                    symbol = if (isFeedbackError) "!" else "✓",
-                )
-            }
+            VexFeedbackBannerSlot(
+                message = feedbackMessage,
+                tone = if (isFeedbackError) VexFeedbackTone.Error else VexFeedbackTone.Success,
+                modifier = Modifier.padding(top = VexSpace.s4),
+            )
 
             Spacer(modifier = Modifier.height(VexSpace.s6))
 
@@ -178,38 +177,6 @@ fun VerifyEmailScreen(
                     )
                 }
             }
-        }
-    }
-}
-
-@Composable
-private fun FeedbackBanner(
-    message: String,
-    accentColor: Color,
-    symbol: String,
-    modifier: Modifier = Modifier,
-) {
-    Surface(
-        modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(VexRadius.md),
-        color = accentColor.copy(alpha = 0.10f),
-        border = BorderStroke(1.dp, accentColor.copy(alpha = 0.30f)),
-    ) {
-        Row(
-            modifier = Modifier.padding(horizontal = VexSpace.s4, vertical = VexSpace.s3),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                text = symbol,
-                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-                color = accentColor,
-            )
-            Spacer(modifier = Modifier.width(VexSpace.s3))
-            Text(
-                text = message,
-                style = MaterialTheme.typography.bodySmall,
-                color = accentColor,
-            )
         }
     }
 }

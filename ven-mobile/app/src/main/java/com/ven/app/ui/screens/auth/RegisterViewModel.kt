@@ -5,8 +5,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ven.app.R
 import com.ven.app.core.localization.AppStrings
-import com.ven.app.data.api.ApiLogin
 import com.ven.app.data.api.ApiRegister
+import com.ven.app.data.api.ApiValidationException
 import com.ven.app.data.api.SessionManager
 import com.ven.app.data.api.models.AuthData
 import com.ven.app.util.FcmTokenManager
@@ -50,8 +50,14 @@ data class RegisterUiState(
     val isLoading: Boolean = false,
     val isSendingOtp: Boolean = false,
     val resendCooldown: Int = 0,
+    val emailError: String? = null,
+    val usernameError: String? = null,
+    val passwordError: String? = null,
+    val confirmPasswordError: String? = null,
+    val otpError: String? = null,
     val errorMessage: String? = null,
     val infoMessage: String? = null,
+    val showSignInAction: Boolean = false,
 ) {
     val isEmailValid: Boolean get() = EMAIL_REGEX.matches(email.trim())
     val isUsernameValid: Boolean get() = USERNAME_REGEX.matches(username.trim())
@@ -84,30 +90,102 @@ class RegisterViewModel : ViewModel() {
     }
 
     fun onEmailChange(value: String) =
-        _uiState.update { it.copy(email = value, errorMessage = null) }
+        _uiState.update { it.copy(email = value, emailError = null, errorMessage = null, showSignInAction = false) }
 
     fun onUsernameChange(value: String) =
-        _uiState.update { it.copy(username = value.take(30), errorMessage = null) }
+        _uiState.update { it.copy(username = value.take(30), usernameError = null, errorMessage = null, showSignInAction = false) }
 
     fun onPasswordChange(value: String) =
-        _uiState.update { it.copy(password = value, errorMessage = null) }
+        _uiState.update { it.copy(password = value, passwordError = null, errorMessage = null, showSignInAction = false) }
 
     fun onConfirmPasswordChange(value: String) =
-        _uiState.update { it.copy(confirmPassword = value, errorMessage = null) }
+        _uiState.update { it.copy(confirmPassword = value, confirmPasswordError = null, errorMessage = null, showSignInAction = false) }
 
     fun onOtpChange(value: String) =
-        _uiState.update { it.copy(otp = value, errorMessage = null) }
+        _uiState.update { it.copy(otp = value, otpError = null, errorMessage = null) }
 
     fun dismissOtpDialog() =
-        _uiState.update { it.copy(isOtpDialogOpen = false, otp = "", errorMessage = null) }
+        _uiState.update { it.copy(isOtpDialogOpen = false, otp = "", otpError = null, errorMessage = null) }
+
+    private fun applyApiError(
+        exception: Throwable,
+        fallbackRes: Int,
+        closeOtpDialogOnFieldError: Boolean = false,
+    ) {
+        val apiEx = exception as? ApiValidationException
+        val emailErr = apiEx?.fieldError("email")
+        val usernameErr = apiEx?.fieldError("nama_panggilan", "username", "nama")
+        val passwordErr = apiEx?.fieldError("kata_sandi", "password")
+        val otpErr = apiEx?.fieldError("otp")
+        val hasFormFieldError = emailErr != null || usernameErr != null || passwordErr != null
+        val fallbackMsg = AppStrings.get(fallbackRes).ifBlank { exception.message.orEmpty() }
+        val generalMsg = when {
+            hasFormFieldError || otpErr != null -> null
+            else -> exception.message?.takeIf { it.isNotBlank() } ?: fallbackMsg
+        }
+        _uiState.update {
+            it.copy(
+                isLoading = false,
+                isSendingOtp = false,
+                isOtpDialogOpen = if (closeOtpDialogOnFieldError && hasFormFieldError) false else it.isOtpDialogOpen,
+                emailError = emailErr ?: it.emailError,
+                usernameError = usernameErr ?: it.usernameError,
+                passwordError = passwordErr ?: it.passwordError,
+                otpError = otpErr ?: it.otpError,
+                errorMessage = generalMsg,
+            )
+        }
+    }
 
     /** Langkah 1: Validasi form lalu kirim OTP ke email */
     fun requestOtpAndOpenDialog() {
         val state = _uiState.value
-        if (!state.canSubmit) return
+        val emailErr = when {
+            state.email.isBlank() -> AppStrings.get(R.string.error_email_required)
+            !state.isEmailValid -> AppStrings.get(R.string.register_error_email)
+            else -> null
+        }
+        val usernameErr = when {
+            state.username.isBlank() -> AppStrings.get(R.string.error_username_required)
+            !state.isUsernameValid -> AppStrings.get(R.string.register_error_username)
+            else -> null
+        }
+        val passwordErr = when {
+            state.password.isBlank() -> AppStrings.get(R.string.error_password_required)
+            !state.isPasswordStrong -> AppStrings.get(R.string.settings_change_password_helper)
+            else -> null
+        }
+        val confirmErr = when {
+            state.confirmPassword.isBlank() -> AppStrings.get(R.string.error_confirm_password_required)
+            !state.isPasswordMatch -> AppStrings.get(R.string.register_error_confirm)
+            else -> null
+        }
+        if (emailErr != null || usernameErr != null || passwordErr != null || confirmErr != null) {
+            _uiState.update {
+                it.copy(
+                    emailError = emailErr,
+                    usernameError = usernameErr,
+                    passwordError = passwordErr,
+                    confirmPasswordError = confirmErr,
+                    errorMessage = null,
+                )
+            }
+            return
+        }
 
         viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true, errorMessage = null, infoMessage = null) }
+            _uiState.update {
+                it.copy(
+                    isLoading = true,
+                    emailError = null,
+                    usernameError = null,
+                    passwordError = null,
+                    confirmPasswordError = null,
+                    otpError = null,
+                    errorMessage = null,
+                    infoMessage = null,
+                )
+            }
 
             val result = ApiRegister.kirimOtp(state.email)
 
@@ -116,16 +194,11 @@ class RegisterViewModel : ViewModel() {
                     it.copy(
                         isLoading = false,
                         isOtpDialogOpen = true,
-                        infoMessage = message
+                        infoMessage = message.ifBlank { null },
                     )
                 }
             }.onFailure { exception ->
-                _uiState.update {
-                    it.copy(
-                        isLoading = false,
-                        errorMessage = exception.message ?: "Gagal mengirim kode verifikasi"
-                    )
-                }
+                applyApiError(exception, R.string.error_send_otp_failed)
             }
         }
     }
@@ -136,20 +209,15 @@ class RegisterViewModel : ViewModel() {
         if (email.isBlank() || _uiState.value.resendCooldown > 0) return
 
         viewModelScope.launch {
-            _uiState.update { it.copy(isSendingOtp = true, errorMessage = null) }
+            _uiState.update { it.copy(isSendingOtp = true, otpError = null, errorMessage = null) }
 
             val result = ApiRegister.kirimOtp(email)
 
             result.onSuccess { message ->
-                _uiState.update { it.copy(isSendingOtp = false, infoMessage = message) }
+                _uiState.update { it.copy(isSendingOtp = false, infoMessage = message.ifBlank { null }) }
                 startCooldownTimer()
             }.onFailure { exception ->
-                _uiState.update {
-                    it.copy(
-                        isSendingOtp = false,
-                        errorMessage = exception.message ?: "Gagal mengirim ulang kode"
-                    )
-                }
+                applyApiError(exception, R.string.error_resend_otp_failed)
             }
         }
     }
@@ -168,12 +236,12 @@ class RegisterViewModel : ViewModel() {
     fun submitRegisterWithOtp(context: Context) {
         val state = _uiState.value
         if (state.otp.trim().length < 6) {
-            _uiState.update { it.copy(errorMessage = "Kode verifikasi harus 6 digit") }
+            _uiState.update { it.copy(otpError = AppStrings.get(R.string.error_otp_length)) }
             return
         }
 
         viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true, errorMessage = null) }
+            _uiState.update { it.copy(isLoading = true, otpError = null, errorMessage = null) }
 
             val displayName = state.username.trim()
             val result = ApiRegister.register(
@@ -195,12 +263,11 @@ class RegisterViewModel : ViewModel() {
                     },
                 )
             }.onFailure { exception ->
-                _uiState.update {
-                    it.copy(
-                        isLoading = false,
-                        errorMessage = exception.message ?: "Registrasi gagal, coba lagi"
-                    )
-                }
+                applyApiError(
+                    exception = exception,
+                    fallbackRes = R.string.error_register_failed,
+                    closeOtpDialogOnFieldError = true,
+                )
             }
         }
     }
@@ -209,20 +276,32 @@ class RegisterViewModel : ViewModel() {
         if (_uiState.value.isLoading) return
 
         viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true, errorMessage = null, infoMessage = null) }
+            _uiState.update {
+                it.copy(
+                    isLoading = true,
+                    emailError = null,
+                    usernameError = null,
+                    passwordError = null,
+                    confirmPasswordError = null,
+                    errorMessage = null,
+                    infoMessage = null,
+                    showSignInAction = false,
+                )
+            }
 
             val googleResult = GoogleAuthHelper.getGoogleIdToken(context)
             val idToken = googleResult.getOrElse { exception ->
                 _uiState.update {
                     it.copy(
                         isLoading = false,
-                        errorMessage = exception.message ?: "Gagal autentikasi Google",
+                        errorMessage = exception.message?.takeIf { m -> m.isNotBlank() }
+                            ?: AppStrings.get(R.string.error_google_signin_cancelled),
                     )
                 }
                 return@launch
             }
 
-            ApiLogin.loginGoogle(idToken = idToken).onSuccess { authData ->
+            ApiRegister.registerGoogle(idToken = idToken).onSuccess { authData ->
                 simpanSesi(context, authData)
                 _uiState.update { it.copy(isLoading = false) }
                 _events.send(
@@ -232,18 +311,22 @@ class RegisterViewModel : ViewModel() {
                         RegisterEvent.NavigateToOnboarding
                     },
                 )
-            }.onFailure {
-                ApiRegister.registerGoogle(idToken = idToken).onSuccess { authData ->
-                    simpanSesi(context, authData)
-                    _uiState.update { it.copy(isLoading = false) }
-                    _events.send(RegisterEvent.NavigateToOnboarding)
-                }.onFailure { exception ->
-                    _uiState.update {
-                        it.copy(
-                            isLoading = false,
-                            errorMessage = exception.message ?: "Gagal mendaftar dengan Google",
-                        )
-                    }
+            }.onFailure { exception ->
+                val apiEx = exception as? ApiValidationException
+                val isAlreadyRegistered = apiEx?.httpCode == 409 ||
+                    exception.message.orEmpty().contains("sudah terdaftar", ignoreCase = true) ||
+                    exception.message.orEmpty().contains("already registered", ignoreCase = true)
+                val msg = exception.message?.takeIf { it.isNotBlank() }
+                    ?: AppStrings.get(
+                        if (isAlreadyRegistered) R.string.error_google_already_registered
+                        else R.string.error_google_register_failed,
+                    )
+                _uiState.update {
+                    it.copy(
+                        isLoading = false,
+                        errorMessage = msg,
+                        showSignInAction = isAlreadyRegistered,
+                    )
                 }
             }
         }

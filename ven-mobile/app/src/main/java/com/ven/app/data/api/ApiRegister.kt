@@ -58,14 +58,13 @@ object ApiRegister {
         return try {
             val response = service.kirimOtpRegistrasi(KirimOtpRequest(email = email.trim()))
             if (response.isSuccessful) {
-                val message = response.body()?.message ?: "Kode verifikasi telah dikirim ke email."
+                val message = response.body()?.message ?: ""
                 Result.success(message)
             } else {
-                val errorMsg = ApiClient.parseError(response.errorBody()?.string())
-                Result.failure(Exception(errorMsg))
+                Result.failure(ApiClient.parseApiException(response.errorBody()?.string(), response.code()))
             }
         } catch (e: Exception) {
-            Result.failure(Exception(e.localizedMessage ?: "Gagal terhubung ke server"))
+            Result.failure(Exception(ApiClient.formatNetworkError(e)))
         }
     }
 
@@ -89,11 +88,10 @@ object ApiRegister {
             if (response.isSuccessful && data != null) {
                 Result.success(data)
             } else {
-                val errorMsg = ApiClient.parseError(response.errorBody()?.string())
-                Result.failure(Exception(errorMsg))
+                Result.failure(ApiClient.parseApiException(response.errorBody()?.string(), response.code()))
             }
         } catch (e: Exception) {
-            Result.failure(Exception(e.localizedMessage ?: "Gagal terhubung ke server"))
+            Result.failure(Exception(ApiClient.formatNetworkError(e)))
         }
     }
 
@@ -108,11 +106,10 @@ object ApiRegister {
             if (response.isSuccessful && data != null) {
                 Result.success(data)
             } else {
-                val errorMsg = ApiClient.parseError(response.errorBody()?.string())
-                Result.failure(Exception(errorMsg))
+                Result.failure(ApiClient.parseApiException(response.errorBody()?.string(), response.code()))
             }
         } catch (e: Exception) {
-            Result.failure(Exception(e.localizedMessage ?: "Gagal terhubung ke server"))
+            Result.failure(Exception(ApiClient.formatNetworkError(e)))
         }
     }
 }

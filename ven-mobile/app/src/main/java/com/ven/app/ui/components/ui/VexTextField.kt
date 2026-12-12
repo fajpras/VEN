@@ -1,5 +1,10 @@
 package com.ven.app.ui.components.ui
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -11,6 +16,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -157,13 +164,39 @@ fun VexTextField(
             },
         )
 
-        if (isError && errorMessage.isNotEmpty()) {
-            Text(
-                text = errorMessage,
-                style = MaterialTheme.typography.bodySmall,
-                color = colors.danger,
-                modifier = Modifier.padding(top = VexSpace.s1, start = VexSpace.s4),
-            )
+        AnimatedVisibility(
+            visible = isError && errorMessage.isNotEmpty(),
+            enter = fadeIn() + expandVertically(),
+            exit = fadeOut() + shrinkVertically(),
+        ) {
+            Row(
+                verticalAlignment = Alignment.Top,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = VexSpace.s1, start = VexSpace.s2, end = VexSpace.s2),
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(VexSize.feedbackInlineBadge)
+                        .clip(CircleShape)
+                        .background(colors.dangerText.copy(alpha = 0.16f)),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        text = "!",
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            fontWeight = FontWeight.Bold,
+                        ),
+                        color = colors.dangerText,
+                    )
+                }
+                Spacer(modifier = Modifier.width(VexSpace.s2))
+                Text(
+                    text = errorMessage,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.dangerText,
+                )
+            }
         }
     }
 }

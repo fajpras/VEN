@@ -24,6 +24,8 @@ import com.ven.app.ui.components.layout.VexBottomActionBar
 import com.ven.app.ui.components.layout.VexTopBar
 import com.ven.app.ui.components.ui.VexButton
 import com.ven.app.ui.components.ui.VexButtonVariant
+import com.ven.app.ui.components.ui.VexFeedbackBannerSlot
+import com.ven.app.ui.components.ui.VexFeedbackTone
 import com.ven.app.ui.components.ui.VexPasswordField
 import com.ven.app.ui.components.ui.VexTextField
 import com.ven.app.ui.components.ui.VexTextFieldVariant
@@ -80,18 +82,20 @@ fun ChangeEmailScreen(
                 .padding(horizontal = VexSpace.s6, vertical = VexSpace.s5)
                 .padding(bottom = VexSpace.s8),
         ) {
-            val errorLower = state.errorMessage.orEmpty().lowercase()
-            val isEmailError = state.errorMessage != null && errorLower.contains("email")
-            val isPasswordError = state.errorMessage != null &&
-                (errorLower.contains("password") || errorLower.contains("sandi"))
             val confirmMismatch = state.konfirmasiKataSandi.isNotEmpty() && state.kataSandi != state.konfirmasiKataSandi
+            val confirmError = when {
+                confirmMismatch -> stringResource(R.string.register_error_confirm)
+                !state.confirmPasswordError.isNullOrBlank() -> state.confirmPasswordError
+                else -> ""
+            }
 
             VexTextField(
                 value = state.emailBaru,
                 onValueChange = onEmailChange,
                 variant = VexTextFieldVariant.Boxed,
                 label = stringResource(R.string.settings_new_email_label),
-                isError = isEmailError,
+                isError = !state.emailError.isNullOrBlank(),
+                errorMessage = state.emailError.orEmpty(),
             )
 
             Spacer(modifier = Modifier.height(VexSpace.s4))
@@ -102,7 +106,8 @@ fun ChangeEmailScreen(
                 variant = VexTextFieldVariant.Boxed,
                 placeholder = "",
                 label = stringResource(R.string.settings_password_label),
-                isError = isPasswordError,
+                isError = !state.passwordError.isNullOrBlank(),
+                errorMessage = state.passwordError.orEmpty(),
             )
 
             Spacer(modifier = Modifier.height(VexSpace.s4))
@@ -113,8 +118,8 @@ fun ChangeEmailScreen(
                 variant = VexTextFieldVariant.Boxed,
                 placeholder = "",
                 label = stringResource(R.string.settings_confirm_password_label),
-                isError = confirmMismatch,
-                errorMessage = if (confirmMismatch) stringResource(R.string.register_error_confirm) else "",
+                isError = confirmError.isNotEmpty(),
+                errorMessage = confirmError,
             )
 
             Spacer(modifier = Modifier.height(VexSpace.s4))
@@ -125,14 +130,11 @@ fun ChangeEmailScreen(
                 color = colors.textMuted,
             )
 
-            state.errorMessage?.let {
-                Spacer(modifier = Modifier.height(VexSpace.s3))
-                Text(
-                    text = it,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = colors.danger,
-                )
-            }
+            VexFeedbackBannerSlot(
+                message = state.errorMessage,
+                tone = VexFeedbackTone.Error,
+                modifier = Modifier.padding(top = VexSpace.s4),
+            )
         }
     }
 }

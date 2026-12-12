@@ -3,7 +3,10 @@ package com.ven.app.ui.screens.settings
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.ven.app.R
+import com.ven.app.core.localization.AppStrings
 import com.ven.app.data.api.ApiProfil
+import com.ven.app.data.api.ApiValidationException
 import com.ven.app.data.api.models.KategoriModel
 import com.ven.app.data.api.models.UserModel
 import com.ven.app.util.isSessionExpired
@@ -23,6 +26,10 @@ data class ProfileSettingsUiState(
     val fotoProfilUrl: String? = null,
     val pengguna: UserModel? = null,
     val errorMessage: String? = null,
+    val usernameError: String? = null,
+    val nameError: String? = null,
+    val phoneError: String? = null,
+    val descriptionError: String? = null,
     val isSaved: Boolean = false,
     val isSessionExpired: Boolean = false,
 )
@@ -47,7 +54,8 @@ class ProfileSettingsViewModel : ViewModel() {
 
             val kategori = ApiProfil.kategori()
             if (kategori.isFailure) {
-                val pesan = kategori.exceptionOrNull()?.message ?: "Gagal memuat kategori minat"
+                val pesan = kategori.exceptionOrNull()?.message
+                    ?: AppStrings.get(R.string.error_load_interests_failed)
                 _uiState.update {
                     it.copy(
                         isLoading = false,
@@ -60,7 +68,8 @@ class ProfileSettingsViewModel : ViewModel() {
 
             val minat = ApiProfil.minat()
             if (minat.isFailure) {
-                val pesan = minat.exceptionOrNull()?.message ?: "Gagal memuat kategori minat"
+                val pesan = minat.exceptionOrNull()?.message
+                    ?: AppStrings.get(R.string.error_load_interests_failed)
                 _uiState.update {
                     it.copy(
                         categories = emptyList(),
@@ -90,7 +99,17 @@ class ProfileSettingsViewModel : ViewModel() {
         if (_uiState.value.isSaving) return
 
         viewModelScope.launch {
-            _uiState.update { it.copy(isSaving = true, errorMessage = null, isSaved = false) }
+            _uiState.update {
+                it.copy(
+                    isSaving = true,
+                    errorMessage = null,
+                    usernameError = null,
+                    nameError = null,
+                    phoneError = null,
+                    descriptionError = null,
+                    isSaved = false,
+                )
+            }
 
             val profil = ApiProfil.updateProfil(
                 nama = data.name.trim(),
@@ -100,11 +119,22 @@ class ProfileSettingsViewModel : ViewModel() {
             )
 
             if (profil.isFailure) {
-                val pesan = profil.exceptionOrNull()?.message ?: "Gagal menyimpan profil"
+                val exception = profil.exceptionOrNull()
+                val apiEx = exception as? ApiValidationException
+                val userErr = apiEx?.fieldError("nama_panggilan", "username")
+                val nameErr = apiEx?.fieldError("nama", "name")
+                val phoneErr = apiEx?.fieldError("nomor_hp", "phone")
+                val descErr = apiEx?.fieldError("deskripsi", "description")
+                val hasFieldErr = userErr != null || nameErr != null || phoneErr != null || descErr != null
+                val pesan = exception?.message ?: AppStrings.get(R.string.error_save_profile_failed)
                 _uiState.update {
                     it.copy(
                         isSaving = false,
-                        errorMessage = pesan,
+                        usernameError = userErr,
+                        nameError = nameErr,
+                        phoneError = phoneErr,
+                        descriptionError = descErr,
+                        errorMessage = if (hasFieldErr) null else pesan,
                         isSessionExpired = pesan.isSessionExpired(),
                     )
                 }
@@ -118,7 +148,7 @@ class ProfileSettingsViewModel : ViewModel() {
                 val minat = ApiProfil.simpanMinat(data.interestIds)
                 if (minat.isFailure) {
                     val pesan = minat.exceptionOrNull()?.message
-                        ?: "Profil tersimpan, tetapi kategori minat gagal disimpan"
+                        ?: AppStrings.get(R.string.error_generic_unexpected)
                     _uiState.update {
                         it.copy(
                             isSaving = false,
@@ -133,6 +163,18 @@ class ProfileSettingsViewModel : ViewModel() {
             _uiState.update {
                 it.copy(isSaving = false, isSaved = true, pengguna = pengguna)
             }
+        }
+    }
+
+    fun clearFieldErrors() {
+        _uiState.update {
+            it.copy(
+                usernameError = null,
+                nameError = null,
+                phoneError = null,
+                descriptionError = null,
+                errorMessage = null,
+            )
         }
     }
 
@@ -158,7 +200,7 @@ class ProfileSettingsViewModel : ViewModel() {
                     )
                 }
             }.onFailure { exception ->
-                val pesan = exception.message ?: "Gagal mengunggah foto"
+                val pesan = exception.message ?: AppStrings.get(R.string.error_generic_unexpected)
                 _uiState.update {
                     it.copy(
                         isUploadingPhoto = false,

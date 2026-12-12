@@ -36,6 +36,8 @@ import com.ven.app.ui.components.feature.InterestCategoryChips
 import com.ven.app.ui.components.layout.VexTopBar
 import com.ven.app.ui.components.ui.Avatar
 import com.ven.app.ui.components.ui.AvatarSize
+import com.ven.app.ui.components.ui.VexFeedbackBannerSlot
+import com.ven.app.ui.components.ui.VexFeedbackTone
 import com.ven.app.ui.components.ui.VexTextField
 import com.ven.app.ui.components.ui.VexTextFieldVariant
 import com.ven.app.ui.icons.VexIcon
@@ -67,6 +69,11 @@ fun ProfileSettingsScreen(
     isSaving: Boolean = false,
     isUploadingPhoto: Boolean = false,
     errorMessage: String? = null,
+    usernameError: String? = null,
+    nameError: String? = null,
+    phoneError: String? = null,
+    descriptionError: String? = null,
+    onClearFieldErrors: () -> Unit = {},
     onRetryClick: () -> Unit = {},
     fotoProfilUrl: String? = null,
     fotoBitmap: ImageBitmap? = null,
@@ -189,40 +196,50 @@ fun ProfileSettingsScreen(
                 )
             }
 
-            if (errorMessage != null) {
-                Spacer(modifier = Modifier.height(VexSpace.s4))
-                Text(
-                    text = errorMessage,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = colors.danger,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                if (categories.isEmpty()) {
-                    TextButton(onClick = onRetryClick) {
-                        Text(
-                            text = stringResource(R.string.interest_retry),
-                            color = colors.primaryText,
-                        )
-                    }
-                }
-            }
+            VexFeedbackBannerSlot(
+                message = errorMessage,
+                tone = VexFeedbackTone.Error,
+                actionLabel = if (categories.isEmpty()) stringResource(R.string.interest_retry) else null,
+                onActionClick = if (categories.isEmpty()) onRetryClick else null,
+                modifier = Modifier.padding(top = VexSpace.s4),
+            )
 
             Spacer(modifier = Modifier.height(VexSpace.s6))
 
             // Form Fields
+            val usernameFieldError = when {
+                isEditing && (showErrors || username.isNotEmpty()) && !usernameValid ->
+                    stringResource(R.string.settings_username_error)
+                !usernameError.isNullOrBlank() -> usernameError
+                else -> ""
+            }
+            val nameFieldError = when {
+                showErrors && !nameValid -> stringResource(R.string.settings_name_error)
+                !nameError.isNullOrBlank() -> nameError
+                else -> ""
+            }
+            val phoneFieldError = when {
+                isEditing && (showErrors || phone.isNotEmpty()) && !phoneValid ->
+                    stringResource(R.string.settings_phone_error)
+                !phoneError.isNullOrBlank() -> phoneError
+                else -> ""
+            }
+            val descriptionFieldError = descriptionError.orEmpty()
+
             VexTextField(
                 value = username,
                 onValueChange = {
                     if (isEditing) {
                         username = it.take(30)
                         showErrors = false
+                        onClearFieldErrors()
                     }
                 },
                 variant = VexTextFieldVariant.Boxed,
                 label = stringResource(R.string.settings_username_label),
                 enabled = isEditing,
-                isError = isEditing && (showErrors || username.isNotEmpty()) && !usernameValid,
-                errorMessage = stringResource(R.string.settings_username_error),
+                isError = usernameFieldError.isNotEmpty(),
+                errorMessage = usernameFieldError,
             )
 
             Spacer(modifier = Modifier.height(VexSpace.s5))
@@ -233,13 +250,14 @@ fun ProfileSettingsScreen(
                     if (isEditing) {
                         name = it.take(30)
                         showErrors = false
+                        onClearFieldErrors()
                     }
                 },
                 variant = VexTextFieldVariant.Boxed,
                 label = stringResource(R.string.settings_name_label),
                 enabled = isEditing,
-                isError = showErrors && !nameValid,
-                errorMessage = stringResource(R.string.settings_name_error),
+                isError = nameFieldError.isNotEmpty(),
+                errorMessage = nameFieldError,
             )
 
             Spacer(modifier = Modifier.height(VexSpace.s5))
@@ -251,13 +269,14 @@ fun ProfileSettingsScreen(
                         phone = it.filter { karakter -> karakter.isDigit() || karakter == '+' }
                             .take(16)
                         showErrors = false
+                        onClearFieldErrors()
                     }
                 },
                 variant = VexTextFieldVariant.Boxed,
                 label = stringResource(R.string.settings_phone_label),
                 enabled = isEditing,
-                isError = isEditing && (showErrors || phone.isNotEmpty()) && !phoneValid,
-                errorMessage = stringResource(R.string.settings_phone_error),
+                isError = phoneFieldError.isNotEmpty(),
+                errorMessage = phoneFieldError,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
             )
 
@@ -269,12 +288,15 @@ fun ProfileSettingsScreen(
                     if (isEditing) {
                         description = it.take(150)
                         showErrors = false
+                        onClearFieldErrors()
                     }
                 },
                 variant = VexTextFieldVariant.Boxed,
                 label = stringResource(R.string.settings_description_label),
                 enabled = isEditing,
                 singleLine = false,
+                isError = descriptionFieldError.isNotEmpty(),
+                errorMessage = descriptionFieldError,
             )
 
             Text(

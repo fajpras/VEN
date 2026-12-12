@@ -277,10 +277,10 @@ object ApiProfil {
             if (response.isSuccessful && data != null) {
                 Result.success(data)
             } else {
-                Result.failure(Exception(ApiClient.parseError(response.errorBody()?.string())))
+                Result.failure(ApiClient.parseApiException(response.errorBody()?.string(), response.code()))
             }
         } catch (exception: Exception) {
-            Result.failure(Exception(exception.localizedMessage ?: "Gagal terhubung ke server"))
+            Result.failure(Exception(ApiClient.formatNetworkError(exception)))
         }
     }
 
@@ -293,10 +293,10 @@ object ApiProfil {
             if (response.isSuccessful) {
                 Result.success(response.body()?.message ?: "Berhasil")
             } else {
-                Result.failure(Exception(ApiClient.parseError(response.errorBody()?.string())))
+                Result.failure(ApiClient.parseApiException(response.errorBody()?.string(), response.code()))
             }
         } catch (exception: Exception) {
-            Result.failure(Exception(exception.localizedMessage ?: "Gagal terhubung ke server"))
+            Result.failure(Exception(ApiClient.formatNetworkError(exception)))
         }
     }
 }

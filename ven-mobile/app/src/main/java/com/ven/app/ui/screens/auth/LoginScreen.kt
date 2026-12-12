@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -27,6 +28,8 @@ import com.ven.app.ui.components.layout.AuthLayout
 import com.ven.app.ui.components.ui.VexButton
 import com.ven.app.ui.components.ui.VexButtonShape
 import com.ven.app.ui.components.ui.VexButtonVariant
+import com.ven.app.ui.components.ui.VexFeedbackBannerSlot
+import com.ven.app.ui.components.ui.VexFeedbackTone
 import com.ven.app.ui.components.ui.VexPasswordField
 import com.ven.app.ui.components.ui.VexTextField
 import com.ven.app.ui.components.ui.VexTextFieldVariant
@@ -49,6 +52,7 @@ fun LoginScreen(
     onRegisterClick: () -> Unit,
     modifier: Modifier = Modifier,
     onDismissSuspension: () -> Unit = {},
+    onBackClick: (() -> Unit)? = null,
 ) {
     val colors = VexTheme.colors
 
@@ -62,15 +66,18 @@ fun LoginScreen(
     AuthLayout(
         title = stringResource(R.string.login_title),
         modifier = modifier,
+        onBackClick = onBackClick,
         formContent = {
-            val hasFormError = state.errorMessage != null
+            val identifierErrorText = state.identifierError.orEmpty()
+            val passwordErrorText = state.passwordError.orEmpty()
 
             VexTextField(
                 value = state.identifier,
                 onValueChange = onIdentifierChange,
                 label = stringResource(R.string.auth_placeholder_email_username),
                 variant = VexTextFieldVariant.Boxed,
-                isError = hasFormError,
+                isError = identifierErrorText.isNotEmpty(),
+                errorMessage = identifierErrorText,
                 keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Email,
                     imeAction = ImeAction.Next,
@@ -85,7 +92,8 @@ fun LoginScreen(
                 label = stringResource(R.string.auth_placeholder_password),
                 placeholder = "",
                 variant = VexTextFieldVariant.Boxed,
-                isError = hasFormError,
+                isError = passwordErrorText.isNotEmpty(),
+                errorMessage = passwordErrorText,
                 keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Password,
                     imeAction = ImeAction.Done,
@@ -106,17 +114,15 @@ fun LoginScreen(
                     .clickable(onClick = onForgotPasswordClick),
             )
 
-            state.errorMessage?.let {
-                Spacer(Modifier.height(VexSpace.s2))
-                Text(
-                    text = it,
-                    color = colors.danger,
-                    style = MaterialTheme.typography.bodySmall,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
+            VexFeedbackBannerSlot(
+                message = state.errorMessage,
+                tone = VexFeedbackTone.Error,
+                actionLabel = if (state.showRegisterAction) stringResource(R.string.register_button) else null,
+                onActionClick = if (state.showRegisterAction) onRegisterClick else null,
+                modifier = Modifier.padding(top = VexSpace.s4),
+            )
 
-            Spacer(Modifier.height(VexSpace.s8))
+            Spacer(Modifier.height(VexSpace.s6))
 
             VexButton(
                 text = stringResource(R.string.login_button),

@@ -73,7 +73,8 @@ import com.ven.app.ui.screens.settings.ChangePasswordRoute
 import com.ven.app.ui.screens.settings.HistoryScreen
 import com.ven.app.ui.screens.settings.LanguageScreen
 import com.ven.app.ui.screens.settings.ProfileSettingsRoute
-import com.ven.app.ui.screens.settings.SettingsPlaceholderScreen
+import com.ven.app.ui.screens.settings.SettingsHelpScreen
+import com.ven.app.ui.screens.settings.SettingsPrivacyScreen
 import com.ven.app.ui.screens.settings.SettingsScreen
 import com.ven.app.ui.screens.settings.SettingsSuccessPopup
 import com.ven.app.ui.screens.settings.ThemeScreen
@@ -268,6 +269,7 @@ fun AppNavHost(
         }
 
         composable(Screen.Login.route) {
+            val canGoBack = navController.previousBackStackEntry != null
             LoginRoute(
                 onNavigateToHome = {
                     navController.navigate(Screen.Home.route) {
@@ -288,10 +290,16 @@ fun AppNavHost(
                     forgotViewModel.resetFlow()
                     navController.navigate(Screen.ForgotPassword.route)
                 },
+                onBackClick = if (canGoBack) {
+                    { navController.popBackStack() }
+                } else {
+                    null
+                },
             )
         }
 
         composable(Screen.Register.route) {
+            val canGoBack = navController.previousBackStackEntry != null
             RegisterRoute(
                 onNavigateToOnboarding = {
                     navController.navigate(Screen.OnboardingInterest.route) {
@@ -311,6 +319,11 @@ fun AppNavHost(
                             popUpTo(Screen.Register.route) { inclusive = true }
                         }
                     }
+                },
+                onBackClick = if (canGoBack) {
+                    { navController.popBackStack() }
+                } else {
+                    null
                 },
             )
         }
@@ -818,6 +831,9 @@ fun AppNavHost(
                 }
             }
 
+            var isLoggingOut by remember { mutableStateOf(false) }
+            var logoutError by remember { mutableStateOf<String?>(null) }
+
             SettingsScreen(
                 onBackClick = { navController.popBackStack() },
                 onNavigateToProfile = { navController.navigate(Screen.SettingsProfile.route) },
@@ -829,6 +845,9 @@ fun AppNavHost(
                 onNavigateToLanguage = { navController.navigate(Screen.SettingsLanguage.route) },
                 onNavigateToPrivacyPolicy = { navController.navigate(Screen.SettingsPrivacy.route) },
                 onNavigateToHelp = { navController.navigate(Screen.SettingsHelp.route) },
+                isLoggingOut = isLoggingOut,
+                logoutError = logoutError,
+                onDismissLogoutError = { logoutError = null },
                 successPopup = successPopup,
                 onDismissSuccessPopup = {
                     backStackEntry.savedStateHandle[SETTINGS_SUCCESS_POPUP_KEY] = null
@@ -842,11 +861,27 @@ fun AppNavHost(
                     }
                 },
                 onLogoutConfirmed = {
+                    if (isLoggingOut) return@SettingsScreen
+                    if (!com.ven.app.util.NetworkMonitor.isInternetAvailable(context)) {
+                        logoutError = com.ven.app.core.localization.AppStrings.get(R.string.error_logout_offline)
+                        return@SettingsScreen
+                    }
                     coroutineScope.launch {
-                        runCatching { ApiLogin.logout() }
-                        sessionManager.clearSession()
-                        navController.navigate(Screen.Login.route) {
-                            popUpTo(0) { inclusive = true }
+                        isLoggingOut = true
+                        logoutError = null
+                        val result = ApiLogin.logout()
+                        val isExpiredOnServer =
+                            (result.exceptionOrNull() as? com.ven.app.data.api.ApiHttpException)?.statusCode == 401
+                        if (result.isSuccess || isExpiredOnServer) {
+                            isLoggingOut = false
+                            sessionManager.clearSession()
+                            navController.navigate(Screen.Login.route) {
+                                popUpTo(0) { inclusive = true }
+                            }
+                        } else {
+                            isLoggingOut = false
+                            logoutError = result.exceptionOrNull()?.message?.takeIf { it.isNotBlank() }
+                                ?: com.ven.app.core.localization.AppStrings.get(R.string.error_logout_offline)
                         }
                     }
                 },
@@ -951,16 +986,17 @@ fun AppNavHost(
         }
 
         composable(Screen.SettingsPrivacy.route) {
-            SettingsPlaceholderScreen(
-                title = stringResource(R.string.settings_item_privacy_policy),
+            SettingsPrivacyScreen(
                 onBackClick = { navController.popBackStack() },
             )
         }
 
         composable(Screen.SettingsHelp.route) {
-            SettingsPlaceholderScreen(
-                title = stringResource(R.string.settings_item_help),
+            SettingsHelpScreen(
                 onBackClick = { navController.popBackStack() },
+                onNavigateToChangePassword = { navController.navigate(Screen.SettingsPassword.route) },
+                onNavigateToChangeEmail = { navController.navigate(Screen.SettingsEmail.route) },
+                onNavigateToAccountStatus = { navController.navigate(Screen.SettingsAccountStatus.route) },
             )
         }
     }

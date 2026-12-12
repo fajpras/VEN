@@ -130,13 +130,13 @@ object ApiLogin {
                 Result.success(data)
             } else {
                 val rawBody = response.errorBody()?.string()
-                val errorMsg = ApiClient.parseError(rawBody, response.code())
+                val apiEx = ApiClient.parseApiException(rawBody, response.code())
                 if (response.code() == 403) {
-                    parseSuspension(rawBody, errorMsg)?.let { info ->
-                        return Result.failure(AccountSuspendedException(info, errorMsg))
+                    parseSuspension(rawBody, apiEx.message.orEmpty())?.let { info ->
+                        return Result.failure(AccountSuspendedException(info, apiEx.message.orEmpty()))
                     }
                 }
-                Result.failure(Exception(errorMsg))
+                Result.failure(apiEx)
             }
         } catch (e: Exception) {
             Result.failure(Exception(ApiClient.formatNetworkError(e)))
@@ -155,13 +155,13 @@ object ApiLogin {
                 Result.success(data)
             } else {
                 val rawBody = response.errorBody()?.string()
-                val errorMsg = ApiClient.parseError(rawBody, response.code())
+                val apiEx = ApiClient.parseApiException(rawBody, response.code())
                 if (response.code() == 403) {
-                    parseSuspension(rawBody, errorMsg)?.let { info ->
-                        return Result.failure(AccountSuspendedException(info, errorMsg))
+                    parseSuspension(rawBody, apiEx.message.orEmpty())?.let { info ->
+                        return Result.failure(AccountSuspendedException(info, apiEx.message.orEmpty()))
                     }
                 }
-                Result.failure(Exception(errorMsg))
+                Result.failure(apiEx)
             }
         } catch (e: Exception) {
             Result.failure(Exception(ApiClient.formatNetworkError(e)))
@@ -211,11 +211,12 @@ object ApiLogin {
                 val message = response.body()?.message ?: "Logout berhasil."
                 Result.success(message)
             } else {
-                val errorMsg = ApiClient.parseError(response.errorBody()?.string())
-                Result.failure(Exception(errorMsg))
+                val rawBody = response.errorBody()?.string()
+                val apiEx = ApiClient.parseApiException(rawBody, response.code())
+                Result.failure(ApiHttpException(response.code(), apiEx.message.orEmpty()))
             }
         } catch (e: Exception) {
-            Result.failure(Exception(e.localizedMessage ?: "Gagal terhubung ke server"))
+            Result.failure(Exception(ApiClient.formatNetworkError(e)))
         }
     }
 
@@ -226,11 +227,11 @@ object ApiLogin {
             if (response.isSuccessful && data != null) {
                 Result.success(data)
             } else {
-                val errorMsg = ApiClient.parseError(response.errorBody()?.string())
+                val errorMsg = ApiClient.parseError(response.errorBody()?.string(), response.code())
                 Result.failure(ApiHttpException(response.code(), errorMsg))
             }
         } catch (e: Exception) {
-            Result.failure(Exception(e.localizedMessage ?: "Gagal terhubung ke server", e))
+            Result.failure(Exception(ApiClient.formatNetworkError(e), e))
         }
     }
 
@@ -284,11 +285,15 @@ object ApiLogin {
                 )
             } else {
                 val rawBody = response.errorBody()?.string()
-                val errorMsg = ApiClient.parseError(rawBody, response.code())
+                val apiEx = ApiClient.parseApiException(rawBody, response.code())
+                val errorMsg = apiEx.message.orEmpty()
                 if (response.code() == 429) {
                     parseCooldownSeconds(rawBody)?.let { sisaDetik ->
                         return Result.failure(OtpCooldownException(sisaDetik, errorMsg))
                     }
+                }
+                if (response.code() == 422 && apiEx.fieldErrors.isNotEmpty()) {
+                    return Result.failure(apiEx)
                 }
                 Result.failure(ApiHttpException(response.code(), errorMsg))
             }

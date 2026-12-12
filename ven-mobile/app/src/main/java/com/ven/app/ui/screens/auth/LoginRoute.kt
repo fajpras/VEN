@@ -18,6 +18,7 @@ fun LoginRoute(
     onNavigateToOnboarding: () -> Unit,
     onNavigateToRegister: () -> Unit,
     onForgotPassword: () -> Unit,
+    onBackClick: (() -> Unit)? = null,
     viewModel: LoginViewModel = viewModel(),
 ) {
     val context = LocalContext.current
@@ -47,5 +48,6 @@ fun LoginRoute(
         onGoogleClick = { viewModel.loginWithGoogle(context, onAuthenticated) },
         onRegisterClick = onNavigateToRegister,
         onDismissSuspension = viewModel::dismissSuspension,
+        onBackClick = onBackClick,
     )
 }

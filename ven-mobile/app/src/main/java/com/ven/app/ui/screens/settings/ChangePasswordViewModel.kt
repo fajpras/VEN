@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.ven.app.R
 import com.ven.app.core.localization.AppStrings
 import com.ven.app.data.api.ApiProfil
+import com.ven.app.data.api.ApiValidationException
 import com.ven.app.ui.screens.auth.PasswordValidator
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -19,6 +20,9 @@ data class ChangePasswordUiState(
     val konfirmasiKataSandi: String = "",
     val isLoading: Boolean = false,
     val errorMessage: String? = null,
+    val currentPasswordError: String? = null,
+    val newPasswordError: String? = null,
+    val confirmPasswordError: String? = null,
     val isSuccess: Boolean = false,
 ) {
     val isPasswordStrong: Boolean get() = PasswordValidator.isStrong(kataSandi)
@@ -46,37 +50,51 @@ class ChangePasswordViewModel : ViewModel() {
     val uiState = _uiState.asStateFlow()
 
     fun onKataSandiSaatIniChange(value: String) =
-        _uiState.update { it.copy(kataSandiSaatIni = value, errorMessage = null) }
+        _uiState.update { it.copy(kataSandiSaatIni = value, currentPasswordError = null, errorMessage = null) }
 
     fun onKataSandiChange(value: String) =
-        _uiState.update { it.copy(kataSandi = value, errorMessage = null) }
+        _uiState.update { it.copy(kataSandi = value, newPasswordError = null, confirmPasswordError = null, errorMessage = null) }
 
     fun onKonfirmasiChange(value: String) =
-        _uiState.update { it.copy(konfirmasiKataSandi = value, errorMessage = null) }
+        _uiState.update { it.copy(konfirmasiKataSandi = value, confirmPasswordError = null, errorMessage = null) }
 
     fun simpan() {
         val state = _uiState.value
+        if (state.kataSandiSaatIni.isBlank()) {
+            _uiState.update {
+                it.copy(currentPasswordError = AppStrings.get(R.string.error_current_password_required), errorMessage = null)
+            }
+            return
+        }
         if (!state.isPasswordStrong) {
             _uiState.update {
-                it.copy(errorMessage = AppStrings.get(R.string.settings_change_password_helper))
+                it.copy(newPasswordError = AppStrings.get(R.string.error_password_weak), errorMessage = null)
             }
             return
         }
         if (state.isSameAsCurrent) {
             _uiState.update {
-                it.copy(errorMessage = AppStrings.get(R.string.settings_change_password_same_as_current))
+                it.copy(newPasswordError = AppStrings.get(R.string.settings_change_password_same_as_current), errorMessage = null)
             }
             return
         }
         if (!state.isPasswordMatch) {
             _uiState.update {
-                it.copy(errorMessage = AppStrings.get(R.string.register_error_confirm))
+                it.copy(confirmPasswordError = AppStrings.get(R.string.register_error_confirm), errorMessage = null)
             }
             return
         }
 
         viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true, errorMessage = null) }
+            _uiState.update {
+                it.copy(
+                    isLoading = true,
+                    errorMessage = null,
+                    currentPasswordError = null,
+                    newPasswordError = null,
+                    confirmPasswordError = null,
+                )
+            }
 
             val result = ApiProfil.updateKataSandi(
                 kataSandiSaatIni = state.kataSandiSaatIni,
@@ -86,10 +104,16 @@ class ChangePasswordViewModel : ViewModel() {
             result.onSuccess {
                 _uiState.update { it.copy(isLoading = false, isSuccess = true) }
             }.onFailure { exception ->
+                val apiEx = exception as? ApiValidationException
+                val curErr = apiEx?.fieldError("kata_sandi_saat_ini", "kata_sandi_lama", "current_password")
+                val newErr = apiEx?.fieldError("kata_sandi", "kata_sandi_baru", "password")
+                val hasFieldErr = curErr != null || newErr != null
                 _uiState.update {
                     it.copy(
                         isLoading = false,
-                        errorMessage = exception.message ?: "Gagal mengganti kata sandi",
+                        currentPasswordError = curErr,
+                        newPasswordError = newErr,
+                        errorMessage = if (hasFieldErr) null else (exception.message ?: AppStrings.get(R.string.error_change_password_failed)),
                     )
                 }
             }

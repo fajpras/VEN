@@ -47,6 +47,7 @@ val VexTypography = Typography(
         fontFamily = ElmsSans,
         fontWeight = FontWeight.Normal,
         fontSize = 12.sp,
+        lineHeight = 18.sp,
     ),
     labelLarge = TextStyle(
         fontFamily = ElmsSans,

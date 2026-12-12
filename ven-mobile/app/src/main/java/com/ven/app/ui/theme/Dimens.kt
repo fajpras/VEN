@@ -37,6 +37,10 @@ object VexSize {
     val popupMaxWidth = 360.dp
     val popupIconBadge = 64.dp
     val popupIconStroke = 1.5.dp
+    val feedbackBadge = 28.dp
+    val feedbackInlineBadge = 16.dp
+    val feedbackIcon = 15.dp
+    val strokeThin = 1.dp
 }
 
 object VexAspect {

@@ -16,16 +16,22 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.ven.app.R
+import com.ven.app.ui.icons.VexIcon
+import com.ven.app.ui.icons.VexIcons
 import com.ven.app.ui.theme.ThemeMode
+import com.ven.app.ui.theme.VexSize
 import com.ven.app.ui.theme.VexSpace
 import com.ven.app.ui.theme.VexTheme
 
@@ -34,6 +40,7 @@ fun AuthLayout(
     title: String,
     modifier: Modifier = Modifier,
     contentMaxWidth: Dp = 304.dp,
+    onBackClick: (() -> Unit)? = null,
     formContent: @Composable () -> Unit,
     footerContent: @Composable () -> Unit,
 ) {
@@ -46,7 +53,7 @@ fun AuthLayout(
             .statusBarsPadding()
             .navigationBarsPadding()
             .imePadding()
-            .padding(horizontal = 24.dp),
+            .padding(horizontal = VexSpace.s6),
         contentAlignment = Alignment.TopCenter,
     ) {
         val viewportHeight = maxHeight
@@ -77,6 +84,22 @@ fun AuthLayout(
             footerContent()
 
             Spacer(modifier = Modifier.height(VexSpace.s8))
+        }
+
+        if (onBackClick != null) {
+            IconButton(
+                onClick = onBackClick,
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .padding(top = VexSpace.s2),
+            ) {
+                VexIcon(
+                    id = VexIcons.Back,
+                    contentDescription = stringResource(R.string.create_post_back_desc),
+                    size = VexSize.icon,
+                    tint = colors.text,
+                )
+            }
         }
     }
 }

@@ -28,6 +28,8 @@ import com.ven.app.ui.components.ui.OtpInput
 import com.ven.app.ui.components.ui.VexButton
 import com.ven.app.ui.components.ui.VexButtonShape
 import com.ven.app.ui.components.ui.VexButtonVariant
+import com.ven.app.ui.components.ui.VexFeedbackBannerSlot
+import com.ven.app.ui.components.ui.VexFeedbackTone
 import com.ven.app.ui.components.ui.VexPasswordField
 import com.ven.app.ui.components.ui.VexPopupContainer
 import com.ven.app.ui.components.ui.VexTextField
@@ -51,6 +53,7 @@ fun RegisterScreen(
     onSubmitOtpClick: () -> Unit = {},
     onResendOtpClick: () -> Unit = {},
     onDismissOtpDialog: () -> Unit = {},
+    onBackClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     val colors = VexTheme.colors
@@ -79,35 +82,22 @@ fun RegisterScreen(
 
             Spacer(Modifier.height(VexSpace.s4))
 
+            val otpDialogError = state.otpError ?: state.errorMessage
             OtpInput(
                 value = state.otp,
                 onValueChange = onOtpChange,
                 digitCount = 6,
-                isError = state.errorMessage != null,
+                isError = otpDialogError != null,
                 onOtpComplete = { onSubmitOtpClick() },
             )
 
-            state.errorMessage?.let {
-                Spacer(Modifier.height(VexSpace.s2))
-                Text(
-                    text = it,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = colors.danger,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
-
-            state.infoMessage?.let {
-                Spacer(Modifier.height(VexSpace.s2))
-                Text(
-                    text = it,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = colors.success,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
+            val otpFeedback = otpDialogError ?: state.infoMessage
+            val otpTone = if (otpDialogError != null) VexFeedbackTone.Error else VexFeedbackTone.Success
+            VexFeedbackBannerSlot(
+                message = otpFeedback,
+                tone = otpTone,
+                modifier = Modifier.padding(top = VexSpace.s3),
+            )
 
             Spacer(Modifier.height(VexSpace.s4))
 
@@ -159,20 +149,29 @@ fun RegisterScreen(
     AuthLayout(
         title = stringResource(R.string.register_title),
         modifier = modifier,
+        onBackClick = onBackClick,
         formContent = {
-            val hasFormError = state.errorMessage != null
             val emailInvalid = state.email.isNotEmpty() && !state.isEmailValid
             val usernameInvalid = state.username.isNotEmpty() && !state.isUsernameValid
             val passwordWeak = state.password.isNotEmpty() && !state.isPasswordStrong
             val confirmMismatch = state.confirmPassword.isNotEmpty() && !state.isPasswordMatch
+
+            val emailErrorText = state.emailError
+                ?: if (emailInvalid) stringResource(R.string.register_error_email) else ""
+            val usernameErrorText = state.usernameError
+                ?: if (usernameInvalid) stringResource(R.string.register_error_username) else ""
+            val passwordErrorText = state.passwordError
+                ?: if (passwordWeak) stringResource(R.string.error_password_weak) else ""
+            val confirmErrorText = state.confirmPasswordError
+                ?: if (confirmMismatch) stringResource(R.string.register_error_confirm) else ""
 
             VexTextField(
                 value = state.email,
                 onValueChange = onEmailChange,
                 label = stringResource(R.string.auth_placeholder_email),
                 variant = VexTextFieldVariant.Boxed,
-                isError = emailInvalid || hasFormError,
-                errorMessage = if (emailInvalid) stringResource(R.string.register_error_email) else "",
+                isError = emailErrorText.isNotEmpty(),
+                errorMessage = emailErrorText,
                 keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Email,
                     imeAction = ImeAction.Next,
@@ -186,8 +185,8 @@ fun RegisterScreen(
                 onValueChange = onUsernameChange,
                 label = stringResource(R.string.auth_placeholder_username),
                 variant = VexTextFieldVariant.Boxed,
-                isError = usernameInvalid || hasFormError,
-                errorMessage = if (usernameInvalid) stringResource(R.string.register_error_username) else "",
+                isError = usernameErrorText.isNotEmpty(),
+                errorMessage = usernameErrorText,
                 keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Text,
                     imeAction = ImeAction.Next,
@@ -202,7 +201,8 @@ fun RegisterScreen(
                 label = stringResource(R.string.auth_placeholder_password),
                 placeholder = "",
                 variant = VexTextFieldVariant.Boxed,
-                isError = passwordWeak || hasFormError,
+                isError = passwordWeak || passwordErrorText.isNotEmpty(),
+                errorMessage = passwordErrorText,
                 keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Password,
                     imeAction = ImeAction.Next,
@@ -227,25 +227,23 @@ fun RegisterScreen(
                 label = stringResource(R.string.auth_placeholder_confirm_password),
                 placeholder = "",
                 variant = VexTextFieldVariant.Boxed,
-                isError = confirmMismatch || hasFormError,
-                errorMessage = if (confirmMismatch) stringResource(R.string.register_error_confirm) else "",
+                isError = confirmErrorText.isNotEmpty(),
+                errorMessage = confirmErrorText,
                 keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Password,
                     imeAction = ImeAction.Done,
                 ),
             )
 
-            state.errorMessage?.let {
-                Spacer(Modifier.height(VexSpace.s2))
-                Text(
-                    text = it,
-                    color = colors.danger,
-                    style = MaterialTheme.typography.bodySmall,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
+            VexFeedbackBannerSlot(
+                message = state.errorMessage,
+                tone = VexFeedbackTone.Error,
+                actionLabel = if (state.showSignInAction) stringResource(R.string.login_button) else null,
+                onActionClick = if (state.showSignInAction) onLoginClick else null,
+                modifier = Modifier.padding(top = VexSpace.s4),
+            )
 
-            Spacer(Modifier.height(VexSpace.s8))
+            Spacer(Modifier.height(VexSpace.s6))
 
             VexButton(
                 text = stringResource(R.string.register_button),
