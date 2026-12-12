@@ -10,6 +10,7 @@ use App\Services\LogSistem;
 use App\Support\AdminListOptions;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\View\View;
 
 class AdminArchiveController extends Controller
@@ -22,6 +23,9 @@ class AdminArchiveController extends Controller
         }
 
         $cari = $request->query('cari');
+        $sort = $request->query('sort', 'newest');
+        $from = $request->query('from');
+        $to = $request->query('to');
         $perPage = AdminListOptions::perPage($request);
         $perPageOptions = AdminListOptions::PER_PAGE_OPTIONS;
 
@@ -35,15 +39,16 @@ class AdminArchiveController extends Controller
             'accounts' => $suspendedAccountsBase()->count(),
         ];
 
-        $items = match ($tab) {
+        $dateCol = $tab === 'accounts' ? 'updated_at' : 'deleted_at';
+        $alphaCol = $tab === 'accounts' ? 'nama_panggilan' : 'judul';
+
+        $query = match ($tab) {
             'posts' => Karya::onlyTrashed()
                 ->with(['pengguna', 'kategori'])
                 ->when($cari, function ($q) use ($cari) {
                     $pattern = '%'.addcslashes($cari, '%_').'%';
                     $q->where('judul', 'like', $pattern);
-                })
-                ->latest('deleted_at')
-                ->paginate($perPage),
+                }),
             'accounts' => $suspendedAccountsBase()
                 ->with(['sanksi' => fn ($q) => $q->latest('id_sanksi')])
                 ->when($cari, function ($q) use ($cari) {
@@ -53,20 +58,38 @@ class AdminArchiveController extends Controller
                             ->orWhere('nama_panggilan', 'like', $pattern)
                             ->orWhere('email', 'like', $pattern);
                     });
-                })
-                ->latest('updated_at')
-                ->paginate($perPage),
+                }),
             default => Pameran::onlyTrashed()
                 ->with(['pengguna'])
                 ->when($cari, function ($q) use ($cari) {
                     $pattern = '%'.addcslashes($cari, '%_').'%';
                     $q->where('judul', 'like', $pattern);
-                })
-                ->latest('deleted_at')
-                ->paginate($perPage),
+                }),
         };
 
-        return view('admin.archive.index', compact('items', 'tab', 'counts', 'perPage', 'perPageOptions'));
+        if (is_string($from) && trim($from) !== '') {
+            try {
+                $query->where($dateCol, '>=', Carbon::parse($from));
+            } catch (\Throwable) {
+            }
+        }
+        if (is_string($to) && trim($to) !== '') {
+            try {
+                $query->where($dateCol, '<=', Carbon::parse($to));
+            } catch (\Throwable) {
+            }
+        }
+
+        match ($sort) {
+            'oldest' => $query->oldest($dateCol),
+            'az' => $query->orderBy($alphaCol, 'asc'),
+            'za' => $query->orderBy($alphaCol, 'desc'),
+            default => $query->latest($dateCol),
+        };
+
+        $items = $query->paginate($perPage);
+
+        return view('admin.archive.index', compact('items', 'tab', 'counts', 'perPage', 'perPageOptions', 'sort', 'from', 'to'));
     }
 
     public function restore(Request $request, string $type, string $id): RedirectResponse

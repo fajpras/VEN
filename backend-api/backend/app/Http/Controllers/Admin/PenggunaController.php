@@ -70,10 +70,14 @@ class PenggunaController extends Controller
             'berakhir' => [Rule::requiredIf(! $request->boolean('permanen')), 'nullable', 'date', 'after:mulai'],
         ]);
 
-        $sanksi = DB::transaction(function () use ($pengguna, $validated, $request) {
+        $result = DB::transaction(function () use ($pengguna, $validated, $request) {
             $target = Pengguna::where('id_pengguna', $pengguna->id_pengguna)
                 ->lockForUpdate()
                 ->firstOrFail();
+
+            if ($target->sanksiAktif() !== null || $target->status === 'ditangguhkan') {
+                return ['conflict' => __('admin.accounts.already_suspended', ['name' => $target->nama])];
+            }
 
             $sanksi = $target->sanksi()->forceCreate([
                 'id_pengguna' => $target->id_pengguna,
@@ -85,10 +89,14 @@ class PenggunaController extends Controller
 
             $target->sinkronStatusSanksi();
 
-            return $sanksi;
+            return ['sanksi' => $sanksi];
         });
 
-        return $this->created($sanksi->load('pengguna:id_pengguna,nama,email'), 'Sanksi diterapkan.');
+        if (isset($result['conflict'])) {
+            return $this->error($result['conflict'], 409);
+        }
+
+        return $this->created($result['sanksi']->load('pengguna:id_pengguna,nama,email'), 'Sanksi diterapkan.');
     }
 
     public function sanksiShow(SanksiAkun $sanksi)

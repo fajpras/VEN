@@ -12,6 +12,8 @@
             'hidden' => [
                 'status' => $status,
                 'sort' => $sort !== 'newest' ? $sort : null,
+                'from' => $from ?? null,
+                'to' => $to ?? null,
             ],
         ])
 
@@ -26,14 +28,23 @@
                     'nonaktifkan' => __('admin.accounts.status_blocked'),
                 ],
             ])
+            @include('admin.components.toolbar.date-range-filter', [
+                'action' => route('admin.accounts'),
+                'from' => $from ?? null,
+                'to' => $to ?? null,
+            ])
             @include('admin.components.toolbar.filter-dropdown', [
                 'param' => 'sort',
                 'value' => $sort === 'newest' ? '' : $sort,
                 'placeholder' => __('admin.common.sort_newest'),
                 'options' => [
                     'oldest' => __('admin.common.sort_oldest'),
+                    'az' => __('admin.common.sort_az'),
+                    'za' => __('admin.common.sort_za'),
                     'posts' => __('admin.accounts.sort_posts'),
+                    'posts_low' => __('admin.accounts.sort_posts_low'),
                     'exhibitions' => __('admin.accounts.sort_exhibitions'),
+                    'exhibitions_low' => __('admin.accounts.sort_exhibitions_low'),
                 ],
             ])
         </div>
@@ -45,11 +56,12 @@
     @if ($viewMode === 'list')
         {{-- Account List --}}
         <div class="overflow-x-auto rounded-2xl border border-[#E5E7EB] dark:border-[#2D2D30] bg-white dark:bg-[#1E1E20]">
-            <div class="min-w-[900px]">
+            <div class="min-w-[980px]">
                 {{-- Header kolom konsisten & rata sempurna --}}
-                <div class="grid grid-cols-[minmax(240px,1.6fr)_minmax(150px,1.2fr)_90px_110px_110px_136px] items-center gap-4 px-6 py-3.5 text-[11px] uppercase tracking-wider text-[#94A3B8] dark:text-[#71717A] font-semibold bg-[#F8FAFC] dark:bg-[#18181B] border-b border-[#E5E7EB] dark:border-[#2D2D30]">
+                <div class="grid grid-cols-[minmax(220px,1.5fr)_minmax(140px,1.1fr)_120px_80px_100px_100px_136px] items-center gap-4 px-6 py-3.5 text-[11px] uppercase tracking-wider text-[#94A3B8] dark:text-[#71717A] font-semibold bg-[#F8FAFC] dark:bg-[#18181B] border-b border-[#E5E7EB] dark:border-[#2D2D30]">
                     <span>{{ __('admin.accounts.col_username') }}</span>
                     <span>{{ __('admin.accounts.col_name') }}</span>
+                    <span class="text-center">{{ __('admin.accounts.col_status') }}</span>
                     <span class="text-center">{{ __('admin.accounts.col_post') }}</span>
                     <span class="text-center">{{ __('admin.accounts.col_exhibition') }}</span>
                     <span class="text-center">{{ __('admin.accounts.col_join_date') }}</span>
@@ -61,8 +73,23 @@
                         @php
                             $avatarFallback = \App\Support\AdminMedia::avatarFallback($user->nama);
                             $avatarUrl = \App\Support\AdminMedia::imageUrl($user->foto_profil) ?? $avatarFallback;
+                            $isSuspended = $user->status === 'ditangguhkan' || $user->sanksiAktif() !== null;
+                            [$statusLabel, $statusBadgeClass] = match ($user->status) {
+                                'ditangguhkan' => [
+                                    __('admin.accounts.status_suspended'),
+                                    'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 border-amber-200 dark:border-amber-800/50',
+                                ],
+                                'nonaktifkan' => [
+                                    __('admin.accounts.status_blocked'),
+                                    'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 border-rose-200 dark:border-rose-800/50',
+                                ],
+                                default => [
+                                    __('admin.accounts.status_active'),
+                                    'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/50',
+                                ],
+                            };
                         @endphp
-                        <div class="px-6 py-4 grid grid-cols-[minmax(240px,1.6fr)_minmax(150px,1.2fr)_90px_110px_110px_136px] items-center gap-4 hover:bg-[#FAF5FF]/50 dark:hover:bg-zinc-800/40 transition-colors">
+                        <div class="px-6 py-4 grid grid-cols-[minmax(220px,1.5fr)_minmax(140px,1.1fr)_120px_80px_100px_100px_136px] items-center gap-4 hover:bg-[#FAF5FF]/50 dark:hover:bg-zinc-800/40 transition-colors">
                             {{-- Avatar & Username --}}
                             <div class="flex items-center gap-3.5 min-w-0">
                                 <img src="{{ $avatarUrl }}"
@@ -78,6 +105,13 @@
                             {{-- Name --}}
                             <span class="min-w-0 text-sm font-medium text-[#0F172A] dark:text-white truncate">{{ $user->nama }}</span>
 
+                            {{-- Status --}}
+                            <div class="flex items-center justify-center">
+                                <span class="inline-flex items-center px-2.5 py-1 rounded-full border text-xs font-semibold {{ $statusBadgeClass }}">
+                                    {{ $statusLabel }}
+                                </span>
+                            </div>
+
                             {{-- Post --}}
                             <span class="text-sm font-medium text-[#0F172A] dark:text-white text-center tabular-nums">{{ $user->karya_count ?? $user->karya()->count() }}</span>
 
@@ -90,7 +124,7 @@
                             {{-- Action Button: Suspend --}}
                             <div class="flex items-center justify-center">
                                 <button type="button"
-                                        onclick="openSuspendModal('{{ $user->id_pengguna }}', '{{ addslashes($user->nama) }}', '{{ addslashes($user->nama_panggilan) }}')"
+                                        onclick="openSuspendModal('{{ $user->id_pengguna }}', '{{ addslashes($user->nama) }}', '{{ addslashes($user->nama_panggilan) }}', {{ $isSuspended ? 'true' : 'false' }})"
                                         class="h-9 min-w-[118px] px-4 rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/25 font-semibold text-xs tracking-wide hover:bg-rose-600 hover:text-white hover:border-rose-600 transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5">
                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"></path>
@@ -114,6 +148,21 @@
                 @php
                     $avatarFallback = \App\Support\AdminMedia::avatarFallback($user->nama);
                     $avatarUrl = \App\Support\AdminMedia::imageUrl($user->foto_profil) ?? $avatarFallback;
+                    $isSuspended = $user->status === 'ditangguhkan' || $user->sanksiAktif() !== null;
+                    [$statusLabel, $statusBadgeClass] = match ($user->status) {
+                        'ditangguhkan' => [
+                            __('admin.accounts.status_suspended'),
+                            'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 border-amber-200 dark:border-amber-800/50',
+                        ],
+                        'nonaktifkan' => [
+                            __('admin.accounts.status_blocked'),
+                            'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 border-rose-200 dark:border-rose-800/50',
+                        ],
+                        default => [
+                            __('admin.accounts.status_active'),
+                            'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/50',
+                        ],
+                    };
                 @endphp
                 <div class="flex flex-col items-center text-center rounded-2xl p-5 gap-3.5 bg-white dark:bg-[#1E1E20] border border-[#E5E7EB] dark:border-[#2D2D30] hover:border-[#BA18F5]/50 transition-colors">
                     <img src="{{ $avatarUrl }}"
@@ -127,6 +176,11 @@
                         <h3 class="text-base font-semibold text-[#0F172A] dark:text-white leading-snug truncate">{{ $user->nama }}</h3>
                         <p class="text-xs text-[#94A3B8] dark:text-[#71717A] truncate">{{ '@' . $user->nama_panggilan }}</p>
                         <p class="text-xs text-[#94A3B8] dark:text-[#71717A] truncate mt-0.5">{{ $user->email ?? '' }}</p>
+                        <div class="mt-2">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full border text-[11px] font-semibold {{ $statusBadgeClass }}">
+                                {{ $statusLabel }}
+                            </span>
+                        </div>
                     </div>
                     <div class="grid w-full grid-cols-3 gap-2 pt-2 border-t border-[#E5E7EB] dark:border-[#27272A]">
                         <div>
@@ -144,7 +198,7 @@
                     </div>
                     <div class="w-full pt-1 mt-auto">
                         <button type="button"
-                                onclick="openSuspendModal('{{ $user->id_pengguna }}', '{{ addslashes($user->nama) }}', '{{ addslashes($user->nama_panggilan) }}')"
+                                onclick="openSuspendModal('{{ $user->id_pengguna }}', '{{ addslashes($user->nama) }}', '{{ addslashes($user->nama_panggilan) }}', {{ $isSuspended ? 'true' : 'false' }})"
                                 class="h-9 w-full rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/25 font-semibold text-xs tracking-wide hover:bg-rose-600 hover:text-white hover:border-rose-600 transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"></path>
@@ -187,6 +241,10 @@
                 <p id="modalUserHandle" class="text-xs text-[#94A3B8] dark:text-[#71717A]"></p>
             </div>
 
+            <div id="modalAlreadySuspendedWarning" class="hidden p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 text-amber-800 dark:text-amber-200 text-xs font-medium leading-relaxed">
+                {{ __('admin.accounts.modal_already_suspended_warning') }}
+            </div>
+
             <div>
                 <label class="block text-xs font-semibold uppercase text-gray-500 dark:text-zinc-400 mb-2">Sanction Type</label>
                 <select name="jenis_sanksi" class="w-full h-11 px-4 rounded-xl bg-gray-100 dark:bg-zinc-800 text-[#0F172A] dark:text-white text-sm outline-none border border-transparent focus:border-[#BA18F5]">
@@ -224,12 +282,16 @@
 
 @push('scripts')
 <script>
-    function openSuspendModal(userId, name, handle) {
+    function openSuspendModal(userId, name, handle, isSuspended = false) {
         const modal = document.getElementById('suspendModal');
         const form = document.getElementById('suspendForm');
+        const warning = document.getElementById('modalAlreadySuspendedWarning');
         document.getElementById('modalUserName').textContent = name;
         document.getElementById('modalUserHandle').textContent = '@' + handle;
         form.action = `/admin/accounts/${userId}/suspend`;
+        if (warning) {
+            warning.classList.toggle('hidden', !isSuspended);
+        }
         modal.classList.remove('hidden');
         modal.classList.add('flex');
     }

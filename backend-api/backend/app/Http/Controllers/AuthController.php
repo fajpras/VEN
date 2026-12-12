@@ -25,6 +25,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use Laravel\Sanctum\PersonalAccessToken;
 use Laravel\Socialite\Facades\Socialite;
 use Throwable;
@@ -40,9 +41,13 @@ class AuthController extends Controller
     {
         $email = $request->validated('email');
 
-        if (! Pengguna::where('email', $email)->exists()) {
-            $this->layananOtp->terbitkan(TujuanOtp::Registrasi, $email);
+        if (Pengguna::where('email', $email)->exists()) {
+            throw ValidationException::withMessages([
+                'email' => [__('api.auth.email_already_registered')],
+            ]);
         }
+
+        $this->layananOtp->terbitkan(TujuanOtp::Registrasi, $email);
 
         return $this->ok(null, __('api.auth.register_otp_sent'));
     }
@@ -144,7 +149,7 @@ class AuthController extends Controller
             ->exists();
 
         if ($sudahAda) {
-            return $this->error('Akun sudah terdaftar, silakan masuk.', 409);
+            return $this->error(__('api.auth.google_already_registered'), 409);
         }
 
         $pengguna = Pengguna::create([
@@ -172,7 +177,7 @@ class AuthController extends Controller
             ?? Pengguna::where('email', $google['email'])->first();
 
         if (! $pengguna) {
-            return $this->notFound('Akun belum terdaftar, silakan daftar terlebih dahulu.');
+            return $this->notFound(__('api.auth.google_not_registered'));
         }
 
         if (! $pengguna->google_id) {
@@ -220,9 +225,13 @@ class AuthController extends Controller
     {
         $pengguna = Pengguna::where('email', $email)->first();
 
-        if ($pengguna) {
-            $this->layananOtp->terbitkan(TujuanOtp::ResetKataSandi, $email, $pengguna->id_pengguna);
+        if (! $pengguna) {
+            throw ValidationException::withMessages([
+                'email' => [__('api.auth.email_not_registered')],
+            ]);
         }
+
+        $this->layananOtp->terbitkan(TujuanOtp::ResetKataSandi, $email, $pengguna->id_pengguna);
 
         return $this->ok([
             'cooldown_detik' => TujuanOtp::ResetKataSandi->jedaKirimUlangDetik(),

@@ -30,7 +30,11 @@ return [
     ],
     'auth' => [
         'invalid_credentials' => 'Invalid email/username or password.',
-        'register_otp_sent' => 'If the email can be registered, a verification code has been sent.',
+        'register_otp_sent' => 'Verification code has been sent to your email.',
+        'email_already_registered' => 'This email is already registered. Use another email or sign in.',
+        'email_not_registered' => 'This email is not registered.',
+        'google_already_registered' => 'This Google account is already registered. Please sign in.',
+        'google_not_registered' => 'This Google account is not registered yet. Please register first.',
         'email_or_username_taken' => 'Email or username is already registered.',
         'register_success' => 'Registration successful.',
         'login_success' => 'Login successful.',

@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\LogAktivitas;
 use App\Models\LogKeamanan;
 use App\Models\Pengguna;
+use Illuminate\Support\Str;
 use Throwable;
 
 class LogSistem
@@ -23,18 +24,21 @@ class LogSistem
         ?string $aksi = null
     ): void {
         try {
+            $req = request();
             $idAktor = $idPengguna ?? self::aktorId();
             $namaAktor = $entitas ?: self::namaAktor($idAktor);
             $keterangan = self::formatPesanAktivitas($jenis, $aksi, $pesan, $status);
 
             LogAktivitas::on(self::koneksi())->create([
+                'id_request'  => self::idRequest(),
                 'id_pengguna' => $idAktor,
                 'entitas'     => mb_substr($namaAktor, 0, 100),
                 'jenis'       => $jenis ? mb_substr($jenis, 0, 50) : null,
                 'aksi'        => $aksi ? mb_substr($aksi, 0, 20) : null,
+                'endpoint'    => self::endpointPath($req),
                 'status'      => $status,
                 'pesan'       => mb_substr($keterangan, 0, 255),
-                'ip_address'  => request()?->ip() ?? '127.0.0.1',
+                'ip_address'  => $req?->ip() ?? '127.0.0.1',
             ]);
         } catch (Throwable $e) {
             report($e);
@@ -91,9 +95,10 @@ class LogSistem
             $keterangan = self::formatPesanKeamanan($event, $pesan, $status);
 
             LogKeamanan::on(self::koneksi())->create([
+                'id_request'  => self::idRequest(),
                 'id_pengguna' => $idPengguna ?? self::aktorId(),
                 'event'       => $event,
-                'endpoint'    => mb_substr('/'.ltrim((string) $req?->path(), '/'), 0, 100),
+                'endpoint'    => self::endpointPath($req),
                 'method'      => $req?->method() ?? 'CLI',
                 'status_kode' => $status,
                 'ip_address'  => $req?->ip() ?? '127.0.0.1',
@@ -173,6 +178,39 @@ class LogSistem
             'otp_gagal'                 => 'Validasi kode OTP gagal atau telah melampaui batas percobaan.',
             default                     => "Peristiwa audit keamanan {$event} tercatat (HTTP {$status}).",
         };
+    }
+
+    private static function idRequest(): string
+    {
+        try {
+            $req = request();
+            if ($req) {
+                $existing = $req->attributes->get('id_request');
+                if (is_string($existing) && $existing !== '') {
+                    return mb_substr($existing, 0, 64);
+                }
+
+                $fromHeader = trim((string) $req->header('X-Request-ID', ''));
+                $generated = $fromHeader !== '' ? mb_substr($fromHeader, 0, 64) : (string) Str::uuid();
+                $req->attributes->set('id_request', $generated);
+
+                return $generated;
+            }
+        } catch (Throwable) {
+        }
+
+        return (string) Str::uuid();
+    }
+
+    private static function endpointPath(mixed $req): string
+    {
+        if (! $req) {
+            return 'CLI';
+        }
+
+        $path = trim((string) $req->path(), '/');
+
+        return mb_substr($path === '' ? '/' : '/'.$path, 0, 100);
     }
 
     private static function aktorId(): ?string

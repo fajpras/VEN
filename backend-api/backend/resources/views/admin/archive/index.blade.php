@@ -15,7 +15,12 @@
             @include('admin.components.toolbar.search-bar', [
                 'action' => route('admin.archive'),
                 'placeholder' => __('admin.archive.search'),
-                'hidden' => ['tab' => $tab],
+                'hidden' => [
+                    'tab' => $tab,
+                    'sort' => ($sort ?? 'newest') !== 'newest' ? $sort : null,
+                    'from' => $from ?? null,
+                    'to' => $to ?? null,
+                ],
             ])
 
             <div class="flex flex-wrap items-center gap-2.5 flex-shrink-0">
@@ -31,6 +36,24 @@
                         </a>
                     @endforeach
                 </div>
+
+                @include('admin.components.toolbar.date-range-filter', [
+                    'action' => route('admin.archive'),
+                    'from' => $from ?? null,
+                    'to' => $to ?? null,
+                ])
+
+                @include('admin.components.toolbar.filter-dropdown', [
+                    'param' => 'sort',
+                    'value' => ($sort ?? 'newest') === 'newest' ? '' : $sort,
+                    'placeholder' => __('admin.common.sort_newest'),
+                    'options' => [
+                        'oldest' => __('admin.common.sort_oldest'),
+                        'az' => __('admin.common.sort_az'),
+                        'za' => __('admin.common.sort_za'),
+                    ],
+                    'minWidth' => 'min-w-[140px]',
+                ])
 
                 @include('admin.components.toolbar.per-page-dropdown')
             </div>

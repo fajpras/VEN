@@ -32,7 +32,7 @@ final class RegistrasiRequest extends FormRequest
                 'regex:/^[A-Za-z0-9._]+$/',
                 'unique:pengguna,nama_panggilan',
             ],
-            'email' => ['required', 'email:rfc', 'max:254'],
+            'email' => ['required', 'email:rfc', 'max:254', 'unique:pengguna,email'],
             'kata_sandi' => AturanKataSandi::baru(),
             'otp' => ['required', 'digits:'.config('otp.panjang')],
         ];
@@ -48,6 +48,7 @@ final class RegistrasiRequest extends FormRequest
             'nama_panggilan.max' => 'Username maksimal 30 karakter.',
             'nama_panggilan.regex' => 'Username hanya boleh berisi huruf, angka, titik, dan garis bawah.',
             'nama_panggilan.unique' => 'Username sudah digunakan.',
+            'email.unique' => __('api.auth.email_already_registered'),
         ];
     }
 }

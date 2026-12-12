@@ -8,6 +8,7 @@ use App\Models\Kategori;
 use App\Support\AdminListOptions;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\View\View;
 
 class AdminPostController extends Controller
@@ -18,6 +19,8 @@ class AdminPostController extends Controller
         $kategori = $request->query('kategori');
         $jenis = $request->query('jenis');
         $sort = $request->query('sort', 'newest');
+        $from = $request->query('from');
+        $to = $request->query('to');
         $perPage = AdminListOptions::perPage($request);
         $viewMode = AdminListOptions::viewMode($request);
 
@@ -39,9 +42,23 @@ class AdminPostController extends Controller
                 $q->where('jenis', $jenis);
             });
 
+        if (is_string($from) && trim($from) !== '') {
+            try {
+                $query->where('created_at', '>=', Carbon::parse($from));
+            } catch (\Throwable) {
+            }
+        }
+        if (is_string($to) && trim($to) !== '') {
+            try {
+                $query->where('created_at', '<=', Carbon::parse($to));
+            } catch (\Throwable) {
+            }
+        }
+
         match ($sort) {
             'oldest' => $query->oldest('created_at'),
-            'title' => $query->orderBy('judul'),
+            'title', 'az' => $query->orderBy('judul', 'asc'),
+            'za' => $query->orderBy('judul', 'desc'),
             default => $query->latest('created_at'),
         };
 
@@ -54,7 +71,7 @@ class AdminPostController extends Controller
 
         $perPageOptions = AdminListOptions::PER_PAGE_OPTIONS;
 
-        return view('admin.posts.index', compact('karya', 'kategoriList', 'viewMode', 'perPage', 'perPageOptions', 'jenis', 'sort'));
+        return view('admin.posts.index', compact('karya', 'kategoriList', 'viewMode', 'perPage', 'perPageOptions', 'jenis', 'sort', 'from', 'to'));
     }
 
     public function destroy(string $id): RedirectResponse

@@ -14,6 +14,8 @@
                 'kategori' => request('kategori'),
                 'jenis' => $jenis,
                 'sort' => $sort !== 'newest' ? $sort : null,
+                'from' => $from ?? null,
+                'to' => $to ?? null,
             ],
         ])
 
@@ -35,13 +37,19 @@
                     'video' => __('admin.posts.type_video'),
                 ],
             ])
+            @include('admin.components.toolbar.date-range-filter', [
+                'action' => route('admin.posts'),
+                'from' => $from ?? null,
+                'to' => $to ?? null,
+            ])
             @include('admin.components.toolbar.filter-dropdown', [
                 'param' => 'sort',
                 'value' => $sort === 'newest' ? '' : $sort,
                 'placeholder' => __('admin.common.sort_newest'),
                 'options' => [
                     'oldest' => __('admin.common.sort_oldest'),
-                    'title' => __('admin.posts.sort_title'),
+                    'az' => __('admin.common.sort_az'),
+                    'za' => __('admin.common.sort_za'),
                 ],
             ])
         </div>

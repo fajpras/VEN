@@ -30,7 +30,11 @@ return [
     ],
     'auth' => [
         'invalid_credentials' => 'Identitas atau kata sandi salah.',
-        'register_otp_sent' => 'Jika email dapat didaftarkan, kode verifikasi telah dikirim.',
+        'register_otp_sent' => 'Kode verifikasi telah dikirim ke email Anda.',
+        'email_already_registered' => 'Email ini sudah terdaftar. Gunakan email lain atau masuk.',
+        'email_not_registered' => 'Email ini tidak terdaftar.',
+        'google_already_registered' => 'Akun Google ini sudah terdaftar. Silakan masuk.',
+        'google_not_registered' => 'Akun Google ini belum terdaftar. Silakan daftar terlebih dahulu.',
         'email_or_username_taken' => 'Email atau nama panggilan sudah terdaftar.',
         'register_success' => 'Registrasi berhasil.',
         'login_success' => 'Login berhasil.',

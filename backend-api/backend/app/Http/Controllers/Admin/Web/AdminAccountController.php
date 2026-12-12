@@ -8,6 +8,8 @@ use App\Models\SanksiAkun;
 use App\Support\AdminListOptions;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class AdminAccountController extends Controller
@@ -17,6 +19,8 @@ class AdminAccountController extends Controller
         $cari = $request->query('cari');
         $status = $request->query('status');
         $sort = $request->query('sort', 'newest');
+        $from = $request->query('from');
+        $to = $request->query('to');
         $perPage = AdminListOptions::perPage($request);
         $viewMode = AdminListOptions::viewMode($request);
 
@@ -34,17 +38,34 @@ class AdminAccountController extends Controller
                 $q->where('status', $status);
             });
 
+        if (is_string($from) && trim($from) !== '') {
+            try {
+                $query->where('created_at', '>=', Carbon::parse($from));
+            } catch (\Throwable) {
+            }
+        }
+        if (is_string($to) && trim($to) !== '') {
+            try {
+                $query->where('created_at', '<=', Carbon::parse($to));
+            } catch (\Throwable) {
+            }
+        }
+
         match ($sort) {
             'oldest' => $query->oldest('created_at'),
+            'az' => $query->orderBy('nama_panggilan', 'asc')->orderBy('nama', 'asc'),
+            'za' => $query->orderBy('nama_panggilan', 'desc')->orderBy('nama', 'desc'),
             'posts' => $query->orderByDesc('karya_count')->latest('created_at'),
+            'posts_low' => $query->orderBy('karya_count', 'asc')->latest('created_at'),
             'exhibitions' => $query->orderByDesc('pameran_count')->latest('created_at'),
+            'exhibitions_low' => $query->orderBy('pameran_count', 'asc')->latest('created_at'),
             default => $query->latest('created_at'),
         };
 
         $pengguna = $query->paginate($perPage);
         $perPageOptions = AdminListOptions::PER_PAGE_OPTIONS;
 
-        return view('admin.accounts.index', compact('pengguna', 'viewMode', 'perPage', 'perPageOptions', 'status', 'sort'));
+        return view('admin.accounts.index', compact('pengguna', 'viewMode', 'perPage', 'perPageOptions', 'status', 'sort', 'from', 'to'));
     }
 
     public function suspend(Request $request, string $id): RedirectResponse
@@ -56,44 +77,54 @@ class AdminAccountController extends Controller
         ]);
 
         try {
-            $user = Pengguna::find($id);
+            $result = DB::transaction(function () use ($id, $request, $validated): array {
+                $user = Pengguna::where('id_pengguna', $id)
+                    ->lockForUpdate()
+                    ->first();
 
-            if (! $user) {
-                return redirect()
-                    ->route('admin.accounts')
-                    ->with('error', 'User account could not be found. No sanction was applied.');
+                if (! $user) {
+                    return ['error' => __('admin.accounts.not_found')];
+                }
+
+                if ($user->isAdmin() || $user->id_pengguna === $request->user('web')?->id_pengguna) {
+                    return ['error' => __('admin.accounts.cannot_suspend_admin')];
+                }
+
+                if ($user->sanksiAktif() !== null || $user->status === 'ditangguhkan') {
+                    return ['error' => __('admin.accounts.already_suspended', ['name' => $user->nama])];
+                }
+
+                $days = match ($validated['duration']) {
+                    '24h' => 1,
+                    '7d' => 7,
+                    '30d' => 30,
+                    default => null,
+                };
+
+                SanksiAkun::create([
+                    'id_pengguna' => $user->id_pengguna,
+                    'jenis_sanksi' => $validated['jenis_sanksi'],
+                    'alasan' => $validated['alasan'],
+                    'mulai' => now(),
+                    'berakhir' => $days ? now()->addDays($days) : null,
+                ]);
+
+                $user->sinkronStatusSanksi();
+
+                return ['success' => __('admin.accounts.suspend_success')];
+            });
+
+            if (isset($result['error'])) {
+                return redirect()->route('admin.accounts')->with('error', $result['error']);
             }
-
-            if ($user->isAdmin() || $user->id_pengguna === $request->user('web')?->id_pengguna) {
-                return redirect()
-                    ->route('admin.accounts')
-                    ->with('error', 'Administrator accounts cannot be suspended or banned.');
-            }
-
-            $days = match ($validated['duration']) {
-                '24h' => 1,
-                '7d' => 7,
-                '30d' => 30,
-                default => null,
-            };
-
-            SanksiAkun::create([
-                'id_pengguna' => $user->id_pengguna,
-                'jenis_sanksi' => $validated['jenis_sanksi'],
-                'alasan' => $validated['alasan'],
-                'mulai' => now(),
-                'berakhir' => $days ? now()->addDays($days) : null,
-            ]);
-
-            $user->sinkronStatusSanksi();
         } catch (\Throwable $e) {
             report($e);
 
             return redirect()
                 ->route('admin.accounts')
-                ->with('error', 'Failed to apply the suspension. Please check the application logs.');
+                ->with('error', __('admin.accounts.suspend_failed'));
         }
 
-        return redirect()->route('admin.accounts')->with('success', 'User account suspension policy has been successfully applied.');
+        return redirect()->route('admin.accounts')->with('success', $result['success']);
     }
 }

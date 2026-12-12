@@ -1,0 +1,282 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-rpl318-m10-ven-assessment",
+    "name": "RPL318 M10 — Security Assessment (VEN API)",
+    "description": "Koleksi Postman siap pakai untuk Praktikum RPL318 M10 (Assessment 1: Authentication, Assessment 2: Authorization, Assessment 6: Audit Trail via Log Keamanan, dan Assessment 9: API Access).\n\nCatatan Sanitasi Laporan: Samarkan nilai token & password sebelum memasukkan screenshot ke laporan.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000/api", "type": "string" },
+    { "key": "user_email", "value": "fajri@ven.test", "type": "string" },
+    { "key": "user_password", "value": "Password123!", "type": "string" },
+    { "key": "admin_email", "value": "admin@ven.test", "type": "string" },
+    { "key": "admin_password", "value": "Password123!", "type": "string" },
+    { "key": "user_token", "value": "", "type": "string" },
+    { "key": "admin_token", "value": "", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Assessment 1 - Authentication",
+      "item": [
+        {
+          "name": "1.1 Login Berhasil (User Dummy Valid)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const json = pm.response.json();",
+                  "const token = json?.data?.token || json?.token || '';",
+                  "pm.test('Token diterbitkan saat login valid', function () {",
+                  "    pm.expect(token).to.be.a('string').and.not.empty;",
+                  "});",
+                  "if (token) { pm.collectionVariables.set('user_token', token); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identitas\": \"{{user_email}}\",\n  \"kata_sandi\": \"{{user_password}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/masuk",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "masuk"]
+            }
+          }
+        },
+        {
+          "name": "1.2 Login Gagal (Password Salah)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login gagal ditolak (401 atau 422)', function () {",
+                  "    pm.expect([401, 422]).to.include(pm.response.code);",
+                  "});",
+                  "const json = pm.response.json();",
+                  "pm.test('Tidak ada token diterbitkan saat login gagal', function () {",
+                  "    pm.expect(json?.data?.token).to.be.undefined;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identitas\": \"{{user_email}}\",\n  \"kata_sandi\": \"SalahPassword999!\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/masuk",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "masuk"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Assessment 2 - Authorization",
+      "item": [
+        {
+          "name": "2.1 Allowed — User Biasa Akses Profil Sendiri (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('User biasa diizinkan mengakses profil sendiri (200)', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{user_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/profil",
+              "host": ["{{base_url}}"],
+              "path": ["profil"]
+            }
+          }
+        },
+        {
+          "name": "2.2 Forbidden — User Biasa Coba Akses Endpoint Admin (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('User biasa ditolak mengakses endpoint admin (403 Forbidden)', function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{user_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/pengguna",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "pengguna"]
+            }
+          }
+        },
+        {
+          "name": "2.3 Login Admin (Untuk Cek Audit Trail & Akses Admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Admin login berhasil (200)', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const json = pm.response.json();",
+                  "const token = json?.data?.token || json?.token || '';",
+                  "if (token) { pm.collectionVariables.set('admin_token', token); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identitas\": \"{{admin_email}}\",\n  \"kata_sandi\": \"{{admin_password}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/masuk",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "masuk"]
+            }
+          }
+        },
+        {
+          "name": "2.4 Allowed — Admin Lihat Log Keamanan (Audit Trail)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Admin dapat membaca log keamanan (200)', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/log/keamanan",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "log", "keamanan"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Assessment 9 - API Access",
+      "item": [
+        {
+          "name": "9.1 Endpoint Protected Tanpa Token (Expected 401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Akses tanpa credential ditolak (401 Unauthorized)', function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/profil",
+              "host": ["{{base_url}}"],
+              "path": ["profil"]
+            }
+          }
+        },
+        {
+          "name": "9.2 Forbidden Operation — User Biasa Akses Moderasi Karya Admin (Expected 403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Role salah ditolak (403 Forbidden)', function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{user_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/karya",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "karya"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

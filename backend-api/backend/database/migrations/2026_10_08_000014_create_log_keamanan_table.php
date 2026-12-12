@@ -9,6 +9,7 @@ return new class extends Migration
     {
         Schema::create('log_keamanan', function (Blueprint $table) {
             $table->bigIncrements('id_log');
+            $table->string('id_request', 64)->nullable()->index();
             $table->uuid('id_pengguna')->nullable()->index();
             $table->foreign('id_pengguna')->references('id_pengguna')->on('pengguna')->nullOnDelete();
             $table->string('event', 60);

@@ -118,4 +118,57 @@ class LogSistemTest extends TestCase
         $this->assertStringContainsString('Mengubah kategori', $logUbah->pesan);
         $this->assertStringContainsString('kategori', $logUbah->pesan);
     }
+
+    public function test_log_aktivitas_dan_keamanan_mencatat_id_request_dan_endpoint_yang_sama(): void
+    {
+        $request = \Illuminate\Http\Request::create('/api/karya', 'POST');
+        $request->headers->set('X-Request-ID', 'req-audit-correlation-001');
+        $this->app->instance('request', $request);
+
+        $pengguna = Pengguna::factory()->create(['nama' => 'Auditor Korelasi']);
+
+        LogSistem::aktivitas(
+            entitas: $pengguna->nama,
+            jenis: 'karya',
+            pesan: 'Mengunggah karya baru',
+            status: 'berhasil',
+            idPengguna: $pengguna->id_pengguna,
+            aksi: 'tambah',
+        );
+
+        LogSistem::keamanan(
+            event: 'login_berhasil',
+            pesan: 'Verifikasi sesi korelasi',
+            statusKode: 200,
+            idPengguna: $pengguna->id_pengguna,
+        );
+
+        $logAktivitas = LogAktivitas::where('id_pengguna', $pengguna->id_pengguna)
+            ->where('jenis', 'karya')
+            ->latest('id_log')
+            ->first();
+        $logKeamanan = LogKeamanan::where('id_pengguna', $pengguna->id_pengguna)
+            ->latest('id_log')
+            ->first();
+
+        $this->assertNotNull($logAktivitas);
+        $this->assertNotNull($logKeamanan);
+        $this->assertSame('req-audit-correlation-001', $logAktivitas->id_request);
+        $this->assertSame('req-audit-correlation-001', $logKeamanan->id_request);
+        $this->assertSame('/api/karya', $logAktivitas->endpoint);
+        $this->assertSame('/api/karya', $logKeamanan->endpoint);
+    }
+
+    public function test_config_app_memiliki_debug_blacklist_untuk_variabel_sensitif(): void
+    {
+        $blacklist = config('app.debug_blacklist');
+
+        $this->assertIsArray($blacklist);
+        $this->assertContains('APP_KEY', $blacklist['_ENV'] ?? []);
+        $this->assertContains('DB_PASSWORD', $blacklist['_ENV'] ?? []);
+        $this->assertContains('VEN_ENCRYPTION_KEY', $blacklist['_ENV'] ?? []);
+        $this->assertContains('HTTP_AUTHORIZATION', $blacklist['_SERVER'] ?? []);
+        $this->assertContains('kata_sandi', $blacklist['_POST'] ?? []);
+        $this->assertContains('otp', $blacklist['_POST'] ?? []);
+    }
 }

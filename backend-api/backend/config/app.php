@@ -43,6 +43,68 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Debug Blacklist (Data Redaction)
+    |--------------------------------------------------------------------------
+    |
+    | Daftar variabel sensitif yang wajib disembunyikan dari halaman debug
+    | atau laporan error agar kredensial, kunci enkripsi, dan token tidak
+    | pernah bocor apabila mode debug sempat aktif.
+    |
+    */
+
+    'debug_blacklist' => [
+        '_ENV' => [
+            'APP_KEY',
+            'APP_PREVIOUS_KEYS',
+            'DB_PASSWORD',
+            'DB_ADMIN_PASSWORD',
+            'DB_APP_PASSWORD',
+            'DB_BACKUP_PASSWORD',
+            'DB_TEST_PASSWORD',
+            'VEN_ENCRYPTION_KEY',
+            'GEMINI_API_KEY',
+            'EDGEGAP_API_TOKEN',
+            'LIVEKIT_API_SECRET',
+            'MAIL_PASSWORD',
+            'GOOGLE_CLIENT_SECRET',
+            'FIREBASE_CREDENTIALS',
+            'REDIS_PASSWORD',
+        ],
+        '_SERVER' => [
+            'APP_KEY',
+            'APP_PREVIOUS_KEYS',
+            'DB_PASSWORD',
+            'DB_ADMIN_PASSWORD',
+            'DB_APP_PASSWORD',
+            'DB_BACKUP_PASSWORD',
+            'DB_TEST_PASSWORD',
+            'VEN_ENCRYPTION_KEY',
+            'GEMINI_API_KEY',
+            'EDGEGAP_API_TOKEN',
+            'LIVEKIT_API_SECRET',
+            'MAIL_PASSWORD',
+            'GOOGLE_CLIENT_SECRET',
+            'FIREBASE_CREDENTIALS',
+            'REDIS_PASSWORD',
+            'HTTP_AUTHORIZATION',
+            'HTTP_COOKIE',
+        ],
+        '_POST' => [
+            'password',
+            'password_confirmation',
+            'kata_sandi',
+            'kata_sandi_saat_ini',
+            'kata_sandi_lama',
+            'kata_sandi_baru',
+            'otp',
+            'token',
+            'access_token',
+            'id_token',
+        ],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Application URL
     |--------------------------------------------------------------------------
     |

@@ -30,7 +30,7 @@ class LogAktivitas extends Model
     protected $primaryKey = 'id_log';
 
     protected $fillable = [
-        'id_pengguna', 'entitas', 'jenis', 'aksi', 'status', 'pesan', 'ip_address',
+        'id_request', 'id_pengguna', 'entitas', 'jenis', 'aksi', 'endpoint', 'status', 'pesan', 'ip_address',
     ];
 
     protected function casts(): array

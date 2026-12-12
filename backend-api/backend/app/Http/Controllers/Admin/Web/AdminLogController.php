@@ -7,6 +7,7 @@ use App\Models\LogAktivitas;
 use App\Models\LogKeamanan;
 use App\Support\AdminListOptions;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\View\View;
 
 class AdminLogController extends Controller
@@ -23,16 +24,20 @@ class AdminLogController extends Controller
         $status = $request->query('status');
         $method = $request->query('method');
         $statusGroup = $request->query('status_group');
+        $sort = $request->query('sort', 'newest');
+        $from = $request->query('from');
+        $to = $request->query('to');
         $perPage = AdminListOptions::perPage($request);
         $viewMode = AdminListOptions::viewMode($request);
 
         if ($tab === 'keamanan') {
-            $logs = LogKeamanan::query()
+            $query = LogKeamanan::query()
                 ->with(['pengguna'])
                 ->when($cari, function ($q) use ($cari) {
                     $pattern = '%'.addcslashes($cari, '%_').'%';
                     $q->where(function ($sub) use ($pattern) {
-                        $sub->where('event', 'like', $pattern)
+                        $sub->where('id_request', 'like', $pattern)
+                            ->orWhere('event', 'like', $pattern)
                             ->orWhere('endpoint', 'like', $pattern)
                             ->orWhere('method', 'like', $pattern)
                             ->orWhere('ip_address', 'like', $pattern)
@@ -49,17 +54,39 @@ class AdminLogController extends Controller
                         '4xx' => $q->whereBetween('status_kode', [400, 499]),
                         '5xx' => $q->where('status_kode', '>=', 500),
                     };
-                })
-                ->latest('id_log')
-                ->paginate($perPage);
+                });
+
+            if (is_string($from) && trim($from) !== '') {
+                try {
+                    $query->where('waktu', '>=', Carbon::parse($from));
+                } catch (\Throwable) {
+                }
+            }
+            if (is_string($to) && trim($to) !== '') {
+                try {
+                    $query->where('waktu', '<=', Carbon::parse($to));
+                } catch (\Throwable) {
+                }
+            }
+
+            match ($sort) {
+                'oldest' => $query->oldest('waktu')->oldest('id_log'),
+                'az' => $query->orderBy('event', 'asc')->latest('id_log'),
+                'za' => $query->orderBy('event', 'desc')->latest('id_log'),
+                default => $query->latest('waktu')->latest('id_log'),
+            };
+
+            $logs = $query->paginate($perPage);
         } else {
-            $logs = LogAktivitas::query()
+            $query = LogAktivitas::query()
                 ->with(['pengguna'])
                 ->when($cari, function ($q) use ($cari) {
                     $pattern = '%'.addcslashes($cari, '%_').'%';
                     $q->where(function ($sub) use ($pattern) {
-                        $sub->where('pesan', 'like', $pattern)
+                        $sub->where('id_request', 'like', $pattern)
+                            ->orWhere('pesan', 'like', $pattern)
                             ->orWhere('entitas', 'like', $pattern)
+                            ->orWhere('endpoint', 'like', $pattern)
                             ->orWhere('aksi', 'like', $pattern);
                     });
                 })
@@ -68,16 +95,36 @@ class AdminLogController extends Controller
                 })
                 ->when(in_array($status, ['berhasil', 'gagal'], true), function ($q) use ($status) {
                     $q->where('status', $status);
-                })
-                ->latest('id_log')
-                ->paginate($perPage);
+                });
+
+            if (is_string($from) && trim($from) !== '') {
+                try {
+                    $query->where('waktu', '>=', Carbon::parse($from));
+                } catch (\Throwable) {
+                }
+            }
+            if (is_string($to) && trim($to) !== '') {
+                try {
+                    $query->where('waktu', '<=', Carbon::parse($to));
+                } catch (\Throwable) {
+                }
+            }
+
+            match ($sort) {
+                'oldest' => $query->oldest('waktu')->oldest('id_log'),
+                'az' => $query->orderBy('entitas', 'asc')->latest('id_log'),
+                'za' => $query->orderBy('entitas', 'desc')->latest('id_log'),
+                default => $query->latest('waktu')->latest('id_log'),
+            };
+
+            $logs = $query->paginate($perPage);
         }
 
         $perPageOptions = AdminListOptions::PER_PAGE_OPTIONS;
 
         return view('admin.logs.index', compact(
             'logs', 'tab', 'viewMode', 'perPage', 'perPageOptions',
-            'aksi', 'status', 'method', 'statusGroup'
+            'aksi', 'status', 'method', 'statusGroup', 'sort', 'from', 'to'
         ));
     }
 }

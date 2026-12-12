@@ -151,15 +151,14 @@ class ForgotPasswordOtpResendTest extends TestCase
         $this->assertTrue(Hash::check('RahasiaBaru1!', $this->pengguna->fresh()->kata_sandi));
     }
 
-    public function test_kirim_ulang_otp_untuk_email_tidak_terdaftar_tetap_respons_generik(): void
+    public function test_kirim_ulang_otp_untuk_email_tidak_terdaftar_ditolak_422(): void
     {
         $response = $this->postJson('/api/auth/lupa-kata-sandi/kirim-ulang', [
             'email' => 'tidak-terdaftar-'.uniqid().'@ven.test',
         ]);
 
-        $response->assertOk()
-            ->assertJsonPath('data.cooldown_detik', 60)
-            ->assertJsonPath('data.berlaku_menit', 10);
+        $response->assertStatus(422)
+            ->assertJsonValidationErrors(['email']);
 
         Mail::assertNothingSent();
     }

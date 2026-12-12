@@ -21,9 +21,10 @@ class AuditKeamananDanViewTest extends TestCase
      * Audit 1: Pembatasan Akses dengan View (v_pengguna_publik)
      * Memastikan:
      * - View v_pengguna_publik hanya mengekspos kolom publik yang aman:
-     *   id_pengguna, nama, nama_panggilan, nomor_hp, deskripsi, onboarding_selesai,
-     *   email, foto_profil, status, created_at, updated_at, deleted_at.
-     * - Kolom sensitif (kata_sandi, google_id, google_id_bidx, role) TIDAK ADA di view.
+     *   id_pengguna, nama, nama_panggilan, deskripsi, onboarding_selesai,
+     *   foto_profil, status, created_at, updated_at, deleted_at.
+     * - Kolom sensitif & PII (kata_sandi, email, nomor_hp, google_id, google_id_bidx, role)
+     *   TIDAK ADA di view.
      */
     public function test_view_v_pengguna_publik_membatasi_akses_kolom_sensitif(): void
     {
@@ -44,22 +45,23 @@ class AuditKeamananDanViewTest extends TestCase
 
         // Verifikasi kolom publik tersedia
         $this->assertSame('User Audit View', $dataView->nama);
-        $this->assertSame($pengguna->email, $dataView->email);
         $this->assertSame('aktif', $dataView->status);
 
         $viewColumns = array_keys((array) $dataView);
 
         // Kolom yang WAJIB ada di view
         $kolomWajib = [
-            'id_pengguna', 'nama', 'nama_panggilan', 'nomor_hp', 'deskripsi',
-            'onboarding_selesai', 'email', 'foto_profil', 'status',
+            'id_pengguna', 'nama', 'nama_panggilan', 'deskripsi',
+            'onboarding_selesai', 'foto_profil', 'status',
             'created_at', 'updated_at', 'deleted_at',
         ];
         foreach ($kolomWajib as $kolom) {
             $this->assertContains($kolom, $viewColumns, "Kolom {$kolom} harus ada di v_pengguna_publik.");
         }
 
-        // Verifikasi kolom sensitif TIDAK BOCOR di dalam view
+        // Verifikasi kolom sensitif & PII TIDAK BOCOR di dalam view
+        $this->assertNotContains('email', $viewColumns, 'Kolom PII email tidak boleh ada di view publik.');
+        $this->assertNotContains('nomor_hp', $viewColumns, 'Kolom PII nomor_hp tidak boleh ada di view publik.');
         $this->assertNotContains('kata_sandi', $viewColumns, 'Kolom kata_sandi tidak boleh ada di view publik.');
         $this->assertNotContains('google_id', $viewColumns, 'Kolom google_id tidak boleh ada di view publik.');
         $this->assertNotContains('google_id_bidx', $viewColumns, 'Kolom google_id_bidx tidak boleh ada di view publik.');
@@ -90,8 +92,8 @@ class AuditKeamananDanViewTest extends TestCase
                 'data' => [
                     'token',
                     'pengguna' => [
-                        'id_pengguna', 'nama', 'nama_panggilan', 'nomor_hp',
-                        'deskripsi', 'onboarding_selesai', 'email', 'foto_profil',
+                        'id_pengguna', 'nama', 'nama_panggilan',
+                        'deskripsi', 'onboarding_selesai', 'foto_profil',
                         'status', 'created_at', 'updated_at', 'deleted_at',
                     ],
                 ],
@@ -100,7 +102,9 @@ class AuditKeamananDanViewTest extends TestCase
 
         $dataPengguna = $response->json('data.pengguna');
 
-        // Pastikan kolom sensitif tidak ada di objek respon login
+        // Pastikan kolom sensitif & PII tidak ada di objek respon login berbasis view publik
+        $this->assertArrayNotHasKey('email', $dataPengguna);
+        $this->assertArrayNotHasKey('nomor_hp', $dataPengguna);
         $this->assertArrayNotHasKey('kata_sandi', $dataPengguna);
         $this->assertArrayNotHasKey('google_id', $dataPengguna);
         $this->assertArrayNotHasKey('google_id_bidx', $dataPengguna);

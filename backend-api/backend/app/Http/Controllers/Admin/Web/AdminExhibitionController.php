@@ -7,6 +7,7 @@ use App\Models\Pameran;
 use App\Support\AdminListOptions;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\View\View;
 
 class AdminExhibitionController extends Controller
@@ -16,6 +17,8 @@ class AdminExhibitionController extends Controller
         $cari = $request->query('cari');
         $tipe = $request->query('tipe');
         $sort = $request->query('sort', 'newest');
+        $from = $request->query('from');
+        $to = $request->query('to');
         $perPage = AdminListOptions::perPage($request);
         $viewMode = AdminListOptions::viewMode($request);
 
@@ -32,15 +35,30 @@ class AdminExhibitionController extends Controller
                 $q->where('tipe', $tipe);
             });
 
+        if (is_string($from) && trim($from) !== '') {
+            try {
+                $query->where('created_at', '>=', Carbon::parse($from));
+            } catch (\Throwable) {
+            }
+        }
+        if (is_string($to) && trim($to) !== '') {
+            try {
+                $query->where('created_at', '<=', Carbon::parse($to));
+            } catch (\Throwable) {
+            }
+        }
+
         match ($sort) {
-            'oldest' => $query->oldest('id_pameran'),
-            default => $query->latest('id_pameran'),
+            'oldest' => $query->oldest('created_at'),
+            'az' => $query->orderBy('judul', 'asc'),
+            'za' => $query->orderBy('judul', 'desc'),
+            default => $query->latest('created_at'),
         };
 
         $pameran = $query->paginate($perPage);
         $perPageOptions = AdminListOptions::PER_PAGE_OPTIONS;
 
-        return view('admin.exhibitions.index', compact('pameran', 'viewMode', 'perPage', 'perPageOptions', 'tipe', 'sort'));
+        return view('admin.exhibitions.index', compact('pameran', 'viewMode', 'perPage', 'perPageOptions', 'tipe', 'sort', 'from', 'to'));
     }
 
     public function destroy(string $id): RedirectResponse
