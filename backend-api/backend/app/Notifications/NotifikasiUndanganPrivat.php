@@ -87,6 +87,9 @@ class NotifikasiUndanganPrivat extends Notification implements ShouldQueue
     }
 
     /**
+     * Menyusun judul dan isi pesan notifikasi sesuai jenis event siklus undangan privat
+     * (menambahkan alasan pada penolakan atau pembatalan bila tersedia).
+     *
      * @return array{0: string, 1: string}
      */
     private static function susunTeks(

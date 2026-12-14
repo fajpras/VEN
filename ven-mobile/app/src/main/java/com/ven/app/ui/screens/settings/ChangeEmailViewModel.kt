@@ -119,6 +119,9 @@ class ChangeEmailViewModel : ViewModel() {
         }
     }
 
+    /**
+     * Mengirim ulang OTP ganti email ke `emailBaru` menggunakan kredensial di state saat tidak loading.
+     */
     fun kirimUlangOtp() {
         if (_uiState.value.isLoading) return
         viewModelScope.launch {
@@ -172,6 +175,10 @@ class ChangeEmailViewModel : ViewModel() {
         }
     }
 
+    /**
+     * Memetakan error API/validasi ke error field (`email`, `kata_sandi`, `otp`) atau menetapkan
+     * `errorMessage` umum apabila error bukan berasal dari field email/kata sandi.
+     */
     private fun applyApiError(exception: Throwable, fallback: String) {
         val apiEx = exception as? ApiValidationException
         val emailErr = apiEx?.fieldError("email_baru", "email")

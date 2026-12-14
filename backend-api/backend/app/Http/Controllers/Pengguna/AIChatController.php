@@ -13,6 +13,10 @@ class AIChatController extends Controller
         private readonly LayananAsistenVen $asisten,
     ) {}
 
+    /**
+     * Meneruskan pertanyaan pengguna, riwayat percakapan, dan preferensi bahasa (default 'id')
+     * ke layanan asisten AI VEN beserta rekomendasi karya/pameran.
+     */
     public function ask(TanyaAiRequest $request): JsonResponse
     {
         $validated = $request->validated();

@@ -83,6 +83,10 @@ object ApiUndangan {
         ApiClient.createService(ApiUndanganService::class.java)
     }
 
+    /**
+     * Mengambil daftar undangan ruang privat secara terpaginasi dengan filter peran (`sebagai`)
+     * dan status opsional.
+     */
     suspend fun getUndangan(
         sebagai: String? = null,
         status: String? = null,
@@ -101,6 +105,9 @@ object ApiUndangan {
         }
     }
 
+    /**
+     * Mengambil daftar sesi ruang privat yang sedang aktif dan dapat dimasuki oleh pengguna.
+     */
     suspend fun getSesiAktif(): Result<List<SesiAktifModel>> {
         return try {
             val response = service.getSesiAktif()
@@ -115,6 +122,9 @@ object ApiUndangan {
         }
     }
 
+    /**
+     * Membuat pengajuan undangan ruang privat baru ke pemilik pameran/ruangan.
+     */
     suspend fun createUndangan(request: CreateUndanganRequest): Result<UndanganItemModel> {
         return try {
             val response = service.createUndangan(request)
@@ -129,6 +139,9 @@ object ApiUndangan {
         }
     }
 
+    /**
+     * Mengambil detail satu undangan ruang privat berdasarkan ID undangan.
+     */
     suspend fun getUndanganDetail(id: String): Result<UndanganItemModel> {
         return try {
             val response = service.getUndanganDetail(id)
@@ -143,6 +156,10 @@ object ApiUndangan {
         }
     }
 
+    /**
+     * Mengirim tanggapan (setuju/tolak) terhadap pengajuan undangan ruang privat
+     * beserta catatan atau alasan opsional.
+     */
     suspend fun tanggapiUndangan(id: String, request: TanggapiUndanganRequest): Result<UndanganItemModel> {
         return try {
             val response = service.tanggapiUndangan(id, request)
@@ -157,6 +174,9 @@ object ApiUndangan {
         }
     }
 
+    /**
+     * Membatalkan pengajuan undangan ruang privat dengan alasan opsional.
+     */
     suspend fun batalUndangan(id: String, alasan: String? = null): Result<UndanganItemModel> {
         return try {
             val response = service.batalUndangan(id, BatalUndanganRequest(alasan))
@@ -171,6 +191,10 @@ object ApiUndangan {
         }
     }
 
+    /**
+     * Memvalidasi hak akses masuk ruang privat ke server dan menghasilkan token sesi
+     * serta konfigurasi masuk Unity.
+     */
     suspend fun masukRuangPrivat(idUndangan: Int): Result<MasukRuangPrivatModel> {
         return try {
             val response = service.masukRuangPrivat(idUndangan)
@@ -185,6 +209,9 @@ object ApiUndangan {
         }
     }
 
+    /**
+     * Mengambil riwayat pengajuan undangan terpaginasi berdasarkan filter status dan peran pengguna.
+     */
     suspend fun getRiwayat(
         status: String? = null,
         peran: String? = null,
@@ -203,6 +230,9 @@ object ApiUndangan {
         }
     }
 
+    /**
+     * Mengambil URL dan token LiveKit untuk bergabung ke kanal suara di ruangan tertentu.
+     */
     suspend fun voiceToken(idRuangan: Int, idUndangan: Int? = null): Result<VoiceTokenModel> {
         return try {
             val response = service.getVoiceToken(idRuangan, idUndangan)

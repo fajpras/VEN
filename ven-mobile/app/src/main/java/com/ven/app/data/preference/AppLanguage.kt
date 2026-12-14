@@ -9,6 +9,10 @@ enum class AppLanguage(val tag: String) {
     ;
 
     companion object {
+        /**
+         * Mengonversi tag bahasa (mis. `in`/`id` atau `en`) menjadi enum [AppLanguage],
+         * default ke Bahasa Inggris.
+         */
         fun fromTag(tag: String?): AppLanguage {
             return when {
                 tag == null -> English
@@ -17,10 +21,16 @@ enum class AppLanguage(val tag: String) {
             }
         }
 
+        /**
+         * Membaca bahasa aplikasi yang sedang aktif dari konfigurasi [AppCompatDelegate].
+         */
         fun current(): AppLanguage {
             return fromTag(AppCompatDelegate.getApplicationLocales().toLanguageTags())
         }
 
+        /**
+         * Menerapkan pilihan bahasa aplikasi secara global melalui [AppCompatDelegate.setApplicationLocales].
+         */
         fun select(language: AppLanguage) {
             AppCompatDelegate.setApplicationLocales(
                 LocaleListCompat.forLanguageTags(language.tag),

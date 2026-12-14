@@ -16,6 +16,9 @@ final class PenyusunRoomDto
     private const TEMPLATE_VALID = ['template01', 'template02', 'template03', 'template04'];
 
     /**
+     * Memuat relasi pameran, objek, posisi, dan karya lalu menyusun payload `RoomDto`
+     * untuk Unity (menggunakan tata letak contoh jika belum ada objek terpasang).
+     *
      * @return array<string, mixed> struktur JSON RoomDto untuk Unity
      */
     public function susun(Pameran $pameran, ?Pengguna $pengunjung = null, bool $isPublic = true, ?string $roomId = null): array
@@ -81,6 +84,10 @@ final class PenyusunRoomDto
         ];
     }
 
+    /**
+     * Menentukan ID template Unity (`template01`..`template04`) dari nama file `model3d`
+     * jika valid, atau memetakannya dari tipe pameran (`sedang`, `besar`, `acara`).
+     */
     private function resolusiTemplate(Pameran $pameran): string
     {
         $rawTpl = $pameran->model3d?->file ? strtolower(basename($pameran->model3d->file, '.glb')) : '';

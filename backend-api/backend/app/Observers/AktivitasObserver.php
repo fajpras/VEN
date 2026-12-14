@@ -16,6 +16,9 @@ class AktivitasObserver implements ShouldHandleEventsAfterCommit
         $this->catat($m, 'tambah');
     }
 
+    /**
+     * Mencatat perubahan model selain kolom timestamp (`updated_at`, `created_at`).
+     */
     public function updated(Model $m): void
     {
         $kolom = array_values(array_diff(array_keys($m->getChanges()), ['updated_at', 'created_at']));
@@ -35,6 +38,11 @@ class AktivitasObserver implements ShouldHandleEventsAfterCommit
         $this->catat($m, 'pulih');
     }
 
+    /**
+     * Memetakan peristiwa Eloquent menjadi entri `LogSistem::aktivitas` beserta domain,
+     * ID/nama pelaku (null saat hapus pengguna untuk menjaga FK), konteks registrasi/seeder,
+     * dan rincian sanksi akun.
+     */
     private function catat(Model $m, string $aksi, ?string $detail = null): void
     {
         $key = $m->getKey();

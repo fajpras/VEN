@@ -26,6 +26,10 @@ class VoiceChatViewModel(
     /** Status koneksi yang diperbarui oleh VoiceChatService. */
     val uiState: StateFlow<VoiceUiState> = VoiceSesiStatus.state
 
+    /**
+     * Menandai status voice menjadi menyiapkan, meminta token voice ruangan dari `penyediaToken`,
+     * lalu memancarkan `VoiceAcara.SiapGabung` atau memperbarui status gagal dan memancarkan `Gagal`.
+     */
     fun mulaiSesi(idRuangan: Int, exhibitId: String? = null, idUndangan: Int? = null) {
         VoiceSesiStatus.menyiapkan()
 

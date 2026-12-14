@@ -17,6 +17,10 @@ class FcmChannel
     private const SCOPE_MESSAGING = 'https://www.googleapis.com/auth/firebase.messaging';
     private const OAUTH_TOKEN_URL = 'https://oauth2.googleapis.com/token';
 
+    /**
+     * Mengirim push notification FCM HTTP v1 berprioritas tinggi ke seluruh token perangkat
+     * milik penerima; kegagalan dicatat ke log tanpa melempar exception.
+     */
     public function send(object $notifiable, Notification $notification): void
     {
         if (! method_exists($notification, 'toFcm')) {
@@ -83,6 +87,9 @@ class FcmChannel
     }
 
     /**
+     * Membaca dan mendekode JSON kredensial Service Account Firebase dari konfigurasi
+     * (baik berupa string JSON langsung maupun path berkas).
+     *
      * @return array<string, mixed>|null
      */
     private function resolveCredentials(): ?array
@@ -106,6 +113,9 @@ class FcmChannel
     }
 
     /**
+     * Mengambil OAuth2 access token FCM dari konfigurasi statis atau menukar RS256 JWT assertion
+     * ke endpoint Google OAuth2 serta menyimpannya di cache hingga mendekati kedaluwarsa.
+     *
      * @param  array<string, mixed>|null  $credentials
      */
     private function resolveAccessToken(?array $credentials): ?string
@@ -169,6 +179,10 @@ class FcmChannel
         }
     }
 
+    /**
+     * Menyusun dan menandatangani JWT assertion RS256 menggunakan `client_email` dan `private_key`
+     * Service Account untuk pertukaran token OAuth2 Firebase Messaging.
+     */
     private function createJwtAssertion(string $clientEmail, string $privateKey): ?string
     {
         $now = time();

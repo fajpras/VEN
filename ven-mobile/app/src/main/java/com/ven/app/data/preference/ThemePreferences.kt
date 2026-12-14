@@ -19,6 +19,9 @@ class ThemePreferences private constructor(context: Context) {
     private val _themeMode = MutableStateFlow(loadThemeMode())
     val themeMode: StateFlow<ThemeMode> = _themeMode.asStateFlow()
 
+    /**
+     * Membaca mode tema tersimpan dari SharedPreferences dengan fallback ke [ThemeMode.Dark] bila tidak valid.
+     */
     private fun loadThemeMode(): ThemeMode {
         val saved = preferences.getString(KEY_THEME_MODE, ThemeMode.Dark.name)
         return try {
@@ -28,6 +31,9 @@ class ThemePreferences private constructor(context: Context) {
         }
     }
 
+    /**
+     * Menyimpan mode tema pilihan pengguna dan memperbarui StateFlow [themeMode].
+     */
     fun setThemeMode(mode: ThemeMode) {
         preferences.edit().putString(KEY_THEME_MODE, mode.name).apply()
         _themeMode.value = mode

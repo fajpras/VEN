@@ -39,6 +39,10 @@ class AccountStatusViewModel : ViewModel() {
     /** Reset form ketika pengguna memilih "Batal". */
     fun reset() = _uiState.update { it.copy(kataSandi = "", setujuKetentuan = false, errorMessage = null) }
 
+    /**
+     * Memastikan form valid (kata sandi terisi dan ketentuan disetujui), lalu mengirim
+     * permintaan penonaktifan akun sementara ke `ApiProfil.updateStatus`.
+     */
     fun deaktivasi() {
         val state = _uiState.value
         if (!state.isFormValid) return

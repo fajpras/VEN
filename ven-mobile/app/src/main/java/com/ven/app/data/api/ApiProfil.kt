@@ -155,34 +155,58 @@ object ApiProfil {
         ApiClient.createService(ApiProfilService::class.java)
     }
 
+    /**
+     * Mengambil data profil pengguna yang sedang masuk.
+     */
     suspend fun profil(): Result<UserModel> = hasil {
         service.profil()
     }
 
+    /**
+     * Mengambil seluruh daftar kategori minat yang tersedia dari server.
+     */
     suspend fun kategori(): Result<List<KategoriModel>> = hasil {
         service.kategori()
     }
 
+    /**
+     * Mengambil daftar kategori minat yang telah dipilih oleh pengguna aktif.
+     */
     suspend fun minat(): Result<List<KategoriModel>> = hasil {
         service.minat()
     }
 
+    /**
+     * Mengambil total jumlah karya milik pengguna aktif.
+     */
     suspend fun jumlahKarya(): Result<Int> = hasil {
         service.karyaMilikku()
     }.map { it.total }
 
+    /**
+     * Mengambil daftar karya yang dimiliki oleh pengguna aktif.
+     */
     suspend fun listKaryaMilikku(): Result<List<KaryaItemModel>> = hasil {
         service.listKaryaMilikku()
     }.map { it.data }
 
+    /**
+     * Mengambil total jumlah pameran milik pengguna aktif.
+     */
     suspend fun jumlahPameran(): Result<Int> = hasil {
         service.pameranMilikku()
     }.map { it.total }
 
+    /**
+     * Mengambil daftar pameran yang dibuat oleh pengguna aktif.
+     */
     suspend fun listPameranMilikku(): Result<List<PameranItemModel>> = hasil {
         service.listPameranMilikku()
     }.map { it.data }
 
+    /**
+     * Menyimpan himpunan ID kategori minat pilihan pengguna ke server.
+     */
     suspend fun simpanMinat(idKategori: Set<Int>): Result<List<KategoriModel>> = hasil {
         service.simpanMinat(
             MinatRequest(
@@ -191,6 +215,9 @@ object ApiProfil {
         )
     }
 
+    /**
+     * Memperbarui nama, nama panggilan, dan deskripsi profil pengguna aktif.
+     */
     suspend fun updateProfil(
         nama: String,
         namaPanggilan: String,
@@ -205,6 +232,9 @@ object ApiProfil {
         )
     }
 
+    /**
+     * Mengubah kata sandi pengguna dengan memverifikasi kata sandi saat ini terlebih dahulu.
+     */
     suspend fun updateKataSandi(
         kataSandiSaatIni: String,
         kataSandi: String,
@@ -217,6 +247,9 @@ object ApiProfil {
         )
     }
 
+    /**
+     * Mengirim kode OTP verifikasi ke alamat email baru setelah memvalidasi kata sandi pengguna.
+     */
     suspend fun kirimOtpGantiEmail(
         emailBaru: String,
         kataSandi: String,
@@ -229,6 +262,9 @@ object ApiProfil {
         )
     }
 
+    /**
+     * Menyelesaikan perubahan alamat email pengguna menggunakan kode OTP yang valid.
+     */
     suspend fun gantiEmail(
         emailBaru: String,
         otp: String,
@@ -241,6 +277,9 @@ object ApiProfil {
         )
     }
 
+    /**
+     * Memperbarui status akun pengguna dengan konfirmasi kata sandi.
+     */
     suspend fun updateStatus(
         status: String,
         kataSandi: String,
@@ -253,6 +292,9 @@ object ApiProfil {
         )
     }
 
+    /**
+     * Mengunggah file foto profil baru sebagai multipart form-data dan mengembalikan model pengguna terbaru.
+     */
     suspend fun uploadFoto(
         file: File,
         mimeType: String,
@@ -262,6 +304,10 @@ object ApiProfil {
         service.uploadFoto(part)
     }
 
+    /**
+     * Pembungkus eksekusi request profil untuk memetakan respons JSON sukses ke `Result`
+     * atau error ke [ApiValidationException].
+     */
     private suspend fun <T> hasil(
         request: suspend () -> Response<ApiResponse<T>>,
     ): Result<T> {
@@ -279,6 +325,9 @@ object ApiProfil {
         }
     }
 
+    /**
+     * Pembungkus eksekusi request profil yang hanya mengembalikan pesan sukses atau memetakan error API.
+     */
     private suspend fun <T> hasilPesan(
         request: suspend () -> Response<ApiResponse<T>>,
     ): Result<String> {

@@ -10,6 +10,10 @@ import retrofit2.http.Query
 
 interface ApiHome {
 
+    /**
+     * Mengambil daftar rekomendasi karya terpaginasi untuk feed beranda,
+     * dengan opsi mengecualikan ID tertentu (`exclude`) dan menyegarkan urutan (`refresh`).
+     */
     @GET("karya/rekomendasi")
     suspend fun getRekomendasiKarya(
         @Query("page") page: Int = 1,
@@ -17,6 +21,9 @@ interface ApiHome {
         @Query("refresh") refresh: Boolean? = null,
     ): Response<ApiResponse<PaginatedData<KaryaItemModel>>>
 
+    /**
+     * Mengambil daftar rekomendasi pameran terpaginasi untuk carousel beranda.
+     */
     @GET("pameran/rekomendasi")
     suspend fun getRekomendasiPameran(
         @Query("page") page: Int = 1,

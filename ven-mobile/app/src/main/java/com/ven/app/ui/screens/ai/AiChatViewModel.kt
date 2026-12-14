@@ -38,6 +38,10 @@ class AiChatViewModel(
             "guest"
         }
 
+    /**
+     * Menginisialisasi sesi chat AI untuk `userId` tertentu dengan membatalkan job
+     * yang sedang berjalan dan memuat riwayat percakapan lokal milik pengguna tersebut.
+     */
     fun onSessionReady(userId: String) {
         if (userId.isBlank()) return
         if (activeUserOverride == userId) return
@@ -47,6 +51,10 @@ class AiChatViewModel(
         _uiState.value = AiChatUiState(chatHistory = loaded)
     }
 
+    /**
+     * Mereset sesi chat AI dengan menghapus override pengguna aktif, membatalkan
+     * permintaan AI yang berjalan, dan mengosongkan state UI.
+     */
     fun resetSession() {
         activeUserOverride = null
         chatJob?.cancel()
@@ -70,6 +78,10 @@ class AiChatViewModel(
         _uiState.update { it.copy(inputText = text) }
     }
 
+    /**
+     * Mengirim pertanyaan pengguna ke `ApiAiChat.tanyaDenganRekomendasi` beserta maks.
+     * 6 pesan terakhir sebagai konteks, lalu menyimpan balasan (atau fallback) ke riwayat lokal.
+     */
     fun onSendMessage() {
         val currentInput = _uiState.value.inputText.trim()
         if (currentInput.isBlank() || _uiState.value.isAiTyping) return
@@ -183,6 +195,10 @@ class AiChatViewModel(
         }
     }
 
+    /**
+     * Menghapus percakapan dari state dan penyimpanan lokal; jika percakapan tersebut
+     * sedang aktif, permintaan AI berjalan dibatalkan dan tampilan pesan dikosongkan.
+     */
     fun onDeleteConversation(chatId: String) {
         val wasActive = _uiState.value.currentChatId == chatId
         if (wasActive) chatJob?.cancel()
@@ -205,6 +221,10 @@ class AiChatViewModel(
         }
     }
 
+    /**
+     * Memulai sesi percakapan baru dengan mengosongkan `currentChatId`, daftar pesan,
+     * teks input, dan menutup drawer riwayat.
+     */
     fun onNewChat() {
         _uiState.update { current ->
             current.copy(
@@ -218,6 +238,9 @@ class AiChatViewModel(
         }
     }
 
+    /**
+     * Memuat percakapan terpilih dari riwayat ke tampilan chat aktif serta menutup drawer.
+     */
     fun onSelectConversation(conversation: ChatConversation) {
         _uiState.update { current ->
             current.copy(
@@ -239,6 +262,10 @@ class AiChatViewModel(
         _uiState.update { it.copy(errorMessage = null) }
     }
 
+    /**
+     * Menentukan kode bahasa aktif (`"en"` atau `"id"`) dari locale aplikasi,
+     * dengan fallback ke locale bawaan perangkat.
+     */
     private fun resolveActiveLanguage(): String {
         val lang = try {
             AppCompatDelegate.getApplicationLocales()[0]?.language
@@ -248,6 +275,10 @@ class AiChatViewModel(
         return if (lang.lowercase(Locale.ROOT).startsWith("en")) "en" else "id"
     }
 
+    /**
+     * Menghasilkan respons fallback saat layanan AI tidak tersedia atau belum terkonfigurasi,
+     * membedakan topik seputar VEN/seni/pameran dan topik di luar cakupan.
+     */
     private fun getFallbackResponse(input: String): String {
         val lower = input.lowercase()
         val isAboutVen = lower.contains("karya") || lower.contains("pameran") ||

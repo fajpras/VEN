@@ -26,6 +26,10 @@ class ExploreHistoryPreferences private constructor(context: Context) : ExploreH
         save("guest", queries)
     }
 
+    /**
+     * Memuat riwayat kata kunci pencarian milik pengguna tertentu dengan fallback ke key legacy
+     * untuk tamu (`guest`).
+     */
     override fun load(userId: String): List<String> {
         val scopedKey = "${KEY_HISTORY}_${userId.ifBlank { "guest" }}"
         val json = preferences.getString(scopedKey, null)
@@ -38,6 +42,9 @@ class ExploreHistoryPreferences private constructor(context: Context) : ExploreH
         }
     }
 
+    /**
+     * Menyimpan daftar riwayat kata kunci pencarian yang terisolasi per ID pengguna.
+     */
     override fun save(userId: String, queries: List<String>) {
         try {
             val scopedKey = "${KEY_HISTORY}_${userId.ifBlank { "guest" }}"
@@ -46,6 +53,9 @@ class ExploreHistoryPreferences private constructor(context: Context) : ExploreH
         }
     }
 
+    /**
+     * Menghapus riwayat pencarian untuk pengguna tertentu atau seluruh preferensi jika `userId` kosong.
+     */
     override fun clear(userId: String?) {
         if (userId.isNullOrBlank()) {
             preferences.edit().clear().apply()
@@ -62,6 +72,9 @@ class ExploreHistoryPreferences private constructor(context: Context) : ExploreH
         @Volatile
         private var INSTANCE: ExploreHistoryPreferences? = null
 
+        /**
+         * Mengembalikan instance singleton [ExploreHistoryPreferences].
+         */
         fun getInstance(context: Context): ExploreHistoryPreferences {
             return INSTANCE ?: synchronized(this) {
                 INSTANCE ?: ExploreHistoryPreferences(context.applicationContext).also { INSTANCE = it }

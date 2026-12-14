@@ -13,6 +13,10 @@ use Illuminate\View\View;
 
 class AdminPostController extends Controller
 {
+    /**
+     * Menampilkan daftar karya pada panel admin web dengan filter pencarian, kategori, jenis (poster/video),
+     * rentang tanggal, serta pengurutan, dengan daftar kategori cadangan jika tabel kategori kosong.
+     */
     public function index(Request $request): View
     {
         $cari = $request->query('cari');
@@ -74,6 +78,9 @@ class AdminPostController extends Controller
         return view('admin.posts.index', compact('karya', 'kategoriList', 'viewMode', 'perPage', 'perPageOptions', 'jenis', 'sort', 'from', 'to'));
     }
 
+    /**
+     * Menghapus (soft-delete) karya dari panel admin web dan mengalihkan dengan pesan status.
+     */
     public function destroy(string $id): RedirectResponse
     {
         try {

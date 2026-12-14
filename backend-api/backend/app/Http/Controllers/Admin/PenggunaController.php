@@ -12,6 +12,9 @@ use Illuminate\Validation\Rule;
 
 class PenggunaController extends Controller
 {
+    /**
+     * Menampilkan daftar pengguna terpaginasi dengan pencarian kata kunci (nama, email, nama_panggilan) dan filter status.
+     */
     public function index(Request $request)
     {
         $request->validate([
@@ -36,6 +39,9 @@ class PenggunaController extends Controller
         return $this->ok($pengguna->load('sanksi'));
     }
 
+    /**
+     * Menampilkan daftar sanksi akun terpaginasi dengan filter id_pengguna (UUID), jenis_sanksi, dan status aktif saat ini.
+     */
     public function sanksiIndex(Request $request)
     {
         $request->validate([
@@ -54,6 +60,10 @@ class PenggunaController extends Controller
         return $this->ok($sanksi);
     }
 
+    /**
+     * Menerapkan sanksi baru pada akun non-admin di dalam transaksi dengan lockForUpdate()
+     * untuk mencegah sanksi ganda (409), lalu menyinkronkan status akun.
+     */
     public function sanksiStore(Request $request, Pengguna $pengguna)
     {
         if ($pengguna->isAdmin() || $pengguna->is($request->user())) {
@@ -104,6 +114,10 @@ class PenggunaController extends Controller
         return $this->ok($sanksi->load('pengguna'));
     }
 
+    /**
+     * Memperbarui detail/durasi sanksi setelah memvalidasi berakhir > mulai,
+     * lalu menyinkronkan status akun target dengan lockForUpdate() dalam transaksi.
+     */
     public function sanksiUpdate(Request $request, SanksiAkun $sanksi)
     {
         $validated = $request->validate([
@@ -134,6 +148,10 @@ class PenggunaController extends Controller
         return $this->ok($sanksi->fresh()->load('pengguna'), 'Sanksi diperbarui.');
     }
 
+    /**
+     * Mencabut sanksi aktif atau terjadwal dengan memundurkan/mengakhiri waktu berlaku
+     * di dalam transaksi (lockForUpdate) dan menyinkronkan ulang status pengguna.
+     */
     public function sanksiCabut(SanksiAkun $sanksi)
     {
         DB::transaction(function () use ($sanksi) {

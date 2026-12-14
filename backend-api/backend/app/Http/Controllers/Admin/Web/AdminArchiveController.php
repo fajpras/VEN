@@ -15,6 +15,10 @@ use Illuminate\View\View;
 
 class AdminArchiveController extends Controller
 {
+    /**
+     * Menampilkan halaman arsip web untuk tab pameran/karya terhapus lunak dan akun tersanksi,
+     * lengkap dengan ringkasan jumlah per tab, pencarian, filter tanggal, dan pengurutan.
+     */
     public function index(Request $request): View
     {
         $tab = (string) $request->query('tab', 'exhibitions');
@@ -92,6 +96,10 @@ class AdminArchiveController extends Controller
         return view('admin.archive.index', compact('items', 'tab', 'counts', 'perPage', 'perPageOptions', 'sort', 'from', 'to'));
     }
 
+    /**
+     * Memulihkan pameran, karya, atau akun tersanksi dari arsip (untuk akun: mengakhiri sanksi aktif
+     * dan mengubah status ke aktif), lalu mencatat tindakan ke log aktivitas.
+     */
     public function restore(Request $request, string $type, string $id): RedirectResponse
     {
         if (! in_array($type, ['exhibitions', 'posts', 'accounts'], true)) {

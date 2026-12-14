@@ -24,6 +24,10 @@ class PameranController extends Controller
 
     public function __construct(private readonly PenyusunRoomDto $penyusunRoomDto) {}
 
+    /**
+     * Menampilkan daftar pameran milik pengguna aktif (aktifPemilik), dengan filter judul,
+     * tipe ruangan, pemilik tertentu, atau pameran milik pengguna saat ini.
+     */
     public function index(Request $request)
     {
         $request->validate([
@@ -44,6 +48,11 @@ class PameranController extends Controller
         return $this->ok($pameran);
     }
 
+    /**
+     * Menyajikan rekomendasi pameran terpaginasi berdasarkan jumlah bobot minat kategori pengguna
+     * terhadap karya di dalam pameran (kecuali jika memilih "Others"), serta mendeprioritaskan
+     * pameran milik sendiri yang lebih lama dari 24 jam.
+     */
     public function rekomendasi(Request $request)
     {
         $user = $request->user();
@@ -84,6 +93,10 @@ class PameranController extends Controller
         return $this->ok($pameran);
     }
 
+    /**
+     * Menampilkan detail pameran beserta model3d, ruangan, objek 3D, dan karya terkait
+     * jika pemilik berstatus aktif (404 jika tidak).
+     */
     public function show(Pameran $pameran)
     {
         $pameran->loadMissing('pengguna');
@@ -98,6 +111,10 @@ class PameranController extends Controller
         ]));
     }
 
+    /**
+     * Membuat pameran baru dalam transaksi dan mengunggah banner ke disk public;
+     * menghapus berkas banner bila proses simpan database gagal.
+     */
     public function store(Request $request)
     {
         $validated = $request->validate($this->rules(true));
@@ -122,6 +139,10 @@ class PameranController extends Controller
         });
     }
 
+    /**
+     * Memperbarui pameran milik pengguna dalam transaksi, mengganti banner pada disk public bila ada,
+     * dan menghapus banner lama setelah simpan berhasil (atau banner baru jika gagal).
+     */
     public function update(Request $request, Pameran $pameran)
     {
         $this->pastikanPemilik($request, $pameran->id_pengguna);
@@ -155,6 +176,10 @@ class PameranController extends Controller
         });
     }
 
+    /**
+     * Melakukan soft-delete pameran milik pengguna dalam transaksi sambil melepas tautan
+     * id_pameran/id_objek pada karya terkait; objek, ruangan, dan banner tetap disimpan untuk arsip.
+     */
     public function destroy(Request $request, Pameran $pameran)
     {
         $this->pastikanPemilik($request, $pameran->id_pengguna);
@@ -172,6 +197,10 @@ class PameranController extends Controller
         });
     }
 
+    /**
+     * Menampilkan katalog karya terpaginasi dalam satu pameran (KaryaKatalogResource)
+     * dengan filter jenis, kategori, dan kata kunci q, serta validasi status aktif pameran dan pemiliknya.
+     */
     public function katalogKarya(Request $request, Pameran $pameran)
     {
         $request->validate([
@@ -218,6 +247,9 @@ class PameranController extends Controller
         ]);
     }
 
+    /**
+     * Membuat atau mengambil ruangan (privat atau umum) pada pameran milik pengguna aktif.
+     */
     public function storeRuangan(Request $request, Pameran $pameran)
     {
         $pameran->loadMissing('pengguna');
@@ -236,6 +268,9 @@ class PameranController extends Controller
             : $this->ok($ruangan, 'Ruangan sudah ada.');
     }
 
+    /**
+     * Menampilkan daftar template Model3D terpaginasi dengan filter opsional jenis (hall/objek).
+     */
     public function templates(Request $request)
     {
         $model = Model3D::query()
@@ -252,6 +287,9 @@ class PameranController extends Controller
         return $this->ok($model3d->load('objek'));
     }
 
+    /**
+     * Mengunggah gambar banner pameran (maks 2 MB) ke disk public dan mengembalikan URL serta path-nya.
+     */
     public function uploadBanner(Request $request)
     {
         $request->validate([
@@ -266,6 +304,11 @@ class PameranController extends Controller
         ], 'Banner berhasil diunggah.');
     }
 
+    /**
+     * Mempublikasikan pameran 3D baru dari editor Unity: memfilter kata kasar, memvalidasi batas
+     * minimal 1 panel serta kapasitas maksimal panel/objek template, membuat pameran, ruangan umum/privat,
+     * objek 3D, posisi, dan karya dalam transaksi, lalu mencatat log aktivitas.
+     */
     public function storeFromUnity(Request $request)
     {
         $validated = $request->validate([
@@ -430,6 +473,11 @@ class PameranController extends Controller
         ], 'pameran berhasil dipublikasi');
     }
 
+    /**
+     * Memperbarui tata letak pameran 3D dari editor Unity: memvalidasi kepemilikan, profanity filter,
+     * dan kapasitas template; mengganti objek/posisi lama dalam transaksi sambil mempertahankan UUID karya
+     * yang masih terpasang dan men-soft-delete karya dari panel yang dihapus.
+     */
     public function updateFromUnity(Request $request, Pameran $pameran)
     {
         $this->pastikanPemilik($request, $pameran->id_pengguna);
@@ -609,6 +657,9 @@ class PameranController extends Controller
         ], 'pameran berhasil diperbarui');
     }
 
+    /**
+     * Mengembalikan Unity RoomDto publik secara langsung untuk pameran yang pemiliknya berstatus aktif.
+     */
     public function roomDto(Pameran $pameran, Request $request)
     {
         $pameran->loadMissing('pengguna');
@@ -622,6 +673,9 @@ class PameranController extends Controller
     }
 
     /**
+     * Menyelesaikan templateId/alias/tipe mentah dari Unity menjadi tipe pameran, kunci kanonis,
+     * serta batas maksimal panel dan objek dari konfigurasi exhibition_templates (fallback template01).
+     *
      * @return array{0: string, 1: string, 2: int, 3: int}
      */
     private function resolusiKonfigurasiTemplate(string $rawTemplateId): array
@@ -660,6 +714,10 @@ class PameranController extends Controller
         ];
     }
 
+    /**
+     * Menormalkan contentUrl karya menjadi path relatif storage sambil mencegah
+     * signed URL `/api/karya/{id}/berkas` menimpa nilai kolom file yang sudah tersimpan.
+     */
     private function normalisasiPathKarya(?string $contentUrl, ?string $existingFile = null): string
     {
         $raw = trim((string) $contentUrl);
@@ -679,6 +737,9 @@ class PameranController extends Controller
         return $raw;
     }
 
+    /**
+     * Menyusun aturan validasi untuk pembuatan dan pembaruan metadata pameran standar.
+     */
     private function rules(bool $wajib): array
     {
         $r = $wajib ? 'required' : 'sometimes';

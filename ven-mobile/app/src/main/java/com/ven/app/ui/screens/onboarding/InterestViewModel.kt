@@ -27,6 +27,10 @@ class InterestViewModel : ViewModel() {
         muatKategori()
     }
 
+    /**
+     * Memuat daftar seluruh kategori dan minat yang sudah dipilih pengguna dari `ApiProfil`,
+     * sekaligus mendeteksi status kedaluwarsa sesi jika terjadi error.
+     */
     fun muatKategori() {
         if (_uiState.value.isLoading || _uiState.value.isSaving) return
 
@@ -86,6 +90,10 @@ class InterestViewModel : ViewModel() {
         simpanMinat(emptySet())
     }
 
+    /**
+     * Mengirim himpunan `idKategori` ke `ApiProfil.simpanMinat` dan memancarkan `InterestEvent.Saved`
+     * setelah penyimpanan berhasil.
+     */
     private fun simpanMinat(idKategori: Set<Int>) {
         viewModelScope.launch {
             _uiState.update { it.copy(isSaving = true, errorMessage = null) }

@@ -55,6 +55,10 @@ class ProfileViewModel(
     private var activeUserId: String? = null
     private var loadJob: Job? = null
 
+    /**
+     * Menginisialisasi profil untuk `userId`; mereset state dan memuat ulang seluruh data bila
+     * pengguna berganti, atau memuat ulang ketika `profile` saat ini masih `null`.
+     */
     fun onSessionReady(userId: String) {
         if (userId.isBlank()) return
         if (activeUserId != userId) {
@@ -67,12 +71,19 @@ class ProfileViewModel(
         }
     }
 
+    /**
+     * Menghapus ID pengguna aktif, membatalkan job pemuatan yang berjalan, dan mereset state profil.
+     */
     fun resetSession() {
         activeUserId = null
         loadJob?.cancel()
         _uiState.value = ProfileUiState(isLoading = true)
     }
 
+    /**
+     * Mengambil data profil, minat, statistik, karya, dan pameran secara paralel dalam
+     * `supervisorScope`, menormalisasi URL avatar lokal, lalu memperbarui state UI.
+     */
     fun muat() {
         loadJob?.cancel()
         loadJob = viewModelScope.launch(dispatcher) {
@@ -173,6 +184,10 @@ class ProfileViewModel(
         }
     }
 
+    /**
+     * Menyegarkan daftar karya, pameran, dan jumlahnya secara paralel tanpa menimpa data profil
+     * yang sudah tampil jika gagal; memanggil `muat()` penuh bila profil belum dimuat.
+     */
     fun refreshPostsAndExhibits() {
         val currentProfile = _uiState.value.profile
         if (currentProfile == null) {
@@ -260,6 +275,9 @@ class ProfileViewModel(
         _uiState.update { it.copy(isSkillSheetOpen = buka) }
     }
 
+    /**
+     * Menghapus pameran berdasarkan `exhibitId` dan menyegarkan daftar karya serta pameran saat sukses.
+     */
     fun hapusPameran(exhibitId: String) {
         viewModelScope.launch(dispatcher) {
             dataSource.deletePameran(exhibitId).onSuccess {
@@ -268,6 +286,10 @@ class ProfileViewModel(
         }
     }
 
+    /**
+     * Menghentikan indikator loading/refresh dan hanya menetapkan `errorMessage` jika data
+     * profil belum tersedia di state.
+     */
     private fun tampilkanGagal(pesan: String) {
         _uiState.update {
             if (it.profile != null) {
@@ -281,6 +303,10 @@ class ProfileViewModel(
     companion object {
         // Photo URLs saved via local dev requests may contain 127.0.0.1/localhost;
         // rewrite the host to the active API base URL so devices/emulators can reach it.
+        /**
+         * Menulis ulang host `127.0.0.1` atau `localhost` pada URL menjadi host dan port dari
+         * `baseUrl` API aktif agar gambar dapat dimuat pada perangkat fisik maupun emulator.
+         */
         internal fun normalisasiUrl(url: String, baseUrl: String = ApiClient.getBaseUrl()): String {
             val asal = runCatching { URI(url) }.getOrNull() ?: return url
             if (asal.host != "127.0.0.1" && asal.host != "localhost") return url

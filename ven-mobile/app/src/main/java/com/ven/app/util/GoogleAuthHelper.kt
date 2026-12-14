@@ -13,6 +13,10 @@ import com.ven.app.core.config.AppConfig
 
 object GoogleAuthHelper {
 
+    /**
+     * Meminta kredensial Google ID token melalui Android [CredentialManager]
+     * dan memetakan pembatalan maupun kesalahan autentikasi ke pesan terlokalisasi.
+     */
     suspend fun getGoogleIdToken(
         context: Context,
         serverClientId: String = AppConfig.googleServerClientId

@@ -23,6 +23,10 @@ use Illuminate\Validation\Rule;
 
 class DiskusiController extends Controller
 {
+    /**
+     * Menampilkan daftar undangan ruang privat terpaginasi sebagai pengundang atau penyelenggara,
+     * diperkaya dengan stempel waktu ISO jendela masuk, kadaluarsa, dan flag bisa_masuk.
+     */
     public function index(Request $request)
     {
         $request->validate([
@@ -213,6 +217,11 @@ class DiskusiController extends Controller
         return $this->ok($sesi);
     }
 
+    /**
+     * Membuat pengajuan diskusi ruang privat dari id_ruangan, id_pameran, atau id_karya;
+     * mencegah undangan ke diri sendiri, pemilik nonaktif, dan duplikasi undangan aktif (409),
+     * lalu mengirim notifikasi pengajuan ke pemilik pameran.
+     */
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -321,6 +330,9 @@ class DiskusiController extends Controller
         return $this->created($undangan, 'Undangan diskusi diajukan.');
     }
 
+    /**
+     * Menampilkan detail undangan ruang privat setelah memastikan otorisasi Gate view.
+     */
     public function show(Request $request, Undangan $undangan)
     {
         $undangan->loadMissing('ruangan.pameran');
@@ -329,6 +341,9 @@ class DiskusiController extends Controller
         return $this->ok($undangan->load(['ruangan.pameran:id_pameran,judul,id_pengguna', 'pengguna:id_pengguna,nama,nama_panggilan,foto_profil']));
     }
 
+    /**
+     * Mengembalikan status ringkas, jendela masuk, dan status kadaluarsa undangan untuk polling klien.
+     */
     public function status(Request $request, Undangan $undangan)
     {
         $undangan->loadMissing('ruangan.pameran');
@@ -348,6 +363,11 @@ class DiskusiController extends Controller
         ]);
     }
 
+    /**
+     * Menyetujui atau menolak pengajuan ruang privat (khusus pemilik pameran) di dalam transaksi
+     * dengan lockForUpdate() untuk memvalidasi transisi status dan jadwal, menetapkan kadaluarsa,
+     * serta mengirim notifikasi hasil ke pihak terkait.
+     */
     public function tanggapi(TanggapiUndanganRequest $request, Undangan $undangan)
     {
         $undangan->loadMissing('ruangan.pameran');
@@ -614,6 +634,10 @@ class DiskusiController extends Controller
         return $this->ok($sesi);
     }
 
+    /**
+     * Menyusun dan mengembalikan Unity RoomDto mode privat secara langsung setelah memverifikasi
+     * token sesi masuk (X-Session-Token/session_token) atau akses peserta/host aktif.
+     */
     public function roomDto(Request $request, Ruangan $ruangan, PenyusunRoomDto $penyusun)
     {
         $ruangan->loadMissing('pameran.pengguna');

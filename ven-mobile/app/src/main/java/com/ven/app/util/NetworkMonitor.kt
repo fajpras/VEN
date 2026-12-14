@@ -6,6 +6,10 @@ import android.net.NetworkCapabilities
 
 object NetworkMonitor {
 
+    /**
+     * Memeriksa apakah perangkat memiliki jaringan aktif dengan kapabilitas internet
+     * melalui Wi-Fi, seluler, Ethernet, atau VPN.
+     */
     fun isInternetAvailable(context: Context): Boolean {
         return runCatching {
             val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager

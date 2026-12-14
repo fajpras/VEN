@@ -109,6 +109,9 @@ final class LayananEdgegapServer
     }
 
     /**
+     * Memeriksa status deployment Edgegap berdasarkan `$requestId`; mengembalikan null
+     * bila deployment tidak ditemukan, gagal, atau sudah berstatus terminated/stopped/error.
+     *
      * @return array{request_id: string, room_id: string, ready: bool, status: string, host: ?string, public_ip: ?string, port: ?int}|null
      */
     public function cekStatus(string $requestId, string $roomId): ?array
@@ -129,6 +132,10 @@ final class LayananEdgegapServer
         return $this->formatPayload($data, $requestId, $roomId, $status);
     }
 
+    /**
+     * Mencari deployment Edgegap yang masih aktif berdasarkan tag ruangan agar
+     * pengunjung pada room yang sama tetap memakai ulang instance server yang sama.
+     */
     private function cariDeploymentAktifBerdasarkanTag(string $roomId): ?array
     {
         $response = $this->http()->get($this->url('/v1/deployments'));
@@ -155,6 +162,10 @@ final class LayananEdgegapServer
         return null;
     }
 
+    /**
+     * Menormalkan respons deployment Edgegap menjadi struktur host, IP publik, port eksternal,
+     * dan status kesiapan (`ready` hanya true jika port eksternal valid tersedia).
+     */
     private function formatPayload(array $data, string $requestId, string $roomId, string $status): array
     {
         $portInfo = $data['ports']['gameport'] ?? null;
@@ -176,6 +187,10 @@ final class LayananEdgegapServer
         ];
     }
 
+    /**
+     * Memvalidasi IP publik klien (menolak rentang privat/reserved) dan fallback ke IP publik
+     * default untuk lingkungan lokal agar penempatan server Edgegap tetap berjalan.
+     */
     private function resolusiIpPublik(?string $ip): string
     {
         if (is_string($ip) && filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) !== false) {

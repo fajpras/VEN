@@ -29,6 +29,9 @@ class ProfilController extends Controller
 {
     public function __construct(private readonly LayananOtp $layananOtp) {}
 
+    /**
+     * Mengembalikan profil publik pengguna terautentikasi dari view/model PenggunaPublik.
+     */
     public function show(Request $request)
     {
         $publik = PenggunaPublik::find($request->user()->id_pengguna);
@@ -36,6 +39,9 @@ class ProfilController extends Controller
         return $this->ok($publik ?? $request->user());
     }
 
+    /**
+     * Memperbarui nama, nama_panggilan unik, deskripsi, atau URL foto_profil HTTPS pengguna terautentikasi.
+     */
     public function update(Request $request)
     {
         $pengguna = $request->user();
@@ -69,6 +75,10 @@ class ProfilController extends Controller
         return $this->ok($pengguna, 'Profil diperbarui.');
     }
 
+    /**
+     * Mengunggah foto profil baru ke disk public, memperbarui URL lengkap pada pengguna,
+     * dan menghapus berkas foto profil lama jika tersimpan lokal.
+     */
     public function updateFoto(Request $request): JsonResponse
     {
         $pengguna = $request->user();
@@ -92,6 +102,9 @@ class ProfilController extends Controller
         return $this->ok($pengguna->fresh(), 'Foto profil diperbarui.');
     }
 
+    /**
+     * Mengekstrak path relatif di bawah `/storage/` dari URL foto profil tersimpan.
+     */
     private function pathDariUrl(?string $url): ?string
     {
         if (! $url) {
@@ -104,6 +117,10 @@ class ProfilController extends Controller
         return $posisi === false ? null : substr($url, $posisi + strlen($penanda));
     }
 
+    /**
+     * Memverifikasi kata sandi saat ini (jika ada), menerbitkan OTP ganti email ke alamat baru,
+     * dan mencatat log aktivitas pengguna.
+     */
     public function kirimOtpGantiEmail(KirimOtpGantiEmailRequest $request): JsonResponse
     {
         $pengguna = $request->user();
@@ -126,6 +143,9 @@ class ProfilController extends Controller
         return $this->ok(null, __('api.profile.otp_sent_new_email'));
     }
 
+    /**
+     * Memverifikasi OTP ganti email lalu memperbarui alamat email akun (409 jika sudah terpakai).
+     */
     public function gantiEmail(GantiEmailRequest $request): JsonResponse
     {
         $pengguna = $request->user();
@@ -142,6 +162,10 @@ class ProfilController extends Controller
         return $this->ok($pengguna->fresh(), __('api.profile.email_updated'));
     }
 
+    /**
+     * Memperbarui kata sandi pengguna setelah memverifikasi kata sandi saat ini (jika ada),
+     * mencabut token Sanctum perangkat lain selain sesi aktif, dan mencatat log aktivitas.
+     */
     public function updatePassword(Request $request)
     {
         $pengguna = $request->user();
@@ -171,6 +195,10 @@ class ProfilController extends Controller
         return $this->ok(null, __('api.profile.password_updated'));
     }
 
+    /**
+     * Menonaktifkan sementara (mencabut seluruh token Sanctum dan FCM lalu mengirim email pemberitahuan)
+     * atau mengaktifkan kembali status akun setelah memverifikasi kata sandi saat ini.
+     */
     public function updateStatus(Request $request)
     {
         $pengguna = $request->user();
@@ -228,6 +256,9 @@ class ProfilController extends Controller
         return $this->ok($pengguna->fresh(), 'Akun sudah aktif.');
     }
 
+    /**
+     * Mengirim email pemberitahuan penonaktifan akun secara aman tanpa menggagalkan respons utama jika gagal.
+     */
     private function kirimEmailNonaktif(Pengguna $pengguna): void
     {
         try {
@@ -237,6 +268,9 @@ class ProfilController extends Controller
         }
     }
 
+    /**
+     * Mengambil daftar kategori minat pengguna yang diurutkan berdasarkan bobot pivot tertinggi.
+     */
     public function minat(Request $request)
     {
         return $this->ok($request->user()->kategori()->orderByPivot('bobot', 'desc')->get());
@@ -298,6 +332,9 @@ class ProfilController extends Controller
         );
     }
 
+    /**
+     * Menghapus satu kategori minat dari akun pengguna dan mencatat perubahan ke log aktivitas.
+     */
     public function destroyMinat(Request $request, Kategori $kategori): JsonResponse
     {
         $pengguna = $request->user();

@@ -37,6 +37,9 @@ class AuthController extends Controller
         private readonly LayananEnkripsi $enkripsi,
     ) {}
 
+    /**
+     * Mengirim OTP pendaftaran ke email baru setelah memastikan email belum terdaftar.
+     */
     public function kirimOtpRegistrasi(KirimOtpRegistrasiRequest $request): JsonResponse
     {
         $email = $request->validated('email');
@@ -52,6 +55,10 @@ class AuthController extends Controller
         return $this->ok(null, __('api.auth.register_otp_sent'));
     }
 
+    /**
+     * Memverifikasi OTP registrasi, membuat akun pengguna baru (409 jika duplikat),
+     * lalu mengembalikan payload pengguna beserta token akses Sanctum.
+     */
     public function register(RegistrasiRequest $request): JsonResponse
     {
         $data = $request->validated();
@@ -67,6 +74,10 @@ class AuthController extends Controller
         return $this->created($this->withToken($pengguna), __('api.auth.register_success'));
     }
 
+    /**
+     * Mengautentikasi pengguna via email atau nama_panggilan dan kata sandi,
+     * menyamakan waktu respons saat akun tidak ditemukan, lalu memproses sesi via masuk().
+     */
     public function login(Request $request): JsonResponse
     {
         $validated = $request->validate([
@@ -93,6 +104,10 @@ class AuthController extends Controller
         return $this->masuk($pengguna, __('api.auth.login_success'));
     }
 
+    /**
+     * Menghapus token FCM pengguna (tanpa menggagalkan proses jika koneksi/tabel tak tersedia),
+     * mencabut token Sanctum saat ini, dan memicu event Logout.
+     */
     public function logout(Request $request): JsonResponse
     {
         $pengguna = $request->user();
@@ -116,6 +131,10 @@ class AuthController extends Controller
         return $this->ok(null, __('api.auth.logout_success'));
     }
 
+    /**
+     * Memperpanjang masa berlaku token Sanctum aktif selama 30 hari pada koneksi mysql
+     * dan mengembalikan data profil publik terbaru.
+     */
     public function refresh(Request $request): JsonResponse
     {
         $pengguna = $request->user();
@@ -136,6 +155,10 @@ class AuthController extends Controller
         ], 'Sesi diperpanjang.');
     }
 
+    /**
+     * Mendaftarkan akun baru menggunakan token OAuth Google yang terverifikasi,
+     * mengecek duplikasi google_id_bidx atau email (409), dan membuat username unik.
+     */
     public function registerGoogle(Request $request): JsonResponse
     {
         $google = $this->profilGoogle($request);
@@ -165,6 +188,10 @@ class AuthController extends Controller
         return $this->created($this->withToken($pengguna), 'Registrasi Google berhasil.');
     }
 
+    /**
+     * Masuk menggunakan akun Google berdasarkan google_id_bidx atau email terdaftar,
+     * melengkapi google_id/foto_profil bila belum tersimpan, lalu menerbitkan sesi.
+     */
     public function loginGoogle(Request $request): JsonResponse
     {
         $google = $this->profilGoogle($request);
@@ -190,16 +217,25 @@ class AuthController extends Controller
         return $this->masuk($pengguna, 'Login Google berhasil.');
     }
 
+    /**
+     * Mengirim OTP reset kata sandi pertama kali ke email pengguna terdaftar.
+     */
     public function lupaKataSandi(LupaKataSandiRequest $request): JsonResponse
     {
         return $this->terbitkanOtpLupaKataSandi($request->validated('email'), 'api.auth.forgot_otp_sent');
     }
 
+    /**
+     * Mengirim ulang OTP reset kata sandi ke email pengguna terdaftar.
+     */
     public function kirimUlangOtpLupaKataSandi(LupaKataSandiRequest $request): JsonResponse
     {
         return $this->terbitkanOtpLupaKataSandi($request->validated('email'), 'api.auth.forgot_otp_resent');
     }
 
+    /**
+     * Memeriksa keabsahan OTP reset kata sandi tanpa mengonsumsinya dan mengembalikan sisa masa berlaku.
+     */
     public function verifikasiOtpLupaKataSandi(VerifikasiOtpLupaKataSandiRequest $request): JsonResponse
     {
         $data = $request->validated();
@@ -221,6 +257,9 @@ class AuthController extends Controller
         ], __('api.auth.forgot_otp_valid'));
     }
 
+    /**
+     * Menerbitkan OTP reset kata sandi untuk email terdaftar beserta info cooldown dan masa berlaku.
+     */
     private function terbitkanOtpLupaKataSandi(string $email, string $pesanKey): JsonResponse
     {
         $pengguna = Pengguna::where('email', $email)->first();
@@ -239,6 +278,10 @@ class AuthController extends Controller
         ], __($pesanKey));
     }
 
+    /**
+     * Memverifikasi OTP, memperbarui kata sandi akun, mencabut seluruh token sesi aktif,
+     * serta mencatat log aktivitas dan memicu event PasswordReset.
+     */
     public function resetKataSandi(ResetKataSandiRequest $request): JsonResponse
     {
         $data = $request->validated();
@@ -267,6 +310,10 @@ class AuthController extends Controller
         return $this->ok(null, 'Kata sandi berhasil diubah. Silakan login kembali.');
     }
 
+    /**
+     * Memeriksa sanksi/akses login (403 jika ditolak dan dicatat ke log keamanan),
+     * mengaktifkan kembali akun nonaktif, mencabut sesi lama (single-session), lalu menerbitkan token baru.
+     */
     private function masuk(Pengguna $pengguna, string $pesan): JsonResponse
     {
         $statusAwal = $pengguna->status;
@@ -324,6 +371,9 @@ class AuthController extends Controller
         return $this->ok($this->withToken($pengguna), $pesan);
     }
 
+    /**
+     * Menyusun payload respons autentikasi berisi profil publik dan token Sanctum berumur 30 hari.
+     */
     private function withToken(Pengguna $pengguna): array
     {
         $penggunaPublik = PenggunaPublik::find($pengguna->id_pengguna);
@@ -336,6 +386,9 @@ class AuthController extends Controller
         ];
     }
 
+    /**
+     * Menghasilkan username unik (3-30 karakter) dari prefix email Google dengan akhiran angka jika bentrok.
+     */
     private function buatUsernameGoogle(string $email): string
     {
         $dasar = Str::lower(Str::before($email, '@'));
@@ -357,6 +410,9 @@ class AuthController extends Controller
         return $calon;
     }
 
+    /**
+     * Memvalidasi access_token atau id_token Google OAuth dan memastikan email terverifikasi (401 jika tidak valid).
+     */
     private function profilGoogle(Request $request): array|JsonResponse
     {
         $validated = $request->validate([
@@ -388,6 +444,9 @@ class AuthController extends Controller
         return $profil;
     }
 
+    /**
+     * Memverifikasi audiens access_token via Google tokeninfo lalu mengambil profil pengguna via Socialite.
+     */
     private function profilDariAccessToken(string $token, array $idKlienDiizinkan): ?array
     {
         $info = Http::timeout(10)->get('https://oauth2.googleapis.com/tokeninfo', ['access_token' => $token])->json() ?? [];
@@ -408,6 +467,9 @@ class AuthController extends Controller
         ];
     }
 
+    /**
+     * Memverifikasi id_token Google terhadap endpoint tokeninfo, audiens, dan issuer resmi Google.
+     */
     private function profilDariIdToken(string $token, array $idKlienDiizinkan): ?array
     {
         $respons = Http::timeout(10)->get('https://oauth2.googleapis.com/tokeninfo', ['id_token' => $token]);

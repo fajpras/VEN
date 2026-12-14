@@ -35,6 +35,10 @@ object UnityBridge {
         pendingMessages.clear()
     }
 
+    /**
+     * Mengirim pesan JSON v1 ke Unity (`PlayBridge.OnBridgeMessage`), atau
+     * menahannya di antrean hingga Unity mengirim event `"ready"`.
+     */
     fun enqueueBridgeMessage(jsonV1: String) {
         if (isUnityReady) {
             runCatching { UnityPlayer.UnitySendMessage("PlayBridge", "OnBridgeMessage", jsonV1) }
@@ -55,6 +59,10 @@ object UnityBridge {
         }
     }
 
+    /**
+     * Titik masuk event JSON v1 dari C# Unity ke Kotlin (mengatur flush antrean
+     * saat `"ready"`, mute/unmute mic saat `"set_mic"`, serta keluar sesi voice).
+     */
     @JvmStatic
     fun onUnityEvent(json: String) {
         if (BuildConfig.DEBUG) Log.d(TAG, "Unity event v1: $json")

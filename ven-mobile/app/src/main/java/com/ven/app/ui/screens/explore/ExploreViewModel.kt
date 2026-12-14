@@ -62,6 +62,10 @@ class ExploreViewModel(
         }
     }
 
+    /**
+     * Menginisialisasi sesi Explore untuk `userId`; jika berganti pengguna, job aktif
+     * dibatalkan, riwayat pencarian lokal dimuat ulang, dan kategori serta media diambil kembali.
+     */
     fun onSessionReady(userId: String) {
         if (userId.isBlank()) return
         if (activeUserId != userId) {
@@ -84,6 +88,9 @@ class ExploreViewModel(
         }
     }
 
+    /**
+     * Mereset sesi Explore ke `"guest"`, membatalkan job pencarian/discovery aktif, dan mengosongkan state.
+     */
     fun resetSession() {
         activeUserId = "guest"
         searchJob?.cancel()
@@ -94,6 +101,10 @@ class ExploreViewModel(
         )
     }
 
+    /**
+     * Menyegarkan konten Explore: mengulang pencarian aktif bila sedang menampilkan hasil,
+     * atau memuat ulang discovery media dengan opsi pengecualian item yang sudah dilihat.
+     */
     fun muatUlang(filterSeen: Boolean = true) {
         _uiState.update { it.copy(isRefreshing = true) }
 
@@ -110,6 +121,11 @@ class ExploreViewModel(
         }
     }
 
+    /**
+     * Memuat media discovery dari `apiPencarian.searchKarya` dengan filter kategori dan `exclude`
+     * (maks. 30 ID), menelusuri halaman lanjutan atau mengacak hasil bila semua item sudah dilihat,
+     * serta mempertahankan cache saat refresh gagal atau kosong.
+     */
     fun muatDiscoveryMedia(isRefresh: Boolean = false, filterSeen: Boolean = false) {
         discoveryJob?.cancel()
         discoveryJob = viewModelScope.launch(dispatcher) {
@@ -240,6 +256,10 @@ class ExploreViewModel(
         }
     }
 
+    /**
+     * Mengaktifkan atau menonaktifkan mode pencarian; saat ditutup membersihkan query/hasil dan
+     * memuat discovery jika cache kosong, sedangkan saat dibuka memicu pencarian bila query terisi.
+     */
     fun setSearchActive(active: Boolean) {
         if (!active) {
             searchJob?.cancel()
@@ -271,6 +291,10 @@ class ExploreViewModel(
         }
     }
 
+    /**
+     * Membuka atau menutup sheet filter kategori; saat ditutup memicu pemuatan ulang hasil
+     * pencarian aktif atau discovery media sesuai filter terbaru.
+     */
     fun setFilterSheetOpen(isOpen: Boolean) {
         _uiState.update { it.copy(isFilterSheetOpen = isOpen) }
         if (!isOpen) {
@@ -299,6 +323,10 @@ class ExploreViewModel(
         _uiState.update { it.copy(selectedCategories = emptySet()) }
     }
 
+    /**
+     * Memperbarui query pencarian dengan debounce 350 ms sebelum memanggil `lakukanPencarian`,
+     * atau langsung mengosongkan hasil saat query kosong.
+     */
     fun onQueryChange(query: String) {
         searchJob?.cancel()
 
@@ -332,6 +360,9 @@ class ExploreViewModel(
         }
     }
 
+    /**
+     * Menyimpan query non-kosong ke riwayat pencarian dan langsung mengeksekusi pencarian.
+     */
     fun onSearchSubmit() {
         val query = _uiState.value.searchQuery.trim()
         if (query.isEmpty()) return
@@ -343,6 +374,9 @@ class ExploreViewModel(
         }
     }
 
+    /**
+     * Berpindah tab pencarian dan memicu pencarian baru bila `searchQuery` tidak kosong.
+     */
     fun onTabChange(tab: ExploreSearchTab) {
         _uiState.update { it.copy(selectedTab = tab) }
         val query = _uiState.value.searchQuery
@@ -354,6 +388,10 @@ class ExploreViewModel(
         }
     }
 
+    /**
+     * Mengeksekusi permintaan pencarian ke endpoint sesuai `tab` dengan filter kategori aktif
+     * dan memetakan hasilnya ke state UI.
+     */
     private suspend fun lakukanPencarian(query: String, tab: ExploreSearchTab) {
         val qParam = query.trim().ifBlank { null }
         val kategori = _uiState.value.selectedCategories.toList().ifEmpty { null }
@@ -451,6 +489,10 @@ class ExploreViewModel(
         }
     }
 
+    /**
+     * Memuat halaman postingan discovery berikutnya dengan parameter `exclude` (maks. 50 ID) serta
+     * fallback halaman 1/`refresh = true`, lalu menggabungkan item unik ke daftar yang ada.
+     */
     fun loadMorePostsChunk() {
         val currentState = _uiState.value
         if (currentState.isShowingResults ||
@@ -541,6 +583,9 @@ class ExploreViewModel(
         }
     }
 
+    /**
+     * Menambahkan akun yang diklik ke urutan teratas daftar pencarian terbaru (maks. 10 item unik).
+     */
     fun onAccountClicked(account: ExploreAccountItem) {
         _uiState.update { state ->
             val newEntry = RecentSearchItem.Account(
@@ -554,6 +599,10 @@ class ExploreViewModel(
         }
     }
 
+    /**
+     * Menghapus item dari daftar pencarian terbaru dan menyinkronkan perubahan ke `historyStore`
+     * jika item berupa query teks.
+     */
     fun removeRecentSearch(item: RecentSearchItem) {
         val remaining = _uiState.value.recentSearches.filterNot { it.id == item.id }
         _uiState.update { it.copy(recentSearches = remaining) }
@@ -563,6 +612,10 @@ class ExploreViewModel(
         }
     }
 
+    /**
+     * Menambahkan query ke posisi teratas riwayat pencarian (maks. 10, dedup case-insensitive)
+     * dan menyimpannya ke `historyStore`.
+     */
     private fun simpanRiwayat(query: String) {
         val entry = RecentSearchItem.Query(id = "query:$query", query = query)
         val updated = (
@@ -575,6 +628,9 @@ class ExploreViewModel(
         historyStore.save(activeUserId, updated.filterIsInstance<RecentSearchItem.Query>().map { it.query })
     }
 
+    /**
+     * Memuat daftar kategori filter dari `loadCategories` dan memperbarui state bila tidak kosong.
+     */
     private fun muatKategori() {
         viewModelScope.launch(dispatcher) {
             val kategori = try {

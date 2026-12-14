@@ -48,6 +48,9 @@ object ImageCacheManager {
     private val inFlightRequests = ConcurrentHashMap<String, CompletableDeferred<Bitmap?>>()
     private val inFlightFileRequests = ConcurrentHashMap<String, CompletableDeferred<File?>>()
 
+    /**
+     * Menginisialisasi direktori cache disk untuk penyimpanan media secara thread-safe.
+     */
     fun init(context: Context) {
         if (!isInitialized) {
             synchronized(this) {
@@ -61,6 +64,9 @@ object ImageCacheManager {
         }
     }
 
+    /**
+     * Mengambil bitmap yang sudah ter-cache di memori (LruCache) sesuai URL dan batas dimensi target.
+     */
     fun getMemory(url: String?, maxWidth: Int = 1080, maxHeight: Int = 1350): Bitmap? {
         if (url.isNullOrBlank()) return null
         val memKey = buildMemoryKey(url, maxWidth, maxHeight)
@@ -125,6 +131,10 @@ object ImageCacheManager {
         }
     }
 
+    /**
+     * Memuat bitmap dari cache memori, cache disk, atau mengunduh dari jaringan dengan deduplikasi
+     * permintaan paralel dan penanganan OutOfMemoryError.
+     */
     suspend fun loadBitmap(
         url: String?,
         maxWidth: Int = 1080,
@@ -199,6 +209,10 @@ object ImageCacheManager {
         return file.exists() && file.length() > 0L
     }
 
+    /**
+     * Mendekode file cache disk menjadi bitmap terskala (`RGB_565`) sesuai ukuran target,
+     * atau mengekstrak frame awal jika file berupa video MP4.
+     */
     private suspend fun loadFromDisk(key: String, maxWidth: Int, maxHeight: Int): Bitmap? {
         if (!isInitialized) return null
         val file = File(diskCacheDir, key)
@@ -233,6 +247,10 @@ object ImageCacheManager {
         }
     }
 
+    /**
+     * Memangkas file cache disk tertua berdasarkan waktu modifikasi saat total ukuran cache
+     * melebihi batas maksimal 80 MB.
+     */
     private fun trimDiskCacheIfNeeded() {
         if (!isInitialized) return
         try {
@@ -252,6 +270,9 @@ object ImageCacheManager {
         }
     }
 
+    /**
+     * Memeriksa header 12 byte pertama file untuk mendeteksi signature kontainer MP4 (`ftyp`).
+     */
     private fun isMp4File(file: File): Boolean {
         if (file.length() < 12L) return false
         return try {
@@ -268,6 +289,9 @@ object ImageCacheManager {
         }
     }
 
+    /**
+     * Mengekstrak satu frame gambar terskala pada posisi awal video MP4 menggunakan [MediaMetadataRetriever].
+     */
     private fun extractVideoFrame(file: File, maxWidth: Int, maxHeight: Int): Bitmap? {
         val retriever = MediaMetadataRetriever()
         return try {
@@ -292,6 +316,10 @@ object ImageCacheManager {
         }
     }
 
+    /**
+     * Mengunduh konten media secara streaming ke file sementara `.tmp` lalu melakukan rename atomik
+     * ke file cache final jika berhasil.
+     */
     private fun downloadToDiskChunked(urlStr: String, key: String): Boolean {
         if (!isInitialized) return false
         val targetFile = File(diskCacheDir, key)

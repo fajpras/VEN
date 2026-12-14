@@ -118,6 +118,10 @@ object ApiLogin {
         ApiClient.createService(ApiLoginService::class.java)
     }
 
+    /**
+     * Melakukan login menggunakan identitas (email/username) dan kata sandi,
+     * serta memetakan respons 403 menjadi [AccountSuspendedException] bila akun sedang disanksi.
+     */
     suspend fun login(identitas: String, kataSandi: String): Result<AuthData> {
         return try {
             val request = LoginRequest(
@@ -143,6 +147,10 @@ object ApiLogin {
         }
     }
 
+    /**
+     * Melakukan autentikasi menggunakan token Google (`idToken` atau `accessToken`)
+     * dan mendeteksi status suspensi akun pada respons 403.
+     */
     suspend fun loginGoogle(idToken: String?, accessToken: String? = null): Result<AuthData> {
         return try {
             val request = GoogleAuthRequest(
@@ -168,6 +176,10 @@ object ApiLogin {
         }
     }
 
+    /**
+     * Mengekstrak detail sanksi akun (alasan, durasi/permanen) dari objek JSON `sanksi`
+     * atau fallback regex pesan error.
+     */
     private fun parseSuspension(rawBody: String?, fallbackMessage: String): AccountSuspensionInfo? {
         if (!rawBody.isNullOrBlank()) {
             try {
@@ -204,6 +216,9 @@ object ApiLogin {
         return null
     }
 
+    /**
+     * Mengakhiri sesi autentikasi di server melalui endpoint `/auth/keluar`.
+     */
     suspend fun logout(): Result<String> {
         return try {
             val response = service.logout()
@@ -220,6 +235,9 @@ object ApiLogin {
         }
     }
 
+    /**
+     * Meminta pembaruan token autentikasi aktif dari endpoint `/auth/refresh`.
+     */
     suspend fun refresh(): Result<AuthData> {
         return try {
             val response = service.refresh()
@@ -235,18 +253,27 @@ object ApiLogin {
         }
     }
 
+    /**
+     * Mengirim permintaan kode OTP lupa kata sandi ke email pengguna.
+     */
     suspend fun lupaKataSandi(email: String): Result<ForgotOtpResult> =
         requestForgotOtp(
             call = { service.lupaKataSandi(KirimOtpRequest(email = email.trim())) },
             defaultMessage = "Jika email terdaftar, kode verifikasi telah dikirim.",
         )
 
+    /**
+     * Meminta pengiriman ulang kode OTP lupa kata sandi untuk email terkait.
+     */
     suspend fun kirimUlangOtpLupaKataSandi(email: String): Result<ForgotOtpResult> =
         requestForgotOtp(
             call = { service.kirimUlangOtpLupaKataSandi(KirimOtpRequest(email = email.trim())) },
             defaultMessage = "Kode verifikasi baru telah dikirim ke email Anda.",
         )
 
+    /**
+     * Memverifikasi kode OTP lupa kata sandi dan mengembalikan sisa waktu berlaku token reset dalam detik.
+     */
     suspend fun verifikasiOtpLupaKataSandi(email: String, otp: String): Result<Int> {
         return try {
             val response = service.verifikasiOtpLupaKataSandi(
@@ -267,6 +294,10 @@ object ApiLogin {
         }
     }
 
+    /**
+     * Menjalankan pemanggilan endpoint OTP lupa kata sandi secara seragam beserta penanganan cooldown 429
+     * dan error validasi 422.
+     */
     private suspend fun requestForgotOtp(
         call: suspend () -> Response<ApiResponse<ForgotOtpData>>,
         defaultMessage: String,
@@ -302,6 +333,9 @@ object ApiLogin {
         }
     }
 
+    /**
+     * Mengambil sisa waktu jeda (`sisa_detik`) dari respons JSON error 429.
+     */
     private fun parseCooldownSeconds(rawBody: String?): Int? {
         if (rawBody.isNullOrBlank()) return null
         return runCatching {
@@ -311,6 +345,9 @@ object ApiLogin {
         }.getOrNull()
     }
 
+    /**
+     * Mengatur ulang kata sandi pengguna menggunakan email, kode OTP valid, dan kata sandi baru.
+     */
     suspend fun resetKataSandi(email: String, otp: String, kataSandiBaru: String): Result<String> {
         return try {
             val request = ResetKataSandiRequest(

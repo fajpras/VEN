@@ -15,6 +15,11 @@ class LogSistem
         return config('database.log_connection', 'mysql');
     }
 
+    /**
+     * Mencatat log aktivitas bisnis ke koneksi database log (`log_aktivitas`).
+     * Menentukan ID/nama aktor dan memformat keterangan audit; kegagalan pencatatan
+     * ditangkap agar tidak menggagalkan alur utama aplikasi.
+     */
     public static function aktivitas(
         ?string $entitas = null,
         ?string $jenis = null,
@@ -83,6 +88,10 @@ class LogSistem
         return "[{$severity} | {$control}] {$isi}";
     }
 
+    /**
+     * Mencatat peristiwa keamanan (otentikasi, otorisasi, OTP, rate limit) ke `log_keamanan`
+     * beserta korelasi request ID, endpoint, metode HTTP/CLI, IP, dan user agent.
+     */
     public static function keamanan(
         string $event,
         ?string $pesan = null,
@@ -180,6 +189,10 @@ class LogSistem
         };
     }
 
+    /**
+     * Mengambil atau membangkitkan correlation ID (`X-Request-ID`) untuk request aktif
+     * dan menyimpannya di atribut request agar seluruh log dalam satu request berkorelasi.
+     */
     private static function idRequest(): string
     {
         try {
@@ -222,6 +235,10 @@ class LogSistem
         }
     }
 
+    /**
+     * Menentukan nama tampilan aktor dari user terautentikasi, pencarian DB berdasarkan
+     * `$idAktor`, atau fallback ke `Tamu` / `Sistem`.
+     */
     private static function namaAktor(?string $idAktor): string
     {
         try {

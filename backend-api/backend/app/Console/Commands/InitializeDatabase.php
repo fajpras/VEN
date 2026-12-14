@@ -9,6 +9,10 @@ class InitializeDatabase extends Command
     protected $signature = 'ven:initialize-db {--fresh : Setup ulang database dari nol} {--no-backup : Skip backup before initializing} {--path= : Directory for backup file (optional)}';
     protected $description = 'Full database initialization: optional backup, create DB/users/roles, and run migrations.';
 
+    /**
+     * Mengorkestrasi inisialisasi penuh database: backup opsional (`ven:backup-db`),
+     * pembuatan DB/user/role (`ven:setup-db`), migrasi skema via `mysql_dba`, dan penyelarasan hak akses.
+     */
     public function handle(): int
     {
         if (! $this->option('no-backup') && ! $this->option('fresh')) {

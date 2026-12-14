@@ -42,12 +42,20 @@ return [
         'client_ids' => array_filter(explode(',', (string) env('GOOGLE_CLIENT_IDS', ''))),
     ],
 
+    /*
+     * Konfigurasi Voice Chat Ruang Privat (LiveKit WebRTC):
+     * diisi lewat .env (LIVEKIT_URL, LIVEKIT_API_KEY, LIVEKIT_API_SECRET)
+     * dan dipakai oleh LayananTokenVoice untuk menerbitkan token JWT peserta.
+     */
     'livekit' => [
         'url' => env('LIVEKIT_URL'),
         'key' => env('LIVEKIT_API_KEY'),
         'secret' => env('LIVEKIT_API_SECRET'),
     ],
 
+    /*
+     * Konfigurasi Voice Chat Ruang Publik (Unity Vivox) jika diaktifkan di sisi server.
+     */
     'vivox' => [
         'server' => env('VIVOX_SERVER'),
         'domain' => env('VIVOX_DOMAIN'),

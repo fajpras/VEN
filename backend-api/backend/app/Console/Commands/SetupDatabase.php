@@ -11,6 +11,11 @@ class SetupDatabase extends Command
     protected $signature = 'ven:setup-db {--fresh : Drop database dan buat ulang dari nol}';
     protected $description = 'Membuat database, user, dan role MySQL serta menyelaraskan hak akses granular menggunakan akun ROOT';
 
+    /**
+     * Terhubung ke MySQL sebagai root untuk memvalidasi kredensial `.env`, membuat database,
+     * role, dan akun (APP/USER/ADMIN/DBA), mencabut seluruh hak akses lama agar least-privilege
+     * tetap bersih, serta menerapkan grant granular bila tabel sudah ada.
+     */
     public function handle(): int
     {
         $host = env('DB_HOST', '127.0.0.1');
@@ -113,6 +118,10 @@ class SetupDatabase extends Command
         return self::SUCCESS;
     }
 
+    /**
+     * Menerapkan hak akses granular per tabel/kolom dari `grantApp()`, `grantUser()`, dan `grantAdmin()`
+     * beserta hak `SELECT` pada view `v_pengguna_publik` jika tersedia.
+     */
     private function applyGrants(PDO $pdo, string $db, string $appAccount, string $adminAccount, string $userAccount): void
     {
         $grants = [

@@ -55,6 +55,10 @@ object ApiKarya {
         ApiClient.createService(ApiKaryaService::class.java)
     }
 
+    /**
+     * Mengunggah file karya baru (gambar/video) beserta metadata kategori, judul, jenis, deskripsi,
+     * dan opsional pameran melalui multipart form-data.
+     */
     suspend fun unggah(
         file: File,
         mimeType: String,
@@ -91,6 +95,10 @@ object ApiKarya {
         }
     }
 
+    /**
+     * Memperbarui data karya yang sudah ada; mengirim string kosong pada `id_pameran` jika null
+     * agar backend melepas keterkaitan pameran, serta opsional mengganti file media.
+     */
     suspend fun perbarui(
         idKarya: String,
         idKategori: Int,
@@ -134,6 +142,9 @@ object ApiKarya {
         }
     }
 
+    /**
+     * Menghapus karya berdasarkan ID dari server.
+     */
     suspend fun hapus(idKarya: String): Result<Unit> {
         return try {
             val response = service.destroy(idKarya)

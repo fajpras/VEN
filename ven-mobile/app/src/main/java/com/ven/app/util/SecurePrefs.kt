@@ -24,6 +24,10 @@ object SecurePrefs {
     private const val GCM_TAG_LENGTH_BITS = 128
     private const val SEPARATOR = ":"
 
+    /**
+     * Mengenkripsi teks dengan AES-256-GCM menggunakan kunci AndroidKeyStore dan mengembalikannya
+     * dalam format `base64(iv):base64(ciphertext)`.
+     */
     fun encrypt(value: String): String? {
         if (value.isBlank()) return null
         return try {
@@ -59,6 +63,10 @@ object SecurePrefs {
         }
     }
 
+    /**
+     * Mengambil kunci rahasia AES-256-GCM dari AndroidKeyStore atau membuatnya baru secara otomatis
+     * bila belum tersedia.
+     */
     private fun obtainKey(): SecretKey {
         val keyStore = KeyStore.getInstance(KEYSTORE).apply { load(null) }
         if (!keyStore.containsAlias(KEY_ALIAS)) {

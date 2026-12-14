@@ -21,6 +21,10 @@ class NotificationPollJobService : JobService() {
 
     private var jobScope: CoroutineScope? = null
 
+    /**
+     * Memulai polling notifikasi di background thread selama sesi pengguna masih aktif,
+     * lalu memberi sinyal selesai ke sistem JobScheduler.
+     */
     override fun onStartJob(params: JobParameters?): Boolean {
         if (!SessionManager.getInstance(applicationContext).isLoggedIn()) {
             jobFinished(params, false)
@@ -38,6 +42,10 @@ class NotificationPollJobService : JobService() {
         return true
     }
 
+    /**
+     * Membatalkan coroutine polling yang sedang berjalan jika sistem menghentikan job sebelum selesai
+     * dan meminta penjadwalan ulang.
+     */
     override fun onStopJob(params: JobParameters?): Boolean {
         jobScope?.cancel()
         jobScope = null
@@ -48,6 +56,10 @@ class NotificationPollJobService : JobService() {
         private const val JOB_ID = 4102
         private const val PERIODIC_INTERVAL_MS = 15L * 60L * 1000L
 
+        /**
+         * Menjadwalkan job periodik polling notifikasi setiap 15 menit saat pengguna sudah login
+         * dan job belum terdaftar.
+         */
         fun schedule(context: Context) {
             val appCtx = context.applicationContext
             if (!SessionManager.getInstance(appCtx).isLoggedIn()) return
@@ -65,6 +77,9 @@ class NotificationPollJobService : JobService() {
             runCatching { scheduler.schedule(info) }
         }
 
+        /**
+         * Membatalkan jadwal job polling notifikasi dari [JobScheduler].
+         */
         fun cancel(context: Context) {
             val scheduler = context.applicationContext
                 .getSystemService(Context.JOB_SCHEDULER_SERVICE) as? JobScheduler ?: return

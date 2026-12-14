@@ -52,6 +52,11 @@ final class LayananTokenVoice
         ];
     }
 
+    /**
+     * Mencari undangan diskusi privat yang disetujui dan sedang berada dalam
+     * jendela waktu masuk sesi (penyelenggara boleh masuk ke sesi mana pun di
+     * ruangannya, sedangkan pengundang hanya pada sesi miliknya sendiri).
+     */
     private function undanganAktif(Ruangan $ruangan, Pengguna $pengguna, ?int $idUndangan): Undangan
     {
         $ruangan->loadMissing('pameran.pengguna');
@@ -86,6 +91,10 @@ final class LayananTokenVoice
         return $undangan;
     }
 
+    /**
+     * Menyusun payload JWT akses LiveKit (menggunakan key `video` sesuai kontrak
+     * SDK LiveKit meskipun voice chat VEN hanya mengirim audio).
+     */
     private function token(string $namaRoom, Pengguna $pengguna): string
     {
         $kini = time();

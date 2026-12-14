@@ -68,6 +68,10 @@ object ApiAiChat {
         ApiClient.createService(ApiAiChatService::class.java)
     }
 
+    /**
+     * Mengirim pertanyaan dan maksimal 6 riwayat percakapan terakhir ke asisten AI (`/ai/tanya`),
+     * termasuk penanganan batas permintaan (429) dan penyaringan tautan rekomendasi yang valid.
+     */
     suspend fun tanyaDenganRekomendasi(
         pertanyaan: String,
         riwayat: List<AiChatHistoryEntry> = emptyList(),
@@ -114,6 +118,9 @@ object ApiAiChat {
         }
     }
 
+    /**
+     * Mengirim pertanyaan ke asisten AI dan hanya mengembalikan teks jawabannya tanpa daftar rekomendasi.
+     */
     suspend fun tanya(
         pertanyaan: String,
         riwayat: List<AiChatHistoryEntry> = emptyList(),

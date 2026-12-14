@@ -12,6 +12,10 @@ use Illuminate\View\View;
 
 class AdminExhibitionController extends Controller
 {
+    /**
+     * Menampilkan daftar pameran pada panel admin web dengan filter judul, tipe, rentang tanggal,
+     * pengurutan, serta jumlah ruangan dan karya terkait.
+     */
     public function index(Request $request): View
     {
         $cari = $request->query('cari');
@@ -61,6 +65,9 @@ class AdminExhibitionController extends Controller
         return view('admin.exhibitions.index', compact('pameran', 'viewMode', 'perPage', 'perPageOptions', 'tipe', 'sort', 'from', 'to'));
     }
 
+    /**
+     * Menurunkan (soft-delete) pameran dari panel admin web dan mengalihkan dengan pesan status.
+     */
     public function destroy(string $id): RedirectResponse
     {
         try {

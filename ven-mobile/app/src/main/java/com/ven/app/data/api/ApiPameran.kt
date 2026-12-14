@@ -78,6 +78,9 @@ object ApiPameran {
 
     private val TEXT = "text/plain".toMediaTypeOrNull()
 
+    /**
+     * Mengunggah gambar banner pameran sebagai multipart form-data dan mengembalikan URL hasil unggahan.
+     */
     suspend fun uploadBanner(file: File, mimeType: String = "image/jpeg"): Result<BannerUploadData> {
         return try {
             val body = file.asRequestBody(mimeType.toMediaTypeOrNull())
@@ -94,6 +97,9 @@ object ApiPameran {
         }
     }
 
+    /**
+     * Mengambil detail pameran berdasarkan ID pameran.
+     */
     suspend fun getPameran(id: String): Result<PameranItemModel> {
         return try {
             val response = service.getPameran(id)
@@ -108,6 +114,9 @@ object ApiPameran {
         }
     }
 
+    /**
+     * Mengambil daftar pameran milik pengguna tertentu berdasarkan ID pengguna.
+     */
     suspend fun getPameranByUser(userId: String): Result<List<PameranItemModel>> {
         return try {
             val response = service.getPameranByUser(userId)
@@ -122,6 +131,9 @@ object ApiPameran {
         }
     }
 
+    /**
+     * Mengambil daftar pameran milik pengguna yang sedang masuk (`milikku=1`).
+     */
     suspend fun getMyExhibitions(): Result<List<PameranItemModel>> {
         return try {
             val response = service.getMyExhibitions()
@@ -136,6 +148,9 @@ object ApiPameran {
         }
     }
 
+    /**
+     * Memperbarui judul, tipe, warna, dan opsional file banner pameran tertentu melalui multipart form-data.
+     */
     suspend fun updatePameran(
         id: String,
         judul: String,
@@ -171,6 +186,9 @@ object ApiPameran {
         }
     }
 
+    /**
+     * Menghapus pameran berdasarkan ID pameran.
+     */
     suspend fun deletePameran(id: String): Result<Unit> {
         return try {
             val response = service.deletePameran(id)
@@ -184,6 +202,9 @@ object ApiPameran {
         }
     }
 
+    /**
+     * Mengambil detail satu karya berdasarkan ID karya.
+     */
     suspend fun getKarya(id: String): Result<KaryaItemModel> {
         return try {
             val response = service.getKarya(id)

@@ -36,6 +36,10 @@ class LoginViewModel : ViewModel() {
         state = state.copy(identifier = value, identifierError = null, errorMessage = null, showRegisterAction = false)
     }
 
+    /**
+     * Mengisi field identifier dari nilai bawaan hanya jika nilai tidak kosong
+     * dan input identifier saat ini masih kosong.
+     */
     fun prefillIdentifierIfEmpty(value: String?) {
         val trimmed = value?.trim().orEmpty()
         if (trimmed.isNotBlank() && state.identifier.isBlank()) {
@@ -51,6 +55,10 @@ class LoginViewModel : ViewModel() {
         state = state.copy(suspensionInfo = null)
     }
 
+    /**
+     * Memvalidasi kredensial dan memanggil `ApiLogin.login`, menyimpan sesi serta token FCM
+     * saat sukses, atau memetakan status akun ditangguhkan dan error validasi field ke UI.
+     */
     fun login(context: Context, onSuccess: (needsOnboarding: Boolean) -> Unit) {
         val identifier = state.identifier.trim()
         val password = state.password
@@ -111,6 +119,10 @@ class LoginViewModel : ViewModel() {
         }
     }
 
+    /**
+     * Mengambil Google ID token dan menukarkannya melalui `ApiLogin.loginGoogle`, menyimpan
+     * sesi saat berhasil, atau menangani akun ditangguhkan dan akun yang belum terdaftar.
+     */
     fun loginWithGoogle(context: Context, onSuccess: (needsOnboarding: Boolean) -> Unit) {
         viewModelScope.launch {
             state = state.copy(

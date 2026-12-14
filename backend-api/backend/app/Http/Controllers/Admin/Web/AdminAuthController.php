@@ -14,6 +14,9 @@ use Illuminate\View\View;
 
 class AdminAuthController extends Controller
 {
+    /**
+     * Menampilkan formulir login panel admin web atau mengalihkan langsung jika sudah login sebagai admin.
+     */
     public function showLoginForm(): View|RedirectResponse
     {
         if (Auth::guard('web')->check() && Auth::guard('web')->user()?->isAdmin()) {
@@ -23,6 +26,10 @@ class AdminAuthController extends Controller
         return view('admin.auth.login');
     }
 
+    /**
+     * Memvalidasi kredensial, peran admin, serta status aktif/bebas sanksi sebelum masuk ke guard web,
+     * meregenerasi sesi, dan mencatat setiap percobaan (berhasil/gagal/ditolak) ke log keamanan.
+     */
     public function login(Request $request): RedirectResponse
     {
         $request->validate([
@@ -85,6 +92,9 @@ class AdminAuthController extends Controller
         return redirect()->intended(route('admin.accounts'));
     }
 
+    /**
+     * Mengeluarkan sesi admin dari guard web, menginvalidasi sesi, dan meregenerasi token CSRF.
+     */
     public function logout(Request $request): RedirectResponse
     {
         Auth::guard('web')->logout();

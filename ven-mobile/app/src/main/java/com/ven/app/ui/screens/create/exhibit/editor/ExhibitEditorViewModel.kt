@@ -72,6 +72,10 @@ class ExhibitEditorViewModel(
         }
     }
 
+    /**
+     * Memasang atau melepas `artwork` pada daftar slot panel: melepasnya jika sudah terpasang,
+     * atau menempatkannya pada slot kosong pertama (fallback ke indeks 0 jika penuh).
+     */
     fun toggleArtworkAssignment(artwork: ExhibitArtwork) {
         _uiState.update { state ->
             val existingSlot = state.panelSlots.firstOrNull { it.assignedArtwork?.id == artwork.id }
@@ -91,6 +95,9 @@ class ExhibitEditorViewModel(
         }
     }
 
+    /**
+     * Menempatkan `artwork` ke slot panel pada indeks `slotIndex`.
+     */
     fun assignArtworkToSlot(artwork: ExhibitArtwork, slotIndex: Int = _uiState.value.selectedSlotIndexForAssignment) {
         _uiState.update { state ->
             val updatedSlots = state.panelSlots.map { slot ->
@@ -104,6 +111,9 @@ class ExhibitEditorViewModel(
         }
     }
 
+    /**
+     * Mengosongkan karya yang terpasang pada slot panel di `slotIndex`.
+     */
     fun removeArtworkFromSlot(slotIndex: Int) {
         _uiState.update { state ->
             val updatedSlots = state.panelSlots.map { slot ->
@@ -117,6 +127,9 @@ class ExhibitEditorViewModel(
         }
     }
 
+    /**
+     * Mengaktifkan atau menonaktifkan item furnitur berdasarkan `itemId` dalam peta jumlah item.
+     */
     fun toggleFurnitureItem(itemId: String) {
         _uiState.update { state ->
             val current = state.furnitureItemCounts[itemId] ?: 0
@@ -130,6 +143,9 @@ class ExhibitEditorViewModel(
         }
     }
 
+    /**
+     * Menambah jumlah unit untuk tipe furnitur tertentu hingga batas maksimal 10.
+     */
     fun incrementFurniture(type: ExhibitFurnitureType) {
         _uiState.update { state ->
             val current = state.furnitureCounts[type] ?: 0
@@ -139,6 +155,9 @@ class ExhibitEditorViewModel(
         }
     }
 
+    /**
+     * Mengurangi jumlah unit untuk tipe furnitur tertentu dengan batas minimal 0.
+     */
     fun decrementFurniture(type: ExhibitFurnitureType) {
         _uiState.update { state ->
             val current = state.furnitureCounts[type] ?: 0
@@ -148,6 +167,10 @@ class ExhibitEditorViewModel(
         }
     }
 
+    /**
+     * Memeriksa kesiapan publikasi melalui `canPublish`, menandai proses publikasi,
+     * dan memancarkan event `PublishSuccess` setelah selesai.
+     */
     fun publishExhibit() {
         if (!_uiState.value.canPublish) return
 

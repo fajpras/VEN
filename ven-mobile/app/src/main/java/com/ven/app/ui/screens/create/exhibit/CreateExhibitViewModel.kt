@@ -51,6 +51,10 @@ class CreateExhibitViewModel : ViewModel() {
         }
     }
 
+    /**
+     * Memvalidasi judul pameran (wajib diisi, maksimal 100 karakter), lalu mengunggah
+     * file banner lokal ke `ApiPameran.uploadBanner` jika `bannerUrl` belum tersedia sebelum memanggil `onSuccess`.
+     */
     fun validateAndProceedToEditor(context: Context, onSuccess: () -> Unit) {
         val current = _uiState.value
         val trimmedTitle = current.title.trim()
@@ -110,6 +114,9 @@ class CreateExhibitViewModel : ViewModel() {
         }
     }
 
+    /**
+     * Menyalin isi stream dari `uri` ke file sementara di direktori cache untuk diunggah.
+     */
     private fun uriToFile(context: Context, uri: Uri): File {
         val tempFile = File.createTempFile("banner_upload_", ".jpg", context.cacheDir)
         context.contentResolver.openInputStream(uri)?.use { input ->
@@ -120,6 +127,9 @@ class CreateExhibitViewModel : ViewModel() {
         return tempFile
     }
 
+    /**
+     * Menyimpan template pameran terpilih dan mengirim event navigasi ke editor.
+     */
     fun onTemplateSelected(template: ExhibitTemplateItem) {
         _uiState.update { it.copy(selectedTemplate = template) }
         viewModelScope.launch {

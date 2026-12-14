@@ -34,6 +34,10 @@ object ApiClient {
         }
     }
 
+    /**
+     * Menyisipkan header Accept, Accept-Language, serta Bearer token ke setiap request,
+     * dan memicu callback auto-logout ter-debounce saat menerima respons 401 di luar endpoint autentikasi.
+     */
     private val authInterceptor = Interceptor { chain ->
         val originalRequest = chain.request()
         val lang = AppStrings.locale().language.lowercase()
@@ -101,6 +105,9 @@ object ApiClient {
             .build()
     }
 
+    /**
+     * Menginisialisasi penyedia token sesi dan callback yang dipanggil saat sesi tidak lagi sah (HTTP 401).
+     */
     fun init(
         tokenCallback: (() -> String?)? = null,
         onUnauthorized: (() -> Unit)? = null,
@@ -109,6 +116,9 @@ object ApiClient {
         onUnauthorizedCallback = onUnauthorized
     }
 
+    /**
+     * Mengubah base URL API dan membangun ulang instance Retrofit; wajib memakai skema HTTPS pada build release.
+     */
     fun setBaseUrl(newBaseUrl: String) {
         val formattedUrl = if (newBaseUrl.endsWith("/")) newBaseUrl else "$newBaseUrl/"
         if (!BuildConfig.DEBUG && !formattedUrl.startsWith("https://", ignoreCase = true)) {
@@ -120,6 +130,9 @@ object ApiClient {
 
     fun getBaseUrl(): String = currentBaseUrl
 
+    /**
+     * Membuat implementasi service Retrofit untuk antarmuka API yang diberikan.
+     */
     fun <T> createService(serviceClass: Class<T>): T {
         return retrofit.create(serviceClass)
     }
@@ -188,6 +201,10 @@ object ApiClient {
         )
     }
 
+    /**
+     * Memetakan pesan error umum (seperti duplikasi email/username, OTP, atau kata sandi lama)
+     * ke nama kolom terkait ketika objek `errors` tidak dikirim oleh server.
+     */
     private fun inferFieldErrorsFromMessage(
         rawMessage: String,
         httpCode: Int?,
@@ -232,6 +249,10 @@ object ApiClient {
         }
     }
 
+    /**
+     * Menormalkan pesan error dari backend menjadi pesan terlokalisasi yang ramah pengguna
+     * berdasarkan kode HTTP dan nama kolom.
+     */
     private fun normalizeKnownErrorMessage(raw: String, field: String?, httpCode: Int?): String {
         val lower = raw.lowercase()
         val isDuplicate = httpCode == 409 ||
@@ -311,6 +332,10 @@ object ApiClient {
         }
     }
 
+    /**
+     * Menghasilkan pesan kesalahan fallback terlokalisasi sesuai kode status HTTP
+     * saat body error tidak memberikan detail spesifik.
+     */
     private fun fallbackForHttpCode(httpCode: Int?, errorBody: String?): String = when (httpCode) {
         400 -> localized(
             R.string.error_http_400,
@@ -372,10 +397,17 @@ object ApiClient {
         }
     }
 
+    /**
+     * Mengekstrak satu pesan kesalahan ringkas dari respons error API dengan fallback berbasis kode HTTP.
+     */
     fun parseError(errorBody: String?, httpCode: Int? = null): String {
         return parseApiException(errorBody, httpCode).message ?: fallbackForHttpCode(httpCode, errorBody)
     }
 
+    /**
+     * Mengubah pengecualian jaringan atau validasi menjadi pesan kesalahan terlokalisasi
+     * yang dapat ditampilkan ke pengguna.
+     */
     fun formatNetworkError(e: Throwable): String {
         return when (e) {
             is ApiValidationException -> e.message ?: localized(

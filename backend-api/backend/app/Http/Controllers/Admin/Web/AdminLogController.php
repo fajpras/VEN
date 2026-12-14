@@ -12,6 +12,10 @@ use Illuminate\View\View;
 
 class AdminLogController extends Controller
 {
+    /**
+     * Menampilkan log aktivitas atau log keamanan pada panel admin web berdasarkan tab,
+     * disertai pencarian, filter khusus tab (aksi/status atau method/status_group), rentang waktu, dan sorting.
+     */
     public function index(Request $request): View
     {
         $tab = $request->query('tab', 'aktivitas');

@@ -58,6 +58,10 @@ class ChangePasswordViewModel : ViewModel() {
     fun onKonfirmasiChange(value: String) =
         _uiState.update { it.copy(konfirmasiKataSandi = value, confirmPasswordError = null, errorMessage = null) }
 
+    /**
+     * Memvalidasi kata sandi saat ini, kekuatan dan keunikan kata sandi baru, serta konfirmasinya
+     * sebelum memanggil `ApiProfil.updateKataSandi` dan memetakan error field dari server.
+     */
     fun simpan() {
         val state = _uiState.value
         if (state.kataSandiSaatIni.isBlank()) {

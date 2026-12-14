@@ -9,6 +9,10 @@ use Symfony\Component\HttpFoundation\Response;
 
 class PilihKoneksi
 {
+    /**
+     * Memilih koneksi database berdasarkan peran pengguna (`mysql_admin` untuk admin di segmen `/admin`,
+     * selainnya `mysql_user`) dan menyelaraskan koneksi model pengguna aktif.
+     */
     public function handle(Request $request, Closure $next): Response
     {
         $user = $request->user();

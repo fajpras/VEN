@@ -92,6 +92,9 @@ final class LayananAsistenVen
         return $this->jawabDenganRekomendasi($pertanyaan, $riwayat, $bahasa)['jawaban'];
     }
 
+    /**
+     * Mendeteksi pola prompt injection pada masukan pengguna sebelum mengirim permintaan ke LLM.
+     */
     public function terdeteksiPromptInjection(string $teks): bool
     {
         foreach (self::POLA_INJECTION as $pola) {
@@ -116,6 +119,9 @@ final class LayananAsistenVen
     }
 
     /**
+     * Mengumpulkan konteks hybrid retrieval (karya relevan/terbaru, pameran, dan statistik
+     * kategori publik) beserta daftar model terverifikasi untuk ekstraksi tautan rekomendasi.
+     *
      * @param  array<int, array{peran: string, teks: string}>  $riwayat
      * @return array{konteks: string, pameran: Collection<int, Pameran>, karya: Collection<int, Karya>}
      */
@@ -338,6 +344,9 @@ final class LayananAsistenVen
     }
 
     /**
+     * Mengekstrak maksimal 6 kata kunci unik (>= 3 karakter, bebas stop words) dari pertanyaan
+     * saat ini dan maksimal 2 pesan pengguna terakhir untuk mendukung pertanyaan lanjutan.
+     *
      * @param  array<int, array{peran: string, teks: string}>  $riwayat
      * @return list<string>
      */
@@ -366,6 +375,10 @@ final class LayananAsistenVen
             ->all();
     }
 
+    /**
+     * Menyusun system prompt berisi pengetahuan dasar VEN, aturan boundary UC-18,
+     * proteksi anti-halusinasi/privasi, instruksi bahasa, dan konteks data publik terkini.
+     */
     private function bangunSystemPrompt(string $konteks, bool $isEnglish = false): string
     {
         $bahasaInstruksi = $isEnglish
@@ -391,6 +404,9 @@ final class LayananAsistenVen
     }
 
     /**
+     * Memanggil endpoint Gemini atau layanan LLM kustom (maks 8 pesan riwayat terakhir,
+     * temperature 0.4, timeout 30 detik), membersihkan Markdown, dan mengembalikan fallback bila gagal.
+     *
      * @param  array<int, array{peran: string, teks: string}>  $riwayat
      */
     private function panggilLlm(
@@ -483,6 +499,9 @@ final class LayananAsistenVen
         return 'Maaf, layanan AI sedang tidak tersedia. Coba lagi nanti.';
     }
 
+    /**
+     * Menghapus blok kode, tautan, heading, dan markup Markdown agar jawaban tampil sebagai plain text.
+     */
     private function bersihkanMarkdown(string $teks): string
     {
         $teks = preg_replace('/```[a-zA-Z0-9_-]*\R?/', '', $teks) ?? $teks;

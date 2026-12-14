@@ -36,6 +36,9 @@ class IntroViewModel(
         }
     }
 
+    /**
+     * Melanjutkan ke halaman intro berikutnya, atau menyelesaikan intro jika sudah di halaman terakhir.
+     */
     fun next() {
         val state = _uiState.value
         if (state.isLastPage) {
@@ -49,6 +52,10 @@ class IntroViewModel(
         start()
     }
 
+    /**
+     * Menandai intro telah selesai di `OnboardingPreferences` dan mengirim `IntroEvent.Finished`
+     * secara idempoten agar hanya diproses sekali.
+     */
     fun start() {
         if (isFinished) return
         isFinished = true

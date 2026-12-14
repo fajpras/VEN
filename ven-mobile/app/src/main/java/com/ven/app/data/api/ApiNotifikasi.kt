@@ -74,6 +74,10 @@ object ApiNotifikasi {
         ApiClient.createService(ApiNotifikasiService::class.java)
     }
 
+    /**
+     * Mengambil daftar notifikasi pengguna secara terpaginasi beserta jumlah notifikasi belum terbaca,
+     * dengan pemetaan pesan error HTTP 401/403/404.
+     */
     suspend fun getNotifikasi(page: Int = 1, perPage: Int = 20): Result<NotifikasiListData> {
         return try {
             val res = service.getNotifikasi(page = page, perPage = perPage)
@@ -94,6 +98,9 @@ object ApiNotifikasi {
         }
     }
 
+    /**
+     * Menandai satu notifikasi sebagai sudah terbaca dan mengembalikan jumlah sisa belum terbaca terbaru.
+     */
     suspend fun tandaiTerbaca(id: String): Result<TandaiBacaData> {
         return try {
             val res = service.tandaiTerbaca(id)
@@ -108,6 +115,9 @@ object ApiNotifikasi {
         }
     }
 
+    /**
+     * Menandai seluruh notifikasi pengguna sebagai sudah terbaca.
+     */
     suspend fun tandaiSemuaTerbaca(): Result<Int> {
         return try {
             val res = service.tandaiSemuaTerbaca()
@@ -121,6 +131,9 @@ object ApiNotifikasi {
         }
     }
 
+    /**
+     * Mendaftarkan atau memperbarui token FCM perangkat Android ke backend agar dapat menerima notifikasi push.
+     */
     suspend fun simpanTokenFcm(token: String): Result<Unit> {
         return try {
             val res = service.simpanTokenFcm(FcmTokenRequest(token = token, platform = "android"))
@@ -131,6 +144,9 @@ object ApiNotifikasi {
         }
     }
 
+    /**
+     * Menghapus token FCM perangkat dari backend (misalnya saat pengguna logout).
+     */
     suspend fun hapusTokenFcm(token: String? = null): Result<Unit> {
         return try {
             val res = service.hapusTokenFcm(token)

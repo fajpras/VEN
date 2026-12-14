@@ -51,6 +51,9 @@ class RequestMeetingViewModel(
     private val _events = MutableSharedFlow<RequestMeetingEvent>()
     val events: SharedFlow<RequestMeetingEvent> = _events.asSharedFlow()
 
+    /**
+     * Menetapkan ID target karya/pameran (mengabaikan jika sama dan tidak kosong) lalu memuat detailnya.
+     */
     fun setTargetId(targetId: String?) {
         if (targetId == currentTargetId && !targetId.isNullOrBlank()) return
         currentTargetId = targetId
@@ -59,6 +62,10 @@ class RequestMeetingViewModel(
         loadTargetDetails(targetId)
     }
 
+    /**
+     * Memuat detail target secara berjenjang: mencoba sebagai karya terlebih dahulu beserta
+     * pameran terkait/pemiliknya, lalu fallback memuat sebagai pameran (`isTargetPameran = true`).
+     */
     private fun loadTargetDetails(targetId: String) {
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true) }
@@ -143,6 +150,9 @@ class RequestMeetingViewModel(
         }
     }
 
+    /**
+     * Memilih tanggal rapat pada bulan yang sedang tampil dan membangun ulang grid kalender.
+     */
     fun onDaySelected(day: CalendarDay) {
         if (!day.isCurrentMonth) return
         _uiState.update { current ->
@@ -155,6 +165,9 @@ class RequestMeetingViewModel(
         }
     }
 
+    /**
+     * Menggeser tampilan kalender ke satu bulan sebelumnya dan memperbarui grid hari.
+     */
     fun onPrevMonth() {
         _uiState.update { current ->
             val prevMonth = current.visibleMonth.minusMonths(1)
@@ -166,6 +179,9 @@ class RequestMeetingViewModel(
         }
     }
 
+    /**
+     * Menggeser tampilan kalender ke satu bulan berikutnya dan memperbarui grid hari.
+     */
     fun onNextMonth() {
         _uiState.update { current ->
             val nextMonth = current.visibleMonth.plusMonths(1)
@@ -197,6 +213,10 @@ class RequestMeetingViewModel(
         _uiState.update { it.copy(message = message, validationError = null) }
     }
 
+    /**
+     * Memvalidasi waktu rapat (valid dan bukan masa lalu) serta catatan minimal 5 karakter, lalu
+     * mengirim undangan ruang privat ke `apiUndangan.createUndangan` dengan waktu ISO offset.
+     */
     fun sendRequest(overrideTargetId: String? = null) {
         val current = _uiState.value
         if (current.hourText.isBlank() || current.minuteText.isBlank()) {

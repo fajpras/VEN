@@ -35,6 +35,9 @@ object FcmTokenManager {
     const val NAV_NOTIFICATIONS = "notifications"
     const val NAV_SCHEDULE = "schedule"
 
+    /**
+     * Mengambil token FCM perangkat yang tersimpan di SharedPreferences lokal.
+     */
     fun getCachedToken(context: Context): String? {
         return context.applicationContext
             .getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
@@ -69,6 +72,9 @@ object FcmTokenManager {
         }
     }
 
+    /**
+     * Menghapus daftar ID notifikasi yang pernah ditampilkan (dipanggil saat berpindah akun).
+     */
     fun clearSeenNotifications(context: Context) {
         context.applicationContext
             .getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
@@ -187,6 +193,9 @@ object FcmTokenManager {
         }
     }
 
+    /**
+     * Membuat kanal notifikasi Android (Oreo+) dengan prioritas tinggi apabila belum terdaftar.
+     */
     private fun ensureChannel(context: Context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return

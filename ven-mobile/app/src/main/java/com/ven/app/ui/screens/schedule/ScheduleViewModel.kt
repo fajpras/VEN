@@ -32,6 +32,10 @@ class ScheduleViewModel(
         }
     }
 
+    /**
+     * Menyiapkan daftar jadwal untuk `userId`; mereset state bila pengguna berganti, atau memuat
+     * ulang jika seluruh kategori jadwal masih kosong dan tidak sedang loading.
+     */
     fun onSessionReady(userId: String) {
         if (userId.isBlank()) return
         if (activeUserId != userId) {
@@ -47,6 +51,9 @@ class ScheduleViewModel(
         }
     }
 
+    /**
+     * Menghapus ID pengguna aktif dan mereset seluruh state jadwal ke kondisi awal.
+     */
     fun resetSession() {
         activeUserId = null
         _uiState.value = ScheduleUiState(isLoading = false)
@@ -77,11 +84,18 @@ class ScheduleViewModel(
         }
     }
 
+    /**
+     * Mengaktifkan indikator penyegaran dan memuat ulang seluruh jadwal undangan dari API.
+     */
     fun refresh() {
         _uiState.update { it.copy(isRefreshing = true) }
         loadSchedules(isRefresh = true)
     }
 
+    /**
+     * Mengambil undangan sebagai pengundang dan penyelenggara secara paralel, lalu memilahnya
+     * tanpa duplikasi ke kategori disetujui, menunggu, permintaan masuk, atau riwayat.
+     */
     fun loadSchedules(isRefresh: Boolean = false) {
         viewModelScope.launch {
             if (!isRefresh) {
@@ -147,6 +161,10 @@ class ScheduleViewModel(
         }
     }
 
+    /**
+     * Menyetujui permintaan undangan melalui API, memindahkannya ke daftar disetujui,
+     * dan menutup modal detail aktif.
+     */
     fun approveRequest(request: ScheduleRequestItem) {
         viewModelScope.launch {
             val result = apiUndangan.tanggapiUndangan(
@@ -195,6 +213,10 @@ class ScheduleViewModel(
         }
     }
 
+    /**
+     * Menolak permintaan undangan beserta catatan opsional, memindahkannya ke riwayat,
+     * dan menutup modal detail aktif.
+     */
     fun rejectRequest(request: ScheduleRequestItem, note: String? = null) {
         viewModelScope.launch {
             val result = apiUndangan.tanggapiUndangan(
@@ -238,6 +260,10 @@ class ScheduleViewModel(
         }
     }
 
+    /**
+     * Membatalkan undangan melalui API, menghapusnya dari daftar aktif, dan memindahkannya ke
+     * riwayat dengan status `"dibatalkan"` serta menonaktifkan akses masuk.
+     */
     fun cancelInvitation(event: ScheduleEventItem, reason: String? = null) {
         viewModelScope.launch {
             val result = apiUndangan.batalUndangan(id = event.id, alasan = reason)

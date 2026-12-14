@@ -15,6 +15,10 @@ class PencarianController extends Controller
 {
     private const PENGGUNA_PUBLIK = 'pengguna:id_pengguna,nama,nama_panggilan,foto_profil';
 
+    /**
+     * Mencari karya, pameran, atau pengguna (masing-masing atau gabungan 8 item per tipe)
+     * dengan dukungan filter kategori, pengecualian ID (exclude), dan pengacakan ulang (refresh).
+     */
     public function search(Request $request): JsonResponse
     {
         $validated = $request->validate([
@@ -55,6 +59,10 @@ class PencarianController extends Controller
         ]);
     }
 
+    /**
+     * Membangun query pencarian karya milik pengguna aktif berdasarkan kata kunci, mode discovery,
+     * filter kategori, daftar exclude, dan pengurutan terbaru atau acak.
+     */
     private function queryKarya(
         Request $request,
         string $keyword,
@@ -87,6 +95,10 @@ class PencarianController extends Controller
             );
     }
 
+    /**
+     * Menerapkan mode discovery karya ketika kata kunci dan filter kategori kosong:
+     * mengecualikan kategori minat pengguna (jika spesifik tanpa "Others") apabila karya di luar minat tersedia.
+     */
     private function terapkanDiscoveryKarya(Request $request, Builder $query, array $kategori): void
     {
         if (!empty($kategori)) {
@@ -108,6 +120,10 @@ class PencarianController extends Controller
         }
     }
 
+    /**
+     * Membangun query pencarian pameran milik pengguna aktif beserta subquery kategori karya pertama,
+     * mode discovery saat kata kunci kosong, filter kategori, dan pengurutan.
+     */
     private function queryPameran(
         Request $request,
         string $keyword,
@@ -145,6 +161,10 @@ class PencarianController extends Controller
             : $query->latest('pameran.created_at')->orderByDesc('pameran.id_pameran');
     }
 
+    /**
+     * Menerapkan mode discovery pameran ketika kata kunci dan filter kategori kosong:
+     * mengutamakan pameran dengan karya di luar kategori minat pengguna jika tersedia.
+     */
     private function terapkanDiscoveryPameran(Request $request, Builder $query, array $kategori): void
     {
         if (!empty($kategori)) {
@@ -170,6 +190,10 @@ class PencarianController extends Controller
         }
     }
 
+    /**
+     * Membangun query pencarian pengguna berstatus aktif berdasarkan nama atau nama_panggilan
+     * dengan hanya memilih kolom profil publik yang aman.
+     */
     private function queryPengguna(string $keyword): Builder
     {
         return Pengguna::query()

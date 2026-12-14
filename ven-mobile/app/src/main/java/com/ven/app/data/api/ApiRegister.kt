@@ -54,6 +54,9 @@ object ApiRegister {
         ApiClient.createService(ApiRegisterService::class.java)
     }
 
+    /**
+     * Mengirim kode OTP verifikasi ke email pendaftar sebelum akun dibuat.
+     */
     suspend fun kirimOtp(email: String): Result<String> {
         return try {
             val response = service.kirimOtpRegistrasi(KirimOtpRequest(email = email.trim()))
@@ -68,6 +71,9 @@ object ApiRegister {
         }
     }
 
+    /**
+     * Mendaftarkan akun pengguna baru lengkap dengan kode OTP dan mengembalikan data sesi autentikasi.
+     */
     suspend fun register(
         nama: String,
         username: String?,
@@ -95,6 +101,9 @@ object ApiRegister {
         }
     }
 
+    /**
+     * Mendaftarkan akun baru menggunakan kredensial Google (`idToken` atau `accessToken`).
+     */
     suspend fun registerGoogle(idToken: String?, accessToken: String? = null): Result<AuthData> {
         return try {
             val request = GoogleAuthRequest(

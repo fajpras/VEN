@@ -21,6 +21,10 @@ object PrivateRoomEntryCoordinator {
 
     private const val TAG = "PrivateRoomEntry"
 
+    /**
+     * Memvalidasi akses undangan ruang privat ke server, mengaktifkan layanan suara LiveKit
+     * bila `canVoice` aktif, mengirim payload `session_init` ke [UnityBridge], dan membuka aktivitas Unity.
+     */
     suspend fun enterPrivateRoom(
         context: Context,
         idUndangan: Int,

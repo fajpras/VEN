@@ -92,12 +92,19 @@ class ForgotPasswordViewModel internal constructor(
         _uiState.update { it.copy(confirmPassword = value, errorMessage = null) }
     }
 
+    /**
+     * Membatalkan seluruh timer OTP yang berjalan dan mereset state alur lupa kata sandi.
+     */
     fun resetFlow() {
         cooldownJob?.cancel()
         expiryJob?.cancel()
         _uiState.value = ForgotPasswordUiState()
     }
 
+    /**
+     * Memvalidasi format email dan mengirim permintaan OTP reset kata sandi, memulai timer
+     * cooldown/kedaluwarsa serta menavigasi ke verifikasi OTP, atau menyinkronkan cooldown server.
+     */
     fun sendOtp() {
         val state = _uiState.value
         if (state.isLoading || state.isResendingOtp) return
@@ -161,6 +168,10 @@ class ForgotPasswordViewModel internal constructor(
         resendOtp(fromResetScreen = false)
     }
 
+    /**
+     * Memproses kirim ulang OTP dari layar reset kata sandi; langsung mengarahkan kembali ke
+     * layar verifikasi OTP jika masa cooldown masih berjalan.
+     */
     fun resendOtpFromResetScreen() {
         val state = _uiState.value
         if (state.isLoading || state.isResendingOtp) return
@@ -173,6 +184,10 @@ class ForgotPasswordViewModel internal constructor(
         resendOtp(fromResetScreen = true)
     }
 
+    /**
+     * Mengirim ulang OTP bila tidak sedang loading dan cooldown habis, memperbarui timer
+     * cooldown/kedaluwarsa, serta mengembalikan ke layar verifikasi jika dipicu dari layar reset.
+     */
     private fun resendOtp(fromResetScreen: Boolean) {
         val state = _uiState.value
         val email = state.email.trim()
@@ -221,6 +236,10 @@ class ForgotPasswordViewModel internal constructor(
         }
     }
 
+    /**
+     * Memverifikasi OTP 6 digit selama sesi belum kedaluwarsa, menyinkronkan sisa masa
+     * berlaku OTP dari server, lalu memicu navigasi ke layar reset kata sandi.
+     */
     fun verifyOtp() {
         val state = _uiState.value
         if (state.isLoading || state.isResendingOtp) return
@@ -282,6 +301,10 @@ class ForgotPasswordViewModel internal constructor(
         }
     }
 
+    /**
+     * Mengirim kata sandi baru beserta email dan OTP terverifikasi ke server, mereset alur
+     * saat sukses, atau menandai sesi OTP tidak valid/kedaluwarsa pada kegagalan validasi.
+     */
     fun resetPassword(toHome: Boolean = false) {
         val state = _uiState.value
         if (!state.canReset) return
@@ -321,6 +344,9 @@ class ForgotPasswordViewModel internal constructor(
         }
     }
 
+    /**
+     * Menjalankan hitung mundur cooldown kirim ulang OTP per detik sesuai durasi `seconds`.
+     */
     private fun startCooldownTimer(seconds: Int = 60) {
         cooldownJob?.cancel()
         val initial = seconds.coerceAtLeast(0)
@@ -335,6 +361,9 @@ class ForgotPasswordViewModel internal constructor(
         }
     }
 
+    /**
+     * Menjalankan hitung mundur masa berlaku OTP per detik dan menandai `isOtpExpired` saat habis.
+     */
     private fun startOtpExpiryTimer(seconds: Int) {
         expiryJob?.cancel()
         val initial = seconds.coerceAtLeast(0)

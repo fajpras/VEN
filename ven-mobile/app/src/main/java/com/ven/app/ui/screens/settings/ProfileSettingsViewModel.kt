@@ -45,6 +45,10 @@ class ProfileSettingsViewModel : ViewModel() {
         muat()
     }
 
+    /**
+     * Mengambil daftar seluruh kategori dan minat pengguna dari `ApiProfil` secara berurutan,
+     * serta menandai `isSessionExpired` bila permintaan gagal akibat sesi berakhir.
+     */
     fun muat() {
         if (_uiState.value.isSaving) return
 
@@ -94,6 +98,10 @@ class ProfileSettingsViewModel : ViewModel() {
         }
     }
 
+    /**
+     * Menyimpan perubahan profil ke `ApiProfil.updateProfil` lalu menyinkronkan minat jika kategori
+     * tersedia; memetakan error validasi field serta mendeteksi sesi berakhir.
+     */
     fun simpan(data: ProfileSettingsData) {
         if (_uiState.value.isSaving) return
 
@@ -176,6 +184,10 @@ class ProfileSettingsViewModel : ViewModel() {
         _uiState.update { it.copy(errorMessage = pesan) }
     }
 
+    /**
+     * Mengunggah file foto profil baru ke `ApiProfil.uploadFoto` secara idempoten terhadap status
+     * `isUploadingPhoto`, lalu memperbarui `fotoProfilUrl` dan data `pengguna` saat berhasil.
+     */
     fun uploadFoto(file: File, mimeType: String) {
         if (_uiState.value.isUploadingPhoto) return
 

@@ -12,6 +12,10 @@ class EnkripsiGoogleId extends Command
 
     protected $description = 'Mengenkripsi kolom google_id yang masih plaintext dan mengisi blind index-nya';
 
+    /**
+     * Memindai tabel `pengguna` dalam batch 200 baris untuk mengenkripsi `google_id` plaintext
+     * sekaligus mengisi kolom blind index `google_id_bidx` (melewati baris yang sudah terenkripsi).
+     */
     public function handle(LayananEnkripsi $enkripsi): int
     {
         $total = 0;

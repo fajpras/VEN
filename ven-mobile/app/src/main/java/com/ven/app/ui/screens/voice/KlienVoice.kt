@@ -65,6 +65,10 @@ class KlienVoiceLivekit(context: Context) : KlienVoice {
             }
         }
 
+    /**
+     * Menghubungkan peserta ke room LiveKit (`url` & `token` dari backend)
+     * serta memastikan hardware mic tidak tertinggal dalam kondisi mute.
+     */
     override suspend fun hubungkan(url: String, token: String) {
         val ruang = LiveKit.create(appContext)
         room = ruang
@@ -74,6 +78,11 @@ class KlienVoiceLivekit(context: Context) : KlienVoice {
         micEnabled = true
     }
 
+    /**
+     * Mematikan atau menyalakan mic di 3 lapis sekaligus: AudioManager OS (HAL),
+     * `LocalParticipant.setMicrophoneEnabled`, dan `LocalAudioTrack.enabled`
+     * agar tidak ada audio bocor saat tombol mute aktif.
+     */
     override suspend fun setMicAktif(aktif: Boolean) {
         micEnabled = aktif
         // Mute/unmute di level OS Audio HAL sekaligus agar tidak ada kebocoran suara saat mute
@@ -103,6 +112,10 @@ class KlienVoiceLivekit(context: Context) : KlienVoice {
         room = null
     }
 
+    /**
+     * Mengatur mute mikrofon pada level AudioManager Android; tidak memengaruhi
+     * output speaker sehingga suara lawan bicara tetap terdengar.
+     */
     private fun setAudioManagerMicMute(muted: Boolean) {
         runCatching {
             val audioManager = appContext.getSystemService(Context.AUDIO_SERVICE) as? AudioManager

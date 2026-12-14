@@ -7,6 +7,9 @@ use Illuminate\Http\Request;
 
 class HanyaAdmin
 {
+    /**
+     * Membatasi akses endpoint API hanya untuk pengguna dengan peran admin (403 jika bukan).
+     */
     public function handle(Request $request, Closure $next)
     {
         if (! $request->user()?->isAdmin()) {

@@ -41,6 +41,10 @@ object UnityLauncher {
         }
     }
 
+    /**
+     * Menentukan string mode tema (`dark` atau `light`) untuk diteruskan ke Unity
+     * berdasarkan preferensi pengguna atau tema sistem.
+     */
     private fun resolveThemeMode(context: Context): String {
         val mode = ThemePreferences.getInstance(context).themeMode.value
         return when (mode) {
@@ -53,6 +57,9 @@ object UnityLauncher {
         }
     }
 
+    /**
+     * Mengonversi bahasa aplikasi aktif menjadi kode bahasa `en` atau `id` untuk runtime Unity.
+     */
     private fun resolveLanguageCode(): String {
         return when (AppLanguage.current()) {
             AppLanguage.English -> "en"
@@ -60,6 +67,10 @@ object UnityLauncher {
         }
     }
 
+    /**
+     * Membangun [Intent] untuk membuka mode editor Unity beserta parameter template, metadata pameran,
+     * token sesi, dan penempatan karya tertunda jika ada.
+     */
     fun createEditorIntent(
         context: Context,
         templateId: String = "template01",
@@ -107,6 +118,10 @@ object UnityLauncher {
         }
     }
 
+    /**
+     * Membangun [Intent] untuk membuka mode viewer Unity (pameran publik atau ruangan privat)
+     * dan mereset cache JSON ruangan agar selalu memuat DTO terbaru.
+     */
     fun createViewerIntent(context: Context, roomIdOrExhibitId: String, roomId: Int? = null): Intent {
         val sessionManager = SessionManager.getInstance(context)
         val token = sessionManager.getToken().orEmpty()
@@ -135,6 +150,10 @@ object UnityLauncher {
         }
     }
 
+    /**
+     * Membangun [Intent] masuk ruang privat Unity dengan menyertakan `sessionToken`, peran pengguna,
+     * serta payload JSON inisialisasi sesi.
+     */
     fun createPrivateRoomIntent(
         context: Context,
         exhibitionId: String,
@@ -156,6 +175,9 @@ object UnityLauncher {
         }
     }
 
+    /**
+     * Membuka layar editor Unity dengan transisi animasi halus.
+     */
     fun launchEditor(
         context: Context,
         templateId: String = "template01",
@@ -167,11 +189,18 @@ object UnityLauncher {
         startWithSmoothTransition(context, intent)
     }
 
+    /**
+     * Membuka layar viewer Unity dengan transisi animasi halus.
+     */
     fun launchViewer(context: Context, roomIdOrExhibitId: String, roomId: Int? = null) {
         val intent = createViewerIntent(context, roomIdOrExhibitId, roomId)
         startWithSmoothTransition(context, intent)
     }
 
+    /**
+     * Menjalankan aktivitas Unity dengan animasi fade jika dipanggil dari [android.app.Activity],
+     * atau flag `NEW_TASK` bila dari non-Activity context.
+     */
     private fun startWithSmoothTransition(context: Context, intent: Intent) {
         if (context is android.app.Activity) {
             val options = android.app.ActivityOptions.makeCustomAnimation(

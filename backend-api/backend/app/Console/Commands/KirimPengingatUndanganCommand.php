@@ -16,6 +16,10 @@ class KirimPengingatUndanganCommand extends Command
     protected $signature = 'undangan:kirim-pengingat';
     protected $description = 'Kirim pengingat H-1 melalui notifikasi aplikasi untuk jadwal diskusi privat besok.';
 
+    /**
+     * Menjalankan pengiriman pengingat H-1 menggunakan koneksi `mysql_user`
+     * dan memulihkan koneksi default setelah selesai.
+     */
     public function handle(): int
     {
         // Scheduler berjalan sebagai ven_user (bukan `ven`, yang hanya untuk login + log).
@@ -33,6 +37,10 @@ class KirimPengingatUndanganCommand extends Command
         return self::SUCCESS;
     }
 
+    /**
+     * Mengambil undangan disetujui untuk esok hari yang belum dikirimi pengingat,
+     * mengirim notifikasi idempoten ke pengaju dan pemilik pameran, lalu mencatat `pengingat_dikirim_pada`.
+     */
     private function kirimSemua(): int
     {
         $awalBesok = now()->addDay()->startOfDay();

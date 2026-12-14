@@ -14,6 +14,10 @@ use Illuminate\View\View;
 
 class AdminAccountController extends Controller
 {
+    /**
+     * Menampilkan daftar akun pengguna pada panel admin web dengan pencarian, filter status/rentang tanggal,
+     * penghitungan jumlah karya & pameran, serta opsi pengurutan dan tampilan.
+     */
     public function index(Request $request): View
     {
         $cari = $request->query('cari');
@@ -68,6 +72,10 @@ class AdminAccountController extends Controller
         return view('admin.accounts.index', compact('pengguna', 'viewMode', 'perPage', 'perPageOptions', 'status', 'sort', 'from', 'to'));
     }
 
+    /**
+     * Memberikan sanksi (24h, 7d, 30d, atau permanen) kepada pengguna non-admin di dalam transaksi
+     * dengan lockForUpdate() untuk mencegah sanksi ganda, lalu menyinkronkan status akun.
+     */
     public function suspend(Request $request, string $id): RedirectResponse
     {
         $validated = $request->validate([

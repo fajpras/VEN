@@ -30,6 +30,10 @@ class HomeViewModel(
         }
     }
 
+    /**
+     * Menyiapkan sesi feed beranda untuk `userId`; mereset state dan memuat ulang bila pengguna
+     * berganti, atau memuat data jika daftar postingan masih kosong.
+     */
     fun onSessionReady(userId: String) {
         if (userId.isBlank()) return
         if (activeUserId != userId) {
@@ -42,12 +46,19 @@ class HomeViewModel(
         }
     }
 
+    /**
+     * Menghapus ID pengguna aktif, membatalkan job feed yang berjalan, dan mengosongkan state beranda.
+     */
     fun resetSession() {
         activeUserId = null
         feedJob?.cancel()
         _uiState.value = HomeUiState(isLoading = false)
     }
 
+    /**
+     * Menyegarkan feed beranda dengan menandai `isLoading` (saat kosong) atau `isRefreshing`
+     * (saat sudah ada data), lalu memanggil `muatDataBeranda`.
+     */
     fun muatUlang(filterSeen: Boolean = true) {
         _uiState.update {
             it.copy(
@@ -59,6 +70,11 @@ class HomeViewModel(
         muatDataBeranda(isRefresh = true, filterSeen = filterSeen)
     }
 
+    /**
+     * Mengambil rekomendasi karya dari `apiHome.getRekomendasiKarya` dengan filter `seenPostIds`
+     * (maks. 30 ID), menelusuri halaman lanjutan jika perlu, serta mempertahankan postingan lama
+     * (stale-while-revalidate) bila hasil refresh gagal atau kosong.
+     */
     private fun muatDataBeranda(isRefresh: Boolean = false, filterSeen: Boolean = false) {
         feedJob?.cancel()
         feedJob = viewModelScope.launch(Dispatchers.IO) {
@@ -182,6 +198,10 @@ class HomeViewModel(
         }
     }
 
+    /**
+     * Memuat halaman postingan berikutnya dengan `exclude` hingga 100 ID terakhir serta fallback
+     * halaman 1/`refresh = true`, lalu menambahkan item unik ke daftar feed.
+     */
     fun loadNextChunk() {
         val currentState = _uiState.value
         if (currentState.isLoading || currentState.isLoadingMore || !currentState.canLoadMore) {

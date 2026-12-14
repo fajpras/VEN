@@ -23,6 +23,9 @@ class OnboardingPreferences private constructor(context: Context) {
 
     fun isIntroDone(): Boolean = preferences.getBoolean(KEY_INTRO_DONE, false)
 
+    /**
+     * Menandai intro pra-login telah selesai dan memperbarui state `introDone` jika belum pernah ditandai.
+     */
     fun markIntroDone() {
         if (isIntroDone()) return
         preferences.edit().putBoolean(KEY_INTRO_DONE, true).apply()

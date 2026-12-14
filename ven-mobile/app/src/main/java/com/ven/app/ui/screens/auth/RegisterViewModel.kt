@@ -26,6 +26,10 @@ object PasswordValidator {
 
     private const val MIN_LENGTH = 8
 
+    /**
+     * Mengevaluasi kata sandi terhadap lima aturan kekuatan (panjang minimal, huruf besar,
+     * huruf kecil, angka, dan simbol).
+     */
     fun rules(password: String): List<PasswordRule> = listOf(
         PasswordRule(AppStrings.get(R.string.auth_password_rule_min_length, MIN_LENGTH), password.length >= MIN_LENGTH),
         PasswordRule(AppStrings.get(R.string.auth_password_rule_uppercase), password.any { it.isUpperCase() }),
@@ -107,6 +111,10 @@ class RegisterViewModel : ViewModel() {
     fun dismissOtpDialog() =
         _uiState.update { it.copy(isOtpDialogOpen = false, otp = "", otpError = null, errorMessage = null) }
 
+    /**
+     * Memetakan error API/validasi ke error per field atau pesan umum; menutup dialog OTP
+     * jika `closeOtpDialogOnFieldError` aktif dan error berasal dari field form utama.
+     */
     private fun applyApiError(
         exception: Throwable,
         fallbackRes: Int,
@@ -222,6 +230,9 @@ class RegisterViewModel : ViewModel() {
         }
     }
 
+    /**
+     * Memulai hitung mundur cooldown kirim ulang OTP selama 60 detik per detik di coroutine.
+     */
     private fun startCooldownTimer() {
         cooldownJob?.cancel()
         cooldownJob = viewModelScope.launch {
@@ -233,6 +244,10 @@ class RegisterViewModel : ViewModel() {
         }
     }
 
+    /**
+     * Memvalidasi panjang OTP minimal 6 digit lalu mendaftarkan akun melalui `ApiRegister.register`;
+     * menyimpan sesi saat sukses dan mengirim event navigasi ke onboarding atau beranda.
+     */
     fun submitRegisterWithOtp(context: Context) {
         val state = _uiState.value
         if (state.otp.trim().length < 6) {
@@ -272,6 +287,10 @@ class RegisterViewModel : ViewModel() {
         }
     }
 
+    /**
+     * Mendaftarkan akun menggunakan Google ID token melalui `ApiRegister.registerGoogle`,
+     * menyimpan sesi saat sukses, atau menampilkan opsi masuk bila akun sudah terdaftar.
+     */
     fun daftarDenganGoogle(context: Context) {
         if (_uiState.value.isLoading) return
 
@@ -332,6 +351,9 @@ class RegisterViewModel : ViewModel() {
         }
     }
 
+    /**
+     * Menyimpan sesi autentikasi ke `SessionManager` dan menyinkronkan token FCM jika aktif.
+     */
     private fun simpanSesi(context: Context, authData: AuthData) {
         val sesi = SessionManager.getInstance(context)
         sesi.saveAuthSession(authData)

@@ -15,6 +15,10 @@ class RestoreDatabase extends Command
 
     protected $description = 'Restore MySQL database from a .sql dump file.';
 
+    /**
+     * Memvalidasi nama database dan berkas `.sql`, memverifikasi checksum `.sha256` bila tersedia,
+     * menyiapkan ulang database sandbox bila `--fresh` aktif, lalu memulihkan dump lewat `mysql`.
+     */
     public function handle(): int
     {
         $host = (string) env('DB_HOST', '127.0.0.1');
@@ -31,6 +35,10 @@ class RestoreDatabase extends Command
         $path = (string) $this->option('path');
         if ($path === '' || ! file_exists($path)) {
             $this->error('Opsi --path wajib diisi dengan path lengkap ke file .sql yang ada.');
+            return self::FAILURE;
+        }
+
+        if (! $this->verifikasiChecksum($path)) {
             return self::FAILURE;
         }
 
@@ -61,6 +69,34 @@ class RestoreDatabase extends Command
 
         $this->info('Restore berhasil.');
         return self::SUCCESS;
+    }
+
+    /**
+     * Jika tersedia berkas sidecar `.sha256`, verifikasi integritas dump sebelum restore.
+     */
+    private function verifikasiChecksum(string $path): bool
+    {
+        $checksumPath = $path.'.sha256';
+        if (! file_exists($checksumPath)) {
+            return true;
+        }
+
+        $isi = trim((string) @file_get_contents($checksumPath));
+        if (! preg_match('/^([0-9a-f]{64})\b/i', $isi, $cocok)) {
+            $this->error("Format berkas checksum tidak valid: {$checksumPath}");
+            return false;
+        }
+
+        $expected = strtolower($cocok[1]);
+        $actual = strtolower((string) @hash_file('sha256', $path));
+
+        if ($actual === '' || ! hash_equals($expected, $actual)) {
+            $this->error('Checksum SHA-256 tidak cocok! File backup mungkin rusak atau telah dimodifikasi.');
+            return false;
+        }
+
+        $this->info("Checksum SHA-256 terverifikasi: {$actual}");
+        return true;
     }
 
     /**

@@ -58,6 +58,10 @@ private class AndroidSessionStorage(context: Context) : SessionStorage {
     private val accountsPrefs: SharedPreferences =
         appContext.getSharedPreferences(PREF_ACCOUNTS_NAME, Context.MODE_PRIVATE)
 
+    /**
+     * Membaca nilai sesi terenkripsi dari SharedPreferences; jika masih berupa plaintext legacy,
+     * nilainya dimigrasi otomatis ke format terenkripsi.
+     */
     override fun getActive(key: String): String? {
         val stored = activePrefs.getString(key, null) ?: return null
         val decrypted = SecurePrefs.decrypt(stored)
@@ -72,6 +76,10 @@ private class AndroidSessionStorage(context: Context) : SessionStorage {
         return null
     }
 
+    /**
+     * Mengenkripsi nilai sesi lalu menyimpannya ke SharedPreferences aktif,
+     * atau menghapus key jika nilainya kosong.
+     */
     override fun putActive(key: String, value: String?) {
         val encrypted = if (value.isNullOrBlank()) null else SecurePrefs.encrypt(value)
         activePrefs.edit().apply {
@@ -83,11 +91,18 @@ private class AndroidSessionStorage(context: Context) : SessionStorage {
         activePrefs.edit().clear().apply()
     }
 
+    /**
+     * Membaca daftar akun tersimpan dalam bentuk JSON dengan mendekripsi payload,
+     * atau mengembalikan nilai mentah sebagai fallback legacy.
+     */
     override fun getAccountsRaw(): String? {
         val stored = accountsPrefs.getString(KEY_SAVED_ACCOUNTS, null) ?: return null
         return SecurePrefs.decrypt(stored) ?: stored
     }
 
+    /**
+     * Mengenkripsi JSON daftar akun tersimpan sebelum ditulis ke SharedPreferences.
+     */
     override fun putAccountsRaw(value: String?) {
         val encrypted = if (value.isNullOrBlank()) null else SecurePrefs.encrypt(value)
         accountsPrefs.edit().apply {
@@ -147,6 +162,10 @@ class SessionManager internal constructor(
     @Volatile
     private var lastRefreshCheckMs: Long = 0L
 
+    /**
+     * Menyimpan token, waktu kedaluwarsa, dan data pengguna hasil autentikasi ke sesi aktif
+     * serta daftar akun tersimpan, lalu memperbarui state reaktif.
+     */
     fun saveAuthSession(authData: AuthData) {
         val token = authData.token
         val expiresAt = authData.expiresAt
@@ -166,6 +185,10 @@ class SessionManager internal constructor(
         syncReactiveState()
     }
 
+    /**
+     * Memperbarui token akses dan waktu kedaluwarsanya pada sesi aktif serta entri akun terkait
+     * di daftar akun tersimpan.
+     */
     fun saveToken(token: String?, expiresAt: String? = null) {
         storage.putActive(KEY_TOKEN, token)
         if (expiresAt != null) {
@@ -182,6 +205,10 @@ class SessionManager internal constructor(
 
     fun getTokenExpiresAt(): String? = storage.getActive(KEY_TOKEN_EXPIRES_AT)
 
+    /**
+     * Menyimpan profil pengguna aktif ke penyimpanan sesi dan menyinkronkannya ke daftar akun tersimpan
+     * bila token masih tersedia.
+     */
     fun saveUser(user: UserModel?) {
         val userJson = if (user != null) gson.toJson(user) else null
         storage.putActive(KEY_USER, userJson)
@@ -263,6 +290,9 @@ class SessionManager internal constructor(
         reason?.takeIf { it.isNotBlank() }?.let { _sessionExpiredEvents.tryEmit(it) }
     }
 
+    /**
+     * Mengambil sekaligus menghapus identifier akun yang ditunda untuk pengisian otomatis pada layar login.
+     */
     fun consumePendingLoginIdentifier(): String? {
         val id = _pendingLoginIdentifier.value
         _pendingLoginIdentifier.value = null
@@ -303,6 +333,10 @@ class SessionManager internal constructor(
         return true
     }
 
+    /**
+     * Menghapus akun tertentu dari daftar akun tersimpan dan membersihkan sesi aktif
+     * bila akun tersebut sedang digunakan.
+     */
     fun removeSavedAccount(accountId: String) {
         val currentActiveId = getUser()?.idPengguna
         val updated = _savedAccounts.value.filterNot { it.idPengguna == accountId }
@@ -314,6 +348,9 @@ class SessionManager internal constructor(
         }
     }
 
+    /**
+     * Menghapus seluruh sesi aktif dan daftar akun tersimpan dari perangkat serta memicu pembersihan token FCM.
+     */
     fun removeAllAccounts() {
         onLogoutFcmCleanup?.invoke()
         storage.clearActive()
@@ -325,6 +362,10 @@ class SessionManager internal constructor(
 
     fun isLoggedIn(): Boolean = !getToken().isNullOrBlank()
 
+    /**
+     * Memperbarui token sesi secara thread-safe menggunakan [refreshMutex] apabila masa berlaku mendekati batas
+     * atau interval pengecekan terlampaui; otomatis mencabut token aktif jika server mengembalikan 401.
+     */
     suspend fun refreshActiveSessionIfNeeded(
         force: Boolean = false,
         refreshCall: suspend () -> Result<AuthData> = { ApiLogin.refresh() },
@@ -380,6 +421,10 @@ class SessionManager internal constructor(
         }
     }
 
+    /**
+     * Mengosongkan token dan waktu kedaluwarsa untuk akun tertentu pada daftar akun tersimpan
+     * tanpa menghapus profilnya.
+     */
     private fun clearTokenForAccount(accountId: String) {
         val current = readSavedAccountsFromStorage()
         if (current.none { it.idPengguna == accountId }) return
@@ -393,6 +438,10 @@ class SessionManager internal constructor(
         writeSavedAccountsToStorage(updated)
     }
 
+    /**
+     * Menambahkan atau memperbarui entri akun di daftar akun tersimpan dengan mempertahankan metadata
+     * yang ada serta membatasi jumlah maksimal akun.
+     */
     private fun upsertSavedAccount(
         user: UserModel,
         token: String?,
@@ -428,6 +477,9 @@ class SessionManager internal constructor(
         writeSavedAccountsToStorage(updated)
     }
 
+    /**
+     * Memuat daftar akun tersimpan dari penyimpanan terenkripsi dengan fallback list kosong jika gagal deserialisasi.
+     */
     private fun readSavedAccountsFromStorage(): List<SavedAccount> {
         val raw = storage.getAccountsRaw() ?: return emptyList()
         return try {
@@ -448,6 +500,10 @@ class SessionManager internal constructor(
         }
     }
 
+    /**
+     * Menyinkronkan seluruh StateFlow sesi (`activeUser`, `isLoggedInFlow`, dan `savedAccounts`)
+     * dari data penyimpanan terkini.
+     */
     private fun syncReactiveState() {
         _activeUser.value = readUserFromStorage()
         _isLoggedInFlow.value = !getToken().isNullOrBlank()
@@ -465,6 +521,9 @@ class SessionManager internal constructor(
         @Volatile
         private var INSTANCE: SessionManager? = null
 
+        /**
+         * Mengembalikan instance singleton [SessionManager] yang aman terhadap akses multi-thread.
+         */
         fun getInstance(context: Context): SessionManager {
             return INSTANCE ?: synchronized(this) {
                 INSTANCE ?: SessionManager(context.applicationContext).also { INSTANCE = it }

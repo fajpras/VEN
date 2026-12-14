@@ -18,6 +18,10 @@ class KaryaController extends Controller
 {
     private const PENGGUNA_PUBLIK = 'pengguna:id_pengguna,nama,nama_panggilan,foto_profil';
 
+    /**
+     * Menampilkan daftar karya aktif milik pengguna berstatus aktif, dengan filter kategori,
+     * pameran, jenis (poster/video), judul, atau filter khusus milikku.
+     */
     public function index(Request $request)
     {
         $request->validate([
@@ -40,6 +44,11 @@ class KaryaController extends Controller
         return $this->ok($karya);
     }
 
+    /**
+     * Menyajikan feed rekomendasi karya berbasis kategori minat pengguna;
+     * mendeprioritaskan karya milik sendiri yang berumur >24 jam serta beralih ke kategori lain
+     * atau pengacakan ulang ketika daftar exclude menghabiskan kandidat.
+     */
     public function rekomendasi(Request $request)
     {
         $user = $request->user();
@@ -161,6 +170,10 @@ class KaryaController extends Controller
         return $this->ok($karya);
     }
 
+    /**
+     * Menampilkan detail karya beserta relasi kategori, pemilik publik, pameran, dan objek 3D
+     * jika pemilik berstatus aktif (404 jika tidak).
+     */
     public function show(Karya $karya)
     {
         $karya->loadMissing('pengguna');
@@ -171,6 +184,10 @@ class KaryaController extends Controller
         return $this->ok($karya->load(['kategori', self::PENGGUNA_PUBLIK, 'pameran', 'objek.posisi', 'objek.model3d']));
     }
 
+    /**
+     * Menyimpan karya baru beserta berkas pada disk local dan objek 3D opsional dalam transaksi;
+     * menghapus berkas terunggah jika penyimpanan ke database gagal.
+     */
     public function store(Request $request)
     {
         $user = $request->user();
@@ -199,6 +216,10 @@ class KaryaController extends Controller
         return $this->created($karya->load(['kategori', 'objek']), 'Karya dibuat.');
     }
 
+    /**
+     * Memperbarui karya milik pengguna (pastikanPemilik), mengganti berkas pada disk local bila ada,
+     * melepas tautan objek lama saat id_pameran berubah, dan membersihkan berkas usang setelah commit.
+     */
     public function update(Request $request, Karya $karya)
     {
         $this->pastikanPemilik($request, $karya->id_pengguna);
@@ -253,6 +274,10 @@ class KaryaController extends Controller
         return $this->ok($karya->fresh(['kategori', 'objek.posisi']), 'Karya diperbarui.');
     }
 
+    /**
+     * Melakukan soft-delete karya milik pengguna dengan mempertahankan berkas fisik
+     * agar tetap dapat dipulihkan admin melalui arsip.
+     */
     public function destroy(Request $request, Karya $karya)
     {
         $this->pastikanPemilik($request, $karya->id_pengguna);
@@ -264,6 +289,10 @@ class KaryaController extends Controller
         return $this->ok(null, 'Karya dihapus.');
     }
 
+    /**
+     * Memperbarui koordinat posisi dan rotasi objek 3D karya (diizinkan bagi pemilik karya atau pemilik pameran)
+     * dengan membuat PosisiObjek baru dan menghapus posisi lama dalam transaksi.
+     */
     public function updatePosisiObjek(Request $request, Karya $karya)
     {
         $pemilikPameran = $karya->pameran?->id_pengguna;
@@ -297,6 +326,10 @@ class KaryaController extends Controller
         return $this->ok($objek->fresh()->load('posisi'), 'Posisi objek diperbarui.');
     }
 
+    /**
+     * Mengunggah media karya (gambar, video, atau audio maks 50 MB) ke disk public
+     * dan mengembalikan URL publik beserta path relatifnya.
+     */
     public function uploadMedia(Request $request)
     {
         $request->validate([
@@ -311,6 +344,10 @@ class KaryaController extends Controller
         ], 'Berkas karya berhasil diunggah.');
     }
 
+    /**
+     * Mengalirkan berkas karya dari disk public atau local setelah memastikan pemilik berstatus aktif,
+     * dengan header X-Content-Type-Options: nosniff dan Cache-Control sesuai visibilitas disk.
+     */
     public function berkas(Karya $karya)
     {
         $karya->loadMissing('pengguna');
@@ -348,6 +385,10 @@ class KaryaController extends Controller
         abort(404);
     }
 
+    /**
+     * Menyusun aturan validasi untuk pembuatan/pembaruan karya, memastikan id_pameran milik pengguna aktif
+     * dan menyesuaikan tipe MIME berkas berdasarkan jenis karya (video atau poster).
+     */
     private function rules(Request $request, bool $wajib): array
     {
         $r = $wajib ? 'required' : 'sometimes';

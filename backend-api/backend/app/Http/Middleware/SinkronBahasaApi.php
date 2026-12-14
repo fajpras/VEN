@@ -19,6 +19,10 @@ class SinkronBahasaApi
         return $next($request);
     }
 
+    /**
+     * Menentukan locale aplikasi (`en` atau `id`) dari header `X-App-Language` atau
+     * `Accept-Language`, dengan mengabaikan header sintetis bawaan `en-us,en;q=0.5`.
+     */
     public static function terapkanDariRequest(Request $request): void
     {
         $eksplisit = strtolower(trim((string) $request->header('X-App-Language', '')));

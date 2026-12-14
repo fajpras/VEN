@@ -47,6 +47,10 @@ class EditExhibitViewModel(
     private val _events = Channel<EditExhibitEvent>(Channel.BUFFERED)
     val events = _events.receiveAsFlow()
 
+    /**
+     * Memuat detail pameran berdasarkan `exhibitId` (mengabaikan ID kosong atau yang sudah dimuat)
+     * untuk mengisi state form edit dengan data bawaan.
+     */
     fun muat(exhibitId: String) {
         if (exhibitId.isBlank()) return
         if (_uiState.value.exhibitId == exhibitId && !_uiState.value.isLoading) return
@@ -102,6 +106,10 @@ class EditExhibitViewModel(
         _uiState.update { it.copy(newBannerUriString = uriString, errorMessageRes = null) }
     }
 
+    /**
+     * Memvalidasi judul pameran agar tidak kosong lalu mengirim pembaruan (termasuk file banner
+     * opsional) ke API dan memancarkan event `SaveSuccess` saat berhasil.
+     */
     fun simpan(bannerFile: File? = null, bannerMimeType: String = "image/jpeg") {
         val state = _uiState.value
         if (state.isSaving || state.isLoading) return

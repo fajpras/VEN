@@ -11,6 +11,9 @@ use Spatie\QueryBuilder\QueryBuilder;
 
 class LogController extends Controller
 {
+    /**
+     * Menampilkan daftar log aktivitas terpaginasi (50 per halaman) dengan filter Spatie QueryBuilder dan sort default -id_log.
+     */
     public function aktivitasIndex(Request $request)
     {
         $request->validate(['filter.id_pengguna' => ['nullable', 'uuid']]);
@@ -29,6 +32,9 @@ class LogController extends Controller
         return $this->ok($log->load('pengguna'));
     }
 
+    /**
+     * Menampilkan daftar log keamanan terpaginasi (50 per halaman) dengan filter event, status_kode, rentang waktu, dan id_pengguna.
+     */
     public function keamananIndex(Request $request)
     {
         $request->validate(['filter.id_pengguna' => ['nullable', 'uuid']]);
@@ -52,6 +58,9 @@ class LogController extends Controller
         return $this->ok($log->load('pengguna'));
     }
 
+    /**
+     * Mengembalikan filter QueryBuilder umum untuk id_pengguna dan rentang kolom waktu (from/to).
+     */
     private function filterUmum(): array
     {
         return [

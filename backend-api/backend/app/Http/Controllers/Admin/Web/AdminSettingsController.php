@@ -15,6 +15,9 @@ use Illuminate\View\View;
 
 class AdminSettingsController extends Controller
 {
+    /**
+     * Mengubah bahasa panel admin pada sesi (hanya 'id' atau 'en', default 'en') lalu kembali ke halaman sebelumnya.
+     */
     public function switchLocale(Request $request, string $locale): RedirectResponse
     {
         $normalized = in_array(strtolower($locale), ['id', 'en'], true) ? strtolower($locale) : 'en';
@@ -31,6 +34,10 @@ class AdminSettingsController extends Controller
         return view('admin.settings.index', compact('admin'));
     }
 
+    /**
+     * Memperbarui alamat email admin setelah verifikasi kata sandi saat ini dan keunikan email,
+     * lalu mencatat perubahan ke log aktivitas.
+     */
     public function updateEmail(Request $request): RedirectResponse
     {
         /** @var Pengguna $admin */
@@ -71,6 +78,10 @@ class AdminSettingsController extends Controller
             ->with('success', __('admin.settings.email_updated'));
     }
 
+    /**
+     * Memperbarui kata sandi admin setelah memverifikasi kata sandi lama dan aturan kompleksitas,
+     * mencabut seluruh token API Sanctum milik admin, lalu mencatat log aktivitas dan keamanan.
+     */
     public function updatePassword(Request $request): RedirectResponse
     {
         /** @var Pengguna $admin */

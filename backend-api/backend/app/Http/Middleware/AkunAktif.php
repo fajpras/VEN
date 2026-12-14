@@ -7,6 +7,10 @@ use Illuminate\Http\Request;
 
 class AkunAktif
 {
+    /**
+     * Memastikan pengguna terautentikasi tidak memiliki sanksi aktif dan berstatus `aktif`;
+     * jika tidak, mencabut token Sanctum saat ini dan mengembalikan respons 403.
+     */
     public function handle(Request $request, Closure $next)
     {
         $user = $request->user();

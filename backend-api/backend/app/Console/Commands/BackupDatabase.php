@@ -3,13 +3,22 @@
 namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
+use RecursiveDirectoryIterator;
+use RecursiveIteratorIterator;
+use ZipArchive;
 
 class BackupDatabase extends Command
 {
-    protected $signature = 'ven:backup-db {--path= : Directory to store the backup file}';
+    protected $signature = 'ven:backup-db
+        {--path= : Directory to store the backup file}
+        {--with-media : Also archive storage/app/public and storage/app/private alongside the SQL dump}';
 
-    protected $description = 'Backup MySQL database using mysqldump. Stores the dump in the specified directory.';
+    protected $description = 'Backup MySQL database using mysqldump with SHA-256 checksums (and optional media archive).';
 
+    /**
+     * Menjalankan `mysqldump` dengan berkas kredensial sementara dan `--single-transaction`,
+     * menulis checksum SHA-256, serta mengarsipkan media publik/privat bila `--with-media` aktif.
+     */
     public function handle(): int
     {
         $host = env('DB_HOST', '127.0.0.1');
@@ -35,8 +44,15 @@ class BackupDatabase extends Command
             return self::FAILURE;
         }
 
-        $file = rtrim($dir, DIRECTORY_SEPARATOR)
-            .DIRECTORY_SEPARATOR.'backup_'.$db.'_'.now()->format('Ymd_His').'.sql';
+        $timestamp = now()->format('Ymd_His');
+        $runDir = rtrim($dir, DIRECTORY_SEPARATOR).DIRECTORY_SEPARATOR.$db.'_'.$timestamp;
+
+        if (! is_dir($runDir) && ! mkdir($runDir, 0755, true) && ! is_dir($runDir)) {
+            $this->error("Tidak dapat membuat subfolder backup: {$runDir}");
+            return self::FAILURE;
+        }
+
+        $file = $runDir.DIRECTORY_SEPARATOR.'backup_'.$db.'_'.$timestamp.'.sql';
 
         $binary = env('MYSQL_DUMP_PATH') ?: $this->cariBinerMysql('mysqldump');
         $kredensial = $this->berkasKredensial($user, (string) env('DB_DBA_PASSWORD', ''));
@@ -62,8 +78,93 @@ class BackupDatabase extends Command
             return self::FAILURE;
         }
 
-        $this->info("Backup berhasil: {$file}");
+        $sqlHash = $this->tulisChecksum($file);
+        if ($sqlHash === null) {
+            $this->error('Gagal membuat checksum SHA-256 untuk file backup database.');
+            return self::FAILURE;
+        }
+
+        $this->info("Backup berhasil: {$file} (SHA-256: {$sqlHash})");
+
+        if ($this->option('with-media')) {
+            $mediaZip = $runDir.DIRECTORY_SEPARATOR.'media_'.$db.'_'.$timestamp.'.zip';
+            if (! $this->arsipkanMedia($mediaZip)) {
+                return self::FAILURE;
+            }
+            $mediaHash = $this->tulisChecksum($mediaZip);
+            if ($mediaHash === null) {
+                $this->error('Gagal membuat checksum SHA-256 untuk arsip media.');
+                return self::FAILURE;
+            }
+            $this->info("Backup media berhasil: {$mediaZip} (SHA-256: {$mediaHash})");
+        }
+
         return self::SUCCESS;
+    }
+
+    /**
+     * Menghitung SHA-256 dan menulis berkas sidecar `.sha256` dalam format standar `sha256sum`.
+     */
+    private function tulisChecksum(string $filePath): ?string
+    {
+        $hash = @hash_file('sha256', $filePath);
+        if (! is_string($hash) || $hash === '') {
+            return null;
+        }
+
+        $checksumPath = $filePath.'.sha256';
+        $written = @file_put_contents($checksumPath, $hash.'  '.basename($filePath).PHP_EOL);
+
+        return $written !== false ? $hash : null;
+    }
+
+    /**
+     * Mengarsipkan folder media publik & privat ke `.zip` dengan stempel waktu yang sama.
+     */
+    private function arsipkanMedia(string $zipPath): bool
+    {
+        if (! class_exists(ZipArchive::class)) {
+            $this->error('Ekstensi PHP zip tidak tersedia untuk membuat arsip media.');
+            return false;
+        }
+
+        $zip = new ZipArchive;
+        if ($zip->open($zipPath, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
+            $this->error("Tidak dapat membuat arsip media: {$zipPath}");
+            return false;
+        }
+
+        $targets = [
+            'public' => storage_path('app/public'),
+            'private' => storage_path('app/private'),
+        ];
+
+        $fileCount = 0;
+        foreach ($targets as $prefix => $folder) {
+            if (! is_dir($folder)) {
+                continue;
+            }
+            $iterator = new RecursiveIteratorIterator(
+                new RecursiveDirectoryIterator($folder, RecursiveDirectoryIterator::SKIP_DOTS),
+                RecursiveIteratorIterator::LEAVES_ONLY
+            );
+            $baseLen = strlen(rtrim($folder, '/\\')) + 1;
+            foreach ($iterator as $item) {
+                if (! $item->isFile()) {
+                    continue;
+                }
+                $relPath = str_replace('\\', '/', substr($item->getPathname(), $baseLen));
+                $zip->addFile($item->getPathname(), $prefix.'/'.$relPath);
+                $fileCount++;
+            }
+        }
+
+        if ($fileCount === 0) {
+            $zip->addFromString('.ven-empty-media', '');
+        }
+
+        $zip->close();
+        return file_exists($zipPath);
     }
 
     /**

@@ -110,6 +110,11 @@ class VoiceChatService : Service() {
         return START_NOT_STICKY
     }
 
+    /**
+     * Membuka koneksi LiveKit WebRTC dari URL & token hasil endpoint `/voice-token`,
+     * lalu menyelaraskan kondisi mic awal dengan [desiredMicAktif] agar tombol
+     * mute yang ditekan lebih dulu sebelum tersambung tidak tertimpa.
+     */
     private fun gabung(intent: Intent?) {
         val url = intent?.getStringExtra(EXTRA_URL).orEmpty()
         val token = intent?.getStringExtra(EXTRA_TOKEN).orEmpty()
@@ -150,6 +155,10 @@ class VoiceChatService : Service() {
         }
     }
 
+    /**
+     * Mengukur amplitudo mic setiap 100 ms selama sesi tersambung dan mengirimnya
+     * ke proses `:unity` (otomatis mengirim 0f saat mic dalam kondisi mute).
+     */
     private fun startMeterLoop(penyambung: KlienVoice) {
         meterJob?.cancel()
         meterJob = scope.launch {
@@ -174,6 +183,10 @@ class VoiceChatService : Service() {
         }
     }
 
+    /**
+     * Memperbarui status mute lokal & notifikasi, lalu mengeksekusi perubahan ke
+     * SDK secara berurutan lewat [micMutex] agar klik cepat tidak saling menimpa.
+     */
     private fun setMic(aktif: Boolean) {
         desiredMicAktif = aktif
         VoiceSesiStatus.setMicAktif(aktif)
@@ -368,6 +381,10 @@ class VoiceChatService : Service() {
             sendLeave(context)
         }
 
+        /**
+         * Mengirim perintah nyala/mati mic lintas proses (`:unity` -> `:main`) via
+         * explicit `startService`, dengan fallback broadcast bila ditolak OS.
+         */
         fun sendSetMic(context: Context, micOn: Boolean) {
             val serviceIntent = Intent(context, VoiceChatService::class.java).apply {
                 action = ACTION_SET_MIC

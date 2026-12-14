@@ -20,6 +20,10 @@ final class LayananOtp
         private readonly string $kunciPenyidik,
     ) {}
 
+    /**
+     * Menerbitkan kode OTP baru setelah validasi jeda/kuota per jam, menonaktifkan OTP lama
+     * yang belum terpakai dalam transaksi DB, mengirim email, dan mencatat log keamanan `otp_terbit`.
+     */
     public function terbitkan(TujuanOtp $tujuan, string $email, ?string $idPengguna = null): void
     {
         $this->pastikanBolehMeminta($tujuan, $email);
@@ -43,6 +47,9 @@ final class LayananOtp
         LogSistem::keamanan('otp_terbit', $tujuan->value, 200, $idPengguna);
     }
 
+    /**
+     * Memvalidasi kode OTP dan langsung menandainya terpakai secara atomik.
+     */
     public function verifikasi(TujuanOtp $tujuan, string $email, string $kode, ?string $idPengguna = null): ResetKataSandi
     {
         return $this->validasiKode($tujuan, $email, $kode, $idPengguna, konsumsi: true);
@@ -57,6 +64,10 @@ final class LayananOtp
         return $this->validasiKode($tujuan, $email, $kode, $idPengguna, konsumsi: false);
     }
 
+    /**
+     * Menjalankan pemeriksaan OTP, mencatat log audit (`otp_terverifikasi`, `otp_terkunci`, atau `otp_gagal`),
+     * dan melempar `KesalahanOtp` jika kode tidak valid atau terkunci.
+     */
     private function validasiKode(
         TujuanOtp $tujuan,
         string $email,
@@ -87,6 +98,10 @@ final class LayananOtp
         };
     }
 
+    /**
+     * Memeriksa OTP aktif terbaru: menaikkan penghitung percobaan secara atomik sebelum mencapai batas,
+     * mencocokkan HMAC hash secara constant-time (`hash_equals`), dan menandai terpakai bila `$konsumsi` true.
+     */
     private function periksa(TujuanOtp $tujuan, string $email, string $kode, ?string $idPengguna, bool $konsumsi = true): array
     {
         $otp = ResetKataSandi::query()
@@ -124,6 +139,9 @@ final class LayananOtp
         return [$dikonsumsi === 1 ? HasilVerifikasiOtp::Berhasil : HasilVerifikasiOtp::TidakDitemukan, $otp];
     }
 
+    /**
+     * Menegakkan batas jeda kirim ulang dan kuota permintaan OTP per jam untuk tujuan dan email terkait.
+     */
     private function pastikanBolehMeminta(TujuanOtp $tujuan, string $email): void
     {
         $terakhir = ResetKataSandi::query()->untuk($tujuan, $email)->latest('id_reset')->first();
@@ -146,6 +164,10 @@ final class LayananOtp
         }
     }
 
+    /**
+     * Mengirim email kode OTP dan menandai OTP terpakai apabila pengiriman gagal
+     * agar kode yang tidak terkirim tidak dapat digunakan.
+     */
     private function kirimEmail(ResetKataSandi $otp, TujuanOtp $tujuan, string $email, string $kode): void
     {
         try {
@@ -158,6 +180,9 @@ final class LayananOtp
         }
     }
 
+    /**
+     * Menandai OTP sudah terpakai secara atomik (`whereNull('used_at')`) untuk mencegah race condition.
+     */
     private function tandaiTerpakai(ResetKataSandi $otp): int
     {
         return ResetKataSandi::query()

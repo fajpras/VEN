@@ -20,6 +20,10 @@ class SeedSesiPrivatAktif extends Command
     protected $signature = 'ven:seed-privat-aktif {--email=fajri@ven.test : Email pengguna uji utama}';
     protected $description = 'Buat 2 sesi Ruang Privat aktif sekarang (sebagai kreator & pengunjung) untuk pengujian langsung.';
 
+    /**
+     * Beralih sementara ke koneksi `mysql_user` dan membuat dua undangan sesi privat disetujui
+     * (sebagai kreator dan sebagai pengunjung) yang langsung aktif 2 menit dari sekarang selama 60 menit.
+     */
     public function handle(): int
     {
         $koneksiSebelumnya = DB::getDefaultConnection();

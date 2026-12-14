@@ -99,6 +99,10 @@ class CreatePostViewModel(
         muatPameran()
     }
 
+    /**
+     * Mengambil daftar kategori karya dari API dan memilih item pertama sebagai bawaan
+     * jika `categoryId` belum ditentukan.
+     */
     fun muatKategori() {
         viewModelScope.launch {
             _uiState.update { it.copy(isLoadingCategories = true, errorMessageRes = null) }
@@ -124,6 +128,10 @@ class CreatePostViewModel(
         }
     }
 
+    /**
+     * Mengambil daftar pameran milik pengguna dari API dan menetapkan pilihan awal pada
+     * mode pembuatan baru bila belum ada pameran terpilih.
+     */
     fun muatPameran() {
         viewModelScope.launch {
             _uiState.update { it.copy(isLoadingExhibitions = true) }
@@ -150,6 +158,10 @@ class CreatePostViewModel(
         }
     }
 
+    /**
+     * Memuat detail karya berdasarkan `postId` untuk mode edit dan beralih ke langkah detail,
+     * melewati permintaan jika `postId` kosong atau sudah dimuat.
+     */
     fun muatKaryaUntukEdit(postId: String) {
         if (postId.isBlank()) return
         if (_uiState.value.editingPostId == postId && !_uiState.value.isLoadingPost) return
@@ -196,6 +208,10 @@ class CreatePostViewModel(
         }
     }
 
+    /**
+     * Menyimpan URI serta tipe MIME media terpilih, menentukan jenis `Video` atau `Poster`,
+     * dan membersihkan error sebelumnya.
+     */
     fun onMediaSelected(uriString: String, mimeType: String?) {
         val jenis = if (mimeType?.startsWith("video/") == true) {
             CreatePostJenis.Video
@@ -218,6 +234,9 @@ class CreatePostViewModel(
         _uiState.update { it.copy(errorMessageRes = pesanRes) }
     }
 
+    /**
+     * Memastikan media telah dipilih sebelum melanjutkannya ke langkah pengisian detail karya.
+     */
     fun onNextClick() {
         if (!_uiState.value.isMediaSelected) {
             _uiState.update { it.copy(errorMessageRes = R.string.create_post_media_required) }
@@ -267,6 +286,10 @@ class CreatePostViewModel(
         _uiState.update { it.copy(description = description, errorMessageRes = null) }
     }
 
+    /**
+     * Memvalidasi formulir sesuai mode edit atau buat baru lalu mengirim permintaan API; pada
+     * unggahan baru dengan pameran terpilih memicu `PlaceInExhibition` ke Unity, selainnya `PostSuccess`.
+     */
     fun submitPost(file: File?, mimeType: String?) {
         val state = _uiState.value
         if (state.isSubmitting) return

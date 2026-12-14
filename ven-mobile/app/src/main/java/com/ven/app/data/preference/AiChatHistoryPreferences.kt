@@ -19,6 +19,9 @@ class AiChatHistoryPreferences private constructor(context: Context) : AiChatHis
     private val gson = Gson()
     private val listType = object : TypeToken<List<ChatConversation>>() {}.type
 
+    /**
+     * Memuat daftar riwayat percakapan AI milik pengguna tertentu dari SharedPreferences.
+     */
     override fun loadHistory(userId: String): List<ChatConversation> {
         val key = "${KEY_CHAT_HISTORY}_$userId"
         val json = preferences.getString(key, null) ?: return emptyList()
@@ -29,6 +32,9 @@ class AiChatHistoryPreferences private constructor(context: Context) : AiChatHis
         }
     }
 
+    /**
+     * Memangkas dan menyimpan riwayat percakapan AI milik pengguna ke SharedPreferences.
+     */
     override fun saveHistory(userId: String, history: List<ChatConversation>) {
         try {
             val key = "${KEY_CHAT_HISTORY}_$userId"
@@ -39,6 +45,9 @@ class AiChatHistoryPreferences private constructor(context: Context) : AiChatHis
         }
     }
 
+    /**
+     * Menghapus satu percakapan berdasarkan ID dan langsung menyinkronkan perubahan secara sinkron (`commit`).
+     */
     override fun deleteConversation(userId: String, chatId: String) {
         val key = "${KEY_CHAT_HISTORY}_$userId"
         val remaining = loadHistory(userId).filterNot { it.id == chatId }
@@ -54,6 +63,9 @@ class AiChatHistoryPreferences private constructor(context: Context) : AiChatHis
         }
     }
 
+    /**
+     * Menghapus seluruh riwayat percakapan AI milik pengguna tertentu.
+     */
     fun clearHistory(userId: String = "guest") {
         val key = "${KEY_CHAT_HISTORY}_$userId"
         preferences.edit().remove(key).apply()
@@ -84,6 +96,9 @@ class AiChatHistoryPreferences private constructor(context: Context) : AiChatHis
         @Volatile
         private var INSTANCE: AiChatHistoryPreferences? = null
 
+        /**
+         * Mengembalikan instance singleton [AiChatHistoryPreferences].
+         */
         fun getInstance(context: Context): AiChatHistoryPreferences {
             return INSTANCE ?: synchronized(this) {
                 INSTANCE ?: AiChatHistoryPreferences(context.applicationContext).also { INSTANCE = it }

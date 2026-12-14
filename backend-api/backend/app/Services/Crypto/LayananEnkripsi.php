@@ -27,6 +27,10 @@ final class LayananEnkripsi
 
     private readonly string $kunciBlindIndex;
 
+    /**
+     * Menurunkan kunci cipher AES-256-GCM dan kunci blind index HMAC-SHA256 secara terpisah
+     * dari `$kunciMaster`; melempar RuntimeException jika kunci master kosong.
+     */
     public function __construct(string $kunciMaster)
     {
         if ($kunciMaster === '') {
@@ -37,6 +41,10 @@ final class LayananEnkripsi
         $this->kunciBlindIndex = hash_hmac('sha256', 'ven:blind-index', $kunciMaster, true);
     }
 
+    /**
+     * Mengenkripsi teks dengan AES-256-GCM menggunakan IV acak 12-byte dan tag autentikasi 16-byte,
+     * menghasilkan payload berformat `v1:{base64(IV || tag || ciphertext)}` (atau null bila kosong).
+     */
     public function enkripsi(?string $teks): ?string
     {
         if ($teks === null || $teks === '') {
@@ -64,6 +72,10 @@ final class LayananEnkripsi
         return self::VERSI.':'.base64_encode($iv.$tag.$ciphertext);
     }
 
+    /**
+     * Mendekripsi payload terenkripsi `v1:...` dan memverifikasi tag GCM; mencatat log peringatan
+     * dan mengembalikan null bila format tidak valid, tag rusak, atau kunci tidak cocok.
+     */
     public function dekripsi(?string $payload): ?string
     {
         if ($payload === null || $payload === '') {
@@ -104,6 +116,10 @@ final class LayananEnkripsi
         return $teks;
     }
 
+    /**
+     * Menghitung blind index deterministik berbasis HMAC-SHA256 agar nilai terenkripsi
+     * tetap dapat dicari secara tepat (exact-match) tanpa menyimpan plaintext.
+     */
     public function blindIndex(?string $teks): ?string
     {
         if ($teks === null || $teks === '') {

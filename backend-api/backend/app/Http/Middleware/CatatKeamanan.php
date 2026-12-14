@@ -14,6 +14,10 @@ class CatatKeamanan
         return $next($request);
     }
 
+    /**
+     * Mencatat log audit keamanan setelah respons dikirim untuk status HTTP 401, 403, dan 429
+     * pada endpoint non-`/auth`.
+     */
     public function terminate(Request $request, Response $response): void
     {
         $status = $response->getStatusCode();

@@ -8,6 +8,10 @@ use App\Models\Undangan;
 
 final class PenjagaAksesRuangan
 {
+    /**
+     * Memastikan pengguna berhak mengakses ruangan diskusi: pameran dan pemilik harus aktif (404 jika tidak),
+     * serta memiliki undangan berstatus disetujui yang sedang berada dalam jendela masuk sesi (403 jika ditolak).
+     */
     public function pastikan(Ruangan $ruangan, Pengguna $pengguna): void
     {
         $ruangan->loadMissing('pameran.pengguna');

@@ -20,6 +20,10 @@ final class JendelaSesi
         return now()->addMinutes(self::MENIT_SESUDAH);
     }
 
+    /**
+     * Memeriksa apakah waktu saat ini masih berada dalam jendela masuk sesi
+     * (`MENIT_SEBELUM` sebelum jadwal hingga `max(MENIT_SESUDAH, durasiMenit)` sesudahnya).
+     */
     public static function berlaku(CarbonInterface $waktu, ?int $durasiMenit = null): bool
     {
         $kini = now();
@@ -31,6 +35,10 @@ final class JendelaSesi
         );
     }
 
+    /**
+     * Memeriksa apakah dua rentang waktu sesi diskusi saling bertumpang tindih
+     * (dengan durasi minimum masing-masing dianggap 15 menit).
+     */
     public static function bentrok(
         CarbonInterface $a,
         CarbonInterface $b,

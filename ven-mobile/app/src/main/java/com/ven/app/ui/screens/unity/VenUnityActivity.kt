@@ -139,6 +139,10 @@ class VenUnityActivity : UnityPlayerGameActivity() {
         }
     }
 
+    /**
+     * Menginisialisasi klien API dan sesi privat dari `intent`, mendaftarkan launcher pemilih
+     * media/banner serta `voiceStateReceiver`, dan menonaktifkan animasi transisi agar SurfaceView Unity tidak berkedip.
+     */
     override fun onCreate(savedInstanceState: Bundle?) {
         configureUnityApiClient(intent)
         syncPrivateSessionFromIntent(intent)
@@ -177,6 +181,10 @@ class VenUnityActivity : UnityPlayerGameActivity() {
         )
     }
 
+    /**
+     * Mengonfigurasi `ApiClient` pada proses `:unity` menggunakan base URL dan token dari `intent`,
+     * serta menangani status unauthorized tanpa menghapus daftar akun milik proses `:main`.
+     */
     private fun configureUnityApiClient(targetIntent: Intent?) {
         val baseUrl = targetIntent?.getStringExtra("apiBaseUrl")?.takeIf { it.isNotBlank() }
             ?: targetIntent?.getStringExtra("api_base_url")?.takeIf { it.isNotBlank() }
@@ -208,6 +216,9 @@ class VenUnityActivity : UnityPlayerGameActivity() {
         )
     }
 
+    /**
+     * Menyinkronkan `sessionToken` dan JSON inisialisasi sesi ruang privat dari `intent` ke [UnityBridge].
+     */
     private fun syncPrivateSessionFromIntent(targetIntent: Intent?) {
         val sessionToken = targetIntent?.getStringExtra("sessionToken")?.takeIf { it.isNotBlank() }
         if (!sessionToken.isNullOrBlank()) {
@@ -219,6 +230,10 @@ class VenUnityActivity : UnityPlayerGameActivity() {
         }
     }
 
+    /**
+     * Mengatur `AudioManager` ke `MODE_IN_COMMUNICATION` dengan speaker aktif saat mode `viewer`,
+     * tanpa meminta izin mikrofon di awal agar indikator mic tidak menyala bagi pengunjung publik.
+     */
     private fun configureVoiceAudioForViewer(targetIntent: Intent?) {
         if (!targetIntent?.getStringExtra("mode").equals("viewer", ignoreCase = true)) return
         // Pastikan audio voice chat keluar melalui speaker HP & volume dikontrol via media/voice
@@ -239,6 +254,10 @@ class VenUnityActivity : UnityPlayerGameActivity() {
         // Izin mic diminta oleh PlayScreenUI saat pemilik/peserta ruang privat benar-benar menekan tombol Mic.
     }
 
+    /**
+     * Memperbarui konfigurasi API, sesi privat, tema, dan bahasa saat menerima `Intent` baru,
+     * serta memicu peralihan ke mode viewer di Unity jika diminta.
+     */
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
@@ -253,6 +272,10 @@ class VenUnityActivity : UnityPlayerGameActivity() {
         }
     }
 
+    /**
+     * Menangani tombol Back untuk menutup sheet atau dialog Compose overlay yang aktif
+     * (selama tidak sedang mengunggah media/banner) sebelum diteruskan ke Unity.
+     */
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         if (event.keyCode == KeyEvent.KEYCODE_BACK && event.action == KeyEvent.ACTION_UP) {
             if (isArtworkFormVisible) {
@@ -289,6 +312,10 @@ class VenUnityActivity : UnityPlayerGameActivity() {
         isIndonesian = lang.equals("id", ignoreCase = true) || lang.equals("in", ignoreCase = true)
     }
 
+    /**
+     * Menyimpan `activeInstance`, menyinkronkan tema/bahasa, dan memasang loading overlay
+     * minimalis sambil menunda inisialisasi `ComposeView` hingga benar-benar diperlukan.
+     */
     override fun onCreateSurfaceView() {
         super.onCreateSurfaceView()
         activeInstance = WeakReference(this)
@@ -311,6 +338,10 @@ class VenUnityActivity : UnityPlayerGameActivity() {
         }
     }
 
+    /**
+     * Melepas `voiceStateReceiver`, mengirim sinyal keluar voice untuk tipe `"ruangan"`,
+     * membatalkan callback/animator, mereset mode audio, dan membersihkan state [UnityBridge].
+     */
     override fun onDestroy() {
         runCatching { unregisterReceiver(voiceStateReceiver) }
         if (intent?.getStringExtra("roomType").equals("ruangan", ignoreCase = true)) {
@@ -335,6 +366,10 @@ class VenUnityActivity : UnityPlayerGameActivity() {
         super.onDestroy()
     }
 
+    /**
+     * Menginisialisasi `ComposeView` secara malas (lazy) jika belum terpasang, menampilkannya,
+     * lalu menjalankan `action` setelah view berada pada status `View.VISIBLE`.
+     */
     private fun showComposeOverlayAndRun(action: () -> Unit) {
         mainHandler.removeCallbacks(hideComposeOverlayRunnable)
         if (composeOverlayView == null) {
@@ -352,6 +387,10 @@ class VenUnityActivity : UnityPlayerGameActivity() {
         }
     }
 
+    /**
+     * Menjadwalkan penyembunyian `composeOverlayView` setelah jeda 280 ms apabila tidak ada
+     * sheet atau dialog overlay yang sedang terbuka.
+     */
     private fun scheduleHideComposeOverlayIfIdle() {
         mainHandler.removeCallbacks(hideComposeOverlayRunnable)
         if (!isArtworkFormVisible && !isArtworkDetailVisible && !isPrivateMeetingSheetVisible && !isCatalogSheetVisible && !isExhibitDetailsSheetVisible && !isDeletePanelConfirmVisible) {
@@ -359,6 +398,9 @@ class VenUnityActivity : UnityPlayerGameActivity() {
         }
     }
 
+    /**
+     * Menyesuaikan warna status bar, navigation bar, dan tampilan ikon sistem sesuai `themeMode`.
+     */
     private fun applySystemBarTheme() {
         isDarkMode = intent?.getStringExtra("themeMode")?.equals("dark", ignoreCase = true) == true
         val bgColor = if (isDarkMode) Color.parseColor("#1F1F1F") else Color.parseColor("#FFFFFF")
@@ -370,6 +412,10 @@ class VenUnityActivity : UnityPlayerGameActivity() {
         }
     }
 
+    /**
+     * Membuat dan memasang `ComposeView` overlay bertema [VexTheme] untuk menampung seluruh
+     * bottom sheet dan dialog interaktif di atas layar Unity.
+     */
     private fun attachComposeOverlay(rootLayout: FrameLayout) {
         val composeView = ComposeView(this).apply {
             layoutParams = FrameLayout.LayoutParams(
@@ -516,6 +562,10 @@ class VenUnityActivity : UnityPlayerGameActivity() {
         rootLayout.addView(composeView)
     }
 
+    /**
+     * Menambahkan overlay loading minimalis di atas SurfaceView lengkap dengan animasi
+     * progress bar dan timer fallback penutupan otomatis.
+     */
     private fun attachMinimalLoadingOverlay(rootLayout: FrameLayout) {
         isDismissed = false
         val isEditor = !intent?.getStringExtra("mode").equals("viewer", ignoreCase = true)
@@ -635,6 +685,9 @@ class VenUnityActivity : UnityPlayerGameActivity() {
         fill.layoutParams = lp
     }
 
+    /**
+     * Menutup `loadingOverlay` secara idempoten dengan animasi fade-out lalu menghapusnya dari induk.
+     */
     private fun dismissOverlayInternal() {
         if (isDismissed) return
         isDismissed = true
@@ -658,6 +711,9 @@ class VenUnityActivity : UnityPlayerGameActivity() {
 
     // ---------- EditorScene Artwork Form (Kotlin Compose Bottom Sheet) ----------
 
+    /**
+     * Mem-parsing payload JSON dari Unity ke `artworkFormState` dan menampilkan sheet form karya.
+     */
     private fun openArtworkFormInternal(jsonPayload: String) {
         try {
             val obj = if (jsonPayload.isNotBlank()) JSONObject(jsonPayload) else JSONObject()
@@ -679,6 +735,10 @@ class VenUnityActivity : UnityPlayerGameActivity() {
         }
     }
 
+    /**
+     * Memvalidasi MIME media terpilih sesuai jenis panel (video atau gambar), menyalin ke
+     * file sementara, membuat thumbnail lokal bila gambar, dan mengunggahnya ke server.
+     */
     private fun handlePickedArtworkMedia(uri: Uri) {
         val expectsVideo = artworkFormState.isVideo
         val rawMime = (contentResolver.getType(uri) ?: "").lowercase()
@@ -760,6 +820,10 @@ class VenUnityActivity : UnityPlayerGameActivity() {
         }.start()
     }
 
+    /**
+     * Mengunggah file media karya secara multipart/form-data ke `/karya/upload-media` dan
+     * mengembalikan URL publik dari respons server, atau `null` jika gagal.
+     */
     private fun uploadMediaToServer(file: File, mimeType: String): String? {
         return try {
             val baseUrl = intent?.getStringExtra("apiBaseUrl")?.takeIf { it.isNotBlank() }
@@ -807,6 +871,10 @@ class VenUnityActivity : UnityPlayerGameActivity() {
         }
     }
 
+    /**
+     * Memvalidasi judul dan URL konten form karya, menutup sheet overlay, lalu mengirim
+     * payload JSON ke objek `ArtworkDialog` di Unity.
+     */
     private fun submitArtworkFormToUnity() {
         val state = artworkFormState
         if (state.isUploading) return
@@ -841,6 +909,9 @@ class VenUnityActivity : UnityPlayerGameActivity() {
         UnityPlayer.UnitySendMessage("ArtworkDialog", "OnNativeArtworkFormSaved", resultJson)
     }
 
+    /**
+     * Menutup sheet form karya dan memberi tahu `ArtworkDialog` di Unity bahwa form dibatalkan.
+     */
     private fun cancelArtworkForm() {
         isArtworkFormVisible = false
         scheduleHideComposeOverlayIfIdle()
@@ -849,6 +920,9 @@ class VenUnityActivity : UnityPlayerGameActivity() {
 
     // ---------- PlayScene Artwork Detail Pop-up ----------
 
+    /**
+     * Mengisi `artworkDetailState` dan menampilkan dialog detail karya di Compose overlay.
+     */
     private fun showArtworkDetailInternal(
         title: String,
         description: String,
@@ -873,6 +947,10 @@ class VenUnityActivity : UnityPlayerGameActivity() {
 
     // ---------- PlayScene Public Room Private Meeting Request (Reuses RequestMeetingScreen) ----------
 
+    /**
+     * Menyelesaikan ID pameran target (fallback ke `roomId` dari `intent`) dan membuka sheet
+     * permintaan private meeting.
+     */
     private fun openPrivateMeetingRequestSheetInternal(exhibitionId: String, @Suppress("UNUSED_PARAMETER") exhibitionTitle: String) {
         val resolvedId = exhibitionId.trim().ifBlank {
             intent?.getStringExtra("roomId")?.trim().orEmpty()
@@ -890,6 +968,9 @@ class VenUnityActivity : UnityPlayerGameActivity() {
 
     // ---------- PlayScene Exhibition Artwork Catalog + 3D Teleport ----------
 
+    /**
+     * Membuka sheet katalog karya pameran dan langsung memuat daftar karyanya dari server.
+     */
     private fun openCatalogSheetInternal(exhibitionId: String, exhibitionTitle: String) {
         val resolvedId = exhibitionId.trim().ifBlank {
             intent?.getStringExtra("exhibitionId")?.trim().orEmpty()
@@ -915,6 +996,9 @@ class VenUnityActivity : UnityPlayerGameActivity() {
         scheduleHideComposeOverlayIfIdle()
     }
 
+    /**
+     * Menutup sheet katalog dan mengirim pesan `OnTeleportToArtwork` ke `PlayBridge` di Unity.
+     */
     private fun teleportToArtwork(item: CatalogArtworkItem) {
         dismissCatalogSheet()
         val payload = JSONObject().apply {
@@ -926,6 +1010,10 @@ class VenUnityActivity : UnityPlayerGameActivity() {
         }
     }
 
+    /**
+     * Mengambil daftar karya pameran dari `/pameran/{id}/karya` di background thread dan
+     * memperbarui `catalogState`.
+     */
     private fun loadExhibitionCatalog(exhibitionId: String, fallbackTitle: String) {
         if (exhibitionId.isBlank()) {
             catalogState = catalogState.copy(
@@ -1010,6 +1098,10 @@ class VenUnityActivity : UnityPlayerGameActivity() {
         }.start()
     }
 
+    /**
+     * Mengisi `exhibitDetailsState` dengan fallback metadata `intent` serta resolusi URL banner,
+     * lalu menampilkan sheet ubah detail pameran.
+     */
     private fun openExhibitDetailsInternal(title: String, description: String, bannerUrl: String) {
         val initialTitle = title.ifBlank { intent?.getStringExtra("title").orEmpty() }
         val initialDesc = description.ifBlank { intent?.getStringExtra("description").orEmpty() }
@@ -1029,6 +1121,9 @@ class VenUnityActivity : UnityPlayerGameActivity() {
         }
     }
 
+    /**
+     * Mengubah path media relatif menjadi URL penuh berdasarkan `apiBaseUrl` (atau `/storage/`).
+     */
     private fun resolveMediaUrlForDisplay(raw: String): String {
         val trimmed = raw.trim()
         if (trimmed.isEmpty() || trimmed.startsWith("http://") || trimmed.startsWith("https://")) return trimmed
@@ -1043,6 +1138,10 @@ class VenUnityActivity : UnityPlayerGameActivity() {
         scheduleHideComposeOverlayIfIdle()
     }
 
+    /**
+     * Memvalidasi judul pameran, memperbarui extra pada `intent`, mengirim detail ke
+     * `ExhibitionEditorUI` di Unity, lalu menutup sheet.
+     */
     private fun submitExhibitDetailsToUnity() {
         val trimmedTitle = exhibitDetailsState.title.trim()
         if (trimmedTitle.isEmpty()) {
@@ -1067,6 +1166,10 @@ class VenUnityActivity : UnityPlayerGameActivity() {
         dismissExhibitDetailsSheet()
     }
 
+    /**
+     * Membaca pratinjau bitmap banner terpilih dan mengunggahnya secara multipart ke `/pameran/banner`,
+     * lalu memperbarui `bannerUrl` di `exhibitDetailsState`.
+     */
     private fun handlePickedExhibitBanner(uri: Uri) {
         val preview = runCatching {
             contentResolver.openInputStream(uri)?.use { stream ->
@@ -1138,6 +1241,9 @@ class VenUnityActivity : UnityPlayerGameActivity() {
         }.start()
     }
 
+    /**
+     * Mem-parsing payload JSON dari Unity dan menampilkan dialog konfirmasi hapus panel.
+     */
     private fun openDeletePanelConfirmInternal(jsonPayload: String) {
         deletePanelConfirmState = UnityDeletePanelConfirmState.fromJson(jsonPayload)
         showComposeOverlayAndRun {
@@ -1145,6 +1251,9 @@ class VenUnityActivity : UnityPlayerGameActivity() {
         }
     }
 
+    /**
+     * Menutup dialog konfirmasi dan mengirim sinyal persetujuan hapus panel ke objek Unity target.
+     */
     private fun confirmDeletePanel() {
         val receiver = deletePanelConfirmState.receiverObject.ifBlank { "GridPlacer" }
         isDeletePanelConfirmVisible = false
@@ -1154,6 +1263,9 @@ class VenUnityActivity : UnityPlayerGameActivity() {
         }
     }
 
+    /**
+     * Menutup dialog konfirmasi dan mengirim sinyal pembatalan hapus panel ke objek Unity target.
+     */
     private fun cancelDeletePanelConfirm() {
         val receiver = deletePanelConfirmState.receiverObject.ifBlank { "GridPlacer" }
         isDeletePanelConfirmVisible = false
@@ -1176,6 +1288,7 @@ class VenUnityActivity : UnityPlayerGameActivity() {
         @Volatile
         private var activeInstance: WeakReference<VenUnityActivity>? = null
 
+        /** Dipanggil dari Unity untuk menutup loading overlay di UI thread. */
         @JvmStatic
         fun dismissLoadingOverlay() {
             val activity = activeInstance?.get() ?: return
@@ -1184,6 +1297,7 @@ class VenUnityActivity : UnityPlayerGameActivity() {
             }
         }
 
+        /** Dipanggil dari Unity untuk membuka sheet form karya dengan payload JSON awal. */
         @JvmStatic
         fun openArtworkForm(jsonPayload: String) {
             val activity = activeInstance?.get() ?: return
@@ -1192,6 +1306,7 @@ class VenUnityActivity : UnityPlayerGameActivity() {
             }
         }
 
+        /** Dipanggil dari Unity untuk menampilkan dialog detail karya di UI thread. */
         @JvmStatic
         fun showArtworkDetail(
             title: String,
@@ -1205,6 +1320,7 @@ class VenUnityActivity : UnityPlayerGameActivity() {
             }
         }
 
+        /** Dipanggil dari Unity untuk membuka sheet permintaan private meeting. */
         @JvmStatic
         fun openPrivateMeetingRequestSheet(exhibitionId: String, exhibitionTitle: String) {
             val activity = activeInstance?.get() ?: return
@@ -1213,6 +1329,7 @@ class VenUnityActivity : UnityPlayerGameActivity() {
             }
         }
 
+        /** Dipanggil dari Unity untuk membuka sheet katalog karya pameran. */
         @JvmStatic
         fun openCatalogSheet(exhibitionId: String, exhibitionTitle: String) {
             val activity = activeInstance?.get() ?: return
@@ -1221,6 +1338,7 @@ class VenUnityActivity : UnityPlayerGameActivity() {
             }
         }
 
+        /** Dipanggil dari Unity untuk membuka sheet edit detail pameran. */
         @JvmStatic
         fun openExhibitDetailsFromUnity(title: String, description: String, bannerUrl: String) {
             val activity = activeInstance?.get() ?: return
@@ -1229,6 +1347,7 @@ class VenUnityActivity : UnityPlayerGameActivity() {
             }
         }
 
+        /** Dipanggil dari Unity untuk membuka dialog konfirmasi hapus panel. */
         @JvmStatic
         fun openDeletePanelConfirm(jsonPayload: String) {
             val activity = activeInstance?.get() ?: return
