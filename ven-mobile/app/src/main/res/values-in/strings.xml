@@ -81,7 +81,6 @@
     <string name="profile_stat_posts">postingan</string>
     <string name="profile_stat_exhibits">pameran</string>
     <string name="profile_email_label">Email</string>
-    <string name="profile_phone_label">Telepon</string>
     <string name="profile_edit_profile">Edit Profil</string>
     <string name="profile_share_profile">Bagikan Profil</string>
     <string name="profile_skills_title">Keahlian</string>
@@ -123,7 +122,6 @@
     <string name="settings_new_photo">Foto Baru</string>
     <string name="settings_username_label">Username</string>
     <string name="settings_name_label">Nama</string>
-    <string name="settings_phone_label">Telepon</string>
     <string name="settings_description_label">Deskripsi</string>
     <string name="settings_interest_label">Minat</string>
 
@@ -374,7 +372,6 @@
     <string name="settings_deactivate_confirm_no">Batal</string>
     <string name="ai_chat_title">Asisten AI</string>
     <string name="settings_username_error">Username harus 3-30 karakter, hanya huruf, angka, titik, dan garis bawah</string>
-    <string name="settings_phone_error">Nomor HP harus 8-15 digit dan boleh diawali +</string>
     <string name="ai_chat_error_rate_limit">Anda telah mencapai batas permintaan. Mohon tunggu sebentar.</string>
     <string name="common_artwork">Karya</string>
     <string name="common_password_show">Tampilkan kata sandi</string>
@@ -626,7 +623,6 @@
     <string name="error_change_password_failed">Gagal mengganti kata sandi. Silakan coba lagi.</string>
     <string name="error_save_profile_failed">Gagal menyimpan perubahan profil. Silakan coba lagi.</string>
     <string name="error_load_interests_failed">Gagal memuat kategori minat. Silakan coba lagi.</string>
-    <string name="error_phone_invalid">Format nomor HP tidak valid. Gunakan 10–15 digit angka.</string>
     <string name="error_profanity_detected">Teks mengandung kata yang tidak pantas. Silakan ubah teks Anda.</string>
     <string name="error_http_400">Data permintaan tidak valid. Periksa kembali isian Anda.</string>
     <string name="error_http_401">Kredensial tidak valid atau sesi Anda telah berakhir. Silakan masuk kembali.</string>
@@ -650,7 +646,7 @@
 
     <string name="privacy_data_title">Data yang kami kumpulkan</string>
     <string name="privacy_data_body">Kami hanya mengumpulkan data yang diperlukan untuk menjalankan platform pameran dan menjaga keamanan akun Anda.</string>
-    <string name="privacy_data_bullet_account">Data akun: nama, nama panggilan, email, nomor HP (opsional), foto profil, dan deskripsi profil.</string>
+    <string name="privacy_data_bullet_account">Data akun: nama, nama panggilan, email, foto profil, dan deskripsi profil.</string>
     <string name="privacy_data_bullet_auth">Data autentikasi: kata sandi yang hanya disimpan dalam bentuk hash, kode verifikasi email (OTP), serta ID Google bila Anda masuk dengan akun Google.</string>
     <string name="privacy_data_bullet_content">Konten yang Anda buat: karya, pameran, ruangan 3D, postingan, pesan diskusi, dan permintaan pertemuan.</string>
     <string name="privacy_data_bullet_voice">Data suara: audio mikrofon hanya diproses saat Anda menyalakan mikrofon di ruang privat atau sebagai pemilik pameran.</string>

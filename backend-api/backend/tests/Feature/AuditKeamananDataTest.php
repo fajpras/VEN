@@ -34,7 +34,6 @@ class AuditKeamananDataTest extends TestCase
         $target = Pengguna::factory()->create([
             'status' => 'aktif',
             'email' => 'rahasia.target@ven.test',
-            'nomor_hp' => '081234567890',
         ]);
 
         $response = $this->actingAs($pemirsa, 'sanctum')

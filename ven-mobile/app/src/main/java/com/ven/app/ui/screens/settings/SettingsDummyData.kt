@@ -7,7 +7,6 @@ import com.ven.app.ui.theme.ThemeMode
 val dummySettingsProfile = ProfileSettingsData(
     username = "gra._.aph",
     name = "Terra Faqih Satria Madjid",
-    phone = "082387593452",
     description = "I’m a fullstack game developer",
     interestIds = setOf(3, 6, 7, 10),
 )

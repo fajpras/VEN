@@ -39,7 +39,7 @@ class AktivitasObserver implements ShouldHandleEventsAfterCommit
     {
         $key = $m->getKey();
         $label = (string) $key;
-        $kolomProfil = ['nama', 'nama_panggilan', 'deskripsi', 'foto_profil', 'email', 'nomor_hp'];
+        $kolomProfil = ['nama', 'nama_panggilan', 'deskripsi', 'foto_profil', 'email'];
 
         $jenis = match ($m->getTable()) {
             'pameran'     => 'pameran',

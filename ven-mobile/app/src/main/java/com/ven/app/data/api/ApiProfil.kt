@@ -45,9 +45,6 @@ data class UpdateProfilRequest(
     @SerializedName("nama_panggilan")
     val namaPanggilan: String,
 
-    @SerializedName("nomor_hp")
-    val nomorHp: String,
-
     @SerializedName("deskripsi")
     val deskripsi: String,
 )
@@ -197,14 +194,12 @@ object ApiProfil {
     suspend fun updateProfil(
         nama: String,
         namaPanggilan: String,
-        nomorHp: String,
         deskripsi: String,
     ): Result<UserModel> = hasil {
         service.updateProfil(
             UpdateProfilRequest(
                 nama = nama,
                 namaPanggilan = namaPanggilan,
-                nomorHp = nomorHp.trim(),
                 deskripsi = deskripsi,
             ),
         )

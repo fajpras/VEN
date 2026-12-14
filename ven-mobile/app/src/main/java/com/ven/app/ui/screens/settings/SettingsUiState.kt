@@ -11,7 +11,6 @@ import com.ven.app.ui.theme.ThemeMode
 data class ProfileSettingsData(
     val username: String = "",
     val name: String = "",
-    val phone: String = "",
     val description: String = "",
     val interestIds: Set<Int> = emptySet(),
 )

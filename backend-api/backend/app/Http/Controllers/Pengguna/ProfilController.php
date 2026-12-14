@@ -51,12 +51,6 @@ class ProfilController extends Controller
                 'regex:/^[A-Za-z0-9._]+$/',
                 Rule::unique('pengguna', 'nama_panggilan')->ignore($pengguna->id_pengguna, 'id_pengguna'),
             ],
-            'nomor_hp' => [
-                'nullable',
-                'string',
-                'regex:/^\+?[0-9]{8,15}$/',
-                Rule::unique('pengguna', 'nomor_hp')->ignore($pengguna->id_pengguna, 'id_pengguna'),
-            ],
             'deskripsi' => ['nullable', 'string', 'max:150'],
             'foto_profil' => ['nullable', 'url:https', 'max:255'],
         ], [
@@ -67,8 +61,6 @@ class ProfilController extends Controller
             'nama_panggilan.max' => 'Username maksimal 30 karakter.',
             'nama_panggilan.regex' => 'Username hanya boleh berisi huruf, angka, titik, dan garis bawah.',
             'nama_panggilan.unique' => 'Username sudah digunakan.',
-            'nomor_hp.regex' => 'Nomor HP harus 8-15 digit dan boleh diawali tanda +.',
-            'nomor_hp.unique' => 'Nomor HP sudah digunakan akun lain.',
             'deskripsi.max' => 'Deskripsi maksimal 150 karakter.',
         ]);
 
@@ -325,7 +317,7 @@ class ProfilController extends Controller
 
     /**
      * Mengambil detail profil publik pengguna lain beserta karya dan pamerannya.
-     * Data sensitif (email, nomor_hp, google_id, role) tidak pernah diekspos.
+     * Data sensitif (email, google_id, role) tidak pernah diekspos.
      */
     public function detailPengguna(Pengguna $pengguna): JsonResponse
     {

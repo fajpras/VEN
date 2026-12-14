@@ -18,7 +18,6 @@ val dummyProfile = Profile(
     ),
     bio = "Seorang yang memiliki ketertarikan pada dunia 3D dan gameDev yang sedang membuka pameran.",
     email = "truebadluck146@gmail.com",
-    phone = "082387593452",
     avatarRes = null,
 )
 

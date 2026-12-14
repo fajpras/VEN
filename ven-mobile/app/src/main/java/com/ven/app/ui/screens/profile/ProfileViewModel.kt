@@ -118,7 +118,6 @@ class ProfileViewModel(
                         skills = minat.map { Skill(it.nama) },
                         bio = pengguna.deskripsi.orEmpty(),
                         email = pengguna.email.orEmpty(),
-                        phone = pengguna.nomorHp.orEmpty(),
                         avatarUrl = normalizedAvatarUrl,
                     )
 

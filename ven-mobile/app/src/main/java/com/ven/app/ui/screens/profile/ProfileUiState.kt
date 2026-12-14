@@ -24,7 +24,6 @@ data class Profile(
     val skills: List<Skill>,
     val bio: String,
     val email: String = "",
-    val phone: String = "",
     val avatarUrl: String? = null,
     @param:DrawableRes val avatarRes: Int? = null,
 ) {

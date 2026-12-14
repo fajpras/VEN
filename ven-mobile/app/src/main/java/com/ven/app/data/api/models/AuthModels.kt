@@ -43,9 +43,6 @@ data class UserModel(
     @SerializedName("deskripsi")
     val deskripsi: String? = null,
 
-    @SerializedName("nomor_hp")
-    val nomorHp: String? = null,
-
     @SerializedName("status")
     val status: String? = null,
 

@@ -81,7 +81,6 @@
     <string name="profile_stat_posts">posts</string>
     <string name="profile_stat_exhibits">exhibits</string>
     <string name="profile_email_label">Email</string>
-    <string name="profile_phone_label">Phone</string>
     <string name="profile_edit_profile">Edit Profile</string>
     <string name="profile_share_profile">Share Profile</string>
     <string name="profile_skills_title">Skills</string>
@@ -123,12 +122,10 @@
     <string name="settings_new_photo">New Photo</string>
     <string name="settings_username_label">Username</string>
     <string name="settings_name_label">Name</string>
-    <string name="settings_phone_label">Phone</string>
     <string name="settings_description_label">Description</string>
     <string name="settings_interest_label">Interest</string>
     <string name="settings_username_error">Username must be 3-30 characters; letters, numbers, dots, and underscores only</string>
     <string name="settings_name_error">Name is required, maximum 30 characters</string>
-    <string name="settings_phone_error">Phone number must be 8-15 digits and can start with +</string>
     <string name="settings_description_error">Description maximum 150 characters</string>
     <string name="settings_description_counter">%1$d/150</string>
     <string name="settings_photo_invalid">Choose a JPG, PNG, or WebP photo</string>
@@ -630,7 +627,6 @@
     <string name="error_change_password_failed">Failed to change password. Please try again.</string>
     <string name="error_save_profile_failed">Failed to save profile changes. Please try again.</string>
     <string name="error_load_interests_failed">Failed to load interest categories. Please try again.</string>
-    <string name="error_phone_invalid">Phone number format is invalid. Use 10–15 digits.</string>
     <string name="error_profanity_detected">Input contains inappropriate words. Please revise your text.</string>
     <string name="error_http_400">Invalid request data. Please review your input and try again.</string>
     <string name="error_http_401">Invalid credentials or your session has expired. Please sign in again.</string>
@@ -654,7 +650,7 @@
 
     <string name="privacy_data_title">Data we collect</string>
     <string name="privacy_data_body">We only collect data that is required to run the exhibition platform and to keep your account secure.</string>
-    <string name="privacy_data_bullet_account">Account data: name, display name, email, phone number (optional), profile photo, and profile description.</string>
+    <string name="privacy_data_bullet_account">Account data: name, display name, email, profile photo, and profile description.</string>
     <string name="privacy_data_bullet_auth">Authentication data: your password stored only as a hash, email verification codes (OTP), and your Google ID when you sign in with Google.</string>
     <string name="privacy_data_bullet_content">Content you create: artworks, exhibitions, 3D rooms, posts, discussion messages, and meeting requests.</string>
     <string name="privacy_data_bullet_voice">Voice data: microphone audio is processed only while you turn the microphone on in a private room or as an exhibition owner.</string>

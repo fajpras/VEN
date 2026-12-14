@@ -28,7 +28,7 @@ class Pengguna extends Authenticatable
 
     protected $fillable = [
         'nama', 'nama_panggilan', 'kata_sandi', 'deskripsi', 'google_id',
-        'email', 'nomor_hp', 'foto_profil', 'role', 'status', 'onboarding_selesai',
+        'email', 'foto_profil', 'role', 'status', 'onboarding_selesai',
     ];
 
     protected $hidden = ['kata_sandi', 'google_id', 'google_id_bidx', 'role'];

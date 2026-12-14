@@ -28,7 +28,6 @@ data class ProfileSettingsUiState(
     val errorMessage: String? = null,
     val usernameError: String? = null,
     val nameError: String? = null,
-    val phoneError: String? = null,
     val descriptionError: String? = null,
     val isSaved: Boolean = false,
     val isSessionExpired: Boolean = false,
@@ -105,7 +104,6 @@ class ProfileSettingsViewModel : ViewModel() {
                     errorMessage = null,
                     usernameError = null,
                     nameError = null,
-                    phoneError = null,
                     descriptionError = null,
                     isSaved = false,
                 )
@@ -114,7 +112,6 @@ class ProfileSettingsViewModel : ViewModel() {
             val profil = ApiProfil.updateProfil(
                 nama = data.name.trim(),
                 namaPanggilan = data.username.trim(),
-                nomorHp = data.phone.trim(),
                 deskripsi = data.description.trim(),
             )
 
@@ -123,16 +120,14 @@ class ProfileSettingsViewModel : ViewModel() {
                 val apiEx = exception as? ApiValidationException
                 val userErr = apiEx?.fieldError("nama_panggilan", "username")
                 val nameErr = apiEx?.fieldError("nama", "name")
-                val phoneErr = apiEx?.fieldError("nomor_hp", "phone")
                 val descErr = apiEx?.fieldError("deskripsi", "description")
-                val hasFieldErr = userErr != null || nameErr != null || phoneErr != null || descErr != null
+                val hasFieldErr = userErr != null || nameErr != null || descErr != null
                 val pesan = exception?.message ?: AppStrings.get(R.string.error_save_profile_failed)
                 _uiState.update {
                     it.copy(
                         isSaving = false,
                         usernameError = userErr,
                         nameError = nameErr,
-                        phoneError = phoneErr,
                         descriptionError = descErr,
                         errorMessage = if (hasFieldErr) null else pesan,
                         isSessionExpired = pesan.isSessionExpired(),
@@ -171,7 +166,6 @@ class ProfileSettingsViewModel : ViewModel() {
             it.copy(
                 usernameError = null,
                 nameError = null,
-                phoneError = null,
                 descriptionError = null,
                 errorMessage = null,
             )

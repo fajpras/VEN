@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -26,7 +25,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -47,7 +45,6 @@ import com.ven.app.ui.theme.VexSpace
 import com.ven.app.ui.theme.VexTheme
 
 private val USERNAME_REGEX = Regex("^[A-Za-z0-9._]{3,30}$")
-private val PHONE_REGEX = Regex("^\\+?[0-9]{8,15}$")
 
 /**
  * Halaman Pengaturan & Edit Profil pengguna.
@@ -55,7 +52,7 @@ private val PHONE_REGEX = Regex("^\\+?[0-9]{8,15}$")
  * - Mode View: Top bar "Profile" + ikon pensil di kanan atas.
  * - Mode Edit: Top bar "Edit profile" + tombol teks "Save changes" di kanan atas.
  * - Avatar 96dp tengah + teks "New Photo".
- * - Input Boxed: Username, Name, Phone, Description.
+ * - Input Boxed: Username, Name, Description.
  * - Pilihan kategori Interest dengan [InterestCategoryChips].
  */
 @Composable
@@ -71,7 +68,6 @@ fun ProfileSettingsScreen(
     errorMessage: String? = null,
     usernameError: String? = null,
     nameError: String? = null,
-    phoneError: String? = null,
     descriptionError: String? = null,
     onClearFieldErrors: () -> Unit = {},
     onRetryClick: () -> Unit = {},
@@ -85,16 +81,14 @@ fun ProfileSettingsScreen(
 
     var username by remember { mutableStateOf(initialData.username) }
     var name by remember { mutableStateOf(initialData.name) }
-    var phone by remember { mutableStateOf(initialData.phone) }
     var description by remember { mutableStateOf(initialData.description) }
     var selectedInterestIds by remember { mutableStateOf(initialData.interestIds) }
 
     val usernameValid = USERNAME_REGEX.matches(username.trim())
     val nameValid = name.trim().isNotEmpty() && name.length <= 30
-    val phoneValid = phone.isBlank() || PHONE_REGEX.matches(phone.trim())
     val descriptionValid = description.length <= 150
     val canSave = !isSaving && !isUploadingPhoto && usernameValid && nameValid &&
-        phoneValid && descriptionValid
+        descriptionValid
 
     fun simpan() {
         showErrors = true
@@ -104,7 +98,6 @@ fun ProfileSettingsScreen(
             ProfileSettingsData(
                 username = username.trim(),
                 name = name.trim(),
-                phone = phone.trim(),
                 description = description.trim(),
                 interestIds = selectedInterestIds,
             ),
@@ -218,12 +211,6 @@ fun ProfileSettingsScreen(
                 !nameError.isNullOrBlank() -> nameError
                 else -> ""
             }
-            val phoneFieldError = when {
-                isEditing && (showErrors || phone.isNotEmpty()) && !phoneValid ->
-                    stringResource(R.string.settings_phone_error)
-                !phoneError.isNullOrBlank() -> phoneError
-                else -> ""
-            }
             val descriptionFieldError = descriptionError.orEmpty()
 
             VexTextField(
@@ -258,26 +245,6 @@ fun ProfileSettingsScreen(
                 enabled = isEditing,
                 isError = nameFieldError.isNotEmpty(),
                 errorMessage = nameFieldError,
-            )
-
-            Spacer(modifier = Modifier.height(VexSpace.s5))
-
-            VexTextField(
-                value = phone,
-                onValueChange = {
-                    if (isEditing) {
-                        phone = it.filter { karakter -> karakter.isDigit() || karakter == '+' }
-                            .take(16)
-                        showErrors = false
-                        onClearFieldErrors()
-                    }
-                },
-                variant = VexTextFieldVariant.Boxed,
-                label = stringResource(R.string.settings_phone_label),
-                enabled = isEditing,
-                isError = phoneFieldError.isNotEmpty(),
-                errorMessage = phoneFieldError,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
             )
 
             Spacer(modifier = Modifier.height(VexSpace.s5))

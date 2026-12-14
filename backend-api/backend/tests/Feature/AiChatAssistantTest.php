@@ -35,7 +35,6 @@ class AiChatAssistantTest extends TestCase
             'nama'           => 'Nadia Voxel',
             'nama_panggilan' => 'nadia_vx',
             'email'          => 'rahasia.nadia@ven.test',
-            'nomor_hp'       => '081234567899',
         ]);
         $pengunjung = Pengguna::factory()->create(['status' => 'aktif']);
         $kategori = Kategori::first() ?? Kategori::create(['kategori' => 'Seni 3D']);

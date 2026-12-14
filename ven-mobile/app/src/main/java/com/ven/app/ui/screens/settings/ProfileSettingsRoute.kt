@@ -129,7 +129,6 @@ fun ProfileSettingsRoute(
         ProfileSettingsData(
             username = pengguna?.namaPanggilan.orEmpty(),
             name = pengguna?.nama.orEmpty(),
-            phone = pengguna?.nomorHp.orEmpty(),
             description = pengguna?.deskripsi.orEmpty(),
             interestIds = state.selectedIds,
         )
@@ -145,7 +144,6 @@ fun ProfileSettingsRoute(
         errorMessage = state.errorMessage,
         usernameError = state.usernameError,
         nameError = state.nameError,
-        phoneError = state.phoneError,
         descriptionError = state.descriptionError,
         onClearFieldErrors = viewModel::clearFieldErrors,
         onRetryClick = viewModel::muat,
