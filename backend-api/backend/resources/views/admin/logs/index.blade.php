@@ -151,6 +151,11 @@
                                 <span class="block font-mono text-xs font-medium text-[#0F172A] dark:text-white truncate" title="{{ $log->endpoint }}">
                                     {{ $log->endpoint ?: '—' }}
                                 </span>
+                                @if ($log->id_request)
+                                    <span class="block font-mono text-[10px] text-[#94A3B8] dark:text-[#71717A] truncate" title="{{ $log->id_request }}">
+                                        req: {{ $log->id_request }}
+                                    </span>
+                                @endif
                             </div>
 
                             {{-- HTTP Status --}}
@@ -199,6 +204,7 @@
                                     : ($log->created_at ? $log->created_at->format('d/m/Y H:i:s') : '—');
                                 $actorDisplay = $actorHandle ? "{$actorName} (@{$actorHandle})" : $actorName;
                                 $auditPayload = [
+                                    'id_request' => (string) ($log->id_request ?: '—'),
                                     'event' => (string) $log->event,
                                     'method' => strtoupper((string) ($log->method ?: 'REQ')),
                                     'endpoint' => (string) ($log->endpoint ?: '—'),
@@ -268,9 +274,10 @@
                                 : ($log->created_at ? $log->created_at->format('d/m/Y H:i:s') : '—');
                             $actorDisplay = $actorHandle ? "{$actorName} (@{$actorHandle})" : $actorName;
                             $activityAuditPayload = [
+                                'id_request' => (string) ($log->id_request ?: '—'),
                                 'event' => strtoupper($aksiVal),
                                 'method' => strtoupper((string) ($log->jenis ?: 'SYSTEM')),
-                                'endpoint' => (string) ($log->entitas ?: $actorName),
+                                'endpoint' => (string) ($log->endpoint ?: ($log->entitas ?: $actorName)),
                                 'status' => $isSuccess ? 'BERHASIL' : strtoupper((string) ($log->status ?? 'GAGAL')),
                                 'isError' => ! $isSuccess,
                                 'actor' => $actorDisplay,
@@ -294,6 +301,12 @@
                                     @endif
                                     @if ($log->entitas && $log->entitas !== $actorName)
                                         <span class="truncate">{{ $log->entitas }}</span>
+                                    @endif
+                                    @if ($log->endpoint)
+                                        <span class="font-mono text-[10px] truncate" title="{{ $log->endpoint }}">{{ $log->endpoint }}</span>
+                                    @endif
+                                    @if ($log->id_request)
+                                        <span class="font-mono text-[10px] truncate" title="{{ $log->id_request }}">req: {{ $log->id_request }}</span>
                                     @endif
                                 </div>
                             </div>
@@ -389,6 +402,10 @@
         </div>
 
         <div class="grid grid-cols-2 gap-3 text-xs">
+            <div class="rounded-xl bg-[#F8FAFC] dark:bg-[#161618] border border-[#E5E7EB] dark:border-[#2D2D30] p-3 col-span-2">
+                <span class="block text-[10px] uppercase tracking-wider font-semibold text-[#94A3B8] dark:text-[#71717A] mb-1">Request ID</span>
+                <span id="logMessageRequestId" class="font-mono text-[#0F172A] dark:text-white break-all"></span>
+            </div>
             <div class="rounded-xl bg-[#F8FAFC] dark:bg-[#161618] border border-[#E5E7EB] dark:border-[#2D2D30] p-3">
                 <span class="block text-[10px] uppercase tracking-wider font-semibold text-[#94A3B8] dark:text-[#71717A] mb-1">Endpoint</span>
                 <span id="logMessageEndpoint" class="font-mono text-[#0F172A] dark:text-white break-all"></span>
@@ -433,6 +450,7 @@
         document.getElementById('logMessageControl').textContent = control;
         document.getElementById('logMessageEvent').textContent = payload.event || '—';
         document.getElementById('logMessageBody').textContent = cleanBody || '—';
+        document.getElementById('logMessageRequestId').textContent = payload.id_request || '—';
         document.getElementById('logMessageEndpoint').textContent = (payload.method || 'REQ') + ' ' + (payload.endpoint || '—');
         document.getElementById('logMessageStatus').textContent = typeof payload.status === 'number'
             ? ('HTTP ' + payload.status)

@@ -25,10 +25,10 @@
 
             <div class="flex flex-wrap items-center gap-2.5 flex-shrink-0">
                 {{-- Tab Switcher: Exhibitions | Posts | Accounts --}}
-                <div class="flex items-center gap-1 p-1 rounded-full bg-[#EBEBEB] dark:bg-[#27272A] flex-shrink-0 h-12 select-none w-fit">
+                <div class="flex flex-wrap sm:flex-nowrap items-center gap-1 p-1 rounded-2xl sm:rounded-full bg-[#EBEBEB] dark:bg-[#27272A] min-h-12 select-none w-full sm:w-fit">
                     @foreach (['exhibitions' => __('admin.archive.tab_exhibitions'), 'posts' => __('admin.archive.tab_posts'), 'accounts' => __('admin.archive.tab_accounts')] as $key => $label)
                         <a href="{{ route('admin.archive', ['tab' => $key, 'per_page' => $perPage]) }}"
-                           class="h-10 px-4 rounded-full text-sm font-semibold flex items-center gap-2 transition-all {{ $tab === $key ? 'bg-[#BA18F5] text-white shadow-md shadow-purple-500/25' : 'text-[#64748B] dark:text-[#A1A1AA] hover:text-[#0F172A] dark:hover:text-white' }}">
+                           class="h-9 sm:h-10 px-3 sm:px-4 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5 sm:gap-2 transition-all {{ $tab === $key ? 'bg-[#BA18F5] text-white shadow-md shadow-purple-500/25' : 'text-[#64748B] dark:text-[#A1A1AA] hover:text-[#0F172A] dark:hover:text-white' }}">
                             <span>{{ $label }}</span>
                             <span class="px-1.5 py-0.5 rounded-full text-[11px] tabular-nums {{ $tab === $key ? 'bg-white/20 text-white' : 'bg-black/5 dark:bg-white/10' }}">
                                 {{ $counts[$key] ?? 0 }}

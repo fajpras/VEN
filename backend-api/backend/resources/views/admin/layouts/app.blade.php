@@ -27,12 +27,12 @@
         @include('admin.layouts.sidebar')
 
         {{-- Main Container --}}
-        <div class="flex-1 ml-20 flex flex-col min-h-screen">
+        <div class="flex-1 md:ml-20 min-w-0 flex flex-col min-h-screen pb-20 md:pb-0">
             {{-- Topbar --}}
             @include('admin.layouts.topbar')
 
             {{-- Main Content --}}
-            <main class="flex-1 px-10 pt-8 pb-16 max-w-7xl w-full mx-auto">
+            <main class="flex-1 px-4 sm:px-6 lg:px-10 pt-5 md:pt-8 pb-10 md:pb-16 max-w-7xl w-full mx-auto">
                 @if (session('success'))
                     <div class="mb-6 flex items-center gap-3 p-4 bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-300 rounded-xl text-sm font-medium">
                         <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">

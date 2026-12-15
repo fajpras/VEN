@@ -29,6 +29,6 @@
                name="cari"
                value="{{ request('cari') }}"
                placeholder="{{ $placeholder }}"
-               class="w-full h-12 pl-13 pr-6 rounded-full bg-white dark:bg-[#27272A] text-[#0F172A] dark:text-white border border-[#E5E7EB] dark:border-[#27272A] placeholder-[#94A3B8] dark:placeholder-[#71717A] text-base font-normal outline-none focus:ring-2 focus:ring-[#BA18F5] transition-all">
+               class="w-full h-11 sm:h-12 pl-12 sm:pl-13 pr-4 sm:pr-6 rounded-full bg-white dark:bg-[#27272A] text-[#0F172A] dark:text-white border border-[#E5E7EB] dark:border-[#27272A] placeholder-[#94A3B8] dark:placeholder-[#71717A] text-sm sm:text-base font-normal outline-none focus:ring-2 focus:ring-[#BA18F5] transition-all">
     </div>
 </form>

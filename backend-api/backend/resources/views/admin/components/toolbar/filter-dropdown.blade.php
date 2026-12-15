@@ -39,7 +39,7 @@
 
     <div data-dropdown-menu
          role="listbox"
-         class="hidden absolute right-0 top-full mt-2 min-w-[190px] max-h-72 overflow-y-auto bg-white dark:bg-[#1E1E20] border border-[#E5E7EB] dark:border-[#2D2D30] rounded-2xl shadow-xl shadow-black/10 dark:shadow-black/40 p-1.5 z-30">
+         class="hidden absolute left-0 sm:left-auto sm:right-0 top-full mt-2 min-w-[190px] max-h-72 overflow-y-auto bg-white dark:bg-[#1E1E20] border border-[#E5E7EB] dark:border-[#2D2D30] rounded-2xl shadow-xl shadow-black/10 dark:shadow-black/40 p-1.5 z-30">
         <a href="{{ $buildFilterUrl(null) }}"
            role="option"
            aria-selected="{{ $activeValue === '' ? 'true' : 'false' }}"

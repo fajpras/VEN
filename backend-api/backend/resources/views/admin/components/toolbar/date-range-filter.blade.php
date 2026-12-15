@@ -32,7 +32,7 @@
     </button>
 
     <div data-dropdown-menu
-         class="hidden absolute right-0 top-full mt-2 w-72 bg-white dark:bg-[#1E1E20] border border-[#E5E7EB] dark:border-[#2D2D30] rounded-2xl shadow-xl shadow-black/10 dark:shadow-black/40 p-4 z-30">
+         class="hidden absolute left-0 sm:left-auto sm:right-0 top-full mt-2 w-72 max-w-[calc(100vw-2rem)] bg-white dark:bg-[#1E1E20] border border-[#E5E7EB] dark:border-[#2D2D30] rounded-2xl shadow-xl shadow-black/10 dark:shadow-black/40 p-4 z-30">
         <form method="GET" action="{{ $action }}" class="space-y-3.5">
             @foreach ($preservedQuery as $key => $val)
                 @if (is_scalar($val) && (string) $val !== '')
