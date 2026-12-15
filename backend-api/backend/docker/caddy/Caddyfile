@@ -1,0 +1,13 @@
+{$APP_DOMAIN:43.153.195.114.sslip.io} {
+	encode zstd gzip
+
+	reverse_proxy nginx:80 {
+		header_up X-Forwarded-Proto {scheme}
+		header_up X-Forwarded-Host {host}
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+}
