@@ -1,4 +1,4 @@
-﻿package com.ven.app.ui.screens.create.exhibit
+package com.ven.app.ui.screens.create.exhibit
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -8,9 +8,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.width
-import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -168,7 +165,7 @@ fun ExhibitTemplateCard(
     Column(
         modifier = modifier.fillMaxWidth(),
     ) {
-        // Baris Header: Nama Template di kiri + Badge Tipe DB, Jumlah Kapasitas Post di kanan
+        // Baris Header: Nama Template di kiri, Jumlah Kapasitas Post di kanan
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -176,31 +173,13 @@ fun ExhibitTemplateCard(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = stringResource(template.nameRes),
-                    style = MaterialTheme.typography.titleMedium.copy(
-                        fontWeight = FontWeight.SemiBold,
-                    ),
-                    color = colors.text,
-                )
-                Spacer(modifier = Modifier.width(VexSpace.s2))
-                Box(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(VexRadius.xs))
-                        .background(colors.primary.copy(alpha = 0.15f))
-                        .padding(horizontal = VexSpace.s2, vertical = 2.dp),
-                ) {
-                    Text(
-                        text = template.type.dbValue.uppercase(),
-                        style = MaterialTheme.typography.labelSmall.copy(
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 10.sp,
-                        ),
-                        color = colors.primary,
-                    )
-                }
-            }
+            Text(
+                text = stringResource(template.nameRes),
+                style = MaterialTheme.typography.titleMedium.copy(
+                    fontWeight = FontWeight.SemiBold,
+                ),
+                color = colors.text,
+            )
 
             Text(
                 text = stringResource(R.string.create_exhibit_post_count, template.capacity),

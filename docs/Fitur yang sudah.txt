@@ -30,8 +30,7 @@ Fitur backend yang sudah
 - Notifikasi & FCM push notification (simpan/hapus token, tandai terbaca, pengingat jadwal otomatis) OK (fajri)
 - Admin API (kelola pengguna, sanksi/suspend/blokir, moderasi & pulihkan karya/pameran, audit log aktivitas & keamanan) OK (fajri)
 - Panel Web Admin (login, akun & suspend, moderasi karya & pameran, arsip & restore, activity log, pengaturan email/password & bahasa ID/EN) OK (fajri)
-- Profanity filter & rate limiting endpoint sensitif OK (fajri)
-- Seeder data demo (100 karya, 12 pameran 3D, akun demo) OK (fajri)
+
 
 Fitur backend yang belum selesai setelah ATS
 - Semua fitur target pasca-ATS sudah DONE (0 tersisa)
