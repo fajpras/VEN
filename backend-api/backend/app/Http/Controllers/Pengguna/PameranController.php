@@ -118,6 +118,9 @@ class PameranController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate($this->rules(true));
+        ProfanityFilter::ensureClean([
+            'judul' => $validated['judul'] ?? null,
+        ]);
 
         return DB::transaction(function () use ($request, $validated) {
             $path = null;
@@ -148,6 +151,9 @@ class PameranController extends Controller
         $this->pastikanPemilik($request, $pameran->id_pengguna);
 
         $validated = $request->validate($this->rules(false));
+        ProfanityFilter::ensureClean([
+            'judul' => $validated['judul'] ?? null,
+        ]);
 
         return DB::transaction(function () use ($request, $pameran, $validated) {
             $newPath = null;

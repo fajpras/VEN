@@ -14,6 +14,7 @@ use App\Models\Undangan;
 use App\Notifications\NotifikasiUndanganPrivat;
 use App\Services\Livekit\LayananTokenVoice;
 use App\Services\Pameran\PenyusunRoomDto;
+use App\Services\ProfanityFilter;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -233,6 +234,10 @@ class DiskusiController extends Controller
             'catatan'      => ['required', 'string', 'min:5', 'max:255'],
         ]);
 
+        ProfanityFilter::ensureClean([
+            'catatan' => $validated['catatan'] ?? null,
+        ]);
+
         if (empty($validated['id_ruangan']) && empty($validated['id_pameran']) && empty($validated['id_karya'])) {
             return $this->error('Target pameran atau ruangan harus disertakan.', 422);
         }
@@ -374,6 +379,9 @@ class DiskusiController extends Controller
         abort_unless(Gate::forUser($request->user())->allows('respond', $undangan), 403, 'Hanya pemilik pameran yang dapat menanggapi undangan ini.');
 
         $validated = $request->validated();
+        ProfanityFilter::ensureClean([
+            'alasan' => $validated['alasan'] ?? null,
+        ]);
         $targetStatus = StatusUndangan::from($validated['status']);
 
         $hasil = DB::transaction(function () use ($undangan, $validated, $targetStatus) {
@@ -459,6 +467,9 @@ class DiskusiController extends Controller
         abort_unless(Gate::forUser($request->user())->allows('cancel', $undangan), 403, 'Anda tidak berhak membatalkan undangan ini.');
 
         $validated = $request->validated();
+        ProfanityFilter::ensureClean([
+            'alasan' => $validated['alasan'] ?? null,
+        ]);
         $user = $request->user();
 
         $hasil = DB::transaction(function () use ($undangan, $validated, $user) {

@@ -51,8 +51,20 @@ return [
     |
     */
     'banned_words' => [
-        'anjing', 'babi', 'bangsat', 'kontol', 'memek', 'jembut', 'pantek',
-        'ngentot', 'perek', 'lonte', 'bajingan', 'kampret', 'tai', 'tolol',
-        'goblok', 'idiot', 'puki', 'fuck', 'shit', 'asshole', 'bitch', 'cunt',
+        // Kata kasar / umpatan Indonesia & Inggris
+        'anjing', 'anjir', 'anjay', 'babi', 'bangsat', 'bajingan', 'kampret',
+        'keparat', 'brengsek', 'bedebah', 'sialan', 'laknat', 'setan', 'iblis',
+        'tai', 'tahi', 'tokai', 'berak', 'tolol', 'goblok', 'goblog', 'bego',
+        'begok', 'idiot', 'dungu', 'oon', 'geblek', 'pecundang', 'pecun',
+        // Kata jorok / vulgar / pornografi
+        'kontol', 'memek', 'jembut', 'pantek', 'puki', 'pukimak', 'ngentot',
+        'entot', 'ngewe', 'ewe', 'perek', 'lonte', 'pelacur', 'sundal',
+        'jablay', 'itil', 'tetek', 'toket', 'coli', 'colmek', 'bokep',
+        'porno', 'porn', 'mesum', 'cabul', 'seks', 'sex', 'masturbasi',
+        'penis', 'vagina', 'bugil', 'telanjang',
+        // Bahasa Inggris
+        'fuck', 'fucker', 'fucking', 'shit', 'bullshit', 'asshole', 'bitch',
+        'bastard', 'dick', 'cock', 'pussy', 'cunt', 'whore', 'slut', 'nigger',
+        'nigga', 'faggot', 'retard',
     ],
 ];

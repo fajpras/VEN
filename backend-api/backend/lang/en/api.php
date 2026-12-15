@@ -58,4 +58,5 @@ return [
         'wrong_current_password' => 'Current password is incorrect.',
         'password_updated' => 'Password updated successfully.',
     ],
+    'profanity_detected' => 'Text contains inappropriate or offensive language. Please keep it respectful.',
 ];

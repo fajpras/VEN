@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Pengguna;
 use App\Http\Controllers\Controller;
 use App\Models\Karya;
 use App\Models\Objek;
+use App\Services\ProfanityFilter;
 use App\Models\PosisiObjek;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
@@ -195,6 +196,10 @@ class KaryaController extends Controller
             $request->merge(['id_pameran' => null]);
         }
         $validated = $request->validate($this->rules($request, true));
+        ProfanityFilter::ensureClean([
+            'judul' => $validated['judul'] ?? null,
+            'deskripsi' => $validated['deskripsi'] ?? null,
+        ]);
 
         $path = $request->file('file')->store('karya', 'local');
 
@@ -229,6 +234,10 @@ class KaryaController extends Controller
         }
 
         $validated = $request->validate($this->rules($request, false));
+        ProfanityFilter::ensureClean([
+            'judul' => $validated['judul'] ?? null,
+            'deskripsi' => $validated['deskripsi'] ?? null,
+        ]);
         $pathLama = null;
         $pathBaru = null;
 

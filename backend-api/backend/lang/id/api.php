@@ -58,4 +58,5 @@ return [
         'wrong_current_password' => 'Kata sandi saat ini salah.',
         'password_updated' => 'Kata sandi diperbarui.',
     ],
+    'profanity_detected' => 'Teks mengandung kata kasar, jorok, atau tidak pantas. Silakan gunakan bahasa yang sopan.',
 ];

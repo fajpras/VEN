@@ -15,6 +15,7 @@ use App\Http\Requests\Profil\GantiEmailRequest;
 use App\Http\Requests\Profil\KirimOtpGantiEmailRequest;
 use App\Services\LogSistem;
 use App\Services\Otp\LayananOtp;
+use App\Services\ProfanityFilter;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -68,6 +69,12 @@ class ProfilController extends Controller
             'nama_panggilan.regex' => 'Username hanya boleh berisi huruf, angka, titik, dan garis bawah.',
             'nama_panggilan.unique' => 'Username sudah digunakan.',
             'deskripsi.max' => 'Deskripsi maksimal 150 karakter.',
+        ]);
+
+        ProfanityFilter::ensureClean([
+            'nama' => $validated['nama'] ?? null,
+            'nama_panggilan' => $validated['nama_panggilan'] ?? null,
+            'deskripsi' => $validated['deskripsi'] ?? null,
         ]);
 
         $pengguna->forceFill($validated)->save();

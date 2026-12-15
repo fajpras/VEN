@@ -14,6 +14,7 @@ use App\Models\PenggunaPublik;
 use App\Services\Crypto\LayananEnkripsi;
 use App\Services\LogSistem;
 use App\Services\Otp\LayananOtp;
+use App\Services\ProfanityFilter;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Events\Logout;
@@ -62,6 +63,10 @@ class AuthController extends Controller
     public function register(RegistrasiRequest $request): JsonResponse
     {
         $data = $request->validated();
+        ProfanityFilter::ensureClean([
+            'nama' => $data['nama'] ?? null,
+            'nama_panggilan' => $data['nama_panggilan'] ?? null,
+        ]);
 
         $this->layananOtp->verifikasi(TujuanOtp::Registrasi, $data['email'], $data['otp']);
 
@@ -239,6 +244,10 @@ class AuthController extends Controller
     public function verifikasiOtpLupaKataSandi(VerifikasiOtpLupaKataSandiRequest $request): JsonResponse
     {
         $data = $request->validated();
+        ProfanityFilter::ensureClean([
+            'nama' => $data['nama'] ?? null,
+            'nama_panggilan' => $data['nama_panggilan'] ?? null,
+        ]);
         $pengguna = Pengguna::where('email', $data['email'])->first();
 
         if (! $pengguna) {
@@ -285,6 +294,10 @@ class AuthController extends Controller
     public function resetKataSandi(ResetKataSandiRequest $request): JsonResponse
     {
         $data = $request->validated();
+        ProfanityFilter::ensureClean([
+            'nama' => $data['nama'] ?? null,
+            'nama_panggilan' => $data['nama_panggilan'] ?? null,
+        ]);
         $pengguna = Pengguna::where('email', $data['email'])->first();
 
         if (! $pengguna) {
