@@ -53,4 +53,16 @@ class ScreenRouteTest {
             Screen.CreateExhibitEditor.createRoute("template01", editRoomId = "42"),
         )
     }
+
+    @Test
+    fun screenRoutes_createExhibitEditor_encodesSpacesAsPercent20NotPlus() {
+        assertEquals(
+            "create_exhibit_editor/tpl_small?title=mie%20ayam%20inside%20co&description=Art%20%2B%20Design&bannerUrl=&tipe=kecil",
+            Screen.CreateExhibitEditor.createRoute(
+                templateId = "tpl_small",
+                title = "mie ayam inside co",
+                description = "Art + Design",
+            ),
+        )
+    }
 }
