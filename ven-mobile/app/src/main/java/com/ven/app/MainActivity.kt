@@ -82,6 +82,7 @@ class MainActivity : AppCompatActivity() {
                     sessionManager.isLoggedInFlow.collect { loggedIn ->
                         if (loggedIn) {
                             requestNotificationPermissionIfNeeded()
+                            FcmTokenManager.refreshAndSyncToken(applicationContext)
                             NotificationPollJobService.schedule(applicationContext)
                         } else {
                             NotificationPollJobService.cancel(applicationContext)

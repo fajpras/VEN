@@ -719,4 +719,7 @@
     <string name="help_contact_desc">Kirim email ke %1$s dengan nama panggilan, email akun, dan versi aplikasi (%2$s) yang terpasang agar kami dapat membantu lebih cepat.</string>
     <string name="help_contact_button">Kirim email</string>
     <string name="help_contact_mail_subject">Permintaan Bantuan VEN</string>
+    <string name="maintenance_title">Pemeliharaan Sistem</string>
+    <string name="maintenance_default_message">Aplikasi sedang dalam pemeliharaan untuk pembaruan sistem. Silakan coba lagi beberapa saat.</string>
+    <string name="maintenance_retry">Coba Lagi</string>
 </resources>

@@ -25,6 +25,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.ven.app.R
+import com.ven.app.data.api.ApiClient
 import com.ven.app.data.api.ApiLogin
 import com.ven.app.data.api.ApiNotifikasi
 import com.ven.app.data.api.SessionManager
@@ -56,6 +57,7 @@ import com.ven.app.ui.screens.home.HomeScreen
 import com.ven.app.ui.screens.home.HomeUiState
 import com.ven.app.ui.screens.home.HomeViewModel
 import com.ven.app.ui.screens.home.toFeedItem
+import com.ven.app.ui.screens.maintenance.MaintenanceScreen
 import com.ven.app.ui.screens.onboarding.InterestRoute
 import com.ven.app.ui.screens.onboarding.IntroRoute
 import com.ven.app.ui.screens.profile.ProfileScreen
@@ -109,6 +111,18 @@ fun AppNavHost(
     val savedAccounts by sessionManager.savedAccounts.collectAsStateWithLifecycle()
     val activeUserId = activeUser?.idPengguna.orEmpty()
     var isAccountSwitcherOpen by remember { mutableStateOf(false) }
+    val maintenanceState by ApiClient.maintenanceState.collectAsStateWithLifecycle()
+
+    LaunchedEffect(Unit) {
+        ApiClient.checkAppStatus()
+    }
+
+    LifecycleResumeEffect(Unit) {
+        val job = coroutineScope.launch {
+            ApiClient.checkAppStatus()
+        }
+        onPauseOrDispose { job.cancel() }
+    }
 
     val startDestination = if (showExplore) Screen.Home.route else Screen.Splash.route
     val navController = rememberNavController()
@@ -1034,6 +1048,13 @@ fun AppNavHost(
                 sessionManager.removeSavedAccount(account.idPengguna)
             },
             onDismissRequest = { isAccountSwitcherOpen = false },
+        )
+    }
+
+    if (maintenanceState.active) {
+        MaintenanceScreen(
+            message = maintenanceState.message,
+            onRetry = { ApiClient.checkAppStatus() },
         )
     }
 }

@@ -19,6 +19,16 @@ val envBaseUrl: String =
 val envGoogleClientId: String =
     envProperties.getProperty("GOOGLE_SERVER_CLIENT_ID") ?: ""
 
+val keystorePropsFile = rootProject.file("keystore.properties")
+val keystoreProps = Properties()
+if (keystorePropsFile.exists()) {
+    keystoreProps.load(keystorePropsFile.inputStream())
+}
+
+base {
+    archivesName.set("VEN-v1.0")
+}
+
 android {
     namespace = "com.ven.app"
     compileSdk = 37
@@ -52,9 +62,21 @@ android {
         }
     }
 
+    signingConfigs {
+        if (keystorePropsFile.exists()) {
+            create("release") {
+                storeFile = rootProject.file(keystoreProps.getProperty("storeFile"))
+                storePassword = keystoreProps.getProperty("storePassword")
+                keyAlias = keystoreProps.getProperty("keyAlias")
+                keyPassword = keystoreProps.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.findByName("release")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -128,6 +150,9 @@ dependencies {
     // Voice chat (LiveKit) — hanya ruangan privat
     implementation(libs.livekit.android)
 
+    // Firebase Cloud Messaging (push notification real-time)
+    implementation(libs.firebase.messaging)
+
     // Google Sign-In
     implementation("androidx.credentials:credentials:1.3.0")
     implementation("androidx.credentials:credentials-play-services-auth:1.3.0")
@@ -143,6 +168,10 @@ dependencies {
 
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
+}
+
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
 }
 
 // Dimatikan sementara: lockfile lama akan bikin Sync gagal karena

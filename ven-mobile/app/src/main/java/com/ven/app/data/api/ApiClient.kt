@@ -6,12 +6,23 @@ import com.ven.app.BuildConfig
 import com.ven.app.R
 import com.ven.app.core.config.AppConfig
 import com.ven.app.core.localization.AppStrings
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.withContext
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
+import okhttp3.Request
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import java.util.concurrent.TimeUnit
+
+data class MaintenanceState(
+    val active: Boolean = false,
+    val message: String = "",
+)
 
 object ApiClient {
 
@@ -20,6 +31,9 @@ object ApiClient {
     private var onUnauthorizedCallback: (() -> Unit)? = null
     @Volatile
     private var lastUnauthorizedTriggerMs: Long = 0L
+
+    private val _maintenanceState = MutableStateFlow(MaintenanceState())
+    val maintenanceState: StateFlow<MaintenanceState> = _maintenanceState.asStateFlow()
 
     private val gson: Gson by lazy { Gson() }
 
@@ -58,6 +72,20 @@ object ApiClient {
         }
 
         val response = chain.proceed(requestBuilder.build())
+
+        // Jika server mengembalikan 503 Maintenance Mode, aktifkan layar maintenance global.
+        if (response.code == 503) {
+            runCatching {
+                val peek = response.peekBody(4096).string()
+                val json = gson.fromJson(peek, JsonObject::class.java)
+                val isMaint = json?.get("maintenance")?.asBoolean == true ||
+                    json?.get("code")?.asString == "MAINTENANCE_MODE"
+                if (isMaint) {
+                    val msg = json?.get("message")?.asString?.trim().orEmpty()
+                    _maintenanceState.value = MaintenanceState(active = true, message = msg)
+                }
+            }
+        }
 
         // Jika server mengembalikan 401 saat membawa Bearer token (mis. token dicabut
         // karena akun login di perangkat lain), picu auto-logout global secara debounced.
@@ -126,6 +154,28 @@ object ApiClient {
         }
         currentBaseUrl = formattedUrl
         retrofit = buildRetrofit(formattedUrl)
+    }
+
+    /**
+     * Memeriksa status maintenance aplikasi dari endpoint publik `GET /api/app-status`.
+     */
+    suspend fun checkAppStatus(): MaintenanceState = withContext(Dispatchers.IO) {
+        runCatching {
+            val request = Request.Builder()
+                .url("${currentBaseUrl}app-status")
+                .get()
+                .build()
+            okHttpClient.newCall(request).execute().use { response ->
+                if (!response.isSuccessful) return@runCatching _maintenanceState.value
+                val body = response.body?.string().orEmpty()
+                val json = gson.fromJson(body, JsonObject::class.java)
+                val active = json?.get("maintenance")?.asBoolean == true
+                val message = json?.get("message")?.asString?.trim().orEmpty()
+                val next = MaintenanceState(active = active, message = if (active) message else "")
+                _maintenanceState.value = next
+                next
+            }
+        }.getOrElse { _maintenanceState.value }
     }
 
     fun getBaseUrl(): String = currentBaseUrl

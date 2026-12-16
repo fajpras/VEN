@@ -723,4 +723,7 @@
     <string name="help_contact_desc">Email us at %1$s with your display name, the account email, and the app version (%2$s) installed on your device so we can help faster.</string>
     <string name="help_contact_button">Send email</string>
     <string name="help_contact_mail_subject">VEN Help Request</string>
+    <string name="maintenance_title">System Maintenance</string>
+    <string name="maintenance_default_message">The app is currently under maintenance for an update. Please try again shortly.</string>
+    <string name="maintenance_retry">Try Again</string>
 </resources>

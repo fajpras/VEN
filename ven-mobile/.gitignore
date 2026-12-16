@@ -21,3 +21,11 @@ local.properties
 # Environment files
 .env
 
+# Release signing
+*.jks
+*.keystore
+keystore.properties
+
+# Firebase client config
+google-services.json
+

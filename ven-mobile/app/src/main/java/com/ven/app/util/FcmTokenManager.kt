@@ -11,6 +11,7 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
+import com.google.firebase.messaging.FirebaseMessaging
 import com.ven.app.MainActivity
 import com.ven.app.R
 import com.ven.app.data.api.ApiNotifikasi
@@ -69,6 +70,20 @@ object FcmTokenManager {
         val token = getCachedToken(appCtx) ?: return
         CoroutineScope(Dispatchers.IO).launch {
             ApiNotifikasi.simpanTokenFcm(token)
+        }
+    }
+
+    /** Ambil token FCM aktif dari Firebase SDK lalu sinkronkan ke backend saat pengguna login. */
+    fun refreshAndSyncToken(context: Context) {
+        val appCtx = context.applicationContext
+        if (!SessionManager.getInstance(appCtx).isLoggedIn()) return
+        syncIfLoggedIn(appCtx)
+        runCatching {
+            FirebaseMessaging.getInstance().token.addOnSuccessListener { token ->
+                if (!token.isNullOrBlank()) {
+                    onNewToken(appCtx, token)
+                }
+            }
         }
     }
 
