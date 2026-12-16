@@ -193,6 +193,10 @@ class BackupDatabase extends Command
         if ($password !== '') {
             $isi .= 'password="'.str_replace('"', '\\"', $password)."\"\n";
         }
+        // MariaDB client 11+ (Alpine) mewajibkan verifikasi CA TLS secara default,
+        // sedangkan MySQL 8.0 Docker memakai sertifikat self-signed di jaringan internal.
+        // Grup [client-mariadb] hanya dibaca klien MariaDB dan diabaikan oleh klien Oracle MySQL.
+        $isi .= "\n[client-mariadb]\nssl-verify-server-cert=0\n";
 
         file_put_contents($path, $isi);
         @chmod($path, 0600);

@@ -41,6 +41,7 @@ RUN apk add --no-cache \
         libwebp \
         libzip \
         mariadb-client \
+        mariadb-connector-c \
         oniguruma \
     && apk add --no-cache --virtual .build-deps \
         $PHPIZE_DEPS \
