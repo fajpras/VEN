@@ -6924,6 +6924,7 @@ inline void AsyncVoidMethodBuilder_Start_TisU3CLeaveU3Ed__10_t65736180B99338BAFF
 {
 	((  void (*) (AsyncVoidMethodBuilder_t253E37B63E7E7B504878AE6563347C147F98EF2D*, U3CLeaveU3Ed__10_t65736180B99338BAFFDD7EFD8AD9799EF8E5E553*, const RuntimeMethod*))AsyncVoidMethodBuilder_Start_TisU3CLeaveU3Ed__10_t65736180B99338BAFFDD7EFD8AD9799EF8E5E553_mB8250D72D8235505488847CCFC963C9265B38D71_gshared)(__this, ___0_stateMachine, method);
 }
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VivoxVoiceService_Apply_mAEBF15CDA094F3DDE5CB4BCC36C2017CEC383774 (VivoxVoiceService_t57CD9BC57C3B63B1B31D48D288D797DC1A0C5815* __this, const RuntimeMethod* method) ;
 inline void AsyncVoidMethodBuilder_Start_TisU3CApplyU3Ed__12_t27D006C9E6ED677AEB5887D4CF885197A510EBA2_m379348B8A0276F93FCA6011DA420FF5B9BCBBA67 (AsyncVoidMethodBuilder_t253E37B63E7E7B504878AE6563347C147F98EF2D* __this, U3CApplyU3Ed__12_t27D006C9E6ED677AEB5887D4CF885197A510EBA2* ___0_stateMachine, const RuntimeMethod* method)
 {
 	((  void (*) (AsyncVoidMethodBuilder_t253E37B63E7E7B504878AE6563347C147F98EF2D*, U3CApplyU3Ed__12_t27D006C9E6ED677AEB5887D4CF885197A510EBA2*, const RuntimeMethod*))AsyncVoidMethodBuilder_Start_TisU3CApplyU3Ed__12_t27D006C9E6ED677AEB5887D4CF885197A510EBA2_m379348B8A0276F93FCA6011DA420FF5B9BCBBA67_gshared)(__this, ___0_stateMachine, method);
@@ -6948,7 +6949,6 @@ inline void AsyncVoidMethodBuilder_AwaitUnsafeOnCompleted_TisTaskAwaiter_t9B661A
 	((  void (*) (AsyncVoidMethodBuilder_t253E37B63E7E7B504878AE6563347C147F98EF2D*, TaskAwaiter_t9B661AC8C2EFA6BAB94C77BB24A5DDA82D61F833*, U3CJoinU3Ed__9_tDB1758AE5E0806AA8548CC1BF58637EEA4313CA1*, const RuntimeMethod*))AsyncVoidMethodBuilder_AwaitUnsafeOnCompleted_TisTaskAwaiter_t9B661AC8C2EFA6BAB94C77BB24A5DDA82D61F833_TisU3CJoinU3Ed__9_tDB1758AE5E0806AA8548CC1BF58637EEA4313CA1_m192227F31B7510FFD3FF2206E9D99FA30BF9444F_gshared)(__this, ___0_awaiter, ___1_stateMachine, method);
 }
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* AuthenticationService_get_Instance_m84EBB538A503492BD441FFB825CF257EE1365BD1 (const RuntimeMethod* method) ;
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VivoxVoiceService_Apply_mAEBF15CDA094F3DDE5CB4BCC36C2017CEC383774 (VivoxVoiceService_t57CD9BC57C3B63B1B31D48D288D797DC1A0C5815* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CJoinU3Ed__9_MoveNext_mD4FCCB5D71D677598302A7AB04163D83D8BCB0EC (U3CJoinU3Ed__9_tDB1758AE5E0806AA8548CC1BF58637EEA4313CA1* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CJoinU3Ed__9_SetStateMachine_m58193DCA93A452229978436E64DE99EE9F439F1A (U3CJoinU3Ed__9_tDB1758AE5E0806AA8548CC1BF58637EEA4313CA1* __this, RuntimeObject* ___0_stateMachine, const RuntimeMethod* method) ;
 inline void AsyncVoidMethodBuilder_AwaitUnsafeOnCompleted_TisTaskAwaiter_t9B661AC8C2EFA6BAB94C77BB24A5DDA82D61F833_TisU3CLeaveU3Ed__10_t65736180B99338BAFFDD7EFD8AD9799EF8E5E553_m166C67E892ACAB3962D291F929D3A7BA41E379E5 (AsyncVoidMethodBuilder_t253E37B63E7E7B504878AE6563347C147F98EF2D* __this, TaskAwaiter_t9B661AC8C2EFA6BAB94C77BB24A5DDA82D61F833* ___0_awaiter, U3CLeaveU3Ed__10_t65736180B99338BAFFDD7EFD8AD9799EF8E5E553* ___1_stateMachine, const RuntimeMethod* method)
@@ -22027,9 +22027,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VivoxVoiceService_Leave_mD460527F8AC35DB
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VivoxVoiceService_SetMicActive_m06F57468D29E4A0E5BF7B44B03B91A350EE8D031 (VivoxVoiceService_t57CD9BC57C3B63B1B31D48D288D797DC1A0C5815* __this, bool ___0_on, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/VivoxVoiceService.cs:124>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/VivoxVoiceService.cs:123>
 		bool L_0 = ___0_on;
 		__this->___wantMic = L_0;
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/VivoxVoiceService.cs:124>
+		VivoxVoiceService_Apply_mAEBF15CDA094F3DDE5CB4BCC36C2017CEC383774(__this, NULL);
 		//<source_info:D:/UNITY/VEN/Assets/Scripts/VivoxVoiceService.cs:125>
 		return;
 	}
@@ -22072,7 +22074,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VivoxVoiceService_Apply_mAEBF15CDA094F3D
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VivoxVoiceService_OnDestroy_m07BE8A57FC2F65C0A6287D90DE596210AE334DBA (VivoxVoiceService_t57CD9BC57C3B63B1B31D48D288D797DC1A0C5815* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/VivoxVoiceService.cs:156>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/VivoxVoiceService.cs:152>
 		bool L_0 = __this->___joined;
 		if (!L_0)
 		{
@@ -22080,13 +22082,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VivoxVoiceService_OnDestroy_m07BE8A57FC2
 		}
 	}
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/VivoxVoiceService.cs:156>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/VivoxVoiceService.cs:152>
 		VirtualActionInvoker0::Invoke(5, __this);
 	}
 
 IL_000e:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/VivoxVoiceService.cs:157>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/VivoxVoiceService.cs:153>
 		return;
 	}
 }
@@ -22140,7 +22142,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CApplyU3Ed__12_MoveNext_m3E85AC79B6578
 			}
 		}
 		{
-			//<source_info:D:/UNITY/VEN/Assets/Scripts/VivoxVoiceService.cs:133>
+			//<source_info:D:/UNITY/VEN/Assets/Scripts/VivoxVoiceService.cs:129>
 			VivoxVoiceService_t57CD9BC57C3B63B1B31D48D288D797DC1A0C5815* L_3 = V_1;
 			NullCheck(L_3);
 			bool L_4 = L_3->___joined;
@@ -22150,7 +22152,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CApplyU3Ed__12_MoveNext_m3E85AC79B6578
 			}
 		}
 		{
-			//<source_info:D:/UNITY/VEN/Assets/Scripts/VivoxVoiceService.cs:133>
+			//<source_info:D:/UNITY/VEN/Assets/Scripts/VivoxVoiceService.cs:129>
 			goto IL_0146;
 		}
 
@@ -22174,7 +22176,7 @@ IL_001f_1:
 				}
 			}
 			{
-				//<source_info:D:/UNITY/VEN/Assets/Scripts/VivoxVoiceService.cs:136>
+				//<source_info:D:/UNITY/VEN/Assets/Scripts/VivoxVoiceService.cs:132>
 				VivoxVoiceService_t57CD9BC57C3B63B1B31D48D288D797DC1A0C5815* L_7 = V_1;
 				NullCheck(L_7);
 				bool L_8 = L_7->___wantMic;
@@ -22184,7 +22186,7 @@ IL_001f_1:
 				}
 			}
 			{
-				//<source_info:D:/UNITY/VEN/Assets/Scripts/VivoxVoiceService.cs:138>
+				//<source_info:D:/UNITY/VEN/Assets/Scripts/VivoxVoiceService.cs:134>
 				RuntimeObject* L_9;
 				L_9 = VivoxService_get_Instance_m6349A1612582BD42642B68C11ED75CACE59BC4AF_inline(NULL);
 				NullCheck(L_9);
@@ -22227,12 +22229,12 @@ IL_0070_2:
 IL_008c_2:
 			{
 				TaskAwaiter_GetResult_mC1D712500AE49B4A89C85D6B79D87D1BA9A6B94D((&V_2), NULL);
-				//<source_info:D:/UNITY/VEN/Assets/Scripts/VivoxVoiceService.cs:139>
+				//<source_info:D:/UNITY/VEN/Assets/Scripts/VivoxVoiceService.cs:135>
 				RuntimeObject* L_19;
 				L_19 = VivoxService_get_Instance_m6349A1612582BD42642B68C11ED75CACE59BC4AF_inline(NULL);
 				NullCheck(L_19);
 				InterfaceActionInvoker0::Invoke(89, IVivoxService_t8F2327D96FE9E9F5E3B71C50608725B85618005F_il2cpp_TypeInfo_var, L_19);
-				//<source_info:D:/UNITY/VEN/Assets/Scripts/VivoxVoiceService.cs:140>
+				//<source_info:D:/UNITY/VEN/Assets/Scripts/VivoxVoiceService.cs:136>
 				RuntimeObject* L_20;
 				L_20 = VivoxService_get_Instance_m6349A1612582BD42642B68C11ED75CACE59BC4AF_inline(NULL);
 				NullCheck(L_20);
@@ -22242,12 +22244,12 @@ IL_008c_2:
 
 IL_00a9_2:
 			{
-				//<source_info:D:/UNITY/VEN/Assets/Scripts/VivoxVoiceService.cs:144>
+				//<source_info:D:/UNITY/VEN/Assets/Scripts/VivoxVoiceService.cs:140>
 				RuntimeObject* L_21;
 				L_21 = VivoxService_get_Instance_m6349A1612582BD42642B68C11ED75CACE59BC4AF_inline(NULL);
 				NullCheck(L_21);
 				InterfaceActionInvoker0::Invoke(88, IVivoxService_t8F2327D96FE9E9F5E3B71C50608725B85618005F_il2cpp_TypeInfo_var, L_21);
-				//<source_info:D:/UNITY/VEN/Assets/Scripts/VivoxVoiceService.cs:145>
+				//<source_info:D:/UNITY/VEN/Assets/Scripts/VivoxVoiceService.cs:141>
 				RuntimeObject* L_22;
 				L_22 = VivoxService_get_Instance_m6349A1612582BD42642B68C11ED75CACE59BC4AF_inline(NULL);
 				NullCheck(L_22);
@@ -22294,7 +22296,7 @@ IL_010a_2:
 
 IL_0111_2:
 			{
-				//<source_info:D:/UNITY/VEN/Assets/Scripts/VivoxVoiceService.cs:147>
+				//<source_info:D:/UNITY/VEN/Assets/Scripts/VivoxVoiceService.cs:143>
 				goto IL_012b_1;
 			}
 		}
@@ -22311,9 +22313,9 @@ IL_0111_2:
 CATCH_0113_1:
 		{
 			Exception_t* L_32 = ((Exception_t*)IL2CPP_GET_ACTIVE_EXCEPTION(Exception_t*));;
-			//<source_info:D:/UNITY/VEN/Assets/Scripts/VivoxVoiceService.cs:148>
+			//<source_info:D:/UNITY/VEN/Assets/Scripts/VivoxVoiceService.cs:144>
 			V_3 = L_32;
-			//<source_info:D:/UNITY/VEN/Assets/Scripts/VivoxVoiceService.cs:150>
+			//<source_info:D:/UNITY/VEN/Assets/Scripts/VivoxVoiceService.cs:146>
 			Exception_t* L_33 = V_3;
 			NullCheck(L_33);
 			String_t* L_34;
@@ -22322,7 +22324,7 @@ CATCH_0113_1:
 			L_35 = String_Concat_m9E3155FB84015C823606188F53B47CB44C444991(((String_t*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&_stringLiteralA9424FBC3117BE0523C1E3E729FCA904CB8A3A0E)), L_34, NULL);
 			il2cpp_codegen_runtime_class_init_inline(((RuntimeClass*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var)));
 			Debug_LogWarning_m33EF1B897E0C7C6FF538989610BFAFFEF4628CA9(L_35, NULL);
-			//<source_info:D:/UNITY/VEN/Assets/Scripts/VivoxVoiceService.cs:151>
+			//<source_info:D:/UNITY/VEN/Assets/Scripts/VivoxVoiceService.cs:147>
 			IL2CPP_POP_ACTIVE_EXCEPTION(Exception_t*);
 			goto IL_012b_1;
 		}
@@ -22356,7 +22358,7 @@ CATCH_012d:
 
 IL_0146:
 	{
-		//<source_info:D:/UNITY/VEN/Assets/Scripts/VivoxVoiceService.cs:152>
+		//<source_info:D:/UNITY/VEN/Assets/Scripts/VivoxVoiceService.cs:148>
 		__this->___U3CU3E1__state = ((int32_t)-2);
 		AsyncVoidMethodBuilder_t253E37B63E7E7B504878AE6563347C147F98EF2D* L_39 = (AsyncVoidMethodBuilder_t253E37B63E7E7B504878AE6563347C147F98EF2D*)(&__this->___U3CU3Et__builder);
 		AsyncVoidMethodBuilder_SetResult_m008490FDF057D5F5D871F537C7A58BE36027F3DC(L_39, NULL);
