@@ -305,6 +305,38 @@
                        class="mt-0.5 h-5 w-5 shrink-0 accent-[#BA18F5] cursor-pointer rounded">
             </label>
 
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div>
+                    <label for="maintenanceStartsAt" class="mb-2 block text-[13px] font-semibold text-ink/85 dark:text-zinc-300">
+                        {{ __('admin.settings.maintenance_starts_at') }}
+                    </label>
+                    <input id="maintenanceStartsAt"
+                           type="datetime-local"
+                           name="starts_at"
+                           value="{{ old('starts_at', \App\Services\MaintenanceMode::toLocalInputValue($maintenance['starts_at'] ?? null)) }}"
+                           class="ven-field {{ $errors->maintenanceUpdate->has('starts_at') ? 'is-invalid' : '' }}">
+                    <p class="mt-1.5 text-[11px] leading-relaxed text-muted dark:text-zinc-400">{{ __('admin.settings.maintenance_time_hint') }}</p>
+                    @error('starts_at', 'maintenanceUpdate')
+                        <p class="mt-2 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label for="maintenanceEndsAt" class="mb-2 block text-[13px] font-semibold text-ink/85 dark:text-zinc-300">
+                        {{ __('admin.settings.maintenance_ends_at') }}
+                    </label>
+                    <input id="maintenanceEndsAt"
+                           type="datetime-local"
+                           name="ends_at"
+                           value="{{ old('ends_at', \App\Services\MaintenanceMode::toLocalInputValue($maintenance['ends_at'] ?? null)) }}"
+                           class="ven-field {{ $errors->maintenanceUpdate->has('ends_at') ? 'is-invalid' : '' }}">
+                    <p class="mt-1.5 text-[11px] leading-relaxed text-muted dark:text-zinc-400">{{ __('admin.settings.maintenance_ends_hint') }}</p>
+                    @error('ends_at', 'maintenanceUpdate')
+                        <p class="mt-2 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
+                    @enderror
+                </div>
+            </div>
+
             <div>
                 <label for="maintenanceMessage" class="mb-2 block text-[13px] font-semibold text-ink/85 dark:text-zinc-300">
                     {{ __('admin.settings.maintenance_message_label') }}

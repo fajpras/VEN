@@ -29,6 +29,8 @@ class CekMaintenanceApi
             'maintenance' => true,
             'code' => 'MAINTENANCE_MODE',
             'message' => $state['message'],
+            'starts_at' => $state['starts_at'],
+            'ends_at' => $state['ends_at'],
         ], 503);
     }
 }

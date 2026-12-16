@@ -54,4 +54,33 @@ class MaintenanceModeTest extends TestCase
 
         $this->assertFalse(MaintenanceMode::isActive());
     }
+
+    public function test_jadwal_mulai_dan_estimasi_selesai_maintenance_dikembalikan_di_status_dan_503(): void
+    {
+        MaintenanceMode::set(
+            active: true,
+            message: 'Upgrade database server.',
+            startsAt: '2026-12-16T20:00',
+            endsAt: '2026-12-16T22:00',
+        );
+
+        $statusRes = $this->getJson('/api/app-status');
+        $statusRes->assertOk()
+            ->assertJson([
+                'maintenance' => true,
+                'starts_at' => '2026-12-16T13:00:00+00:00',
+                'ends_at' => '2026-12-16T15:00:00+00:00',
+            ]);
+
+        $loginRes = $this->postJson('/api/auth/masuk', [
+            'email' => 'user@example.com',
+            'kata_sandi' => 'Rahasia123!',
+        ]);
+        $loginRes->assertStatus(503)
+            ->assertJson([
+                'maintenance' => true,
+                'starts_at' => '2026-12-16T13:00:00+00:00',
+                'ends_at' => '2026-12-16T15:00:00+00:00',
+            ]);
+    }
 }

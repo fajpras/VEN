@@ -144,10 +144,17 @@ class AdminSettingsController extends Controller
         $validated = $request->validateWithBag('maintenanceUpdate', [
             'active' => ['nullable', 'boolean'],
             'message' => ['nullable', 'string', 'max:500'],
+            'starts_at' => ['nullable', 'date'],
+            'ends_at' => ['nullable', 'date', 'after_or_equal:starts_at'],
         ]);
 
         $active = $request->boolean('active');
-        $state = MaintenanceMode::set($active, (string) ($validated['message'] ?? ''));
+        $state = MaintenanceMode::set(
+            active: $active,
+            message: (string) ($validated['message'] ?? ''),
+            startsAt: isset($validated['starts_at']) ? (string) $validated['starts_at'] : null,
+            endsAt: isset($validated['ends_at']) ? (string) $validated['ends_at'] : null,
+        );
 
         LogSistem::aktivitas(
             entitas: $admin->nama,

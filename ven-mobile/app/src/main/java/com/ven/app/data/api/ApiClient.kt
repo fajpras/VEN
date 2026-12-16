@@ -22,6 +22,8 @@ import java.util.concurrent.TimeUnit
 data class MaintenanceState(
     val active: Boolean = false,
     val message: String = "",
+    val startsAt: String = "",
+    val endsAt: String = "",
 )
 
 data class AppUpdateState(
@@ -96,8 +98,15 @@ object ApiClient {
                 val isMaint = json?.get("maintenance")?.asBoolean == true ||
                     json?.get("code")?.asString == "MAINTENANCE_MODE"
                 if (isMaint) {
-                    val msg = json?.get("message")?.asString?.trim().orEmpty()
-                    _maintenanceState.value = MaintenanceState(active = true, message = msg)
+                    val msg = json?.get("message")?.takeIf { !it.isJsonNull }?.asString?.trim().orEmpty()
+                    val startsAt = json?.get("starts_at")?.takeIf { !it.isJsonNull }?.asString?.trim().orEmpty()
+                    val endsAt = json?.get("ends_at")?.takeIf { !it.isJsonNull }?.asString?.trim().orEmpty()
+                    _maintenanceState.value = MaintenanceState(
+                        active = true,
+                        message = msg,
+                        startsAt = startsAt,
+                        endsAt = endsAt,
+                    )
                 }
             }
         }
@@ -209,8 +218,15 @@ object ApiClient {
                 val body = response.body?.string().orEmpty()
                 val json = gson.fromJson(body, JsonObject::class.java)
                 val active = json?.get("maintenance")?.asBoolean == true
-                val message = json?.get("message")?.asString?.trim().orEmpty()
-                val next = MaintenanceState(active = active, message = if (active) message else "")
+                val message = json?.get("message")?.takeIf { !it.isJsonNull }?.asString?.trim().orEmpty()
+                val startsAt = json?.get("starts_at")?.takeIf { !it.isJsonNull }?.asString?.trim().orEmpty()
+                val endsAt = json?.get("ends_at")?.takeIf { !it.isJsonNull }?.asString?.trim().orEmpty()
+                val next = MaintenanceState(
+                    active = active,
+                    message = if (active) message else "",
+                    startsAt = if (active) startsAt else "",
+                    endsAt = if (active) endsAt else "",
+                )
                 _maintenanceState.value = next
 
                 val versionObj = json?.get("app_version")?.takeIf { it.isJsonObject }?.asJsonObject

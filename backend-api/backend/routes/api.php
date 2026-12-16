@@ -24,6 +24,8 @@ Route::get('app-status', function (Request $request) {
     return response()->json([
         'maintenance' => $state['active'],
         'message' => $state['message'],
+        'starts_at' => $state['starts_at'],
+        'ends_at' => $state['ends_at'],
         'updated_at' => $state['updated_at'],
         'app_version' => $version,
     ]);

@@ -1058,6 +1058,8 @@ fun AppNavHost(
     if (maintenanceState.active) {
         MaintenanceScreen(
             message = maintenanceState.message,
+            startsAt = maintenanceState.startsAt,
+            endsAt = maintenanceState.endsAt,
             onRetry = { ApiClient.checkAppStatus() },
         )
     } else if (appUpdateState.forceUpdate) {
