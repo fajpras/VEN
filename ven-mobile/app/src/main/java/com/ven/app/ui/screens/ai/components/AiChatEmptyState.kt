@@ -13,8 +13,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -47,23 +49,26 @@ fun AiChatEmptyState(
     onInputChange: (String) -> Unit,
     onSend: () -> Unit,
     modifier: Modifier = Modifier,
+    isImeVisible: Boolean = false,
     onSuggestionClick: (String) -> Unit = { prompt ->
         onInputChange(prompt)
         onSend()
     },
 ) {
     val colors = VexTheme.colors
+    val scrollState = rememberScrollState()
 
     Column(
         modifier = modifier.fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        // Konten utama di tengah vertikal
+        // Konten utama di tengah vertikal dan tetap dapat digulir saat keyboard terbuka
         Column(
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth()
-                .padding(horizontal = 28.dp),
+                .verticalScroll(scrollState)
+                .padding(horizontal = 28.dp, vertical = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
@@ -159,14 +164,20 @@ fun AiChatEmptyState(
             }
         }
 
-        // Input bar tetap di bawah (konsisten dengan state percakapan)
+        // Input bar tetap menempel di dasar layar / tepat di atas keyboard
         AiChatInput(
             value = inputText,
             onValueChange = onInputChange,
             onSend = onSend,
             modifier = Modifier
-                .padding(horizontal = 16.dp)
-                .padding(bottom = 12.dp),
+                .fillMaxWidth()
+                .background(colors.bg)
+                .padding(
+                    start = 16.dp,
+                    end = 16.dp,
+                    top = 6.dp,
+                    bottom = if (isImeVisible) 8.dp else 12.dp,
+                ),
         )
     }
 }

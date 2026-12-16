@@ -44,11 +44,11 @@ sealed class Screen(val route: String) {
             tipe: String = "kecil",
             editRoomId: String = "",
         ): String {
-            val encodedTitle = java.net.URLEncoder.encode(title, "UTF-8")
-            val encodedDesc = java.net.URLEncoder.encode(description, "UTF-8")
-            val encodedBanner = java.net.URLEncoder.encode(bannerUrl, "UTF-8")
-            val encodedTipe = java.net.URLEncoder.encode(tipe, "UTF-8")
-            val encodedEditRoomId = java.net.URLEncoder.encode(editRoomId, "UTF-8")
+            val encodedTitle = android.net.Uri.encode(title)
+            val encodedDesc = android.net.Uri.encode(description)
+            val encodedBanner = android.net.Uri.encode(bannerUrl)
+            val encodedTipe = android.net.Uri.encode(tipe)
+            val encodedEditRoomId = android.net.Uri.encode(editRoomId)
             val base = "create_exhibit_editor/$templateId?title=$encodedTitle&description=$encodedDesc&bannerUrl=$encodedBanner&tipe=$encodedTipe"
             return if (editRoomId.isNotBlank()) "$base&editRoomId=$encodedEditRoomId" else base
         }

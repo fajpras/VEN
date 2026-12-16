@@ -5,11 +5,13 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -85,8 +87,10 @@ fun AiChatScreenContent(
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     val coroutineScope = rememberCoroutineScope()
     val listState = rememberLazyListState()
+    val density = LocalDensity.current
+    val isImeVisible = WindowInsets.ime.getBottom(density) > 0
 
-    LaunchedEffect(uiState.messages.size, uiState.isAiTyping) {
+    LaunchedEffect(uiState.messages.size, uiState.isAiTyping, isImeVisible) {
         if (uiState.messages.isNotEmpty()) {
             val targetIndex = if (uiState.isAiTyping) uiState.messages.size else uiState.messages.size - 1
             if (targetIndex >= 0) {
@@ -126,6 +130,7 @@ fun AiChatScreenContent(
         AppScaffold(
             currentTab = BottomNavTab.Ai,
             onTabSelected = onTabSelected,
+            showBottomNav = !isImeVisible,
             topBar = {
                 AiChatTopBar(
                     onMenuClick = {
@@ -138,8 +143,10 @@ fun AiChatScreenContent(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(colors.bg)
-                    .padding(innerPadding)
-                    .consumeWindowInsets(innerPadding)
+                    .padding(
+                        top = innerPadding.calculateTopPadding(),
+                        bottom = if (isImeVisible) 0.dp else innerPadding.calculateBottomPadding(),
+                    )
                     .imePadding(),
             ) {
                 when (uiState.screenState) {
@@ -148,6 +155,7 @@ fun AiChatScreenContent(
                             inputText = uiState.inputText,
                             onInputChange = onInputChange,
                             onSend = onSendMessage,
+                            isImeVisible = isImeVisible,
                         )
                     }
 
@@ -160,7 +168,7 @@ fun AiChatScreenContent(
                                 modifier = Modifier
                                     .weight(1f)
                                     .fillMaxWidth(),
-                                contentPadding = PaddingValues(top = 16.dp, bottom = 16.dp),
+                                contentPadding = PaddingValues(top = 16.dp, bottom = 12.dp),
                                 verticalArrangement = Arrangement.spacedBy(18.dp),
                             ) {
                                 items(
@@ -195,8 +203,14 @@ fun AiChatScreenContent(
                                 onValueChange = onInputChange,
                                 onSend = onSendMessage,
                                 modifier = Modifier
-                                    .padding(horizontal = 16.dp)
-                                    .padding(bottom = 12.dp),
+                                    .fillMaxWidth()
+                                    .background(colors.bg)
+                                    .padding(
+                                        start = 16.dp,
+                                        end = 16.dp,
+                                        top = 6.dp,
+                                        bottom = if (isImeVisible) 8.dp else 12.dp,
+                                    ),
                             )
                         }
                     }
