@@ -24,6 +24,16 @@ data class MaintenanceState(
     val message: String = "",
 )
 
+data class AppUpdateState(
+    val updateAvailable: Boolean = false,
+    val forceUpdate: Boolean = false,
+    val latestVersionCode: Int = BuildConfig.VERSION_CODE,
+    val latestVersionName: String = BuildConfig.VERSION_NAME,
+    val minVersionCode: Int = 1,
+    val updateUrl: String = "",
+    val message: String = "",
+)
+
 object ApiClient {
 
     private var currentBaseUrl: String = AppConfig.baseUrl
@@ -34,6 +44,9 @@ object ApiClient {
 
     private val _maintenanceState = MutableStateFlow(MaintenanceState())
     val maintenanceState: StateFlow<MaintenanceState> = _maintenanceState.asStateFlow()
+
+    private val _appUpdateState = MutableStateFlow(AppUpdateState())
+    val appUpdateState: StateFlow<AppUpdateState> = _appUpdateState.asStateFlow()
 
     private val gson: Gson by lazy { Gson() }
 
@@ -60,6 +73,8 @@ object ApiClient {
         val requestBuilder = originalRequest.newBuilder()
             .header("Accept", "application/json")
             .header("Accept-Language", acceptLanguage)
+            .header("X-App-Version-Code", BuildConfig.VERSION_CODE.toString())
+            .header("X-App-Version-Name", BuildConfig.VERSION_NAME)
 
         // Content-Type sengaja tidak di-set di sini: OkHttp sudah menurunkannya
         // dari body (application/json untuk @Body, multipart/form-data + boundary
@@ -83,6 +98,29 @@ object ApiClient {
                 if (isMaint) {
                     val msg = json?.get("message")?.asString?.trim().orEmpty()
                     _maintenanceState.value = MaintenanceState(active = true, message = msg)
+                }
+            }
+        }
+
+        // Jika server mengembalikan 426 Upgrade Required, aktifkan layar wajib update global.
+        if (response.code == 426) {
+            runCatching {
+                val peek = response.peekBody(4096).string()
+                val json = gson.fromJson(peek, JsonObject::class.java)
+                val isUpdateRequired = json?.get("update_required")?.asBoolean == true ||
+                    json?.get("code")?.asString == "UPDATE_REQUIRED"
+                if (isUpdateRequired) {
+                    _appUpdateState.value = AppUpdateState(
+                        updateAvailable = true,
+                        forceUpdate = true,
+                        latestVersionCode = json?.get("latest_version_code")?.takeIf { !it.isJsonNull }?.asInt
+                            ?: BuildConfig.VERSION_CODE,
+                        latestVersionName = json?.get("latest_version_name")?.takeIf { !it.isJsonNull }?.asString?.trim()
+                            .orEmpty(),
+                        minVersionCode = json?.get("min_version_code")?.takeIf { !it.isJsonNull }?.asInt ?: 1,
+                        updateUrl = json?.get("update_url")?.takeIf { !it.isJsonNull }?.asString?.trim().orEmpty(),
+                        message = json?.get("message")?.takeIf { !it.isJsonNull }?.asString?.trim().orEmpty(),
+                    )
                 }
             }
         }
@@ -157,7 +195,8 @@ object ApiClient {
     }
 
     /**
-     * Memeriksa status maintenance aplikasi dari endpoint publik `GET /api/app-status`.
+     * Memeriksa status maintenance dan versi aplikasi terbaru (Soft/Force Update)
+     * dari endpoint publik `GET /api/app-status`.
      */
     suspend fun checkAppStatus(): MaintenanceState = withContext(Dispatchers.IO) {
         runCatching {
@@ -173,6 +212,29 @@ object ApiClient {
                 val message = json?.get("message")?.asString?.trim().orEmpty()
                 val next = MaintenanceState(active = active, message = if (active) message else "")
                 _maintenanceState.value = next
+
+                val versionObj = json?.get("app_version")?.takeIf { it.isJsonObject }?.asJsonObject
+                if (versionObj != null) {
+                    val latestCode = versionObj.get("latest_version_code")?.takeIf { !it.isJsonNull }?.asInt
+                        ?: BuildConfig.VERSION_CODE
+                    val minCode = versionObj.get("min_version_code")?.takeIf { !it.isJsonNull }?.asInt ?: 1
+                    val force = versionObj.get("force_update")?.takeIf { !it.isJsonNull }?.asBoolean
+                        ?: (BuildConfig.VERSION_CODE < minCode)
+                    val available = versionObj.get("update_available")?.takeIf { !it.isJsonNull }?.asBoolean
+                        ?: (force || BuildConfig.VERSION_CODE < latestCode)
+
+                    _appUpdateState.value = AppUpdateState(
+                        updateAvailable = available,
+                        forceUpdate = force,
+                        latestVersionCode = latestCode,
+                        latestVersionName = versionObj.get("latest_version_name")?.takeIf { !it.isJsonNull }?.asString?.trim()
+                            .orEmpty(),
+                        minVersionCode = minCode,
+                        updateUrl = versionObj.get("update_url")?.takeIf { !it.isJsonNull }?.asString?.trim().orEmpty(),
+                        message = versionObj.get("update_message")?.takeIf { !it.isJsonNull }?.asString?.trim().orEmpty(),
+                    )
+                }
+
                 next
             }
         }.getOrElse { _maintenanceState.value }

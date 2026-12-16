@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin\Web;
 
 use App\Http\Controllers\Controller;
 use App\Models\Pengguna;
+use App\Services\AppVersionConfig;
 use App\Services\LogSistem;
 use App\Services\MaintenanceMode;
 use Illuminate\Http\RedirectResponse;
@@ -32,8 +33,9 @@ class AdminSettingsController extends Controller
         /** @var Pengguna $admin */
         $admin = $request->user('web');
         $maintenance = MaintenanceMode::get();
+        $appVersion = AppVersionConfig::get();
 
-        return view('admin.settings.index', compact('admin', 'maintenance'));
+        return view('admin.settings.index', compact('admin', 'maintenance', 'appVersion'));
     }
 
     /**
@@ -161,5 +163,45 @@ class AdminSettingsController extends Controller
         return redirect()
             ->route('admin.settings')
             ->with('success', $active ? __('admin.settings.maintenance_enabled') : __('admin.settings.maintenance_disabled'));
+    }
+
+    /**
+     * Memperbarui konfigurasi versi aplikasi mobile (Soft Update & Force Update).
+     */
+    public function updateAppVersion(Request $request): RedirectResponse
+    {
+        /** @var Pengguna $admin */
+        $admin = $request->user('web');
+
+        $validated = $request->validateWithBag('appVersionUpdate', [
+            'latest_version_code' => ['required', 'integer', 'min:1', 'max:999999'],
+            'latest_version_name' => ['required', 'string', 'max:32', 'regex:/^[0-9A-Za-z._+-]+$/'],
+            'min_version_code' => ['required', 'integer', 'min:1', 'max:999999', 'lte:latest_version_code'],
+            'enforce_legacy_clients' => ['nullable', 'boolean'],
+            'update_url' => ['nullable', 'string', 'max:500', 'url:http,https'],
+            'update_message' => ['nullable', 'string', 'max:500'],
+        ]);
+
+        $config = AppVersionConfig::set(
+            latestVersionCode: (int) $validated['latest_version_code'],
+            latestVersionName: (string) $validated['latest_version_name'],
+            minVersionCode: (int) $validated['min_version_code'],
+            enforceLegacyClients: $request->boolean('enforce_legacy_clients'),
+            updateUrl: (string) ($validated['update_url'] ?? ''),
+            updateMessage: (string) ($validated['update_message'] ?? ''),
+        );
+
+        LogSistem::aktivitas(
+            entitas: $admin->nama,
+            jenis: 'sistem',
+            pesan: "Admin memperbarui konfigurasi versi aplikasi: terbaru v{$config['latest_version_name']} ({$config['latest_version_code']}), minimum code {$config['min_version_code']}",
+            status: 'berhasil',
+            idPengguna: $admin->id_pengguna,
+            aksi: 'ubah',
+        );
+
+        return redirect()
+            ->route('admin.settings')
+            ->with('success', __('admin.settings.app_version_saved'));
     }
 }

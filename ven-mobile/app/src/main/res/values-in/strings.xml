@@ -722,4 +722,11 @@
     <string name="maintenance_title">Pemeliharaan Sistem</string>
     <string name="maintenance_default_message">Aplikasi sedang dalam pemeliharaan untuk pembaruan sistem. Silakan coba lagi beberapa saat.</string>
     <string name="maintenance_retry">Coba Lagi</string>
+    <string name="app_update_force_title">Pembaruan Diperlukan</string>
+    <string name="app_update_force_default_message">Versi aplikasi VEN yang Anda gunakan sudah tidak didukung. Silakan perbarui ke versi terbaru untuk melanjutkan.</string>
+    <string name="app_update_optional_title">Pembaruan Tersedia</string>
+    <string name="app_update_optional_default_message">Versi terbaru VEN sudah tersedia dengan peningkatan fitur dan perbaikan bug.</string>
+    <string name="app_update_version_badge">Versi %1$s</string>
+    <string name="app_update_action_now">Update Sekarang</string>
+    <string name="app_update_action_later">Nanti</string>
 </resources>

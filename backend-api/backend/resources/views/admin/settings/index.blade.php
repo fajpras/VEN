@@ -327,6 +327,138 @@
             </div>
         </form>
     </section>
+
+    {{-- Versi & Pembaruan Aplikasi Mobile (Soft / Force Update) --}}
+    <section class="ven-card p-6 sm:p-7">
+        <header class="flex flex-wrap items-start justify-between gap-3 border-b border-line pb-5 dark:border-[#2A2A2E]">
+            <div class="flex items-start gap-3.5">
+                <span class="ven-icon-tile">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 16V4m0 0l-4 4m4-4l4 4M4 17v1a2 2 0 002 2h12a2 2 0 002-2v-1"></path>
+                    </svg>
+                </span>
+                <div class="min-w-0">
+                    <h3 class="text-[15px] font-semibold tracking-tight text-ink dark:text-white">{{ __('admin.settings.app_version_section') }}</h3>
+                    <p class="mt-1 text-xs leading-relaxed text-muted dark:text-zinc-400">{{ __('admin.settings.app_version_desc') }}</p>
+                </div>
+            </div>
+
+            <span class="inline-flex items-center rounded-full border border-[#BA18F5]/20 bg-[#BA18F5]/8 px-3 py-1 text-xs font-semibold text-[#A315D4] dark:text-[#D574FF]">
+                v{{ $appVersion['latest_version_name'] ?? '1.0' }} ({{ $appVersion['latest_version_code'] ?? 1 }}) · Min {{ $appVersion['min_version_code'] ?? 1 }}
+            </span>
+        </header>
+
+        <form method="POST"
+              action="{{ route('admin.settings.app-version') }}"
+              class="mt-5 space-y-5">
+            @csrf
+            @method('PUT')
+
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-3">
+                <div>
+                    <label for="latestVersionCode" class="mb-2 block text-[13px] font-semibold text-ink/85 dark:text-zinc-300">
+                        {{ __('admin.settings.app_version_latest_code') }}
+                    </label>
+                    <input id="latestVersionCode"
+                           type="number"
+                           name="latest_version_code"
+                           min="1"
+                           max="999999"
+                           required
+                           value="{{ old('latest_version_code', $appVersion['latest_version_code'] ?? 1) }}"
+                           class="ven-field {{ $errors->appVersionUpdate->has('latest_version_code') ? 'is-invalid' : '' }}">
+                    <p class="mt-1.5 text-[11px] leading-relaxed text-muted dark:text-zinc-400">{{ __('admin.settings.app_version_latest_code_hint') }}</p>
+                    @error('latest_version_code', 'appVersionUpdate')
+                        <p class="mt-2 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label for="latestVersionName" class="mb-2 block text-[13px] font-semibold text-ink/85 dark:text-zinc-300">
+                        {{ __('admin.settings.app_version_latest_name') }}
+                    </label>
+                    <input id="latestVersionName"
+                           type="text"
+                           name="latest_version_name"
+                           maxlength="32"
+                           required
+                           placeholder="1.1"
+                           value="{{ old('latest_version_name', $appVersion['latest_version_name'] ?? '1.0') }}"
+                           class="ven-field {{ $errors->appVersionUpdate->has('latest_version_name') ? 'is-invalid' : '' }}">
+                    @error('latest_version_name', 'appVersionUpdate')
+                        <p class="mt-2 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label for="minVersionCode" class="mb-2 block text-[13px] font-semibold text-ink/85 dark:text-zinc-300">
+                        {{ __('admin.settings.app_version_min_code') }}
+                    </label>
+                    <input id="minVersionCode"
+                           type="number"
+                           name="min_version_code"
+                           min="1"
+                           max="999999"
+                           required
+                           value="{{ old('min_version_code', $appVersion['min_version_code'] ?? 1) }}"
+                           class="ven-field {{ $errors->appVersionUpdate->has('min_version_code') ? 'is-invalid' : '' }}">
+                    <p class="mt-1.5 text-[11px] leading-relaxed text-muted dark:text-zinc-400">{{ __('admin.settings.app_version_min_code_hint') }}</p>
+                    @error('min_version_code', 'appVersionUpdate')
+                        <p class="mt-2 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
+                    @enderror
+                </div>
+            </div>
+
+            <div>
+                <label for="appUpdateUrl" class="mb-2 block text-[13px] font-semibold text-ink/85 dark:text-zinc-300">
+                    {{ __('admin.settings.app_version_url') }}
+                </label>
+                <input id="appUpdateUrl"
+                       type="url"
+                       name="update_url"
+                       maxlength="500"
+                       placeholder="{{ __('admin.settings.app_version_url_placeholder') }}"
+                       value="{{ old('update_url', $appVersion['update_url'] ?? '') }}"
+                       class="ven-field {{ $errors->appVersionUpdate->has('update_url') ? 'is-invalid' : '' }}">
+                @error('update_url', 'appVersionUpdate')
+                    <p class="mt-2 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div>
+                <label for="appUpdateMessage" class="mb-2 block text-[13px] font-semibold text-ink/85 dark:text-zinc-300">
+                    {{ __('admin.settings.app_version_message') }}
+                </label>
+                <textarea id="appUpdateMessage"
+                          name="update_message"
+                          rows="3"
+                          maxlength="500"
+                          placeholder="{{ __('admin.settings.app_version_message_placeholder') }}"
+                          class="ven-field min-h-[96px] py-3 {{ $errors->appVersionUpdate->has('update_message') ? 'is-invalid' : '' }}">{{ old('update_message', $appVersion['update_message'] ?? '') }}</textarea>
+                @error('update_message', 'appVersionUpdate')
+                    <p class="mt-2 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <label class="flex cursor-pointer items-start justify-between gap-4 rounded-2xl border border-line bg-canvas/50 p-4 dark:border-[#2A2A2E] dark:bg-[#18181B]">
+                <div>
+                    <p class="text-sm font-semibold text-ink dark:text-white">{{ __('admin.settings.app_version_enforce_legacy') }}</p>
+                    <p class="mt-0.5 text-xs text-muted dark:text-zinc-400">{{ __('admin.settings.app_version_enforce_legacy_hint') }}</p>
+                </div>
+                <input type="checkbox"
+                       name="enforce_legacy_clients"
+                       value="1"
+                       @checked(old('enforce_legacy_clients', $appVersion['enforce_legacy_clients'] ?? false))
+                       class="mt-0.5 h-5 w-5 shrink-0 accent-[#BA18F5] cursor-pointer rounded">
+            </label>
+
+            <div>
+                <button type="submit" class="ven-primary-btn">
+                    <span>{{ __('admin.settings.app_version_save') }}</span>
+                </button>
+            </div>
+        </form>
+    </section>
 </div>
 
 @push('scripts')

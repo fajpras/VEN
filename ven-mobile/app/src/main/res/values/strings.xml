@@ -726,4 +726,11 @@
     <string name="maintenance_title">System Maintenance</string>
     <string name="maintenance_default_message">The app is currently under maintenance for an update. Please try again shortly.</string>
     <string name="maintenance_retry">Try Again</string>
+    <string name="app_update_force_title">Update Required</string>
+    <string name="app_update_force_default_message">This version of VEN is no longer supported. Please update to the latest version to continue.</string>
+    <string name="app_update_optional_title">Update Available</string>
+    <string name="app_update_optional_default_message">A newer version of VEN is available with improvements and bug fixes.</string>
+    <string name="app_update_version_badge">Version %1$s</string>
+    <string name="app_update_action_now">Update Now</string>
+    <string name="app_update_action_later">Later</string>
 </resources>

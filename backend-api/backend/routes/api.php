@@ -6,22 +6,30 @@ use App\Http\Controllers\Pengguna;
 use App\Http\Middleware\AkunAktif;
 use App\Http\Middleware\CatatKeamanan;
 use App\Http\Middleware\CekMaintenanceApi;
+use App\Http\Middleware\CekVersiAplikasiApi;
 use App\Http\Middleware\HanyaAdmin;
 use App\Http\Middleware\PilihKoneksi;
+use App\Services\AppVersionConfig;
 use App\Services\MaintenanceMode;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-Route::get('app-status', function () {
+Route::get('app-status', function (Request $request) {
     $state = MaintenanceMode::get();
+    $clientVersionCode = AppVersionConfig::parseVersionCode(
+        $request->header('X-App-Version-Code') ?? $request->query('version_code')
+    );
+    $version = AppVersionConfig::evaluate($clientVersionCode);
 
     return response()->json([
         'maintenance' => $state['active'],
         'message' => $state['message'],
         'updated_at' => $state['updated_at'],
+        'app_version' => $version,
     ]);
 });
 
-Route::middleware([CekMaintenanceApi::class, CatatKeamanan::class])->group(function () {
+Route::middleware([CekMaintenanceApi::class, CekVersiAplikasiApi::class, CatatKeamanan::class])->group(function () {
     
     Route::prefix('auth')->controller(AuthController::class)->group(function () {
         Route::post('daftar/kirim-otp', 'kirimOtpRegistrasi')->middleware('throttle:auth-register');

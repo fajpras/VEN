@@ -58,6 +58,8 @@ import com.ven.app.ui.screens.home.HomeUiState
 import com.ven.app.ui.screens.home.HomeViewModel
 import com.ven.app.ui.screens.home.toFeedItem
 import com.ven.app.ui.screens.maintenance.MaintenanceScreen
+import com.ven.app.ui.screens.update.ForceUpdateScreen
+import com.ven.app.ui.screens.update.OptionalUpdateDialog
 import com.ven.app.ui.screens.onboarding.InterestRoute
 import com.ven.app.ui.screens.onboarding.IntroRoute
 import com.ven.app.ui.screens.profile.ProfileScreen
@@ -112,6 +114,8 @@ fun AppNavHost(
     val activeUserId = activeUser?.idPengguna.orEmpty()
     var isAccountSwitcherOpen by remember { mutableStateOf(false) }
     val maintenanceState by ApiClient.maintenanceState.collectAsStateWithLifecycle()
+    val appUpdateState by ApiClient.appUpdateState.collectAsStateWithLifecycle()
+    var dismissedUpdateVersionCode by rememberSaveable { mutableStateOf(0) }
 
     LaunchedEffect(Unit) {
         ApiClient.checkAppStatus()
@@ -1055,6 +1059,19 @@ fun AppNavHost(
         MaintenanceScreen(
             message = maintenanceState.message,
             onRetry = { ApiClient.checkAppStatus() },
+        )
+    } else if (appUpdateState.forceUpdate) {
+        ForceUpdateScreen(
+            state = appUpdateState,
+            onRetry = { ApiClient.checkAppStatus() },
+        )
+    } else if (
+        appUpdateState.updateAvailable &&
+        dismissedUpdateVersionCode < appUpdateState.latestVersionCode
+    ) {
+        OptionalUpdateDialog(
+            state = appUpdateState,
+            onDismiss = { dismissedUpdateVersionCode = appUpdateState.latestVersionCode },
         )
     }
 }
