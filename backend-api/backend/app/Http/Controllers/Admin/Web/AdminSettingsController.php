@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin\Web;
 use App\Http\Controllers\Controller;
 use App\Models\Pengguna;
 use App\Services\LogSistem;
+use App\Services\MaintenanceMode;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -30,8 +31,9 @@ class AdminSettingsController extends Controller
     {
         /** @var Pengguna $admin */
         $admin = $request->user('web');
+        $maintenance = MaintenanceMode::get();
 
-        return view('admin.settings.index', compact('admin'));
+        return view('admin.settings.index', compact('admin', 'maintenance'));
     }
 
     /**
@@ -127,5 +129,37 @@ class AdminSettingsController extends Controller
         return redirect()
             ->route('admin.settings')
             ->with('success', __('admin.settings.password_updated'));
+    }
+
+    /**
+     * Mengaktifkan atau menonaktifkan Mode Maintenance aplikasi mobile beserta pesan pengumumannya.
+     */
+    public function updateMaintenance(Request $request): RedirectResponse
+    {
+        /** @var Pengguna $admin */
+        $admin = $request->user('web');
+
+        $validated = $request->validateWithBag('maintenanceUpdate', [
+            'active' => ['nullable', 'boolean'],
+            'message' => ['nullable', 'string', 'max:500'],
+        ]);
+
+        $active = $request->boolean('active');
+        $state = MaintenanceMode::set($active, (string) ($validated['message'] ?? ''));
+
+        LogSistem::aktivitas(
+            entitas: $admin->nama,
+            jenis: 'sistem',
+            pesan: $active
+                ? "Admin mengaktifkan Mode Maintenance aplikasi: {$state['message']}"
+                : 'Admin menonaktifkan Mode Maintenance aplikasi',
+            status: 'berhasil',
+            idPengguna: $admin->id_pengguna,
+            aksi: 'ubah',
+        );
+
+        return redirect()
+            ->route('admin.settings')
+            ->with('success', $active ? __('admin.settings.maintenance_enabled') : __('admin.settings.maintenance_disabled'));
     }
 }

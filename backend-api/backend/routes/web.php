@@ -48,5 +48,6 @@ Route::prefix('admin')->middleware([SinkronBahasaAdmin::class])->group(function 
         Route::get('/settings', [AdminSettingsController::class, 'index'])->name('admin.settings');
         Route::put('/settings/email', [AdminSettingsController::class, 'updateEmail'])->name('admin.settings.email');
         Route::put('/settings/password', [AdminSettingsController::class, 'updatePassword'])->name('admin.settings.password');
+        Route::put('/settings/maintenance', [AdminSettingsController::class, 'updateMaintenance'])->name('admin.settings.maintenance');
     });
 });

@@ -5,11 +5,23 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Pengguna;
 use App\Http\Middleware\AkunAktif;
 use App\Http\Middleware\CatatKeamanan;
+use App\Http\Middleware\CekMaintenanceApi;
 use App\Http\Middleware\HanyaAdmin;
 use App\Http\Middleware\PilihKoneksi;
+use App\Services\MaintenanceMode;
 use Illuminate\Support\Facades\Route;
 
-Route::middleware(CatatKeamanan::class)->group(function () {
+Route::get('app-status', function () {
+    $state = MaintenanceMode::get();
+
+    return response()->json([
+        'maintenance' => $state['active'],
+        'message' => $state['message'],
+        'updated_at' => $state['updated_at'],
+    ]);
+});
+
+Route::middleware([CekMaintenanceApi::class, CatatKeamanan::class])->group(function () {
     
     Route::prefix('auth')->controller(AuthController::class)->group(function () {
         Route::post('daftar/kirim-otp', 'kirimOtpRegistrasi')->middleware('throttle:auth-register');

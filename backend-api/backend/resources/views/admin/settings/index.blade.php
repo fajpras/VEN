@@ -266,6 +266,67 @@
             </form>
         </section>
     </div>
+
+    {{-- Mode Maintenance Aplikasi Mobile --}}
+    <section class="ven-card p-6 sm:p-7">
+        <header class="flex flex-wrap items-start justify-between gap-3 border-b border-line pb-5 dark:border-[#2A2A2E]">
+            <div class="flex items-start gap-3.5">
+                <span class="ven-icon-tile">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"></path>
+                    </svg>
+                </span>
+                <div class="min-w-0">
+                    <h3 class="text-[15px] font-semibold tracking-tight text-ink dark:text-white">{{ __('admin.settings.maintenance_section') }}</h3>
+                    <p class="mt-1 text-xs leading-relaxed text-muted dark:text-zinc-400">{{ __('admin.settings.maintenance_desc') }}</p>
+                </div>
+            </div>
+
+            <span class="inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold {{ ($maintenance['active'] ?? false) ? 'border-amber-300 bg-amber-50 text-amber-700 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-300' : 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300' }}">
+                {{ ($maintenance['active'] ?? false) ? __('admin.settings.maintenance_status_on') : __('admin.settings.maintenance_status_off') }}
+            </span>
+        </header>
+
+        <form method="POST"
+              action="{{ route('admin.settings.maintenance') }}"
+              class="mt-5 space-y-5">
+            @csrf
+            @method('PUT')
+
+            <label class="flex cursor-pointer items-start justify-between gap-4 rounded-2xl border border-line bg-canvas/50 p-4 dark:border-[#2A2A2E] dark:bg-[#18181B]">
+                <div>
+                    <p class="text-sm font-semibold text-ink dark:text-white">{{ __('admin.settings.maintenance_toggle_label') }}</p>
+                    <p class="mt-0.5 text-xs text-muted dark:text-zinc-400">{{ __('admin.settings.maintenance_toggle_hint') }}</p>
+                </div>
+                <input type="checkbox"
+                       name="active"
+                       value="1"
+                       @checked(old('active', $maintenance['active'] ?? false))
+                       class="mt-0.5 h-5 w-5 shrink-0 accent-[#BA18F5] cursor-pointer rounded">
+            </label>
+
+            <div>
+                <label for="maintenanceMessage" class="mb-2 block text-[13px] font-semibold text-ink/85 dark:text-zinc-300">
+                    {{ __('admin.settings.maintenance_message_label') }}
+                </label>
+                <textarea id="maintenanceMessage"
+                          name="message"
+                          rows="3"
+                          maxlength="500"
+                          placeholder="{{ __('admin.settings.maintenance_message_placeholder') }}"
+                          class="ven-field min-h-[96px] py-3 {{ $errors->maintenanceUpdate->has('message') ? 'is-invalid' : '' }}">{{ old('message', $maintenance['message'] ?? '') }}</textarea>
+                @error('message', 'maintenanceUpdate')
+                    <p class="mt-2 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div>
+                <button type="submit" class="ven-primary-btn">
+                    <span>{{ __('admin.settings.maintenance_save') }}</span>
+                </button>
+            </div>
+        </form>
+    </section>
 </div>
 
 @push('scripts')
