@@ -134,6 +134,8 @@ services:
     container_name: ven-db
     restart: unless-stopped
     command: --defaults-extra-file=/etc/mysql/conf.d/custom.cnf
+    ports:
+      - "127.0.0.1:3307:3306"
     environment:
       MYSQL_DATABASE: ${DB_DATABASE:-ven}
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
@@ -158,7 +160,6 @@ networks:
     driver: bridge
   backend:
     driver: bridge
-    internal: true
 
 volumes:
   caddy_data:
