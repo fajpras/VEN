@@ -6,6 +6,7 @@ cd /var/www/html
 # Pastikan direktori storage & cache tersedia serta dimiliki www-data
 mkdir -p \
     storage/app/public \
+    storage/app/private \
     storage/app/backups \
     storage/framework/cache/data \
     storage/framework/sessions \
@@ -13,7 +14,14 @@ mkdir -p \
     storage/logs \
     bootstrap/cache
 
-chown -R www-data:www-data storage bootstrap/cache
+chown www-data:www-data storage storage/app
+chown -R www-data:www-data \
+    storage/app/public \
+    storage/app/private \
+    storage/app/backups \
+    storage/framework \
+    storage/logs \
+    bootstrap/cache
 
 # Sinkronkan aset public/build ke volume bersama nginx jika digunakan
 if [ -d /var/www/html/public ]; then
