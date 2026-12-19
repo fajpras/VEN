@@ -26,7 +26,7 @@ if (keystorePropsFile.exists()) {
 }
 
 base {
-    archivesName.set("VEN-v1.0")
+    archivesName.set("VEN-v1.2.1-alpha")
 }
 
 android {
@@ -40,8 +40,8 @@ android {
         applicationId = "com.ven.app"
         minSdk = 25
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 5
+        versionName = "1.2.1-alpha"
 
         buildConfigField("String", "BASE_URL", "\"$envBaseUrl\"")
         buildConfigField(
