@@ -125,11 +125,9 @@ class SetupDatabase extends Command
     private function applyGrants(PDO $pdo, string $db, string $appAccount, string $adminAccount, string $userAccount): void
     {
         $grants = [
-            $appAccount   => $this->grantApp(),
-            '`user_role`' => $this->grantUser(),
-            $userAccount  => $this->grantUser(),
-            '`admin_role`'=> $this->grantAdmin(),
-            $adminAccount => $this->grantAdmin(),
+            $appAccount    => $this->grantApp(),
+            '`user_role`'  => $this->grantUser(),
+            '`admin_role`' => $this->grantAdmin(),
         ];
 
         foreach ($grants as $grantee => $tables) {
@@ -150,7 +148,7 @@ class SetupDatabase extends Command
         )->fetch();
 
         if ($viewExists) {
-            foreach ([$appAccount, '`user_role`', '`admin_role`', $adminAccount, $userAccount] as $grantee) {
+            foreach ([$appAccount, '`user_role`', '`admin_role`'] as $grantee) {
                 try {
                     $pdo->exec("GRANT SELECT ON `{$db}`.`v_pengguna_publik` TO {$grantee}");
                 } catch (Throwable) {
@@ -193,7 +191,7 @@ class SetupDatabase extends Command
             'model'                     => ['SELECT', 'INSERT'],
             'undangan'                  => ['SELECT', 'INSERT', 'UPDATE (status, catatan, alasan, dibatalkan_pada, dibatalkan_oleh, tautan, durasi_menit, kadaluarsa_pada, pengingat_dikirim_pada)'],
             'sesi_ruangan_tokens'       => ['SELECT', 'INSERT', 'UPDATE (dicabut_pada, digunakan_pada, updated_at)'],
-            'notifications'             => ['SELECT', 'INSERT', 'UPDATE (read_at, updated_at)', 'DELETE'],
+            'notifications'             => ['SELECT', 'INSERT', 'UPDATE (read_at, updated_at)'],
             'fcm_tokens'                => ['SELECT', 'INSERT', 'UPDATE (id_pengguna, platform, last_used_at, updated_at)', 'DELETE'],
             'jobs'                      => ['SELECT', 'INSERT', 'UPDATE', 'DELETE'],
             'reset_kata_sandi'          => ['SELECT', 'INSERT', 'UPDATE (percobaan, used_at)'],
