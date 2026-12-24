@@ -5,7 +5,6 @@ use App\Http\Controllers\AppStatusController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Pengguna;
 use App\Http\Middleware\AkunAktif;
-use App\Http\Middleware\CatatKeamanan;
 use App\Http\Middleware\CekMaintenanceApi;
 use App\Http\Middleware\CekVersiAplikasiApi;
 use App\Http\Middleware\HanyaAdmin;
@@ -14,7 +13,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('app-status', AppStatusController::class)->middleware('throttle:app-status');
 
-Route::middleware([CekMaintenanceApi::class, CekVersiAplikasiApi::class, CatatKeamanan::class])->group(function () {
+Route::middleware([CekMaintenanceApi::class, CekVersiAplikasiApi::class])->group(function () {
 
     Route::prefix('auth')->controller(AuthController::class)->group(function () {
         Route::post('daftar/kirim-otp', 'kirimOtpRegistrasi')->middleware('throttle:auth-otp-send');

@@ -7,6 +7,8 @@ use App\Console\Commands\KirimPengingatUndanganCommand;
 use App\Console\Commands\RestoreDatabase;
 use App\Console\Commands\SetupDatabase;
 use App\Exceptions\PenanganKesalahanApi;
+use App\Http\Middleware\CatatAktivitasEndpoint;
+use App\Http\Middleware\CatatKeamanan;
 use App\Http\Middleware\GunakanKoneksiAdmin;
 use App\Http\Middleware\GunakanKoneksiUser;
 use App\Http\Middleware\HanyaAdmin;
@@ -39,6 +41,8 @@ return Application::configure(basePath: dirname(__DIR__))
         // agar signed URL (berkas karya & tautan undangan) selalu konsisten memakai HTTPS.
         $middleware->trustProxies(at: '*');
         $middleware->append(HeaderKeamanan::class);
+        $middleware->append(CatatKeamanan::class);
+        $middleware->append(CatatAktivitasEndpoint::class);
 
         // Request API tidak boleh dialihkan ke halaman login web. Bila tidak ada
         // tujuan redirect (null), middleware auth akan melempar 401 yang kemudian

@@ -171,4 +171,61 @@ class LogSistemTest extends TestCase
         $this->assertContains('kata_sandi', $blacklist['_POST'] ?? []);
         $this->assertContains('otp', $blacklist['_POST'] ?? []);
     }
+
+    public function test_akses_berhasil_endpoint_profil_tercatat_di_log_aktivitas(): void
+    {
+        $pengguna = Pengguna::factory()->create(['nama' => 'Tester Profil', 'status' => 'aktif']);
+        $token = $pengguna->createToken('test-profil')->plainTextToken;
+
+        $this->withToken($token)
+            ->getJson('/api/profil')
+            ->assertOk();
+
+        $log = LogAktivitas::where('id_pengguna', $pengguna->id_pengguna)
+            ->where('jenis', 'profil')
+            ->where('aksi', 'lihat')
+            ->where('endpoint', '/api/profil')
+            ->latest('id_log')
+            ->first();
+
+        $this->assertNotNull($log);
+        $this->assertSame('berhasil', $log->status);
+        $this->assertStringContainsString('READ_AUDIT', (string) $log->pesan);
+    }
+
+    public function test_pemisahan_jelas_log_aktivitas_dan_log_keamanan_di_semua_endpoint(): void
+    {
+        $pengguna = Pengguna::factory()->create(['nama' => 'Tester Audit Pemisahan', 'status' => 'aktif']);
+        $token = $pengguna->createToken('test-audit')->plainTextToken;
+
+        // 1. Akses endpoint bisnis yang berhasil (GET /api/pencarian) -> tercatat di log_aktivitas, bukan log_keamanan
+        $this->withToken($token)
+            ->getJson('/api/pencarian?q=seni')
+            ->assertOk();
+
+        $this->assertDatabaseHas('log_aktivitas', [
+            'id_pengguna' => $pengguna->id_pengguna,
+            'jenis' => 'pencarian',
+            'aksi' => 'lihat',
+            'endpoint' => '/api/pencarian',
+            'status' => 'berhasil',
+        ]);
+        $this->assertDatabaseMissing('log_keamanan', [
+            'id_pengguna' => $pengguna->id_pengguna,
+            'endpoint' => '/api/pencarian',
+        ]);
+
+        // 2. Akses endpoint tanpa otentikasi (401) -> tercatat di log_keamanan, bukan log_aktivitas
+        $this->getJson('/api/pameran')->assertUnauthorized();
+
+        $this->assertDatabaseHas('log_keamanan', [
+            'event' => 'tidak_terautentikasi',
+            'endpoint' => '/api/pameran',
+            'status_kode' => 401,
+        ]);
+        $this->assertDatabaseMissing('log_aktivitas', [
+            'endpoint' => '/api/pameran',
+            'status' => 'gagal',
+        ]);
+    }
 }

@@ -35,9 +35,16 @@ class ProfilController extends Controller
      */
     public function show(Request $request)
     {
-        $publik = PenggunaPublik::find($request->user()->id_pengguna);
+        $user = $request->user();
+        $publik = PenggunaPublik::find($user->id_pengguna);
 
-        return $this->ok($publik ?? $request->user());
+        LogSistem::lihat(
+            'profil',
+            $user->nama_panggilan ? "@{$user->nama_panggilan}" : $user->nama,
+            'akses /api/profil'
+        );
+
+        return $this->ok($publik ?? $user);
     }
 
     /**
@@ -368,6 +375,12 @@ class ProfilController extends Controller
         if ($pengguna->status !== 'aktif') {
             return $this->notFound('Pengguna tidak ditemukan.');
         }
+
+        LogSistem::lihat(
+            'profil',
+            $pengguna->nama_panggilan ? "@{$pengguna->nama_panggilan}" : $pengguna->nama,
+            'detail profil publik'
+        );
 
         $karya = Karya::where('id_pengguna', $pengguna->id_pengguna)
             ->with(['kategori'])

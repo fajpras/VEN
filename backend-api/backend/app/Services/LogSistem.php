@@ -30,6 +30,7 @@ class LogSistem
     ): void {
         try {
             $req = request();
+            $req?->attributes->set('sudah_catat_aktivitas', true);
             $idAktor = $idPengguna ?? self::aktorId();
             $namaAktor = $entitas ?: self::namaAktor($idAktor);
             $keterangan = self::formatPesanAktivitas($jenis, $aksi, $pesan, $status);
@@ -100,6 +101,7 @@ class LogSistem
     ): void {
         try {
             $req = request();
+            $req?->attributes->set('sudah_catat_keamanan', true);
             $status = $statusKode ?? 200;
             $keterangan = self::formatPesanKeamanan($event, $pesan, $status);
 
@@ -162,6 +164,8 @@ class LogSistem
             'google_token_tidak_valid'  => ['WARN', 'FEDERATED_AUTH'],
             'tidak_terautentikasi'      => ['WARN', 'ACCESS_CONTROL'],
             'akses_ditolak'             => ['HIGH', 'LEAST_PRIVILEGE'],
+            'versi_usang_diblokir'      => ['WARN', 'VERSION_CONTROL'],
+            'maintenance_aktif'         => ['INFO', 'MAINTENANCE_CONTROL'],
             'terlalu_banyak_permintaan' => ['HIGH', 'AVAILABILITY_THROTTLE'],
             'otp_terbit'                => ['INFO', 'MFA_OTP'],
             'otp_terverifikasi'         => ['INFO', 'MFA_OTP'],
@@ -181,6 +185,8 @@ class LogSistem
             'google_token_tidak_valid'  => 'Verifikasi token OAuth Google gagal; integritas identitas eksternal tidak valid.',
             'tidak_terautentikasi'      => 'Akses ke sumber daya terproteksi ditolak: token otentikasi tidak valid atau kedaluwarsa.',
             'akses_ditolak'             => 'Pelanggaran otorisasi (RBAC): aktor tidak memiliki hak akses ke sumber daya ini.',
+            'versi_usang_diblokir'      => 'Akses ditolak (HTTP 426): versi aplikasi klien berada di bawah batas minimum.',
+            'maintenance_aktif'         => 'Permintaan ditolak sementara (HTTP 503): mode maintenance sistem sedang aktif.',
             'terlalu_banyak_permintaan' => 'Pembatasan laju (rate limit) diaktifkan untuk menjaga ketersediaan layanan & basis data.',
             'otp_terbit'                => 'Kode verifikasi OTP sekali pakai berhasil diterbitkan.',
             'otp_terverifikasi'         => 'Kode verifikasi OTP berhasil divalidasi dengan benar.',
