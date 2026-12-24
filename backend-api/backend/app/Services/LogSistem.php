@@ -54,6 +54,7 @@ class LogSistem
                     'status'      => $status,
                     'pesan'       => mb_substr($keterangan, 0, 255),
                     'ip_address'  => $req?->ip() ?? '127.0.0.1',
+                    'waktu'       => now(config('app.log_timezone', 'UTC')),
                 ]);
             } finally {
                 if ($sedangQueryLog) {
@@ -129,6 +130,7 @@ class LogSistem
                 'ip_address'  => $req?->ip() ?? '127.0.0.1',
                 'user_agent'  => mb_substr((string) ($req?->userAgent() ?: 'CLI/Internal'), 0, 255),
                 'pesan'       => mb_substr($keterangan, 0, 255),
+                'waktu'       => now(config('app.log_timezone', 'UTC')),
             ]);
         } catch (Throwable $e) {
             report($e);
