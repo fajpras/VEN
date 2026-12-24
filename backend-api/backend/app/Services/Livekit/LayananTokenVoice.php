@@ -22,7 +22,23 @@ final class LayananTokenVoice
         private readonly ?string $url,
         private readonly ?string $kunci,
         private readonly ?string $rahasia,
-    ) {}
+    ) {
+        // Kredensial boleh kosong seluruhnya (endpoint voice lalu menjawab 503 lewat
+        // terkonfigurasi()), tetapi konfigurasi setengah jadi atau bernilai tak valid
+        // harus gagal cepat alih-alih menghasilkan token yang tidak bisa diverifikasi.
+        if ($this->terkonfigurasi() && ! self::kredensialValid((string) $this->kunci, (string) $this->rahasia)) {
+            throw new \RuntimeException('Konfigurasi LiveKit tidak valid: LIVEKIT_API_KEY dan LIVEKIT_API_SECRET harus berisi token tanpa spasi.');
+        }
+    }
+
+    /** API key/secret LiveKit wajib terisi dan tanpa spasi/karakter kontrol (nilai kosong diam-diam menghasilkan JWT tak valid). */
+    private static function kredensialValid(string $kunci, string $rahasia): bool
+    {
+        return trim($kunci) === $kunci
+            && trim($rahasia) === $rahasia
+            && preg_match('/^\S+$/', $kunci) === 1
+            && preg_match('/^\S+$/', $rahasia) === 1;
+    }
 
     /** True bila kredensial LiveKit server sudah diisi di konfigurasi. */
     public function terkonfigurasi(): bool

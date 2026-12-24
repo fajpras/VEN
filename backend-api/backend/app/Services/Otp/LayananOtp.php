@@ -18,7 +18,13 @@ final class LayananOtp
     public function __construct(
         private readonly PembuatKodeOtp $pembuatKode,
         private readonly string $kunciPenyidik,
-    ) {}
+    ) {
+        // Fail-fast: OTP ditandatangani HMAC dengan app.key. Kunci kosong berarti
+        // semua hash OTP dapat dipalsukan, jadi jangan diterima diam-diam.
+        if (trim($this->kunciPenyidik) === '') {
+            throw new \RuntimeException('APP_KEY belum diisi. Layanan OTP tidak dapat dijalankan.');
+        }
+    }
 
     /**
      * Menerbitkan kode OTP baru setelah validasi jeda/kuota per jam, menonaktifkan OTP lama

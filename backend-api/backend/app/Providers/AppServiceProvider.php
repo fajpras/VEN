@@ -66,19 +66,131 @@ class AppServiceProvider extends ServiceProvider
 
         Event::subscribe(CatatEventAuth::class);
 
-        RateLimiter::for('auth-login', function (Request $request): Limit {
-            $identitas = Str::lower(trim((string) $request->input('identitas', '')));
-            $key = $identitas !== '' ? $identitas.'|'.$request->ip() : (string) $request->ip();
+        $this->daftarkanPembatasLaju();
+    }
 
-            return Limit::perMinute(30)->by($key);
+    /**
+     * Named rate limiter untuk seluruh route API.
+     *
+     * Setiap limiter diberi prefix nama sendiri oleh Laravel, sehingga bucket tidak
+     * bertabrakan seperti pada `throttle:<angka>,<menit>` numerik (yang membedakan
+     * kunci hanya berdasarkan id pengguna/IP, tanpa prefix nama route).
+     *
+     * Keputusan desain: limiter berbasis IP BERDAMPINGAN dengan limiter berbasis
+     * identitas/pengguna, bukan menggantikannya. Aplikasi diakses banyak pengguna
+     * sah dari satu IP publik (Wi-Fi kampus / CGNAT seluler), jadi batas per-IP
+     * dibuat longgar sebagai jaring pengaman, sedangkan batas per-identitas/
+     * per-pengguna yang menjaga penyalahgunaan nyata.
+     */
+    private function daftarkanPembatasLaju(): void
+    {
+        RateLimiter::for('auth-login', function (Request $request): array {
+            $identitas = self::teksInput($request, 'identitas');
+
+            return [
+                Limit::perMinute(8)->by('login:'.($identitas !== '' ? $identitas : 'anon').'|'.$request->ip()),
+                Limit::perMinute(60)->by('ip:'.$request->ip()),
+            ];
         });
 
-        RateLimiter::for('auth-register', function (Request $request): Limit {
-            return Limit::perMinute(30)->by((string) $request->ip());
+        RateLimiter::for('auth-register', function (Request $request): array {
+            $email = self::teksInput($request, 'email');
+            $target = $email !== '' ? $email : 'ip:'.$request->ip();
+
+            return [
+                Limit::perMinutes(15, 10)->by('register:'.$target),
+                Limit::perMinute(30)->by('ip:'.$request->ip()),
+                Limit::perHour(100)->by('ip:'.$request->ip()),
+            ];
         });
 
-        RateLimiter::for('auth-forgot', function (Request $request): Limit {
-            return Limit::perMinute(10)->by((string) $request->ip());
+        RateLimiter::for('auth-otp-send', function (Request $request): array {
+            $email = self::teksInput($request, 'email');
+            $target = $email !== '' ? $email : 'ip:'.$request->ip();
+
+            return [
+                // Jeda kirim ulang OTP ditegakkan LayananOtp (beserta sisa_detik di respons
+                // 429); limiter ini hanya menjaga banjir lintas tujuan & kuota per IP.
+                Limit::perMinutes(15, 3)->by('otp-send:'.$target),
+                Limit::perMinute(20)->by('ip:'.$request->ip()),
+            ];
         });
+
+        RateLimiter::for('auth-otp-verify', function (Request $request): array {
+            $email = self::teksInput($request, 'email');
+            $limits = [Limit::perMinute(10)->by('ip:'.$request->ip())];
+
+            if ($email !== '') {
+                $limits[] = Limit::perMinutes(15, 10)->by('otp-verify:'.$email);
+            }
+
+            return $limits;
+        });
+
+        RateLimiter::for('auth-reset', function (Request $request): array {
+            $email = self::teksInput($request, 'email');
+            $limits = [Limit::perMinute(15)->by('ip:'.$request->ip())];
+
+            if ($email !== '') {
+                array_unshift($limits, Limit::perMinutes(15, 5)->by('reset:'.$email));
+            }
+
+            return $limits;
+        });
+
+        RateLimiter::for('auth-google', fn (Request $request): Limit => Limit::perMinute(30)->by('ip:'.$request->ip()));
+
+        RateLimiter::for('auth-refresh', fn (Request $request): Limit => Limit::perMinute(10)->by(self::kunciPengguna($request)));
+
+        RateLimiter::for('auth-logout', fn (Request $request): Limit => Limit::perMinute(15)->by(self::kunciPengguna($request)));
+
+        RateLimiter::for('app-status', fn (Request $request): Limit => Limit::perMinute(60)->by('ip:'.$request->ip()));
+
+        RateLimiter::for('api-umum', fn (Request $request): Limit => Limit::perMinute(150)->by(self::kunciPengguna($request)));
+
+        RateLimiter::for('api-sensitif', function (Request $request): array {
+            $kunci = self::kunciPengguna($request);
+            $limits = [Limit::perMinute(5)->by($kunci)];
+
+            // Pengiriman OTP ganti email adalah aksi paling mahal (kirim email):
+            // batasi tambahan per jam agar tidak bisa diulang terus-menerus.
+            if ($request->is('api/profil/email/kirim-otp')) {
+                $limits[] = Limit::perHour(10)->by($kunci);
+            }
+
+            return $limits;
+        });
+
+        RateLimiter::for('api-upload', fn (Request $request): Limit => Limit::perMinute(20)->by(self::kunciPengguna($request)));
+
+        RateLimiter::for('api-voice', fn (Request $request): Limit => Limit::perMinute(30)->by(self::kunciPengguna($request)));
+
+        RateLimiter::for('api-ai', fn (Request $request): array => [
+            Limit::perMinute(10)->by(self::kunciPengguna($request)),
+            Limit::perDay(100)->by(self::kunciPengguna($request)),
+        ]);
+
+        RateLimiter::for('berkas-karya', fn (Request $request): Limit => Limit::perMinute(600)->by('ip:'.$request->ip()));
+    }
+
+    /**
+     * Membaca input sebagai string ternormalisasi (lowercase + trim).
+     *
+     * Client bisa mengirim array (mis. `identitas[]=x`); tanpa pemeriksaan
+     * `is_string()` cast ke string memicu error 500 "Array to string conversion".
+     */
+    private static function teksInput(Request $request, string $field): string
+    {
+        $nilai = $request->input($field);
+
+        return is_string($nilai) ? Str::lower(trim($nilai)) : '';
+    }
+
+    /** Kunci limiter berbasis id pengguna terautentikasi, fallback ke IP. */
+    private static function kunciPengguna(Request $request): string
+    {
+        $id = $request->user()?->getAuthIdentifier();
+
+        return $id !== null ? 'user:'.$id : 'ip:'.$request->ip();
     }
 }
