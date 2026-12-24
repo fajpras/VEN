@@ -15,7 +15,7 @@ class LogKeamanan extends Model
 
     protected $fillable = [
         'id_request', 'id_pengguna', 'event', 'endpoint', 'method',
-        'status_kode', 'ip_address', 'user_agent', 'pesan',
+        'status_kode', 'ip_address', 'user_agent', 'pesan', 'waktu',
     ];
 
     protected function casts(): array
