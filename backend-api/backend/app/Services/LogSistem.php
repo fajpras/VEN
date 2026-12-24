@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\LogAktivitas;
 use App\Models\LogKeamanan;
 use App\Models\Pengguna;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Throwable;
 
@@ -35,17 +36,30 @@ class LogSistem
             $namaAktor = $entitas ?: self::namaAktor($idAktor);
             $keterangan = self::formatPesanAktivitas($jenis, $aksi, $pesan, $status);
 
-            LogAktivitas::on(self::koneksi())->create([
-                'id_request'  => self::idRequest(),
-                'id_pengguna' => $idAktor,
-                'entitas'     => mb_substr($namaAktor, 0, 100),
-                'jenis'       => $jenis ? mb_substr($jenis, 0, 50) : null,
-                'aksi'        => $aksi ? mb_substr($aksi, 0, 20) : null,
-                'endpoint'    => self::endpointPath($req),
-                'status'      => $status,
-                'pesan'       => mb_substr($keterangan, 0, 255),
-                'ip_address'  => $req?->ip() ?? '127.0.0.1',
-            ]);
+            $koneksi = self::koneksi();
+            $conn = DB::connection($koneksi);
+            $sedangQueryLog = $conn->logging();
+            if ($sedangQueryLog) {
+                $conn->disableQueryLog();
+            }
+
+            try {
+                LogAktivitas::on($koneksi)->create([
+                    'id_request'  => self::idRequest(),
+                    'id_pengguna' => $idAktor,
+                    'entitas'     => mb_substr($namaAktor, 0, 100),
+                    'jenis'       => $jenis ? mb_substr($jenis, 0, 50) : null,
+                    'aksi'        => $aksi ? mb_substr($aksi, 0, 20) : null,
+                    'endpoint'    => self::endpointPath($req),
+                    'status'      => $status,
+                    'pesan'       => mb_substr($keterangan, 0, 255),
+                    'ip_address'  => $req?->ip() ?? '127.0.0.1',
+                ]);
+            } finally {
+                if ($sedangQueryLog) {
+                    $conn->enableQueryLog();
+                }
+            }
         } catch (Throwable $e) {
             report($e);
         }
@@ -232,13 +246,30 @@ class LogSistem
         return mb_substr($path === '' ? '/' : '/'.$path, 0, 100);
     }
 
-    private static function aktorId(): ?string
+    private static function aktorAktif(): ?Pengguna
     {
         try {
-            return request()?->user('sanctum')?->id_pengguna ?? auth()->id();
+            $req = request();
+            if ($req && ($user = $req->user()) instanceof Pengguna) {
+                return $user;
+            }
+
+            if (auth('sanctum')->hasUser() && ($user = auth('sanctum')->user()) instanceof Pengguna) {
+                return $user;
+            }
+
+            if (auth()->hasUser() && ($user = auth()->user()) instanceof Pengguna) {
+                return $user;
+            }
         } catch (Throwable) {
-            return null;
         }
+
+        return null;
+    }
+
+    private static function aktorId(): ?string
+    {
+        return self::aktorAktif()?->id_pengguna;
     }
 
     /**
@@ -248,7 +279,7 @@ class LogSistem
     private static function namaAktor(?string $idAktor): string
     {
         try {
-            if ($user = (request()?->user('sanctum') ?? auth()->user())) {
+            if ($user = self::aktorAktif()) {
                 return (string) $user->nama;
             }
 

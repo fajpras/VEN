@@ -19,8 +19,8 @@ class PilihKoneksi
 
         if ($user) {
             $koneksi = match (true) {
-                $user->isAdmin() && $request->segment(2) === 'admin' => 'mysql_admin',
-                default => 'mysql_user',
+                $user->isAdmin() && $request->segment(2) === 'admin' => config('database.koneksi_admin', 'mysql_admin'),
+                default => config('database.koneksi_pengguna', 'mysql_user'),
             };
 
             DB::setDefaultConnection($koneksi);

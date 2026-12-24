@@ -216,7 +216,8 @@ class LogSistemTest extends TestCase
         ]);
 
         // 2. Akses endpoint tanpa otentikasi (401) -> tercatat di log_keamanan, bukan log_aktivitas
-        $this->getJson('/api/pameran')->assertUnauthorized();
+        $this->app['auth']->forgetGuards();
+        $this->withoutHeader('Authorization')->getJson('/api/pameran')->assertUnauthorized();
 
         $this->assertDatabaseHas('log_keamanan', [
             'event' => 'tidak_terautentikasi',
