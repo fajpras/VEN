@@ -20,6 +20,7 @@
                 'from' => $from ?? null,
                 'to' => $to ?? null,
                 'hide_app_status' => ($hideAppStatus ?? false) ? '1' : null,
+                'hide_activity_log' => ($hideActivityLog ?? false) ? '1' : null,
             ],
         ])
 
@@ -101,6 +102,23 @@
                            onchange="window.location.href='{{ $toggleHideUrl }}'"
                            class="w-4 h-4 rounded accent-[#BA18F5] cursor-pointer">
                     <span class="whitespace-nowrap">{{ __('admin.logs.hide_app_status') }}</span>
+                </label>
+                @php
+                    $toggleHideActivityQuery = request()->query();
+                    unset($toggleHideActivityQuery['page']);
+                    if ($hideActivityLog ?? false) {
+                        unset($toggleHideActivityQuery['hide_activity_log']);
+                    } else {
+                        $toggleHideActivityQuery['hide_activity_log'] = '1';
+                    }
+                    $toggleHideActivityUrl = route('admin.logs', $toggleHideActivityQuery);
+                @endphp
+                <label class="h-12 px-4 rounded-full bg-white dark:bg-[#1E1E20] border {{ ($hideActivityLog ?? false) ? 'border-[#BA18F5]/60 text-[#BA18F5] dark:text-[#D55BFF]' : 'border-[#E5E7EB] dark:border-[#2D2D30] text-[#0F172A] dark:text-white' }} hover:border-[#BA18F5]/60 text-sm font-medium inline-flex items-center gap-2.5 cursor-pointer select-none shadow-2xs transition-all">
+                    <input type="checkbox"
+                           {{ ($hideActivityLog ?? false) ? 'checked' : '' }}
+                           onchange="window.location.href='{{ $toggleHideActivityUrl }}'"
+                           class="w-4 h-4 rounded accent-[#BA18F5] cursor-pointer">
+                    <span class="whitespace-nowrap">{{ __('admin.logs.hide_activity_log') }}</span>
                 </label>
             @endif
 

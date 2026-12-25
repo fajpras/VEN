@@ -286,20 +286,46 @@ class AdminListViewTest extends TestCase
             'user_agent' => 'okhttp/4.12.0',
         ]);
 
-        // Tanpa hide_app_status -> kedua log tampil beserta user_agent & status_kode
+        \App\Models\LogAktivitas::create([
+            'id_request' => 'req-activity-log-1',
+            'id_pengguna' => $admin->id_pengguna,
+            'entitas' => $admin->nama,
+            'jenis' => 'admin',
+            'aksi' => 'lihat',
+            'endpoint' => '/admin/activity-log',
+            'method' => 'GET',
+            'status_kode' => 200,
+            'status' => 'berhasil',
+            'pesan' => '[INFO | READ_AUDIT] Mengakses endpoint GET /admin/activity-log (HTTP 200)',
+            'ip_address' => '103.150.218.248',
+            'user_agent' => 'Mozilla/5.0 Chrome',
+        ]);
+
+        // Tanpa hide_app_status / hide_activity_log -> semua log tampil
         $this->actingAs($admin, 'web')
             ->get(route('admin.logs', ['tab' => 'aktivitas']))
             ->assertOk()
-            ->assertSee('/api/app-status')
-            ->assertSee('/api/profil')
+            ->assertSee('req-app-status-1')
+            ->assertSee('req-activity-log-1')
+            ->assertSee('req-profil-1')
             ->assertSee('Android App (OkHttp)')
-            ->assertSee('hide_app_status');
+            ->assertSee('hide_app_status')
+            ->assertSee('hide_activity_log');
 
-        // Dengan hide_app_status=1 -> /api/app-status disembunyikan, /api/profil tetap tampil
+        // Dengan hide_app_status=1 -> /api/app-status disembunyikan
         $this->actingAs($admin, 'web')
             ->get(route('admin.logs', ['tab' => 'aktivitas', 'hide_app_status' => '1']))
             ->assertOk()
-            ->assertDontSee('/api/app-status')
-            ->assertSee('/api/profil');
+            ->assertDontSee('req-app-status-1')
+            ->assertSee('req-activity-log-1')
+            ->assertSee('req-profil-1');
+
+        // Dengan hide_activity_log=1 -> /admin/activity-log disembunyikan
+        $this->actingAs($admin, 'web')
+            ->get(route('admin.logs', ['tab' => 'aktivitas', 'hide_activity_log' => '1']))
+            ->assertOk()
+            ->assertDontSee('req-activity-log-1')
+            ->assertSee('req-app-status-1')
+            ->assertSee('req-profil-1');
     }
 }

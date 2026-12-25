@@ -106,6 +106,7 @@ return [
         'empty_activity' => 'Belum ada log aktivitas tercatat.',
         'empty_security' => 'Belum ada log keamanan tercatat.',
         'hide_app_status' => 'Sembunyikan app-status',
+        'hide_activity_log' => 'Sembunyikan activity-log',
     ],
     'settings' => [
         'title' => 'Pengaturan Admin',

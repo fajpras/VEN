@@ -106,6 +106,7 @@ return [
         'empty_activity' => 'No activity logs recorded.',
         'empty_security' => 'No security logs recorded.',
         'hide_app_status' => 'Hide app-status',
+        'hide_activity_log' => 'Hide activity-log',
     ],
     'settings' => [
         'title' => 'Admin Settings',

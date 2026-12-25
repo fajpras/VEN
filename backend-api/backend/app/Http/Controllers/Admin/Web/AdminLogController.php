@@ -32,6 +32,7 @@ class AdminLogController extends Controller
         $from = $request->query('from');
         $to = $request->query('to');
         $hideAppStatus = $request->boolean('hide_app_status');
+        $hideActivityLog = $request->boolean('hide_activity_log');
         $perPage = AdminListOptions::perPage($request);
         $viewMode = AdminListOptions::viewMode($request);
 
@@ -112,6 +113,12 @@ class AdminLogController extends Controller
                         $sub->whereNull('endpoint')
                             ->orWhere('endpoint', '!=', '/api/app-status');
                     });
+                })
+                ->when($hideActivityLog, function ($q) {
+                    $q->where(function ($sub) {
+                        $sub->whereNull('endpoint')
+                            ->orWhere('endpoint', '!=', '/admin/activity-log');
+                    });
                 });
 
             if (is_string($from) && trim($from) !== '') {
@@ -141,7 +148,8 @@ class AdminLogController extends Controller
 
         return view('admin.logs.index', compact(
             'logs', 'tab', 'viewMode', 'perPage', 'perPageOptions',
-            'aksi', 'status', 'method', 'statusGroup', 'sort', 'from', 'to', 'hideAppStatus'
+            'aksi', 'status', 'method', 'statusGroup', 'sort', 'from', 'to',
+            'hideAppStatus', 'hideActivityLog'
         ));
     }
 }
