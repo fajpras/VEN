@@ -5,8 +5,8 @@
 
 @section('content')
 <div class="space-y-8">
-    {{-- Search Bar & Dashboard Filters (sejajar satu baris) --}}
-    <div class="flex flex-col lg:flex-row items-stretch lg:items-center gap-3 w-full">
+    {{-- Search Bar & Dashboard Filters --}}
+    <div class="flex flex-col {{ $tab === 'keamanan' ? 'xl:flex-row xl:items-center' : '' }} items-stretch gap-3 w-full">
         @include('admin.components.toolbar.search-bar', [
             'action' => route('admin.logs'),
             'placeholder' => $tab === 'keamanan' ? __('admin.logs.search_security') : __('admin.logs.search_activity'),
