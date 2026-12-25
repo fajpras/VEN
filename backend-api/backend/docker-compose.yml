@@ -138,9 +138,11 @@ services:
       - "127.0.0.1:3307:3306"
     environment:
       MYSQL_DATABASE: ${DB_DATABASE:-ven}
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-disabled}
       MYSQL_USER: ${DB_APP_USERNAME:-ven}
       MYSQL_PASSWORD: ${DB_APP_PASSWORD:?Set DB_APP_PASSWORD in .env}
+      DB_DBA_USERNAME: ${DB_DBA_USERNAME:-ven_dba}
+      DB_DBA_PASSWORD: ${DB_DBA_PASSWORD:-}
     volumes:
       - mysql_data:/var/lib/mysql
       - ./docker/mysql/my.cnf:/etc/mysql/conf.d/custom.cnf:ro
@@ -150,7 +152,7 @@ services:
     security_opt:
       - no-new-privileges:true
     healthcheck:
-      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_ROOT_PASSWORD\" mysqladmin ping -u root --silent"]
+      test: ["CMD-SHELL", "HOST_IP=$$(getent hosts db | awk '{print $$1}') && MYSQL_PWD=\"$$DB_DBA_PASSWORD\" mysqladmin ping -h \"$${HOST_IP:-127.0.0.1}\" -u \"$$DB_DBA_USERNAME\" --silent"]
       interval: 10s
       timeout: 5s
       retries: 5
