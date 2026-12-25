@@ -246,4 +246,60 @@ class AdminListViewTest extends TestCase
 
         $this->assertNull($pameran->fresh()->deleted_at);
     }
+
+    public function test_log_aktivitas_seragam_dengan_log_keamanan_dan_bisa_sembunyikan_app_status(): void
+    {
+        $this->withoutMiddleware(\App\Http\Middleware\GunakanKoneksiAdmin::class);
+
+        $admin = Pengguna::factory()->create([
+            'kata_sandi' => Hash::make('password123'),
+            'role' => 'admin',
+        ]);
+
+        \App\Models\LogAktivitas::create([
+            'id_request' => 'req-app-status-1',
+            'id_pengguna' => null,
+            'entitas' => 'Tamu',
+            'jenis' => 'sistem',
+            'aksi' => 'lihat',
+            'endpoint' => '/api/app-status',
+            'method' => 'GET',
+            'status_kode' => 200,
+            'status' => 'berhasil',
+            'pesan' => '[INFO | READ_AUDIT] Mengakses endpoint GET /api/app-status (HTTP 200)',
+            'ip_address' => '172.19.0.4',
+            'user_agent' => 'VPS-Security-Monitor/1.0',
+        ]);
+
+        \App\Models\LogAktivitas::create([
+            'id_request' => 'req-profil-1',
+            'id_pengguna' => $admin->id_pengguna,
+            'entitas' => $admin->nama,
+            'jenis' => 'profil',
+            'aksi' => 'lihat',
+            'endpoint' => '/api/profil',
+            'method' => 'GET',
+            'status_kode' => 200,
+            'status' => 'berhasil',
+            'pesan' => '[INFO | READ_AUDIT] Melihat profil',
+            'ip_address' => '127.0.0.1',
+            'user_agent' => 'okhttp/4.12.0',
+        ]);
+
+        // Tanpa hide_app_status -> kedua log tampil beserta user_agent & status_kode
+        $this->actingAs($admin, 'web')
+            ->get(route('admin.logs', ['tab' => 'aktivitas']))
+            ->assertOk()
+            ->assertSee('/api/app-status')
+            ->assertSee('/api/profil')
+            ->assertSee('Android App (OkHttp)')
+            ->assertSee('hide_app_status');
+
+        // Dengan hide_app_status=1 -> /api/app-status disembunyikan, /api/profil tetap tampil
+        $this->actingAs($admin, 'web')
+            ->get(route('admin.logs', ['tab' => 'aktivitas', 'hide_app_status' => '1']))
+            ->assertOk()
+            ->assertDontSee('/api/app-status')
+            ->assertSee('/api/profil');
+    }
 }

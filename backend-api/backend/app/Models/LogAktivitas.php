@@ -30,12 +30,15 @@ class LogAktivitas extends Model
     protected $primaryKey = 'id_log';
 
     protected $fillable = [
-        'id_request', 'id_pengguna', 'entitas', 'jenis', 'aksi', 'endpoint', 'status', 'pesan', 'ip_address', 'waktu',
+        'id_request', 'id_pengguna', 'entitas', 'jenis', 'aksi', 'endpoint', 'method', 'status_kode', 'status', 'pesan', 'ip_address', 'user_agent', 'waktu',
     ];
 
     protected function casts(): array
     {
-        return ['waktu' => 'datetime'];
+        return [
+            'status_kode' => 'integer',
+            'waktu'       => 'datetime',
+        ];
     }
 
     protected static function booted(): void

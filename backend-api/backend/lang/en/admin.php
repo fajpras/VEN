@@ -105,6 +105,7 @@ return [
         'col_time' => 'Time',
         'empty_activity' => 'No activity logs recorded.',
         'empty_security' => 'No security logs recorded.',
+        'hide_app_status' => 'Hide app-status',
     ],
     'settings' => [
         'title' => 'Admin Settings',

@@ -64,6 +64,8 @@ class CatatAktivitasEndpoint
             status: $statusLog,
             idPengguna: null,
             aksi: $aksi,
+            method: $method,
+            statusKode: $status,
         );
     }
 

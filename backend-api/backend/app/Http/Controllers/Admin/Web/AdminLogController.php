@@ -31,6 +31,7 @@ class AdminLogController extends Controller
         $sort = $request->query('sort', 'newest');
         $from = $request->query('from');
         $to = $request->query('to');
+        $hideAppStatus = $request->boolean('hide_app_status');
         $perPage = AdminListOptions::perPage($request);
         $viewMode = AdminListOptions::viewMode($request);
 
@@ -91,6 +92,9 @@ class AdminLogController extends Controller
                             ->orWhere('pesan', 'like', $pattern)
                             ->orWhere('entitas', 'like', $pattern)
                             ->orWhere('endpoint', 'like', $pattern)
+                            ->orWhere('method', 'like', $pattern)
+                            ->orWhere('ip_address', 'like', $pattern)
+                            ->orWhere('user_agent', 'like', $pattern)
                             ->orWhere('aksi', 'like', $pattern);
                     });
                 })
@@ -99,6 +103,15 @@ class AdminLogController extends Controller
                 })
                 ->when(in_array($status, ['berhasil', 'gagal'], true), function ($q) use ($status) {
                     $q->where('status', $status);
+                })
+                ->when(in_array(strtoupper((string) $method), ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'], true), function ($q) use ($method) {
+                    $q->where('method', strtoupper((string) $method));
+                })
+                ->when($hideAppStatus, function ($q) {
+                    $q->where(function ($sub) {
+                        $sub->whereNull('endpoint')
+                            ->orWhere('endpoint', '!=', '/api/app-status');
+                    });
                 });
 
             if (is_string($from) && trim($from) !== '') {
@@ -128,7 +141,7 @@ class AdminLogController extends Controller
 
         return view('admin.logs.index', compact(
             'logs', 'tab', 'viewMode', 'perPage', 'perPageOptions',
-            'aksi', 'status', 'method', 'statusGroup', 'sort', 'from', 'to'
+            'aksi', 'status', 'method', 'statusGroup', 'sort', 'from', 'to', 'hideAppStatus'
         ));
     }
 }

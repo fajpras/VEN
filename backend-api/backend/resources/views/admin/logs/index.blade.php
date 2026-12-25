@@ -19,6 +19,7 @@
                 'sort' => ($sort ?? 'newest') !== 'newest' ? $sort : null,
                 'from' => $from ?? null,
                 'to' => $to ?? null,
+                'hide_app_status' => ($hideAppStatus ?? false) ? '1' : null,
             ],
         ])
 
@@ -71,6 +72,36 @@
                     ],
                     'minWidth' => 'min-w-[140px]',
                 ])
+                @include('admin.components.toolbar.filter-dropdown', [
+                    'param' => 'method',
+                    'value' => $method,
+                    'placeholder' => __('admin.logs.all_methods'),
+                    'options' => [
+                        'GET' => 'GET',
+                        'POST' => 'POST',
+                        'PUT' => 'PUT',
+                        'PATCH' => 'PATCH',
+                        'DELETE' => 'DELETE',
+                    ],
+                    'minWidth' => 'min-w-[140px]',
+                ])
+                @php
+                    $toggleHideQuery = request()->query();
+                    unset($toggleHideQuery['page']);
+                    if ($hideAppStatus ?? false) {
+                        unset($toggleHideQuery['hide_app_status']);
+                    } else {
+                        $toggleHideQuery['hide_app_status'] = '1';
+                    }
+                    $toggleHideUrl = route('admin.logs', $toggleHideQuery);
+                @endphp
+                <label class="h-12 px-4 rounded-full bg-white dark:bg-[#1E1E20] border {{ ($hideAppStatus ?? false) ? 'border-[#BA18F5]/60 text-[#BA18F5] dark:text-[#D55BFF]' : 'border-[#E5E7EB] dark:border-[#2D2D30] text-[#0F172A] dark:text-white' }} hover:border-[#BA18F5]/60 text-sm font-medium inline-flex items-center gap-2.5 cursor-pointer select-none shadow-2xs transition-all">
+                    <input type="checkbox"
+                           {{ ($hideAppStatus ?? false) ? 'checked' : '' }}
+                           onchange="window.location.href='{{ $toggleHideUrl }}'"
+                           class="w-4 h-4 rounded accent-[#BA18F5] cursor-pointer">
+                    <span class="whitespace-nowrap">{{ __('admin.logs.hide_app_status') }}</span>
+                </label>
             @endif
 
             @include('admin.components.toolbar.date-range-filter', [
@@ -240,15 +271,17 @@
             </div>
         </div>
     @else
-        {{-- ==================== TAB LOG AKTIVITAS (LIST ONLY) ==================== --}}
+        {{-- ==================== TAB LOG AKTIVITAS (LIST ONLY, SERAGAM DENGAN LOG KEAMANAN) ==================== --}}
         <div class="overflow-x-auto rounded-2xl border border-[#E5E7EB] dark:border-[#2D2D30] bg-white dark:bg-[#1E1E20]">
-            <div class="min-w-[940px]">
-                <div class="grid grid-cols-[minmax(240px,1.6fr)_116px_minmax(150px,0.9fr)_110px_145px_88px] items-center gap-4 px-6 py-3.5 text-[11px] uppercase tracking-wider text-[#94A3B8] dark:text-[#71717A] font-semibold bg-[#F8FAFC] dark:bg-[#18181B] border-b border-[#E5E7EB] dark:border-[#2D2D30]">
-                    <span>{{ __('admin.logs.col_activity') }}</span>
-                    <span class="text-center">{{ __('admin.logs.col_action') }}</span>
-                    <span>{{ __('admin.logs.col_actor') }}</span>
+            <div class="min-w-[960px]">
+                <div class="grid grid-cols-[160px_80px_minmax(190px,1.2fr)_76px_150px_175px_104px_88px] items-center gap-3.5 px-6 py-3.5 text-[11px] uppercase tracking-wider text-[#94A3B8] dark:text-[#71717A] font-semibold bg-[#F8FAFC] dark:bg-[#18181B] border-b border-[#E5E7EB] dark:border-[#2D2D30]">
+                    <span>{{ __('admin.logs.col_action') }}</span>
+                    <span class="text-center">{{ __('admin.logs.col_method') }}</span>
+                    <span>{{ __('admin.logs.col_endpoint') }}</span>
                     <span class="text-center">{{ __('admin.logs.col_status') }}</span>
-                    <span class="text-center">{{ __('admin.logs.col_ip_time') }}</span>
+                    <span>{{ __('admin.logs.col_actor') }}</span>
+                    <span>{{ __('admin.logs.col_client') }}</span>
+                    <span class="text-center">{{ __('admin.logs.col_time') }}</span>
                     <span class="text-center">{{ __('admin.logs.col_message') }}</span>
                 </div>
 
@@ -262,59 +295,88 @@
                                 'hapus' => 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 border-rose-200 dark:border-rose-800/50',
                                 'registrasi' => 'bg-[#BA18F5]/10 text-[#BA18F5] dark:text-[#D55BFF] border-[#BA18F5]/25',
                                 'pulih' => 'bg-teal-50 text-teal-700 dark:bg-teal-950/40 dark:text-teal-300 border-teal-200 dark:border-teal-800/50',
-                                default => 'bg-gray-100 text-gray-700 dark:bg-zinc-800 dark:text-zinc-300 border-gray-200 dark:border-zinc-700',
+                                default => 'bg-[#BA18F5]/10 text-[#BA18F5] dark:text-[#D55BFF] border-[#BA18F5]/25',
+                            };
+                            $methodVal = strtoupper((string) ($log->method ?: 'REQ'));
+                            $methodClass = match ($methodVal) {
+                                'GET' => 'bg-sky-50 text-sky-700 dark:bg-sky-950/40 dark:text-sky-300 border-sky-200 dark:border-sky-800/40',
+                                'POST' => 'bg-purple-50 text-[#BA18F5] dark:bg-purple-950/40 dark:text-purple-300 border-purple-200 dark:border-purple-800/40',
+                                'PUT', 'PATCH' => 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 border-amber-200 dark:border-amber-800/40',
+                                'DELETE' => 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 border-rose-200 dark:border-rose-800/40',
+                                default => 'bg-gray-100 text-gray-600 dark:bg-zinc-800 dark:text-zinc-300 border-gray-200 dark:border-zinc-700',
                             };
                             $isSuccess = strtolower((string) ($log->status ?? 'berhasil')) === 'berhasil';
-                            $actorName = $log->pengguna->nama ?? ($log->entitas ?: 'Sistem');
+                            $statusCode = $log->status_kode;
+                            $statusBadgeClass = $statusCode !== null
+                                ? match (true) {
+                                    $statusCode >= 200 && $statusCode < 300 => 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/50',
+                                    $statusCode >= 400 && $statusCode < 500 => 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 border-amber-200 dark:border-amber-800/50',
+                                    default => 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 border-rose-200 dark:border-rose-800/50',
+                                }
+                                : ($isSuccess
+                                    ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/50'
+                                    : 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 border-rose-200 dark:border-rose-800/50');
+                            $clientLabel = $log->user_agent
+                                ? \App\Support\AdminMedia::parseUserAgent($log->user_agent)
+                                : 'System / Legacy';
+                            $actorName = $log->pengguna->nama ?? ($log->entitas ?: 'Guest / Anonim');
                             $actorHandle = $log->pengguna->nama_panggilan ?? null;
                             $rawActivityMessage = (string) ($log->pesan ?? $log->deskripsi ?? 'Aktivitas sistem tercatat');
-                            $cleanPreview = preg_replace('/^\[[A-Z]+\s*\|\s*[A-Z0-9_]+\]\s*/', '', $rawActivityMessage) ?: $rawActivityMessage;
                             $activityTime = $log->waktu
                                 ? $log->waktu->format('d/m/Y H:i:s')
                                 : ($log->created_at ? $log->created_at->format('d/m/Y H:i:s') : '—');
                             $actorDisplay = $actorHandle ? "{$actorName} (@{$actorHandle})" : $actorName;
+                            $hasMessage = filled($rawActivityMessage);
                             $activityAuditPayload = [
                                 'id_request' => (string) ($log->id_request ?: '—'),
-                                'event' => strtoupper($aksiVal),
-                                'method' => strtoupper((string) ($log->jenis ?: 'SYSTEM')),
-                                'endpoint' => (string) ($log->endpoint ?: ($log->entitas ?: $actorName)),
-                                'status' => $isSuccess ? 'BERHASIL' : strtoupper((string) ($log->status ?? 'GAGAL')),
+                                'event' => $log->jenis ? "{$aksiVal} · {$log->jenis}" : $aksiVal,
+                                'method' => $methodVal,
+                                'endpoint' => (string) ($log->endpoint ?: ($log->entitas ?: '—')),
+                                'status' => $statusCode !== null ? (int) $statusCode : ($isSuccess ? 'BERHASIL' : strtoupper((string) ($log->status ?? 'GAGAL'))),
                                 'isError' => ! $isSuccess,
                                 'actor' => $actorDisplay,
-                                'client' => 'Activity Audit',
+                                'client' => $clientLabel,
                                 'ip' => (string) ($log->ip_address ?: '—'),
                                 'time' => $activityTime,
                                 'message' => $rawActivityMessage,
                             ];
                         @endphp
-                        <div class="px-6 py-4 grid grid-cols-[minmax(240px,1.6fr)_116px_minmax(150px,0.9fr)_110px_145px_88px] items-center gap-4 hover:bg-[#FAF5FF]/50 dark:hover:bg-zinc-800/40 transition-colors">
-                            {{-- Activity Summary & Category --}}
-                            <div class="min-w-0 space-y-1">
-                                <p class="text-sm font-medium text-[#0F172A] dark:text-white leading-snug line-clamp-1">
-                                    {{ $cleanPreview }}
-                                </p>
-                                <div class="flex flex-wrap items-center gap-2 text-[11px] text-[#94A3B8] dark:text-[#71717A]">
-                                    @if ($log->jenis)
-                                        <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-[#F1F5F9] dark:bg-zinc-800 text-[#64748B] dark:text-[#A1A1AA] font-medium capitalize">
-                                            {{ $log->jenis }}
-                                        </span>
-                                    @endif
-                                    @if ($log->entitas && $log->entitas !== $actorName)
-                                        <span class="truncate">{{ $log->entitas }}</span>
-                                    @endif
-                                    @if ($log->endpoint)
-                                        <span class="font-mono text-[10px] truncate" title="{{ $log->endpoint }}">{{ $log->endpoint }}</span>
-                                    @endif
-                                    @if ($log->id_request)
-                                        <span class="font-mono text-[10px] truncate" title="{{ $log->id_request }}">req: {{ $log->id_request }}</span>
-                                    @endif
-                                </div>
+                        <div class="px-6 py-4 grid grid-cols-[160px_80px_minmax(190px,1.2fr)_76px_150px_175px_104px_88px] items-center gap-3.5 hover:bg-[#FAF5FF]/50 dark:hover:bg-zinc-800/40 transition-colors">
+                            {{-- Aksi / Jenis --}}
+                            <div class="min-w-0">
+                                <span class="inline-flex max-w-full items-center px-2.5 py-1 rounded-full font-mono text-[11px] font-semibold border truncate capitalize {{ $aksiClass }}" title="{{ $log->aksi ?? 'aktivitas' }}">
+                                    {{ $log->aksi ?? 'aktivitas' }}
+                                </span>
+                                @if ($log->jenis)
+                                    <span class="block font-mono text-[10px] text-[#94A3B8] dark:text-[#71717A] truncate mt-0.5 pl-1">
+                                        {{ $log->jenis }}
+                                    </span>
+                                @endif
                             </div>
 
-                            {{-- Action Pill --}}
+                            {{-- Method --}}
                             <div class="flex justify-center">
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold capitalize border {{ $aksiClass }}">
-                                    {{ $log->aksi ?? 'sistem' }}
+                                <span class="inline-flex px-2.5 py-0.5 rounded-md font-mono text-[10px] font-bold border {{ $methodClass }}">
+                                    {{ $methodVal }}
+                                </span>
+                            </div>
+
+                            {{-- Endpoint --}}
+                            <div class="min-w-0">
+                                <span class="block font-mono text-xs font-medium text-[#0F172A] dark:text-white truncate" title="{{ $log->endpoint }}">
+                                    {{ $log->endpoint ?: '—' }}
+                                </span>
+                                @if ($log->id_request)
+                                    <span class="block font-mono text-[10px] text-[#94A3B8] dark:text-[#71717A] truncate" title="{{ $log->id_request }}">
+                                        req: {{ $log->id_request }}
+                                    </span>
+                                @endif
+                            </div>
+
+                            {{-- Status --}}
+                            <div class="flex justify-center">
+                                <span class="inline-flex items-center px-2.5 py-0.5 text-xs font-semibold rounded-full border tabular-nums {{ $statusBadgeClass }}">
+                                    {{ $statusCode !== null ? $statusCode : ($log->status ?? 'berhasil') }}
                                 </span>
                             </div>
 
@@ -330,34 +392,40 @@
                                 @endif
                             </div>
 
-                            {{-- Status --}}
-                            <div class="flex justify-center">
-                                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold capitalize {{ $isSuccess ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300' : 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300' }}">
-                                    <span class="w-1.5 h-1.5 rounded-full {{ $isSuccess ? 'bg-emerald-500' : 'bg-rose-500' }}"></span>
-                                    {{ $log->status ?? 'berhasil' }}
-                                </span>
-                            </div>
-
-                            {{-- IP & Timestamp --}}
-                            <div class="text-center min-w-0 space-y-0.5">
-                                <p class="text-xs font-medium text-[#0F172A] dark:text-white tabular-nums whitespace-nowrap">
-                                    {{ $log->waktu ? $log->waktu->format('d/m/y H:i') : ($log->created_at ? $log->created_at->format('d/m/y H:i') : '—') }}
+                            {{-- Client / User Agent --}}
+                            <div class="min-w-0 space-y-0.5">
+                                <p class="text-xs font-medium text-[#0F172A] dark:text-white truncate" title="{{ $log->user_agent ?: 'Tidak tercatat' }}">
+                                    {{ $clientLabel }}
                                 </p>
                                 <p class="font-mono text-[11px] text-[#94A3B8] dark:text-[#71717A] truncate">
                                     {{ $log->ip_address ?: '—' }}
                                 </p>
                             </div>
 
-                            {{-- Message (Rightmost, medium icon button opening audit detail modal) --}}
+                            {{-- Timestamp --}}
+                            <div class="text-center">
+                                <span class="block text-xs font-medium text-[#0F172A] dark:text-white tabular-nums whitespace-nowrap">
+                                    {{ $log->waktu ? $log->waktu->format('d/m/y') : ($log->created_at ? $log->created_at->format('d/m/y') : '—') }}
+                                </span>
+                                <span class="block text-[11px] text-[#94A3B8] dark:text-[#71717A] tabular-nums whitespace-nowrap">
+                                    {{ $log->waktu ? $log->waktu->format('H:i:s') : ($log->created_at ? $log->created_at->format('H:i:s') : '') }}
+                                </span>
+                            </div>
+
+                            {{-- Message --}}
                             <div class="flex justify-center">
-                                <button type="button"
-                                        onclick='openMessageModal(@json($activityAuditPayload))'
-                                        aria-label="{{ __('admin.logs.col_message') }}"
-                                        class="w-9 h-9 rounded-full bg-[#F1F5F9] dark:bg-zinc-800 text-[#64748B] dark:text-[#A1A1AA] hover:bg-[#BA18F5]/15 hover:text-[#BA18F5] dark:hover:text-[#D55BFF] flex items-center justify-center transition-colors cursor-pointer">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
-                                    </svg>
-                                </button>
+                                @if ($hasMessage)
+                                    <button type="button"
+                                            onclick='openMessageModal(@json($activityAuditPayload))'
+                                            aria-label="{{ __('admin.logs.col_message') }}"
+                                            class="w-9 h-9 rounded-full bg-[#F1F5F9] dark:bg-zinc-800 text-[#64748B] dark:text-[#A1A1AA] hover:bg-[#BA18F5]/15 hover:text-[#BA18F5] dark:hover:text-[#D55BFF] flex items-center justify-center transition-colors cursor-pointer">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                                        </svg>
+                                    </button>
+                                @else
+                                    <span class="text-xs text-[#94A3B8] dark:text-[#71717A]">—</span>
+                                @endif
                             </div>
                         </div>
                     @empty

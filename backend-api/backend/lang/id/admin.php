@@ -105,6 +105,7 @@ return [
         'col_time' => 'Waktu',
         'empty_activity' => 'Belum ada log aktivitas tercatat.',
         'empty_security' => 'Belum ada log keamanan tercatat.',
+        'hide_app_status' => 'Sembunyikan app-status',
     ],
     'settings' => [
         'title' => 'Pengaturan Admin',

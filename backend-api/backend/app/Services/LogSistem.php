@@ -27,7 +27,9 @@ class LogSistem
         string $pesan = '',
         string $status = 'berhasil',
         ?string $idPengguna = null,
-        ?string $aksi = null
+        ?string $aksi = null,
+        ?string $method = null,
+        ?int $statusKode = null
     ): void {
         try {
             $req = request();
@@ -51,9 +53,12 @@ class LogSistem
                     'jenis'       => $jenis ? mb_substr($jenis, 0, 50) : null,
                     'aksi'        => $aksi ? mb_substr($aksi, 0, 20) : null,
                     'endpoint'    => self::endpointPath($req),
+                    'method'      => mb_substr((string) ($method ?: ($req?->method() ?? 'CLI')), 0, 60),
+                    'status_kode' => $statusKode,
                     'status'      => $status,
                     'pesan'       => mb_substr($keterangan, 0, 255),
                     'ip_address'  => $req?->ip() ?? '127.0.0.1',
+                    'user_agent'  => mb_substr((string) ($req?->userAgent() ?: 'CLI/Internal'), 0, 255),
                     'waktu'       => now(config('app.log_timezone', 'UTC'))->format('Y-m-d H:i:s'),
                 ]);
             } finally {
