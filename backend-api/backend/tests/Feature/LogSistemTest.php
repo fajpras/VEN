@@ -190,6 +190,7 @@ class LogSistemTest extends TestCase
 
         $this->assertNotNull($log);
         $this->assertSame('berhasil', $log->status);
+        $this->assertSame(200, $log->status_kode);
         $this->assertStringContainsString('READ_AUDIT', (string) $log->pesan);
     }
 
