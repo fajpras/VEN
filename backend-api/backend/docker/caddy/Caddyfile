@@ -6,8 +6,4 @@
 		header_up X-Forwarded-Host {host}
 	}
 
-	header {
-		Strict-Transport-Security "max-age=31536000; includeSubDomains"
-		-Server
-	}
 }
