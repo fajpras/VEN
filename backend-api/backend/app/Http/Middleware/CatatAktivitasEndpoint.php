@@ -29,6 +29,11 @@ class CatatAktivitasEndpoint
             return;
         }
 
+        // Endpoint polling status aplikasi tidak perlu dicatat agar tidak memenuhi log audit.
+        if ($request->is('api/app-status')) {
+            return;
+        }
+
         $status = $response->getStatusCode();
 
         // Kode status keamanan (401, 403, 426, 429, 503) dipisahkan khusus ke `log_keamanan`.

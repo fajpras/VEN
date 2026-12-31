@@ -45,6 +45,8 @@ class LogSistem
                 $conn->disableQueryLog();
             }
 
+            $kodeStatus = $statusKode ?? (strtolower(trim($status)) === 'berhasil' ? 200 : 400);
+
             try {
                 LogAktivitas::on($koneksi)->create([
                     'id_request'  => self::idRequest(),
@@ -54,7 +56,7 @@ class LogSistem
                     'aksi'        => $aksi ? mb_substr($aksi, 0, 20) : null,
                     'endpoint'    => self::endpointPath($req),
                     'method'      => mb_substr((string) ($method ?: ($req?->method() ?? 'CLI')), 0, 60),
-                    'status_kode' => $statusKode,
+                    'status_kode' => $kodeStatus,
                     'status'      => $status,
                     'pesan'       => mb_substr($keterangan, 0, 255),
                     'ip_address'  => $req?->ip() ?? '127.0.0.1',

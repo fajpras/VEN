@@ -82,13 +82,6 @@ class AdminAuthController extends Controller
         Auth::guard('web')->login($user);
         $request->session()->regenerate();
 
-        LogSistem::keamanan(
-            event: 'login_berhasil',
-            pesan: 'Login panel admin web berhasil',
-            statusKode: 200,
-            idPengguna: $user->id_pengguna,
-        );
-
         return redirect()->intended(route('admin.accounts'));
     }
 
