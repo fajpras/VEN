@@ -17,18 +17,19 @@
                     }
                 ],
                 "url": {
-                    "raw": "{{base_url}}/api/login",
+                    "raw": "{{base_url}}/api/auth/masuk",
                     "host": [
                         "{{base_url}}"
                     ],
                     "path": [
                         "api",
-                        "login"
+                        "auth",
+                        "masuk"
                     ]
                 },
                 "body": {
                     "mode": "raw",
-                    "raw": "{\n    \"email\": \"fajri@ven.test\",\n    \"kata_sandi\": \"password123\"\n}",
+                    "raw": "{\n    \"identitas\": \"fajri@ven.test\",\n    \"kata_sandi\": \"password123\"\n}",
                     "options": {
                         "raw": {
                             "language": "json"
@@ -74,18 +75,19 @@
                     }
                 ],
                 "url": {
-                    "raw": "{{base_url}}/api/login",
+                    "raw": "{{base_url}}/api/auth/masuk",
                     "host": [
                         "{{base_url}}"
                     ],
                     "path": [
                         "api",
-                        "login"
+                        "auth",
+                        "masuk"
                     ]
                 },
                 "body": {
                     "mode": "raw",
-                    "raw": "{\n    \"email\": \"suspended@ven.test\",\n    \"kata_sandi\": \"password123\"\n}",
+                    "raw": "{\n    \"identitas\": \"suspended@ven.test\",\n    \"kata_sandi\": \"password123\"\n}",
                     "options": {
                         "raw": {
                             "language": "json"
@@ -120,13 +122,13 @@
                 "method": "GET",
                 "header": [],
                 "url": {
-                    "raw": "{{base_url}}/api/me",
+                    "raw": "{{base_url}}/api/profil",
                     "host": [
                         "{{base_url}}"
                     ],
                     "path": [
                         "api",
-                        "me"
+                        "profil"
                     ]
                 },
                 "auth": {
@@ -179,14 +181,13 @@
                     }
                 ],
                 "url": {
-                    "raw": "{{base_url}}/api/pengguna/update",
+                    "raw": "{{base_url}}/api/profil",
                     "host": [
                         "{{base_url}}"
                     ],
                     "path": [
                         "api",
-                        "pengguna",
-                        "update"
+                        "profil"
                     ]
                 },
                 "auth": {
@@ -239,13 +240,14 @@
                 "method": "POST",
                 "header": [],
                 "url": {
-                    "raw": "{{base_url}}/api/logout",
+                    "raw": "{{base_url}}/api/auth/keluar",
                     "host": [
                         "{{base_url}}"
                     ],
                     "path": [
                         "api",
-                        "logout"
+                        "auth",
+                        "keluar"
                     ]
                 },
                 "auth": {

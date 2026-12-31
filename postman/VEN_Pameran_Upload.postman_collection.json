@@ -1,0 +1,1819 @@
+{
+  "info": {
+    "name": "VEN - Unggah Pameran",
+    "description": "Koleksi Postman mandiri untuk alur unggah (buat) pameran di VEN. Endpoint diambil langsung dari routes/api.php: POST /api/auth/masuk, GET /api/model-3d?jenis=hall, POST /api/pameran/banner, POST /api/pameran, POST /api/pameran/{pameran}/ruangan, GET /api/pameran/{pameran}, GET /api/pameran?milikku=1, POST /api/pameran/{pameran}, DELETE /api/pameran/{pameran}.\n\nCara pakai:\n1. Jalankan backend di http://127.0.0.1:8000 (php artisan serve) atau ubah variabel koleksi base_url.\n2. Isi variabel identitas & kata_sandi (default akun demo: fajri@ven.test / Fajri.123).\n3. Ganti banner_path bila ingin memakai gambar lain (default: postman/sample/banner-pameran.png).\n4. Jalankan request berurutan 1 → 4 (5-9 opsional). Token, id_model, dan pameran_id terisi otomatis oleh test script.\n\nAutentikasi: Bearer token Sanctum (collection auth), dikecualikan untuk request Login.\n\nFolder \"Uji Akses Lintas Pengguna (IDOR)\": User A (fajri@ven.test) mencoba mengubah/menghapus/menambah ruangan pada pameran milik User B (dinda@ven.test) → harus 403 'Anda bukan pemilik data ini.', lalu memastikan pameran User B tetap utuh dan User A tetap bisa mengakses serta mengubah pamerannya sendiri (200). Jalankan setelah request 1-2 atau langsung dari folder ini (request 12 mengisi id_model). Request 21-22 menghapus data uji.\n\nFolder \"Uji Injeksi SQL (Parameterized Query)\": baseline pencarian valid, payload ' OR '1'='1' --, payload '; DROP TABLE pameran; --, wildcard %, lalu retest bahwa tabel & hasil pencarian tetap normal. Semua harus 200 tanpa error SQL, total hasil injeksi 0, dan hasil retest sama dengan baseline.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    },
+    {
+      "key": "identitas",
+      "value": "fajri@ven.test",
+      "type": "string"
+    },
+    {
+      "key": "kata_sandi",
+      "value": "Fajri.123",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "id_pengguna",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "id_model",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "nama_template",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "pameran_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "banner_url",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "banner_path",
+      "value": "C:/laragon/www/VEN/ven/postman/sample/banner-pameran.png",
+      "type": "string"
+    },
+    {
+      "key": "judul_pameran",
+      "value": "Pameran Uji Postman",
+      "type": "string"
+    },
+    {
+      "key": "tipe_pameran",
+      "value": "sedang",
+      "type": "string"
+    },
+    {
+      "key": "identitas_a",
+      "value": "fajri@ven.test",
+      "type": "string"
+    },
+    {
+      "key": "kata_sandi_a",
+      "value": "Fajri.123",
+      "type": "string"
+    },
+    {
+      "key": "identitas_b",
+      "value": "dinda@ven.test",
+      "type": "string"
+    },
+    {
+      "key": "kata_sandi_b",
+      "value": "Password123!",
+      "type": "string"
+    },
+    {
+      "key": "token_a",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "token_b",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "pameran_a",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "pameran_b",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "id_pengguna_a",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "id_pengguna_b",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "baseline_total",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Login (ambil token Sanctum)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "const body = pm.response.json();",
+              "pm.test('Token & pengguna ada di respons', function () {",
+              "    pm.expect(body.data).to.have.property('token');",
+              "    pm.expect(body.data.pengguna).to.have.property('id_pengguna');",
+              "});",
+              "if (body.data && body.data.token) {",
+              "    pm.collectionVariables.set('token', body.data.token);",
+              "    console.log('Token tersimpan di variabel koleksi \"token\".');",
+              "}",
+              "if (body.data && body.data.pengguna) {",
+              "    pm.collectionVariables.set('id_pengguna', body.data.pengguna.id_pengguna);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"identitas\": \"{{identitas}}\",\n  \"kata_sandi\": \"{{kata_sandi}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/auth/masuk",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "masuk"
+          ]
+        },
+        "description": "POST /api/auth/masuk (AuthController@login). Body: identitas (email atau nama_panggilan) + kata_sandi. Menyimpan data.token ke variabel koleksi {{token}}. Catatan: login baru mencabut sesi/token lama (single-session)."
+      }
+    },
+    {
+      "name": "2. Ambil Template Hall (id_model)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "const body = pm.response.json();",
+              "const daftar = (body.data && body.data.data) ? body.data.data : [];",
+              "pm.test('Ada minimal satu template hall', function () {",
+              "    pm.expect(daftar.length).to.be.above(0);",
+              "});",
+              "const hall = daftar.find(t => t.jenis === 'hall') || daftar[0];",
+              "if (hall) {",
+              "    pm.collectionVariables.set('id_model', String(hall.id_model));",
+              "    pm.collectionVariables.set('nama_template', hall.nama || '');",
+              "    console.log('id_model dipilih: ' + hall.id_model + ' (' + (hall.nama || 'tanpa nama') + ')');",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/model-3d?jenis=hall",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "model-3d"
+          ],
+          "query": [
+            {
+              "key": "jenis",
+              "value": "hall"
+            }
+          ]
+        },
+        "description": "GET /api/model-3d?jenis=hall (PameranController@templates). Nilai id_model wajib menunjuk template berjenis 'hall' (validasi exists model.id_model where jenis=hall). Disimpan otomatis ke {{id_model}}."
+      }
+    },
+    {
+      "name": "3. Unggah Banner (uploadBanner)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "const body = pm.response.json();",
+              "pm.test('Respons berisi url & path banner', function () {",
+              "    pm.expect(body.data).to.have.property('url');",
+              "    pm.expect(body.data).to.have.property('path');",
+              "});",
+              "if (body.data && body.data.url) {",
+              "    pm.collectionVariables.set('banner_url', body.data.url);",
+              "    console.log('Banner tersimpan: ' + body.data.url);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "banner",
+              "value": "{{banner_path}}",
+              "type": "file",
+              "src": "{{banner_path}}"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/pameran/banner",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "pameran",
+            "banner"
+          ]
+        },
+        "description": "POST /api/pameran/banner (PameranController@uploadBanner). Field form-data 'banner': file image (jpeg/jpg/png/webp, maks 2048 KB) → disk public 'pameran/banner'. Respons data.url & data.path. Disimpan ke {{banner_url}}."
+      }
+    },
+    {
+      "name": "4. Buat Pameran (store)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 201 Created', function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "const body = pm.response.json();",
+              "pm.test('Respons berisi pameran baru', function () {",
+              "    pm.expect(body.message).to.eql('Pameran dibuat.');",
+              "    pm.expect(body.data).to.have.property('id_pameran');",
+              "});",
+              "if (body.data && body.data.id_pameran) {",
+              "    pm.collectionVariables.set('pameran_id', body.data.id_pameran);",
+              "    console.log('pameran_id: ' + body.data.id_pameran);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "judul",
+              "value": "{{judul_pameran}}",
+              "type": "text"
+            },
+            {
+              "key": "tipe",
+              "value": "{{tipe_pameran}}",
+              "type": "text"
+            },
+            {
+              "key": "id_model",
+              "value": "{{id_model}}",
+              "type": "text"
+            },
+            {
+              "key": "warna",
+              "value": "#2F6BFF",
+              "type": "text"
+            },
+            {
+              "key": "banner",
+              "value": "{{banner_path}}",
+              "type": "file",
+              "src": "{{banner_path}}"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/pameran",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "pameran"
+          ]
+        },
+        "description": "POST /api/pameran (PameranController@store) — multipart/form-data. Field wajib: judul (string max 255), tipe (kecil|sedang|besar|acara), id_model (template hall dari langkah 2), banner (file image jpeg/jpg/png/webp maks 2048 KB). Opsional: warna (hex max 7, mis. #2F6BFF). Membuat pameran milik pengguna yang login lalu menyimpan id_pameran ke {{pameran_id}}."
+      }
+    },
+    {
+      "name": "5. Tambah Ruangan (privat/umum)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 201/200 OK', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+              "});",
+              "const body = pm.response.json();",
+              "pm.test('Respons berisi data ruangan', function () {",
+              "    pm.expect(body.data).to.be.an('object');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jenis\": \"umum\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/pameran/{{pameran_id}}/ruangan",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "pameran",
+            "{{pameran_id}}",
+            "ruangan"
+          ]
+        },
+        "description": "POST /api/pameran/{pameran}/ruangan (PameranController@storeRuangan). Body: jenis = privat | umum. firstOrCreate: 201 bila dibuat, 200 bila sudah ada. Hanya pemilik pameran."
+      }
+    },
+    {
+      "name": "6. Detail Pameran",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "const body = pm.response.json();",
+              "pm.test('Detail sesuai pameran yang dibuat', function () {",
+              "    pm.expect(body.data.id_pameran).to.eql(pm.collectionVariables.get('pameran_id'));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/pameran/{{pameran_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "pameran",
+            "{{pameran_id}}"
+          ]
+        },
+        "description": "GET /api/pameran/{pameran} (PameranController@show). Menampilkan detail pameran beserta model3d, ruangan, objek, dan karya."
+      }
+    },
+    {
+      "name": "7. Daftar Pameran Milikku",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/pameran?milikku=1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "pameran"
+          ],
+          "query": [
+            {
+              "key": "milikku",
+              "value": "1"
+            }
+          ]
+        },
+        "description": "GET /api/pameran?milikku=1 (PameranController@index). Filter opsional: judul, tipe (kecil|sedang|besar|acara), pengguna (UUID), milikku=1."
+      }
+    },
+    {
+      "name": "8. Ubah Pameran (opsional)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "_method",
+              "value": "PUT",
+              "type": "text"
+            },
+            {
+              "key": "judul",
+              "value": "{{judul_pameran}} (diperbarui)",
+              "type": "text"
+            },
+            {
+              "key": "tipe",
+              "value": "{{tipe_pameran}}",
+              "type": "text"
+            },
+            {
+              "key": "id_model",
+              "value": "{{id_model}}",
+              "type": "text"
+            },
+            {
+              "key": "banner",
+              "value": "{{banner_path}}",
+              "type": "file",
+              "src": "{{banner_path}}"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/pameran/{{pameran_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "pameran",
+            "{{pameran_id}}"
+          ]
+        },
+        "description": "POST /api/pameran/{pameran} (route match put|patch|post → PameranController@update). Semua field 'sometimes' (boleh kirim sebagian). _method=PUT dipakai agar multipart tetap terbaca PHP. Hanya pemilik pameran."
+      }
+    },
+    {
+      "name": "9. Hapus Pameran (opsional)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.collectionVariables.unset('pameran_id');"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/pameran/{{pameran_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "pameran",
+            "{{pameran_id}}"
+          ]
+        },
+        "description": "DELETE /api/pameran/{pameran} (PameranController@destroy). Soft delete; berkas banner & ruangan dipertahankan untuk arsip (bisa dipulihkan admin)."
+      }
+    },
+    {
+      "name": "Uji Akses Lintas Pengguna (IDOR)",
+      "item": [
+        {
+          "name": "10. Login User A (pemilik pameran A)",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identitas\": \"{{identitas_a}}\",\n  \"kata_sandi\": \"{{kata_sandi_a}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/masuk",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "masuk"
+              ]
+            },
+            "description": "POST /api/auth/masuk (AuthController@login) sebagai User A. Menyimpan token ke {{token_a}}."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+                  "const body = pm.response.json();",
+                  "pm.test('Token ada di respons', function () {",
+                  "    pm.expect(body.data).to.have.property('token');",
+                  "});",
+                  "pm.collectionVariables.set('token_a', body.data.token);",
+                  "console.log('token disimpan ke token_a');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "11. Login User B (pemilik pameran B)",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identitas\": \"{{identitas_b}}\",\n  \"kata_sandi\": \"{{kata_sandi_b}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/masuk",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "masuk"
+              ]
+            },
+            "description": "POST /api/auth/masuk (AuthController@login) sebagai User B. Menyimpan token ke {{token_b}}."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+                  "const body = pm.response.json();",
+                  "pm.test('Token ada di respons', function () {",
+                  "    pm.expect(body.data).to.have.property('token');",
+                  "});",
+                  "pm.collectionVariables.set('token_b', body.data.token);",
+                  "console.log('token disimpan ke token_b');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "12. Ambil id_model template hall",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_a}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/model-3d?jenis=hall",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "model-3d"
+              ],
+              "query": [
+                {
+                  "key": "jenis",
+                  "value": "hall"
+                }
+              ]
+            },
+            "description": "GET /api/model-3d?jenis=hall (PameranController@templates). Menyimpan id_model template hall yang valid ke {{id_model}} bila belum terisi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+                  "const body = pm.response.json();",
+                  "const daftar = (body.data && body.data.data) ? body.data.data : [];",
+                  "const hall = daftar.find(t => t.jenis === 'hall') || daftar[0];",
+                  "if (hall) { pm.collectionVariables.set('id_model', String(hall.id_model)); }",
+                  "pm.test('id_model tersedia', function () { pm.expect(hall).to.not.be.undefined; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "13. User A buat pameran miliknya",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_a}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "judul",
+                  "value": "Pameran Uji IDOR - User A",
+                  "type": "text"
+                },
+                {
+                  "key": "tipe",
+                  "value": "kecil",
+                  "type": "text"
+                },
+                {
+                  "key": "id_model",
+                  "value": "{{id_model}}",
+                  "type": "text"
+                },
+                {
+                  "key": "warna",
+                  "value": "#1565C0",
+                  "type": "text"
+                },
+                {
+                  "key": "banner",
+                  "value": "{{banner_path}}",
+                  "type": "file",
+                  "src": "{{banner_path}}"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/pameran",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pameran"
+              ]
+            },
+            "description": "POST /api/pameran (PameranController@store) dengan token User A. Menyimpan id_pameran ke {{pameran_a}} dan id_pengguna ke {{id_pengguna_a}}."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201 Created', function () { pm.response.to.have.status(201); });",
+                  "const body = pm.response.json();",
+                  "pm.collectionVariables.set('pameran_a', body.data.id_pameran);",
+                  "pm.collectionVariables.set('id_pengguna_a', body.data.id_pengguna);",
+                  "pm.test('pameran_a tersimpan', function () { pm.expect(body.data.id_pameran).to.be.a('string'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "14. User B buat pameran miliknya",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_b}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "judul",
+                  "value": "Pameran Uji IDOR - User B",
+                  "type": "text"
+                },
+                {
+                  "key": "tipe",
+                  "value": "kecil",
+                  "type": "text"
+                },
+                {
+                  "key": "id_model",
+                  "value": "{{id_model}}",
+                  "type": "text"
+                },
+                {
+                  "key": "warna",
+                  "value": "#C62828",
+                  "type": "text"
+                },
+                {
+                  "key": "banner",
+                  "value": "{{banner_path}}",
+                  "type": "file",
+                  "src": "{{banner_path}}"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/pameran",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pameran"
+              ]
+            },
+            "description": "POST /api/pameran (PameranController@store) dengan token User B. Menyimpan id_pameran ke {{pameran_b}} dan id_pengguna ke {{id_pengguna_b}}."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201 Created', function () { pm.response.to.have.status(201); });",
+                  "const body = pm.response.json();",
+                  "pm.collectionVariables.set('pameran_b', body.data.id_pameran);",
+                  "pm.collectionVariables.set('id_pengguna_b', body.data.id_pengguna);",
+                  "pm.test('pameran_b tersimpan', function () { pm.expect(body.data.id_pameran).to.be.a('string'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "15. User A coba ubah pameran User B (harus 403)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_a}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "_method",
+                  "value": "PUT",
+                  "type": "text"
+                },
+                {
+                  "key": "judul",
+                  "value": "Direbut User A",
+                  "type": "text"
+                },
+                {
+                  "key": "tipe",
+                  "value": "besar",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/pameran/{{pameran_b}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pameran",
+                "{{pameran_b}}"
+              ]
+            },
+            "description": "POST /api/pameran/{pameran} (PameranController@update) memakai token User A terhadap pameran milik User B. pastikanPemilik() harus menolak dengan 403 'Anda bukan pemilik data ini.'"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 403 Forbidden', function () { pm.response.to.have.status(403); });",
+                  "const body = pm.response.json();",
+                  "pm.test('Pesan penolakan kepemilikan', function () {",
+                  "    pm.expect(body.data).to.eql(null);",
+                  "    pm.expect(body.message).to.eql('Anda bukan pemilik data ini.');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "16. User A coba hapus pameran User B (harus 403)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_a}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/pameran/{{pameran_b}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pameran",
+                "{{pameran_b}}"
+              ]
+            },
+            "description": "DELETE /api/pameran/{pameran} (PameranController@destroy) memakai token User A terhadap pameran User B. Harus 403 dan pameran B tetap ada."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 403 Forbidden', function () { pm.response.to.have.status(403); });",
+                  "const body = pm.response.json();",
+                  "pm.test('Pesan penolakan kepemilikan', function () {",
+                  "    pm.expect(body.message).to.eql('Anda bukan pemilik data ini.');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "17. User A coba tambah ruangan di pameran User B (harus 403)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_a}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jenis\": \"privat\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/pameran/{{pameran_b}}/ruangan",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pameran",
+                "{{pameran_b}}",
+                "ruangan"
+              ]
+            },
+            "description": "POST /api/pameran/{pameran}/ruangan (PameranController@storeRuangan) memakai token User A terhadap pameran User B. Harus 403."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 403 Forbidden', function () { pm.response.to.have.status(403); });",
+                  "const body = pm.response.json();",
+                  "pm.test('Pesan penolakan kepemilikan', function () {",
+                  "    pm.expect(body.message).to.eql('Anda bukan pemilik data ini.');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "18. Pastikan pameran User B tetap utuh (akses User B)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_b}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/pameran/{{pameran_b}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pameran",
+                "{{pameran_b}}"
+              ]
+            },
+            "description": "GET /api/pameran/{pameran} (PameranController@show) dengan token User B: judul tidak berubah, pemilik tetap User B, dan tidak ada ruangan yang tersisip dari percobaan User A."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+                  "const body = pm.response.json();",
+                  "pm.test('Judul & pemilik pameran B tidak berubah', function () {",
+                  "    pm.expect(body.data.judul).to.eql('Pameran Uji IDOR - User B');",
+                  "    pm.expect(body.data.id_pengguna).to.eql(pm.collectionVariables.get('id_pengguna_b'));",
+                  "});",
+                  "pm.test('Tidak ada ruangan yang tersisip', function () {",
+                  "    pm.expect(body.data.ruangan || []).to.have.lengthOf(0);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "19. User A tetap dapat mengakses pameran miliknya",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_a}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/pameran/{{pameran_a}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pameran",
+                "{{pameran_a}}"
+              ]
+            },
+            "description": "GET /api/pameran/{pameran} (PameranController@show) dengan token User A terhadap pamerannya sendiri. Harus 200."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+                  "const body = pm.response.json();",
+                  "pm.test('Pameran milik User A dapat diakses', function () {",
+                  "    pm.expect(body.data.id_pameran).to.eql(pm.collectionVariables.get('pameran_a'));",
+                  "    pm.expect(body.data.id_pengguna).to.eql(pm.collectionVariables.get('id_pengguna_a'));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "20. User A ubah pameran miliknya (harus 200)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_a}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "_method",
+                  "value": "PUT",
+                  "type": "text"
+                },
+                {
+                  "key": "judul",
+                  "value": "Pameran Uji IDOR - User A (diperbarui)",
+                  "type": "text"
+                },
+                {
+                  "key": "tipe",
+                  "value": "sedang",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/pameran/{{pameran_a}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pameran",
+                "{{pameran_a}}"
+              ]
+            },
+            "description": "POST /api/pameran/{pameran} (PameranController@update) dengan token User A terhadap pamerannya sendiri. Harus 200."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+                  "const body = pm.response.json();",
+                  "pm.test('Judul pameran A berhasil diperbarui', function () {",
+                  "    pm.expect(body.data.judul).to.eql('Pameran Uji IDOR - User A (diperbarui)');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "21. Bersihkan - User A hapus pameran miliknya",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_a}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/pameran/{{pameran_a}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pameran",
+                "{{pameran_a}}"
+              ]
+            },
+            "description": "DELETE /api/pameran/{pameran} (PameranController@destroy) dengan token User A untuk membersihkan data uji."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+                  "pm.collectionVariables.unset('pameran_a');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "22. Bersihkan - User B hapus pameran miliknya",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_b}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/pameran/{{pameran_b}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pameran",
+                "{{pameran_b}}"
+              ]
+            },
+            "description": "DELETE /api/pameran/{pameran} (PameranController@destroy) dengan token User B untuk membersihkan data uji."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+                  "pm.collectionVariables.unset('pameran_b');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Uji Injeksi SQL (Parameterized Query)",
+      "item": [
+        {
+          "name": "23. Login (siapkan token untuk folder ini)",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identitas\": \"{{identitas}}\",\n  \"kata_sandi\": \"{{kata_sandi}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/masuk",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "masuk"
+              ]
+            },
+            "description": "POST /api/auth/masuk (AuthController@login). Menyimpan token ke {{token}} agar folder uji injeksi bisa dijalankan mandiri."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+                  "const body = pm.response.json();",
+                  "pm.collectionVariables.set('token', body.data.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "24. Baseline - pencarian kata kunci valid",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/pencarian?tipe=pameran&q=Pameran",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pencarian"
+              ],
+              "query": [
+                {
+                  "key": "tipe",
+                  "value": "pameran"
+                },
+                {
+                  "key": "q",
+                  "value": "Pameran"
+                }
+              ]
+            },
+            "description": "GET /api/pencarian?tipe=pameran&q=Pameran (PencarianController@search). Baseline: kata kunci valid harus mengembalikan data."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+                  "const d = pm.response.json().data;",
+                  "pm.test('Baseline mengembalikan minimal 1 pameran', function () { pm.expect(d.total).to.be.above(0); });",
+                  "pm.collectionVariables.set('baseline_total', d.total);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "25. Injeksi ' OR '1'='1 - /api/pencarian",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/pencarian?tipe=pameran&q=%27%20OR%20%271%27%3D%271%27%20--%20",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pencarian"
+              ],
+              "query": [
+                {
+                  "key": "tipe",
+                  "value": "pameran"
+                },
+                {
+                  "key": "q",
+                  "value": "' OR '1'='1' -- "
+                }
+              ]
+            },
+            "description": "Payload SQL injection klasik pada parameter q: ' OR '1'='1' -- . Query dibangun Eloquent dengan binding (?), sehingga payload diperlakukan sebagai teks biasa: 200, total 0, tanpa error SQL."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 (bukan 500 error SQL)', function () { pm.response.to.have.status(200); });",
+                  "const d = pm.response.json().data;",
+                  "pm.test('Payload tidak mengembalikan seluruh data', function () { pm.expect(d.total).to.eql(0); });",
+                  "pm.test('Total injeksi lebih kecil dari baseline', function () {",
+                  "    pm.expect(d.total).to.be.below(pm.collectionVariables.get('baseline_total'));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "26. Injeksi ' OR '1'='1 - /api/pameran?judul=",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/pameran?judul=%27%20OR%20%271%27%3D%271%27%20--%20",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pameran"
+              ],
+              "query": [
+                {
+                  "key": "judul",
+                  "value": "' OR '1'='1' -- "
+                }
+              ]
+            },
+            "description": "GET /api/pameran?judul=' OR '1'='1' -- (PameranController@index). Filter judul memakai where('judul','like', ?) + escapeLike(); payload menjadi literal sehingga total 0."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+                  "const d = pm.response.json().data;",
+                  "pm.test('Payload tidak mengembalikan seluruh pameran', function () { pm.expect(d.total).to.eql(0); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "27. Injeksi stacked query '; DROP TABLE pameran; --",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/pencarian?tipe=pameran&q=%27%3B%20DROP%20TABLE%20pameran%3B%20--%20",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pencarian"
+              ],
+              "query": [
+                {
+                  "key": "tipe",
+                  "value": "pameran"
+                },
+                {
+                  "key": "q",
+                  "value": "'; DROP TABLE pameran; -- "
+                }
+              ]
+            },
+            "description": "Payload stacked query pada q: '; DROP TABLE pameran; -- . Karena binding PDO (prepared statement) melarang multi-statement, payload hanya dicari sebagai string biasa: 200, total 0, tabel tetap utuh."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Tidak ada error SQL & total 0', function () {",
+                  "    const d = pm.response.json().data;",
+                  "    pm.expect(d.total).to.eql(0);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "28. Retest - tabel pameran tetap utuh",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/pameran",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pameran"
+              ]
+            },
+            "description": "GET /api/pameran (PameranController@index) setelah payload DROP TABLE: harus 200 dengan data pameran masih ada, membuktikan mitigasi berhasil."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+                  "const d = pm.response.json().data;",
+                  "pm.test('Pameran masih ada setelah percobaan DROP TABLE', function () { pm.expect(d.total).to.be.above(0); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "29. Wildcard '%' di-escape (tidak bocorkan semua data)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/pencarian?tipe=pameran&q=%25",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pencarian"
+              ],
+              "query": [
+                {
+                  "key": "tipe",
+                  "value": "pameran"
+                },
+                {
+                  "key": "q",
+                  "value": "%"
+                }
+              ]
+            },
+            "description": "GET /api/pencarian?tipe=pameran&q=% . escapeLike() menambahkan backslash sebelum % dan _ (LIKE escape), sehingga '%' dicari sebagai karakter literal, bukan wildcard: total 0."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+                  "const d = pm.response.json().data;",
+                  "pm.test('Wildcard % tidak mengembalikan semua pameran', function () { pm.expect(d.total).to.eql(0); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "30. Retest - pencarian valid tetap berfungsi",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/pencarian?tipe=pameran&q=Pameran",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pencarian"
+              ],
+              "query": [
+                {
+                  "key": "tipe",
+                  "value": "pameran"
+                },
+                {
+                  "key": "q",
+                  "value": "Pameran"
+                }
+              ]
+            },
+            "description": "Retest yang sama seperti request 24 setelah semua payload injeksi: hasil harus tetap normal (total = baseline), membuktikan parameterized query aman dan fitur tetap bekerja."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+                  "const d = pm.response.json().data;",
+                  "pm.test('Hasil retest sama dengan baseline', function () {",
+                  "    pm.expect(d.total).to.eql(pm.collectionVariables.get('baseline_total'));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

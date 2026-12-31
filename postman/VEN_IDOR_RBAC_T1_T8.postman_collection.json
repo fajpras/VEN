@@ -1,0 +1,337 @@
+{
+  "info": {
+    "name": "VEN - Uji Otorisasi IDOR & RBAC (T-1 s/d T-8)",
+    "description": "Collection Postman untuk pengujian otorisasi kepemilikan pameran (IDOR) dan kontrol akses peran admin (RBAC) dari T-1 hingga T-8.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "https://43.153.195.114.sslip.io", "type": "string" },
+    { "key": "user_a_email", "value": "usera@example.com", "type": "string" },
+    { "key": "user_a_password", "value": "Password123!", "type": "string" },
+    { "key": "user_b_email", "value": "userb@example.com", "type": "string" },
+    { "key": "user_b_password", "value": "Password123!", "type": "string" },
+    { "key": "admin_email", "value": "admin@example.com", "type": "string" },
+    { "key": "admin_password", "value": "AdminPassword123!", "type": "string" },
+    { "key": "token_user_a", "value": "", "type": "string" },
+    { "key": "token_user_b", "value": "", "type": "string" },
+    { "key": "token_admin", "value": "", "type": "string" },
+    { "key": "id_model", "value": "1", "type": "string" },
+    { "key": "banner_path", "value": "C:/laragon/www/VEN/ven/postman/sample/banner-pameran.png", "type": "string" },
+    { "key": "id_pameran_A", "value": "", "type": "string" },
+    { "key": "id_pameran_B", "value": "", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "0. Setup - Login Akun Uji",
+      "item": [
+        {
+          "name": "Login User A",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "const token = json?.data?.token ?? json?.token ?? '';",
+                  "if (token) pm.collectionVariables.set('token_user_a', token);",
+                  "pm.test('Login User A berhasil (200)', () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identitas\": \"{{user_a_email}}\",\n  \"kata_sandi\": \"{{user_a_password}}\"\n}"
+            },
+            "url": "{{base_url}}/api/auth/masuk"
+          }
+        },
+        {
+          "name": "Login User B",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "const token = json?.data?.token ?? json?.token ?? '';",
+                  "if (token) pm.collectionVariables.set('token_user_b', token);",
+                  "pm.test('Login User B berhasil (200)', () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identitas\": \"{{user_b_email}}\",\n  \"kata_sandi\": \"{{user_b_password}}\"\n}"
+            },
+            "url": "{{base_url}}/api/auth/masuk"
+          }
+        },
+        {
+          "name": "Login Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "const token = json?.data?.token ?? json?.token ?? '';",
+                  "if (token) pm.collectionVariables.set('token_admin', token);",
+                  "pm.test('Login Admin berhasil (200)', () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identitas\": \"{{admin_email}}\",\n  \"kata_sandi\": \"{{admin_password}}\"\n}"
+            },
+            "url": "{{base_url}}/api/auth/masuk"
+          }
+        }
+      ]
+    },
+    {
+      "name": "T-1 - User A membuat Pameran A (POST /api/pameran)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 201 Created', () => pm.response.to.have.status(201));",
+              "const json = pm.response.json();",
+              "const id = json?.data?.id_pameran ?? '';",
+              "if (id) pm.collectionVariables.set('id_pameran_A', id);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token_user_a}}" }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "id_model", "value": "{{id_model}}", "type": "text" },
+            { "key": "judul", "value": "Pameran Object A", "type": "text" },
+            { "key": "warna", "value": "#1565C0", "type": "text" },
+            { "key": "tipe", "value": "kecil", "type": "text" },
+            { "key": "banner", "type": "file", "src": "{{banner_path}}" }
+          ]
+        },
+        "url": "{{base_url}}/api/pameran",
+        "description": "Expected: 201 Created — Pameran A berhasil dibuat dengan id_pengguna = User A."
+      }
+    },
+    {
+      "name": "T-2 - User B membuat Pameran B (POST /api/pameran)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 201 Created', () => pm.response.to.have.status(201));",
+              "const json = pm.response.json();",
+              "const id = json?.data?.id_pameran ?? '';",
+              "if (id) pm.collectionVariables.set('id_pameran_B', id);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token_user_b}}" }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "id_model", "value": "{{id_model}}", "type": "text" },
+            { "key": "judul", "value": "Pameran Object B", "type": "text" },
+            { "key": "warna", "value": "#BA18F5", "type": "text" },
+            { "key": "tipe", "value": "kecil", "type": "text" },
+            { "key": "banner", "type": "file", "src": "{{banner_path}}" }
+          ]
+        },
+        "url": "{{base_url}}/api/pameran",
+        "description": "Expected: 201 Created — Pameran B berhasil dibuat dengan id_pengguna = User B."
+      }
+    },
+    {
+      "name": "T-3 - User A mencoba mengubah Pameran B (PUT /api/pameran/:id_B)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 403 Forbidden', () => pm.response.to.have.status(403));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token_user_a}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"judul\": \"Diubah Ilegal oleh User A\"\n}"
+        },
+        "url": "{{base_url}}/api/pameran/{{id_pameran_B}}",
+        "description": "Expected: 403 Forbidden — Ditolak; data Pameran B di DB tidak berubah."
+      }
+    },
+    {
+      "name": "T-4 - User A mencoba menghapus Pameran B (DELETE /api/pameran/:id_B)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 403 Forbidden', () => pm.response.to.have.status(403));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token_user_a}}" }
+        ],
+        "url": "{{base_url}}/api/pameran/{{id_pameran_B}}",
+        "description": "Expected: 403 Forbidden — Ditolak; data Pameran B di DB tidak terhapus."
+      }
+    },
+    {
+      "name": "T-5 - User A mengubah Pameran A miliknya (PUT /api/pameran/:id_A)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200 OK', () => pm.response.to.have.status(200));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token_user_a}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"judul\": \"Pameran Object A (Diperbarui)\"\n}"
+        },
+        "url": "{{base_url}}/api/pameran/{{id_pameran_A}}",
+        "description": "Expected: 200 OK — Data Pameran A berhasil diperbarui di DB."
+      }
+    },
+    {
+      "name": "T-6 - User A mencoba akses daftar pengguna admin (GET /api/admin/pengguna)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 403 Forbidden', () => pm.response.to.have.status(403));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token_user_a}}" }
+        ],
+        "url": "{{base_url}}/api/admin/pengguna",
+        "description": "Expected: 403 Forbidden — User biasa ditolak karena tidak memiliki role admin."
+      }
+    },
+    {
+      "name": "T-7 - Admin akses daftar pengguna admin (GET /api/admin/pengguna)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200 OK', () => pm.response.to.have.status(200));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token_admin}}" }
+        ],
+        "url": "{{base_url}}/api/admin/pengguna",
+        "description": "Expected: 200 OK — Admin diperbolehkan mengakses daftar pengguna."
+      }
+    },
+    {
+      "name": "T-8 - Admin moderasi/hapus Pameran B (DELETE /api/admin/pameran/:id_B)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200 OK', () => pm.response.to.have.status(200));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token_admin}}" }
+        ],
+        "url": "{{base_url}}/api/admin/pameran/{{id_pameran_B}}",
+        "description": "Expected: 200 OK — Pameran berhasil dimoderasi (soft delete) oleh admin."
+      }
+    }
+  ]
+}

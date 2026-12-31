@@ -166,7 +166,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"email\": \"admin@ven.test\",\n    \"kata_sandi\": \"password\"\n}"
+							"raw": "{\n    \"identitas\": \"admin@ven.test\",\n    \"kata_sandi\": \"password\"\n}"
 						},
 						"url": {
 							"raw": "{{base_url}}/api/auth/masuk",
@@ -213,7 +213,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"email\": \"admin@ven.test\",\n    \"kata_sandi\": \"KataSandiSalah123\"\n}"
+							"raw": "{\n    \"identitas\": \"admin@ven.test\",\n    \"kata_sandi\": \"KataSandiSalah123\"\n}"
 						},
 						"url": {
 							"raw": "{{base_url}}/api/auth/masuk",

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RPL318 Security Database Practicum — Web UI</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 800px; margin: 2rem; line-height: 1.5; }
+    .test-card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin: 1rem 0; background: #fafafa; }
+    .test-card h3 { margin: 0 0 0.5rem 0; font-size: 1rem; }
+    .test-card .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin: 0.5rem 0; }
+    .test-card input { padding: 0.4rem; font-size: 0.85rem; }
+    .test-card button { padding: 0.4rem 0.8rem; font-size: 0.85rem; cursor: pointer; }
+    .test-card .result { margin-top: 0.5rem; padding: 0.5rem; background: #e8f4fd; border-radius: 4px; font-family: monospace; white-space: pre-wrap; }
+    .test-card.pass { border-left: 4px solid #27ae60; }
+    .test-card.fail { border-left: 4px solid #e74c3c; }
+    .nav { margin-bottom: 1rem; }
+    .nav a { margin-right: 1rem; padding: 0.5rem 1rem; background: #3498db; color: white; text-decoration: none; border-radius: 4px; }
+    .nav a:hover { background: #2980b9; }
+  </style>
+</head>
+<body>
+  <div class="nav">
+    <a href="#" onclick="runAllTests()">Jalankan Semua Test (I-01 to I-09)</a>
+    <a href="#" onclick="runTimTests()">Jalankan Test Tim (T01 to T08)</a>
+  </div>
+
+  <div id="results"></div>
+
+  <script>
+    const BASE = 'http://localhost:8000';
+
+    async function api(method, path, headers = {}, body = null) {
+      const resp = await fetch(BASE + path, {
+        method,
+        headers: { 'Content-Type': 'application/json', ...headers },
+        body: body ? JSON.stringify(body) : undefined
+      });
+      const data = await resp.json();
+      return { status: resp.status, data };
+    }
+
+    async function loginAs(user) {
+      const p = user === 'a' ? 'usera@test.com' : 'userb@test.com';
+      const r = await api('POST', '/api/login', {}, { email: p, password: 'password123' });
+      if (r.status === 200) {
+        if (user === 'a') document.getElementById('user_a_token').value = r.data.token;
+        else document.getElementById('user_b_token').value = r.data.token;
+      }
+      return r.token;
+    }
+
+    // --- I-01 to I-09: Praktikum Individu ---
+    async function testI01() {
+      const r = await api('POST', '/api/login', {}, { email: 'usera@test.com', password: 'password123' });
+      addResult('I-01', 'Login/token issuance', r.status === 200 ? 'token issued' : 'gagal', r);
+    }
+    async function testI02() {
+      const r = await api('GET', '/api/profile');
+      addResult('I-02', 'Endpoint tanpa token', r.status === 401 ? 'denied/401' : 'buka', r);
+    }
+    async function testI03() {
+      const tok = document.getElementById('user_a_token').value;
+      if (!tok) { alert('Login dulu'); return; }
+      const r = await api('GET', '/api/profile', { Authorization: 'Bearer ' + tok });
+      addResult('I-03', 'Token valid', r.status === 200 && r.data.user ? 'allowed' : 'gagal', r);
+    }
+    async function testI04() {
+      const r = await api('GET', '/api/profile', { Authorization: 'Bearer invaliddummy123' });
+      addResult('I-04', 'Token invalid', r.status === 401 ? 'denied/401' : 'buka', r);
+    }
+    async function testI05() {
+      await loginAs('a');
+      // Revoke token - panggil logout
+      await api('POST', '/api/logout', {}, {});
+      const r = await api('GET', '/api/profile', { Authorization: 'Bearer ' + document.getElementById('user_a_token').value });
+      const status = r.status === 401 || r.status === 403 ? 'denied' : 'active';
+      addResult('I-05', 'Token revoked', status, r);
+    }
+    async function testI06() {
+      const tok = document.getElementById('user_a_token').value;
+      if (!tok) { alert('Login User A dulu'); return; }
+      const r = await api('GET', '/api/transactions/999', { Authorization: 'Bearer ' + tok });
+      addResult('I-06', 'User A -> data B', r.status === 403 ? 'denied' : 'allow', r);
+    }
+    async function testI07() {
+      const tok = document.getElementById('user_a_token').value;
+      if (!tok) { alert('Login User A dulu'); return; }
+      const r = await api('GET', '/api/admin/users', { Authorization: 'Bearer ' + tok });
+      addResult('I-07', 'User -> admin endpoint', r.status === 403 ? 'denied/403' : 'allow', r);
+    }
+    async function testI08() {
+      const tok = document.getElementById('user_a_token').value;
+      if (!tok) { alert('Login User A dulu'); return; }
+      // Kirim 6 request (melebihi threshold 5)
+      const promises = [];
+      for (let i = 0; i < 6; i++) promises.push(api('GET', '/api/lab/rate-test', { Authorization: 'Bearer ' + tok }));
+      const results = await Promise.all(promises);
+      const fourth = results[3]; // request ke-4 masih ok, 5 adalah batas, 6 = 429
+      addResult('I-08', 'Rate limit', fourth.status === 429 ? '429 setelah threshold' : 'belum tercapai', results);
+    }
+    async function testI09() {
+      const tok = document.getElementById('user_a_token').value;
+      if (!tok) { alert('Login dulu'); return; }
+      const r = await api('GET', '/api/profile', { Authorization: 'Bearer ' + tok });
+      // Coba manipuTasi exp (hanya jika ada fitur expiry)
+      addResult('I-09', 'Expired Token', 'cek manually di API', r);
+    }
+
+    // --- T01 to T08: Praktikum Tim ---
+    async function testT01() { await loginAs('a'); addResult('T01', 'Login User A', document.getElementById('user_a_token').value ? 'success' : 'failed'); }
+    async function testT02() {
+      const r = await api('GET', '/api/profile');
+      addResult('T02', 'No token', r.status === 401 ? 'deny' : 'allow', r);
+    }
+    async function testT03() {
+      const tok = document.getElementById('user_a_token').value;
+      if (!tok) { alert('Login User A dulu'); return; }
+      const r = await api('GET', '/api/profile', { Authorization: 'Bearer ' + tok });
+      addResult('T03', 'Valid token User A', r.status === 200 ? 'allow' : 'deny', r);
+    }
+    async function testT04() {
+      const tok = document.getElementById('user_a_token').value;
+      if (!tok) return;
+      await api('POST', '/api/logout', {}, {});
+      const r = await api('GET', '/api/profile', { Authorization: 'Bearer ' + tok });
+      addResult('T04', 'Revoked token User A', r.status === 401 ? 'deny' : 'still active', r);
+    }
+    async function testT05() {
+      const tokA = document.getElementById('user_a_token').value;
+      const tokB = document.getElementById('user_b_token').value;
+      if (!tokA || !tokB) { alert('Login User A & B dulu'); return; }
+      const r = await api('GET', '/api/transactions/888', { Authorization: 'Bearer ' + tokA });
+      addResult('T05', 'Cross-user User A -> Object B', r.status === 403 ? 'deny' : 'allow', r);
+    }
+    async function testT06() {
+      const tok = document.getElementById('user_a_token').value;
+      if (!tok) return;
+      const r = await api('GET', '/api/admin/users', { Authorization: 'Bearer ' + tok });
+      addResult('T06', 'Role denial User A -> admin', r.status === 403 ? 'deny' : 'allow', r);
+    }
+    async function testT07() {
+      const tok = document.getElementById('user_a_token').value;
+      if (!tok) return;
+      const r = await api('GET', '/api/profile', { Authorization: 'Bearer ' + tok });
+      addResult('T07', 'Ownership User A -> Object A', r.status === 200 ? 'allow' : 'deny', r);
+    }
+    async function testT08() {
+      const tok = document.getElementById('user_a_token').value;
+      if (!tok) return;
+      const r = await api('GET', '/api/lab/rate-test', { Authorization: 'Bearer ' + tok });
+      addResult('T08', 'Rate limit User A', r.status === 429 ? '429' : 'belum', r);
+    }
+
+    function addResult(id, name, status, r = null) {
+      const box = document.getElementById('results');
+      const card = document.createElement('div');
+      card.className = 'test-card ' (status.includes('429') || status.includes('denied') || status === 'deny' ? 'fail' : 'pass');
+      card.innerHTML = `
+        <h3>${id}: ${name}</h3>
+        <div class="fields">
+          <span>Status: ${status}</span>
+        </div>
+        <div class="result">${r ? JSON.stringify(r.data, null, 2).substring(0, 200) : ''}</div>
+      `;
+      box.prepend(card);
+    }
+
+    function runAllTests() {
+      // Reset
+      document.getElementById('results').innerHTML = '';
+      // Individu
+      testI01(); setTimeout(testI02, 100);
+      setTimeout(testI03, 200); setTimeout(testI04, 300);
+      setTimeout(testI05, 400); setTimeout(testI06, 500);
+      setTimeout(testI07, 600); setTimeout(testI08, 700);
+      setTimeout(testI09, 800);
+      // Tim
+      setTimeout(testT01, 900); setTimeout(testT02, 1000);
+      setTimeout(testT03, 1100); setTimeout(testT04, 1200);
+      setTimeout(testT05, 1300); setTimeout(testT06, 1400);
+      setTimeout(testT07, 1500); setTimeout(testT08, 1600);
+    }
+
+    function runTimTests() {
+      document.getElementById('results').innerHTML = '';
+      testT01(); setTimeout(testT02, 100);
+      setTimeout(testT03, 200); setTimeout(testT04, 300);
+      setTimeout(testT05, 400); setTimeout(testT06, 500);
+      setTimeout(testT07, 600); setTimeout(testT08, 700);
+    }
+  </script>
+</body>
+</html>

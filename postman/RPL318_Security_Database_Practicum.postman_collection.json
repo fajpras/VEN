@@ -1,0 +1,445 @@
+{
+  "info": {
+    "_postman_id": "rzxhcd-b6e5a7f8-g7i9j0k-l1m2n3o4p5q6",
+    "name": "RPL318 Security Database Practicum",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Praktikum RPL318 - Security Database (Ganjil 2026-2027). Diselaraskan dengan endpoint, key, dan payload asli backend API VEN."
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000", "type": "string" },
+    { "key": "user_a_email", "value": "fajri@ven.test", "type": "string" },
+    { "key": "user_a_password", "value": "Fajri.123", "type": "string" },
+    { "key": "user_a_token", "value": "", "type": "string" },
+    { "key": "user_b_token", "value": "", "type": "string" },
+    { "key": "admin_token", "value": "", "type": "string" },
+    { "key": "expired_token", "value": "", "type": "string" },
+    { "key": "id_pameran_a", "value": "", "type": "string" },
+    { "key": "id_pameran_b", "value": "", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "I-01: Login & Token Issuance",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const json = pm.response.json();",
+              "const token = json?.data?.token ?? json?.token ?? '';",
+              "if (token) {",
+              "    pm.collectionVariables.set('user_a_token', token);",
+              "    if (pm.environment.name) pm.environment.set('user_a_token', token);",
+              "}",
+              "pm.test('Login berhasil & token terbit (200)', () => pm.response.to.have.status(200));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json", "type": "text" },
+          { "key": "Content-Type", "value": "application/json", "type": "text" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"identitas\": \"{{user_a_email}}\",\n  \"kata_sandi\": \"{{user_a_password}}\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/auth/masuk",
+          "host": ["{{base_url}}"],
+          "path": ["api", "auth", "masuk"]
+        }
+      }
+    },
+    {
+      "name": "I-02: Endpoint Tanpa Token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": ["pm.test('Tanpa token ditolak (401)', () => pm.response.to.have.status(401));"],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json", "type": "text" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/profil",
+          "host": ["{{base_url}}"],
+          "path": ["api", "profil"]
+        }
+      }
+    },
+    {
+      "name": "I-03: Token Valid",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": ["pm.test('Token valid diizinkan (200)', () => pm.response.to.have.status(200));"],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json", "type": "text" },
+          { "key": "Authorization", "value": "Bearer {{user_a_token}}", "type": "text" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/profil",
+          "host": ["{{base_url}}"],
+          "path": ["api", "profil"]
+        }
+      }
+    },
+    {
+      "name": "I-04: Token Invalid",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": ["pm.test('Token invalid ditolak (401)', () => pm.response.to.have.status(401));"],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json", "type": "text" },
+          { "key": "Authorization", "value": "Bearer invaliddummytoken12345", "type": "text" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/profil",
+          "host": ["{{base_url}}"],
+          "path": ["api", "profil"]
+        }
+      }
+    },
+    {
+      "name": "I-05: Token Revoked",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": ["pm.test('Logout/cabut token berhasil (200)', () => pm.response.to.have.status(200));"],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json", "type": "text" },
+          { "key": "Authorization", "value": "Bearer {{user_a_token}}", "type": "text" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/auth/keluar",
+          "host": ["{{base_url}}"],
+          "path": ["api", "auth", "keluar"]
+        }
+      }
+    },
+    {
+      "name": "I-06: User A -> Data User B (Cross-User)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": ["pm.test('Akses ubah pameran User B ditolak (403)', () => pm.response.to.have.status(403));"],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Accept", "value": "application/json", "type": "text" },
+          { "key": "Content-Type", "value": "application/json", "type": "text" },
+          { "key": "Authorization", "value": "Bearer {{user_a_token}}", "type": "text" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"judul\": \"Uji Cross-User Ilegal\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/pameran/{{id_pameran_b}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "pameran", "{{id_pameran_b}}"]
+        }
+      }
+    },
+    {
+      "name": "I-07: User -> Admin Endpoint",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": ["pm.test('User biasa ditolak di endpoint admin (403)', () => pm.response.to.have.status(403));"],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json", "type": "text" },
+          { "key": "Authorization", "value": "Bearer {{user_a_token}}", "type": "text" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/admin/pengguna",
+          "host": ["{{base_url}}"],
+          "path": ["api", "admin", "pengguna"]
+        }
+      }
+    },
+    {
+      "name": "I-08: Rate Limiting",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json", "type": "text" },
+          { "key": "Authorization", "value": "Bearer {{user_a_token}}", "type": "text" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/profil",
+          "host": ["{{base_url}}"],
+          "path": ["api", "profil"]
+        },
+        "description": "Jalankan berulang lewat Postman Runner untuk memicu throttle:api-umum (429 Too Many Requests)."
+      }
+    },
+    {
+      "name": "I-09: Expired Token (jika ada)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": ["pm.test('Token kedaluwarsa ditolak (401)', () => pm.response.to.have.status(401));"],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json", "type": "text" },
+          { "key": "Authorization", "value": "Bearer {{expired_token}}", "type": "text" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/profil",
+          "host": ["{{base_url}}"],
+          "path": ["api", "profil"]
+        }
+      }
+    },
+    {
+      "name": "T01: Tim Login User A",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const json = pm.response.json();",
+              "const token = json?.data?.token ?? json?.token ?? '';",
+              "if (token) {",
+              "    pm.collectionVariables.set('user_a_token', token);",
+              "    if (pm.environment.name) pm.environment.set('user_a_token', token);",
+              "}",
+              "pm.test('Login User A berhasil (200)', () => pm.response.to.have.status(200));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json", "type": "text" },
+          { "key": "Content-Type", "value": "application/json", "type": "text" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"identitas\": \"{{user_a_email}}\",\n  \"kata_sandi\": \"{{user_a_password}}\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/auth/masuk",
+          "host": ["{{base_url}}"],
+          "path": ["api", "auth", "masuk"]
+        }
+      }
+    },
+    {
+      "name": "T02: Tim No Token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": ["pm.test('Tanpa token ditolak (401)', () => pm.response.to.have.status(401));"],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json", "type": "text" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/profil",
+          "host": ["{{base_url}}"],
+          "path": ["api", "profil"]
+        }
+      }
+    },
+    {
+      "name": "T03: Tim Valid Token User A",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": ["pm.test('Token valid diizinkan (200)', () => pm.response.to.have.status(200));"],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json", "type": "text" },
+          { "key": "Authorization", "value": "Bearer {{user_a_token}}", "type": "text" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/profil",
+          "host": ["{{base_url}}"],
+          "path": ["api", "profil"]
+        }
+      }
+    },
+    {
+      "name": "T04: Tim Revoked Token User A",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": ["pm.test('Token revoked ditolak (401)', () => pm.response.to.have.status(401));"],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json", "type": "text" },
+          { "key": "Authorization", "value": "Bearer {{user_a_token}}", "type": "text" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/profil",
+          "host": ["{{base_url}}"],
+          "path": ["api", "profil"]
+        }
+      }
+    },
+    {
+      "name": "T05: Tim Cross-User User A -> Object B",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": ["pm.test('Cross-user ditolak (403)', () => pm.response.to.have.status(403));"],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          { "key": "Accept", "value": "application/json", "type": "text" },
+          { "key": "Authorization", "value": "Bearer {{user_a_token}}", "type": "text" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/pameran/{{id_pameran_b}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "pameran", "{{id_pameran_b}}"]
+        }
+      }
+    },
+    {
+      "name": "T06: Tim Role Denial User A -> Admin",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": ["pm.test('User biasa ditolak (403)', () => pm.response.to.have.status(403));"],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json", "type": "text" },
+          { "key": "Authorization", "value": "Bearer {{user_a_token}}", "type": "text" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/admin/pengguna",
+          "host": ["{{base_url}}"],
+          "path": ["api", "admin", "pengguna"]
+        }
+      }
+    },
+    {
+      "name": "T07: Tim Ownership User A -> Object A",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": ["pm.test('Pemilik sah diizinkan (200)', () => pm.response.to.have.status(200));"],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Accept", "value": "application/json", "type": "text" },
+          { "key": "Content-Type", "value": "application/json", "type": "text" },
+          { "key": "Authorization", "value": "Bearer {{user_a_token}}", "type": "text" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"judul\": \"Pameran Object A (Update Sah)\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/pameran/{{id_pameran_a}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "pameran", "{{id_pameran_a}}"]
+        }
+      }
+    },
+    {
+      "name": "T08: Tim Rate Limit User A",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json", "type": "text" },
+          { "key": "Authorization", "value": "Bearer {{user_a_token}}", "type": "text" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/profil",
+          "host": ["{{base_url}}"],
+          "path": ["api", "profil"]
+        },
+        "description": "Jalankan berulang lewat Postman Runner untuk memicu throttle:api-umum (429 Too Many Requests)."
+      }
+    }
+  ]
+}
